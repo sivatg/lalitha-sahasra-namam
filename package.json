@@ -1,0 +1,23 @@
+{
+  "name": "lalitha-sahasranamam-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Śrī Lalitā Sahasranāmam Chant & Study Sanctuary PWA and Android Capacitor wrapper",
+  "scripts": {
+    "extract": "python3 scripts/extract_verses.py",
+    "validate": "python3 scripts/validate_verses.py",
+    "icons": "python3 scripts/generate_icons.py",
+    "build:web": "node scripts/build_web.mjs",
+    "cap:sync": "npm run build:web && npx cap sync android",
+    "verify:android": "cd android && ./gradlew assembleDebug testDebugUnitTest"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/haptics": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

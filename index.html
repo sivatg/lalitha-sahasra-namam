@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sandstone">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Śrī Lalitā Sahasranāmam — Sanctuary Editorial</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#A93224" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Lalitā Sahasranāmam" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=3" />
+  <script src="./app.js?v=3" defer></script>
+</head>
+<body class="show-sandhi">
+
+<a class="skip-link" href="#mainContent">Skip to verses</a>
+
+<div class="storage-banner" id="storageBanner" role="status" hidden>
+  <span>Browser storage is restricted; preferences and Japa Mala counts are kept in memory for this session only.</span>
+  <button type="button" class="btn-ghost compact" id="dismissStorageBanner">Dismiss</button>
+</div>
+
+<div class="sr-only" id="srAnnouncer" aria-live="polite" aria-atomic="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="34" height="34">
+          <defs>
+            <radialGradient id="emblemBg" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#D94E34" />
+              <stop offset="100%" stop-color="#7E2015" />
+            </radialGradient>
+            <linearGradient id="emblemGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FDE68A" />
+              <stop offset="100%" stop-color="#C6922C" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="url(#emblemBg)" />
+          <circle cx="32" cy="32" r="24" fill="none" stroke="url(#emblemGold)" stroke-width="1.5" opacity="0.9" />
+          <polygon points="32,12 49,42 15,42" fill="none" stroke="url(#emblemGold)" stroke-width="1.3" />
+          <polygon points="32,52 49,22 15,22" fill="none" stroke="url(#emblemGold)" stroke-width="1.3" />
+          <circle cx="32" cy="32" r="2.8" fill="url(#emblemGold)" />
+        </svg>
+      </div>
+      <div class="brand-title-wrap">
+        <div class="brand-title">Śrī Lalitā Sahasranāmam</div>
+        <div class="brand-sub">Sanctuary Editorial • 1,000 Nāmas</div>
+      </div>
+    </div>
+
+    <button type="button" class="cmd-trigger" id="cmdOpenBtn" aria-label="Search 1,000 Nāmas and verses (Command+K)">
+      <span class="cmd-trigger-left">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+        </svg>
+        <span>Search 1,000 Nāmas…</span>
+      </span>
+      <span class="kbd-hint">⌘K</span>
+    </button>
+
+    <div class="topbar-actions">
+      <div class="segmented" id="viewSwitcher" role="tablist" aria-label="Reading mode">
+        <button type="button" role="tab" aria-selected="true" tabindex="0" data-view="study" class="active">Study</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-view="chant">Chant</button>
+      </div>
+
+      <div class="segmented desktop-scripts" id="scriptSwitcherDesktop" role="radiogroup" aria-label="Script selection">
+        <button type="button" role="radio" aria-checked="true" tabindex="0" data-script="dev" class="active">देव</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-script="iast">IAST</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-script="tam">தமிழ்</button>
+        <button type="button" role="radio" aria-checked="false" tabindex="-1" data-script="tel">తెలుగు</button>
+      </div>
+
+      <div class="popover-anchor">
+        <button type="button" class="btn-ghost compact" id="displayBtn" aria-expanded="false" aria-controls="displayPopover" title="Display and typography settings">
+          Aa
+        </button>
+
+        <div class="display-popover" id="displayPopover" role="dialog" aria-label="Display settings" hidden>
+          <div class="pop-row">
+            <div class="pop-label">
+              <strong>Text Size</strong>
+              <span>Optical reading scale</span>
+            </div>
+            <div class="scale-controls">
+              <button type="button" class="btn-ghost compact" id="fontDownBtn" aria-label="Decrease text size">A−</button>
+              <span class="scale-readout" id="scaleReadout">100%</span>
+              <button type="button" class="btn-ghost compact" id="fontUpBtn" aria-label="Increase text size">A+</button>
+            </div>
+          </div>
+
+          <div class="pop-row">
+            <div class="pop-label">
+              <strong>Sandhi Split</strong>
+              <span>Padaccheda word breaks</span>
+            </div>
+            <button type="button" class="switch-pill" id="sandhiSwitch" role="switch" aria-checked="true" aria-label="Toggle inline Sandhi split"></button>
+          </div>
+
+          <div class="pop-row">
+            <div class="pop-label">
+              <strong>Dual-Script Companion</strong>
+              <span>Show IAST transliteration</span>
+            </div>
+            <button type="button" class="switch-pill" id="dualSwitch" role="switch" aria-checked="false" aria-label="Toggle dual-script IAST companion"></button>
+          </div>
+
+          <div>
+            <div class="pop-label" style="margin-bottom:8px;">
+              <strong>Sanctuary Atmosphere</strong>
+            </div>
+            <div class="theme-cards">
+              <button type="button" class="theme-choice active" id="themeSandstoneBtn" data-theme-choice="sandstone">
+                <span class="swatch swatch-sandstone" aria-hidden="true"></span>
+                <span>Sandstone</span>
+              </button>
+              <button type="button" class="theme-choice" id="themeSandhyaBtn" data-theme-choice="sandhya">
+                <span class="swatch swatch-sandhya" aria-hidden="true"></span>
+                <span>Sandhya</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-ghost icon-only" id="themeQuickBtn" aria-label="Switch theme" title="Switch Sandstone or Sandhya theme">
+        <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" />
+        </svg>
+        <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-script-strip">
+    <div class="segmented" id="scriptSwitcherMobile" role="radiogroup" aria-label="Mobile script selection">
+      <button type="button" role="radio" aria-checked="true" tabindex="0" data-script="dev" class="active">देवनागरी</button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-script="iast">IAST</button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-script="tam">தமிழ்</button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-script="tel">తెలుగు</button>
+    </div>
+  </div>
+</header>
+
+<main class="workspace" id="mainContent" tabindex="-1">
+  <section class="reading-column" aria-label="Verses and Nāmas">
+    <div class="masthead">
+      <svg class="masthead-filigree" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="1.2" />
+        <circle cx="100" cy="100" r="76" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 4" />
+        <polygon points="100,20 170,142 30,142" fill="none" stroke="currentColor" stroke-width="1.1" />
+        <polygon points="100,180 170,58 30,58" fill="none" stroke="currentColor" stroke-width="1.1" />
+        <polygon points="100,36 154,132 46,132" fill="none" stroke="currentColor" stroke-width="0.9" />
+        <polygon points="100,164 154,68 46,68" fill="none" stroke="currentColor" stroke-width="0.9" />
+      </svg>
+
+      <div class="masthead-eyebrow">Brahmāṇḍa Purāṇa • Lalitopākhyāna</div>
+      <h1 class="masthead-title">Chant, Split &amp; Contemplate</h1>
+      <p class="masthead-desc">
+        Complete 1,000 Nāmas across 179 Ślokas and the opening Dhyānam, aligned word-for-word in Devanagari, IAST, Tamil, and Telugu.
+      </p>
+
+      <div class="telemetry-row">
+        <button type="button" class="telemetry-pill interactive" id="resumeActiveBtn">
+          <span>Continue</span>
+          <strong id="resumeVerseLabel">Dhyānam 1</strong>
+        </button>
+        <span class="telemetry-pill" id="telemetryMala">Mālā: 0 / 108</span>
+        <span class="telemetry-pill" id="telemetrySaved">Saved: 0</span>
+      </div>
+
+      <div class="masthead-controls">
+        <div class="segmented" id="modeSwitcher" role="tablist" aria-label="Verse collection filter">
+          <button type="button" role="tab" aria-selected="true" tabindex="0" data-mode="all" class="active">All</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="dhyanam">Dhyānam</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="namas">Nāmas</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-mode="saved">Saved</button>
+        </div>
+
+        <div class="quick-search">
+          <label class="sr-only" for="searchInput">Filter verses by Nāma, number, Sanskrit, or meaning</label>
+          <input type="search" id="searchInput" placeholder="Filter verses or #1–1000…" autocomplete="off" spellcheck="false" />
+          <button type="button" class="quick-search-clear" id="clearSearchBtn" aria-label="Clear filter" hidden>&times;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-meta">
+      <span id="resultsMeta" role="status" aria-live="polite">Loading 1,000 Nāmas…</span>
+      <span class="desktop-only">Click any Śloka to inspect • ⌘K for Nāma jump</span>
+    </div>
+
+    <div class="verse-list" id="verseList" aria-busy="true"></div>
+  </section>
+
+  <aside class="desktop-inspector" id="desktopInspector" aria-label="Live Study Inspector"></aside>
+</main>
+
+<!-- Floating Glassmorphic Mini-Mala Dock (Study View) -->
+<section class="mala-dock" id="mala" aria-label="108-bead Japa Mala counter">
+  <div class="mala-left">
+    <svg class="mini-ring" viewBox="0 0 40 40" aria-hidden="true">
+      <circle class="mini-ring-track" cx="20" cy="20" r="16" />
+      <circle class="mini-ring-fill" id="miniRingFill" cx="20" cy="20" r="16" stroke-dasharray="100.53" stroke-dashoffset="100.53" />
+    </svg>
+    <div class="mala-stats">
+      <div class="mala-count"><span id="beadCount">0</span> / 108</div>
+      <div class="mala-sub">Mālās: <strong id="malaCycles">0</strong><span class="desktop-only"> • Space or J</span></div>
+    </div>
+  </div>
+
+  <div class="mala-actions">
+    <button type="button" class="btn-ghost compact" id="undoResetBtn" hidden>Undo</button>
+    <button type="button" class="btn-ghost compact" id="resetMalaBtn" title="Reset current bead count">Reset</button>
+    <button type="button" class="btn-ghost compact" id="dockChantBtn" title="Open immersive Chant Mode">Chant</button>
+    <button type="button" class="btn-primary" id="tapBeadBtn">+1 Bead</button>
+  </div>
+</section>
+
+<!-- Mobile Bottom Sheet Inspector (< 1100px) -->
+<div class="sheet-backdrop" id="mobileSheetBackdrop" hidden>
+  <div class="sheet-panel" id="mobileSheetPanel" role="dialog" aria-modal="true" aria-label="Verse Study Inspector" tabindex="-1">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div id="mobileInspectorBody"></div>
+  </div>
+</div>
+
+<!-- Immersive Chant Stage -->
+<section class="chant-stage" id="chantStage" aria-label="Immersive Chant Mode" hidden>
+  <div class="chant-progress-bar" aria-hidden="true">
+    <div class="chant-progress-fill" id="chantProgressFill"></div>
+  </div>
+
+  <div class="chant-topbar">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="badge" id="chantBadge">Dhyānam • Verse 1</span>
+      <span class="telemetry-pill" id="chantStepText">1 / 180</span>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="btn-ghost compact" id="chantBookmarkBtn">Save</button>
+      <button type="button" class="btn-ghost compact active" id="chantSandhiBtn" aria-pressed="true">Sandhi</button>
+      <button type="button" class="btn-ghost compact" id="chantExitBtn">Exit Chant</button>
+    </div>
+  </div>
+
+  <div class="chant-body">
+    <div class="chant-verse-wrap">
+      <div class="chant-verse-text script-dev" id="chantVerseText" lang="sa"></div>
+      <div class="dual-iast" id="chantDualIast" lang="sa-Latn"></div>
+      <div class="chant-sandhi" id="chantSandhiText"></div>
+      <p class="chant-meaning" id="chantMeaningText"></p>
+
+      <div class="chant-nav-row">
+        <button type="button" class="btn-ghost" id="chantPrevBtn">&larr; Previous</button>
+        <button type="button" class="btn-ghost" id="chantNextBtn">Next &rarr;</button>
+      </div>
+    </div>
+
+    <div class="mala-widget">
+      <button type="button" class="mala-ring-btn" id="chantBeadRingBtn" aria-label="Count Japa Mala bead plus 1">
+        <svg class="mala-ring-svg" viewBox="0 0 160 160" aria-hidden="true">
+          <g id="malaBeadTicks"></g>
+          <circle cx="80" cy="80" r="64" fill="none" stroke="var(--border-subtle)" stroke-width="4" />
+          <circle id="chantRingArc" cx="80" cy="80" r="64" fill="none" stroke="var(--accent-kumkum)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="402.12" stroke-dashoffset="402.12" transform="rotate(-90 80 80)" />
+          <circle cx="80" cy="10" r="4" fill="var(--accent-gold-bright)" />
+        </svg>
+        <span class="mala-ring-center">
+          <span class="mala-ring-num" id="chantBeadCount">0</span>
+          <span class="mala-ring-cap">of 108 • Tap</span>
+        </span>
+      </button>
+
+      <div class="mala-widget-meta">
+        <div>
+          <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;">Japa Mala</div>
+          <div style="font-family:var(--font-serif);font-size:1.35rem;font-weight:700;">Mālās: <span id="chantCyclesCount">0</span></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-ghost compact" id="chantResetBtn">Reset</button>
+          <button type="button" class="btn-ghost compact" id="chantUndoBtn" hidden>Undo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Command Palette (⌘K / Ctrl+K) -->
+<div class="cmd-backdrop" id="cmdBackdrop" hidden>
+  <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick jump to any Nāma or Śloka">
+    <div class="cmd-input-row">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+      </svg>
+      <label class="sr-only" for="cmdInput">Search 1,000 Nāmas by number, Sanskrit, IAST, Tamil, Telugu, or meaning</label>
+      <input type="search" id="cmdInput" placeholder="Jump to Nāma #1–1000, Sanskrit, IAST, or meaning…" autocomplete="off" spellcheck="false" />
+      <button type="button" class="btn-ghost compact" id="cmdCloseBtn">Esc</button>
+    </div>
+    <div class="cmd-results" id="cmdResults" role="listbox" aria-label="Search results"></div>
+    <div class="cmd-footer">
+      <span id="cmdStatus">Type to search 1,000 Nāmas &amp; Dhyānam</span>
+      <span>↑↓ Navigate &bull; ↵ Jump &bull; Esc Close</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

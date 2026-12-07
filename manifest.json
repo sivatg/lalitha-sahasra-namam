@@ -1,0 +1,56 @@
+{
+  "id": "./",
+  "name": "Śrī Lalitā Sahasranāmam Sanctuary",
+  "short_name": "Lalitā Sahasranāmam",
+  "description": "Offline-capable Śrī Lalitā Sahasranāmam chant and study companion with 1,000 Nāmas across Devanagari, IAST, Tamil, and Telugu, Sandhi-split inspection, and a 108-bead Japa Mala counter.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#FAF6F0",
+  "theme_color": "#B83B2B",
+  "categories": ["lifestyle", "books", "education"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Japa Mala Counter",
+      "short_name": "Japa Mala",
+      "description": "Open the 108-bead Japa Mala counter",
+      "url": "./index.html#mala"
+    },
+    {
+      "name": "Dhyānam Verses",
+      "short_name": "Dhyānam",
+      "description": "Start with the Dhyānam invocation verse",
+      "url": "./index.html#dhyanam"
+    }
+  ]
+}

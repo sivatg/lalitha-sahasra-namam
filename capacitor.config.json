@@ -1,0 +1,16 @@
+{
+  "appId": "com.sivatg.lalithasahasranamam",
+  "appName": "Lalitha Sahasranamam",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#FAF6F0",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "LIGHT",
+      "backgroundColor": "#FAF6F0"
+    }
+  }
+}
