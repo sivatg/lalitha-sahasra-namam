@@ -8,11 +8,15 @@ const wwwDir = path.join(rootDir, 'www');
 
 const RUNTIME_FILES = [
   'index.html',
-  'styles.css',
-  'app.js',
+  'sripura-cover.webp',
+  'design.css',
+  'reader.js',
+  'recitation-cues.js',
+  'audio/opening-verses.mp3',
   'manifest.json',
   'sw.js',
   'icon.svg',
+  'icon-32.png',
   'icon-192.png',
   'icon-512.png',
   'icon-maskable-512.png',

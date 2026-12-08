@@ -12,6 +12,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE_HTML = ROOT / "scripts" / "source" / "swamyuma-index.html"
 OUTPUT_JSON = ROOT / "data" / "verses.json"
+STOTRAM_TEXT = ROOT / "scripts" / "source" / "lalita-stotram.txt"
 
 SLOKA_OVERRIDES = {
     58: "59–60",
@@ -33,7 +34,7 @@ TEL_VOWELS = {
 
 TEL_MATRAS = {
     "ा": "ా", "ि": "ి", "ी": "ీ",
-    "ु": "ు", "ू": "ూ", "ृ": "ృ", "ॄ": "ౄ",
+    "ु": "ు", "ू": "ూ", "ृ": "ృ", "ॄ": "ౄ", "ॢ": "ౢ",
     "े": "ే", "ै": "ై", "ो": "ో", "ौ": "ౌ",
     "्": "్",
 }
@@ -97,7 +98,7 @@ IAST_VOWELS = {
 
 IAST_MATRAS = {
     "ा": "ā", "ि": "i", "ी": "ī",
-    "ु": "u", "ू": "ū", "ृ": "ṛ", "ॄ": "ṝ",
+    "ु": "u", "ू": "ū", "ृ": "ṛ", "ॄ": "ṝ", "ॢ": "ḷ",
     "े": "e", "ै": "ai", "ो": "o", "ौ": "au",
 }
 
@@ -160,6 +161,9 @@ def dev_to_tam(text: str) -> str:
             if nxt in TAM_MATRAS:
                 # Superscript must follow matra or pulli to preserve Tamil Unicode shaping.
                 out.append(base + TAM_MATRAS[nxt] + sup)
+                i += 2
+            elif nxt == "ॢ":
+                out.append(base + "்" + sup + "லு")
                 i += 2
             elif nxt == "ृ":
                 out.append(base + "்" + sup + "ரு")
@@ -234,23 +238,33 @@ def build_sandhi_display(sandhi: dict[str, list[list[str]]]) -> dict[str, str]:
     }
 
 
-def detect_half_split(raw_verse_text: str, nama_count: int) -> int | None:
-    if "।" not in raw_verse_text or nama_count < 2:
-        return None
-    before_danda = raw_verse_text.split("।", 1)[0].strip()
-    tokens = [t for t in before_danda.split() if t and not re.fullmatch(r"[।॥०-९]+", t)]
-    k = len(tokens)
-    if 0 < k < nama_count:
-        return k
-    return None
+def reading_scripts(dev: str) -> dict[str, str]:
+    """Transliterate the joined recitation text, keeping line and verse boundaries."""
+    def transliterate(convert, single: str, double: str) -> str:
+        lines = []
+        for line in dev.splitlines():
+            mark = double if line.endswith("॥") else single if line.endswith("।") else ""
+            lines.append(convert(line.rstrip("।॥ ")) + mark)
+        return "\n".join(lines)
+
+    return {
+        "dev": dev,
+        "iast": transliterate(dev_to_iast, " |", " ‖"),
+        "tam": transliterate(dev_to_tam, " ।", " ॥"),
+        "tel": transliterate(dev_to_tel, " ।", " ॥"),
+    }
 
 
-def join_verse_lines(items: list[str], split_idx: int | None, sep_mid: str = "", end_mark: str = "") -> str:
-    if split_idx is not None:
-        first = " ".join(items[:split_idx])
-        second = " ".join(items[split_idx:])
-        return nfc(f"{first}{sep_mid}\n{second}{end_mark}")
-    return nfc(" ".join(items) + end_mark)
+def load_stotram() -> list[str]:
+    lines = [
+        nfc(line) for line in STOTRAM_TEXT.read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.startswith("#")
+    ]
+    if len(lines) != 366 or any(
+        not line.endswith("।" if idx % 2 == 0 else "॥") for idx, line in enumerate(lines)
+    ):
+        raise ValueError("Expected 183 pairs of stotram lines with alternating punctuation")
+    return ["\n".join(lines[i:i + 2]) for i in range(0, len(lines), 2)]
 
 
 def clean_gloss(gloss: str) -> str:
@@ -262,104 +276,90 @@ def clean_gloss(gloss: str) -> str:
     return g[0].upper() + g[1:] if g[0].islower() else g
 
 
-def build_dhyanam_verse() -> dict[str, Any]:
-    dev_line1 = "सिन्दूरारुणविग्रहां त्रिनयनां माणिक्यमौलिस्फुरत्"
-    dev_line2 = "तारानायकशेखरां स्मितमुखीमापीनवक्षोरुहाम्"
-    iast_line1 = "sindūrāruṇavigrahāṃ trinayanāṃ māṇikyamaulisphurat"
-    iast_line2 = "tārānāyakaśekharāṃ smitamukhīmāpīnavakṣoruhām"
+# Dhyānam text from the Sanskrit Documents stotram edition.
+DHYANAM = [
+    (
+        """सिन्दूरारुणविग्रहां त्रिनयनां माणिक्यमौलिस्फुरत्
+तारानायकशेखरां स्मितमुखीमापीनवक्षोरुहाम् ।
+पाणिभ्यामलिपूर्णरत्नचषकं रक्तोत्पलं विभ्रतीं
+सौम्यां रत्नघटस्थरक्तचरणां ध्यायेत्परामम्बिकाम् ॥""",
+        "Meditate on the supreme Mother, vermilion in hue, with three eyes and a crescent moon in her shining ruby crown. "
+        "She smiles gently, holds a jeweled cup and a red lotus, and rests her red feet on a jeweled vessel.",
+        [
+            ("सिन्दूरारुण", "Vermilion red"), ("त्रिनयनाम्", "Three-eyed"),
+            ("माणिक्यमौलि", "Ruby crown"), ("रक्तोत्पलम्", "Red lotus"),
+            ("परामम्बिकाम्", "The supreme Mother"),
+        ],
+    ),
+    (
+        """अरुणां करुणातरङ्गिताक्षीं
+धृतपाशाङ्कुशपुष्पबाणचापाम् ।
+अणिमादिभिरावृतां मयूखैः
+अहमित्येव विभावये भवानीम् ॥""",
+        "Contemplate crimson Bhavānī, whose eyes brim with compassion. She bears a noose, a goad, flower arrows, and a bow. "
+        "Surrounded by rays that are the powers beginning with aṇimā, she is contemplated as the very Self.",
+        [
+            ("करुणा", "Compassion"), ("पाश", "Noose"), ("अङ्कुश", "Goad"),
+            ("पुष्पबाण", "Flower arrow"), ("भवानीम्", "Bhavānī"),
+        ],
+    ),
+    (
+        """ध्यायेत्पद्मासनस्थां विकसितवदनां पद्मपत्रायताक्षीं
+हेमाभां पीतवस्त्रां करकलितलसद्धेमपद्मां वराङ्गीम् ।
+सर्वालङ्कारयुक्तां सततमभयदां भक्तनम्रां भवानीं
+श्रीविद्यां शान्तमूर्तिं सकलसुरनुतां सर्वसम्पत्प्रदात्रीम् ॥""",
+        "Meditate on Bhavānī seated on a lotus, with lotus-petal eyes and golden radiance. Clad in yellow and holding a golden lotus, "
+        "she grants fearlessness, embodies peace, and is praised by all the gods.",
+        [
+            ("पद्मासन", "Lotus seat"), ("हेमाभाम्", "Golden in radiance"),
+            ("अभयदाम्", "Giver of fearlessness"), ("शान्तमूर्तिम्", "Embodiment of peace"),
+        ],
+    ),
+    (
+        """सकुङ्कुमविलेपनामलिकचुम्बिकस्तूरिकां
+समन्दहसितेक्षणां सशरचापपाशाङ्कुशाम् ।
+अशेषजनमोहिनीमरुणमाल्यभूषाम्बरां
+जपाकुसुमभासुरां जपविधौ स्मरेदम्बिकाम् ॥""",
+        "Remember Ambikā at the time of recitation. She wears crimson garlands and shines like a hibiscus, "
+        "with a gentle smile in her eyes. She carries arrows, a bow, a noose, and a goad.",
+        [
+            ("कुङ्कुम", "Vermilion powder"), ("मन्दहसित", "Gentle smile"),
+            ("अरुणमाल्य", "Crimson garland"), ("जपाकुसुम", "Hibiscus flower"),
+        ],
+    ),
+]
 
-    dev_text = nfc(f"{dev_line1}\n{dev_line2} ।")
-    iast_text = nfc(f"{iast_line1}\n{iast_line2}")
-    tam_text = nfc(f"{dev_to_tam(dev_line1)}\n{dev_to_tam(dev_line2)}")
-    tel_text = nfc(f"{dev_to_tel(dev_line1)}\n{dev_to_tel(dev_line2)}")
 
-    dev_groups = [
-        ["सिन्दूर", "अरुण", "विग्रहाम्"],
-        ["त्रिनयनाम्"],
-        ["माणिक्य", "मौलि", "स्फुरत्"],
-        ["तारानायक", "शेखराम्"],
-        ["स्मित", "मुखीम्"],
-        ["आपीन", "वक्षोरुहाम्"],
-    ]
-    iast_groups = [
-        ["sindūra", "aruṇa", "vigrahām"],
-        ["trinayanām"],
-        ["māṇikya", "mauli", "sphurat"],
-        ["tārānāyaka", "śekharām"],
-        ["smita", "mukhīm"],
-        ["āpīna", "vakṣoruhām"],
-    ]
-    tam_groups = [[dev_to_tam(seg) for seg in grp] for grp in dev_groups]
-    tel_groups = [[dev_to_tel(seg) for seg in grp] for grp in dev_groups]
-
-    sandhi = {
-        "dev": dev_groups,
-        "iast": iast_groups,
-        "tam": tam_groups,
-        "tel": tel_groups,
-    }
-
-    words_raw = [
-        ("सिन्दूर-अरुण", "sindūra-aruṇa", "Crimson like vermilion dawn"),
-        ("विग्रहाम्", "vigrahām", "Sacred embodied form"),
-        ("त्रिनयनाम्", "trinayanām", "Three-eyed (Sun, Moon, Fire)"),
-        ("माणिक्य-मौलि", "māṇikya-mauli", "Ruby-studded crown"),
-        ("तारानायक-शेखराम्", "tārānāyaka-śekharām", "Adorned with the crescent moon as crest"),
-        ("स्मित-मुखीम्", "smita-mukhīm", "Serene smiling countenance"),
-        ("आपीन-वक्षोरुहाम्", "āpīna-vakṣoruhām", "Full-bosomed Mother overflowing with grace"),
-    ]
-    words = [
-        {
-            "dev": nfc(d),
-            "iast": nfc(ia),
-            "tam": dev_to_tam(d),
-            "tel": dev_to_tel(d),
-            "gloss": nfc(gl),
-        }
-        for d, ia, gl in words_raw
-    ]
-
-    meaning = (
-        "I meditate upon the Divine Mother whose form glows with the crimson radiance of vermilion, "
-        "who has three eyes, a ruby-studded crown adorned with the crescent moon, and a gentle, compassionate smile."
-    )
-
-    return {
-        "id": "D1",
-        "category": "dhyanam",
-        "sloka": "Dhyānam 1",
-        "namaRange": None,
-        "label": "Dhyānam • Verse 1",
-        "scripts": {
-            "dev": dev_text,
-            "iast": iast_text,
-            "tam": tam_text,
-            "tel": tel_text,
-        },
-        "sandhi": sandhi,
-        "sandhiDisplay": build_sandhi_display(sandhi),
-        "meaning": meaning,
-        "namas": [
-            {
+def build_dhyanam_verses() -> list[dict[str, Any]]:
+    verses = []
+    for number, (dev, meaning, vocabulary) in enumerate(DHYANAM, 1):
+        scripts = reading_scripts(dev)
+        words = [
+            {"dev": word, "iast": dev_to_iast(word), "tam": dev_to_tam(word),
+             "tel": dev_to_tel(word), "gloss": gloss}
+            for word, gloss in vocabulary
+        ]
+        sandhi = {script: [[word[script]] for word in words] for script in scripts}
+        verses.append({
+            "id": f"D{number}",
+            "category": "dhyanam",
+            "sloka": f"Dhyānam {number}",
+            "namaRange": None,
+            "label": f"Dhyānam • Verse {number}",
+            "scripts": scripts,
+            "sandhi": sandhi,
+            "sandhiDisplay": build_sandhi_display(sandhi),
+            "meaning": meaning,
+            "namas": [{
                 "n": None,
-                "scripts": {
-                    "dev": dev_text,
-                    "iast": iast_text,
-                    "tam": tam_text,
-                    "tel": tel_text,
-                },
-                "sandhi": {
-                    "dev": [seg for grp in dev_groups for seg in grp],
-                    "iast": [seg for grp in iast_groups for seg in grp],
-                    "tam": [seg for grp in tam_groups for seg in grp],
-                    "tel": [seg for grp in tel_groups for seg in grp],
-                },
-                "gloss": "Meditation upon Śrī Lalitā Tripurasundarī",
+                "scripts": scripts,
+                "sandhi": {script: [word[script] for word in words] for script in scripts},
+                "gloss": "Selected Sanskrit words",
                 "meaning": meaning,
                 "words": words,
-            }
-        ],
-    }
+            }],
+        })
+    return verses
 
 
 def extract() -> dict[str, Any]:
@@ -376,20 +376,19 @@ def extract() -> dict[str, Any]:
     for nm in raw_namas:
         namas_by_v[nm["v"]].append(nm)
 
-    verses_out: list[dict[str, Any]] = [build_dhyanam_verse()]
+    verses_out: list[dict[str, Any]] = build_dhyanam_verses()
+    stotram = load_stotram()
 
     for v_idx, v in enumerate(raw_verses):
         v_namas = sorted(namas_by_v[v_idx], key=lambda x: x["n"])
         sloka_str = SLOKA_OVERRIDES.get(v_idx, str(v["n"]))
+        numbers = [int(number) for number in re.findall(r"\d+", sloka_str)]
+        first, last = numbers[0], numbers[-1]
+        if sloka_str == "182b":
+            first = last = 183
+        recitation = "\n".join(stotram[first - 1:last])
         sloka_noun = "Ślokas" if "–" in sloka_str else "Śloka"
         label = f"Nāmas {v['from']}–{v['to']} • {sloka_noun} {sloka_str}"
-
-        split_idx = detect_half_split(v.get("text", ""), len(v_namas))
-
-        dev_items: list[str] = []
-        iast_items: list[str] = []
-        tam_items: list[str] = []
-        tel_items: list[str] = []
 
         sandhi_dev: list[list[str]] = []
         sandhi_iast: list[list[str]] = []
@@ -405,10 +404,6 @@ def extract() -> dict[str, Any]:
             nm_tam = dev_to_tam(nm_dev)
             nm_tel = dev_to_tel(nm_dev)
 
-            dev_items.append(nm_dev)
-            iast_items.append(nm_iast)
-            tam_items.append(nm_tam)
-            tel_items.append(nm_tel)
 
             pada_dev = [nfc(p["dev"]) for p in nm["pada"]]
             pada_iast = [nfc(p["iast"]) for p in nm["pada"]]
@@ -471,12 +466,7 @@ def extract() -> dict[str, Any]:
             "sloka": sloka_str,
             "namaRange": [int(v["from"]), int(v["to"])],
             "label": nfc(label),
-            "scripts": {
-                "dev": join_verse_lines(dev_items, split_idx, sep_mid=" ।", end_mark=" ॥"),
-                "iast": join_verse_lines(iast_items, split_idx, sep_mid=" |", end_mark=""),
-                "tam": join_verse_lines(tam_items, split_idx),
-                "tel": join_verse_lines(tel_items, split_idx),
-            },
+            "scripts": reading_scripts(recitation),
             "sandhi": verse_sandhi,
             "sandhiDisplay": build_sandhi_display(verse_sandhi),
             "meaning": verse_meaning,
@@ -486,11 +476,11 @@ def extract() -> dict[str, Any]:
     dataset = {
         "meta": {
             "title": "Śrī Lalitā Sahasranāmam",
-            "version": "1.0.0",
-            "source": "https://swamyuma.github.io/lalitha-sahasra-namam/ + local Dhyānam",
+            "version": "1.1.0",
+            "source": "https://swamyuma.github.io/lalitha-sahasra-namam/ + https://sanskritdocuments.org/doc_devii/lalita.html",
             "totalVerses": len(verses_out),
-            "dhyanamCount": 1,
-            "namaVerseCount": len(verses_out) - 1,
+            "dhyanamCount": len(DHYANAM),
+            "namaVerseCount": len(verses_out) - len(DHYANAM),
             "totalNamas": len(raw_namas),
             "scripts": ["dev", "iast", "tam", "tel"],
             "normalization": "NFC",

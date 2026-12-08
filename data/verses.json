@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "Śrī Lalitā Sahasranāmam",
-    "version": "1.0.0",
-    "source": "https://swamyuma.github.io/lalitha-sahasra-namam/ + local Dhyānam",
-    "totalVerses": 180,
-    "dhyanamCount": 1,
+    "version": "1.1.0",
+    "source": "https://swamyuma.github.io/lalitha-sahasra-namam/ + https://sanskritdocuments.org/doc_devii/lalita.html",
+    "totalVerses": 183,
+    "dhyanamCount": 4,
     "namaVerseCount": 179,
     "totalNamas": 1000,
     "scripts": [
@@ -23,250 +23,628 @@
       "namaRange": null,
       "label": "Dhyānam • Verse 1",
       "scripts": {
-        "dev": "सिन्दूरारुणविग्रहां त्रिनयनां माणिक्यमौलिस्फुरत्\nतारानायकशेखरां स्मितमुखीमापीनवक्षोरुहाम् ।",
-        "iast": "sindūrāruṇavigrahāṃ trinayanāṃ māṇikyamaulisphurat\ntārānāyakaśekharāṃ smitamukhīmāpīnavakṣoruhām",
-        "tam": "ஸிந்தூ³ராருணவிக்³ரஹாம் த்ரிநயநாம் மாணிக்யமௌலிஸ்பு²ரத்\nதாராநாயகஶேக²ராம் ஸ்மிதமுகீ²மாபீநவக்ஷோருஹாம்",
-        "tel": "సిన్దూరారుణవిగ్రహాం త్రినయనాం మాణిక్యమౌలిస్ఫురత్\nతారానాయకశేఖరాం స్మితముఖీమాపీనవక్షోరుహామ్"
+        "dev": "सिन्दूरारुणविग्रहां त्रिनयनां माणिक्यमौलिस्फुरत्\nतारानायकशेखरां स्मितमुखीमापीनवक्षोरुहाम् ।\nपाणिभ्यामलिपूर्णरत्नचषकं रक्तोत्पलं विभ्रतीं\nसौम्यां रत्नघटस्थरक्तचरणां ध्यायेत्परामम्बिकाम् ॥",
+        "iast": "sindūrāruṇavigrahāṃ trinayanāṃ māṇikyamaulisphurat\ntārānāyakaśekharāṃ smitamukhīmāpīnavakṣoruhām |\npāṇibhyāmalipūrṇaratnacaṣakaṃ raktotpalaṃ vibhratīṃ\nsaumyāṃ ratnaghaṭastharaktacaraṇāṃ dhyāyetparāmambikām ‖",
+        "tam": "ஸிந்தூ³ராருணவிக்³ரஹாம் த்ரிநயநாம் மாணிக்யமௌலிஸ்பு²ரத்\nதாராநாயகஶேக²ராம் ஸ்மிதமுகீ²மாபீநவக்ஷோருஹாம் ।\nபாணிப்⁴யாமலிபூர்ணரத்நசஷகம் ரக்தோத்பலம் விப்⁴ரதீம்\nஸௌம்யாம் ரத்நக⁴டஸ்த²ரக்தசரணாம் த்⁴யாயேத்பராமம்பி³காம் ॥",
+        "tel": "సిన్దూరారుణవిగ్రహాం త్రినయనాం మాణిక్యమౌలిస్ఫురత్\nతారానాయకశేఖరాం స్మితముఖీమాపీనవక్షోరుహామ్ ।\nపాణిభ్యామలిపూర్ణరత్నచషకం రక్తోత్పలం విభ్రతీం\nసౌమ్యాం రత్నఘటస్థరక్తచరణాం ధ్యాయేత్పరామమ్బికామ్ ॥"
       },
       "sandhi": {
         "dev": [
           [
-            "सिन्दूर",
-            "अरुण",
-            "विग्रहाम्"
+            "सिन्दूरारुण"
           ],
           [
             "त्रिनयनाम्"
           ],
           [
-            "माणिक्य",
-            "मौलि",
-            "स्फुरत्"
+            "माणिक्यमौलि"
           ],
           [
-            "तारानायक",
-            "शेखराम्"
+            "रक्तोत्पलम्"
           ],
           [
-            "स्मित",
-            "मुखीम्"
-          ],
-          [
-            "आपीन",
-            "वक्षोरुहाम्"
+            "परामम्बिकाम्"
           ]
         ],
         "iast": [
           [
-            "sindūra",
-            "aruṇa",
-            "vigrahām"
+            "sindūrāruṇa"
           ],
           [
             "trinayanām"
           ],
           [
-            "māṇikya",
-            "mauli",
-            "sphurat"
+            "māṇikyamauli"
           ],
           [
-            "tārānāyaka",
-            "śekharām"
+            "raktotpalam"
           ],
           [
-            "smita",
-            "mukhīm"
-          ],
-          [
-            "āpīna",
-            "vakṣoruhām"
+            "parāmambikām"
           ]
         ],
         "tam": [
           [
-            "ஸிந்தூ³ர",
-            "அருண",
-            "விக்³ரஹாம்"
+            "ஸிந்தூ³ராருண"
           ],
           [
             "த்ரிநயநாம்"
           ],
           [
-            "மாணிக்ய",
-            "மௌலி",
-            "ஸ்பு²ரத்"
+            "மாணிக்யமௌலி"
           ],
           [
-            "தாராநாயக",
-            "ஶேக²ராம்"
+            "ரக்தோத்பலம்"
           ],
           [
-            "ஸ்மித",
-            "முகீ²ம்"
-          ],
-          [
-            "ஆபீந",
-            "வக்ஷோருஹாம்"
+            "பராமம்பி³காம்"
           ]
         ],
         "tel": [
           [
-            "సిన్దూర",
-            "అరుణ",
-            "విగ్రహామ్"
+            "సిన్దూరారుణ"
           ],
           [
             "త్రినయనామ్"
           ],
           [
-            "మాణిక్య",
-            "మౌలి",
-            "స్ఫురత్"
+            "మాణిక్యమౌలి"
           ],
           [
-            "తారానాయక",
-            "శేఖరామ్"
+            "రక్తోత్పలమ్"
           ],
           [
-            "స్మిత",
-            "ముఖీమ్"
-          ],
-          [
-            "ఆపీన",
-            "వక్షోరుహామ్"
+            "పరామమ్బికామ్"
           ]
         ]
       },
       "sandhiDisplay": {
-        "dev": "सिन्दूर - अरुण - विग्रहाम् • त्रिनयनाम् • माणिक्य - मौलि - स्फुरत् • तारानायक - शेखराम् • स्मित - मुखीम् • आपीन - वक्षोरुहाम्",
-        "iast": "sindūra - aruṇa - vigrahām • trinayanām • māṇikya - mauli - sphurat • tārānāyaka - śekharām • smita - mukhīm • āpīna - vakṣoruhām",
-        "tam": "ஸிந்தூ³ர - அருண - விக்³ரஹாம் • த்ரிநயநாம் • மாணிக்ய - மௌலி - ஸ்பு²ரத் • தாராநாயக - ஶேக²ராம் • ஸ்மித - முகீ²ம் • ஆபீந - வக்ஷோருஹாம்",
-        "tel": "సిన్దూర - అరుణ - విగ్రహామ్ • త్రినయనామ్ • మాణిక్య - మౌలి - స్ఫురత్ • తారానాయక - శేఖరామ్ • స్మిత - ముఖీమ్ • ఆపీన - వక్షోరుహామ్"
+        "dev": "सिन्दूरारुण • त्रिनयनाम् • माणिक्यमौलि • रक्तोत्पलम् • परामम्बिकाम्",
+        "iast": "sindūrāruṇa • trinayanām • māṇikyamauli • raktotpalam • parāmambikām",
+        "tam": "ஸிந்தூ³ராருண • த்ரிநயநாம் • மாணிக்யமௌலி • ரக்தோத்பலம் • பராமம்பி³காம்",
+        "tel": "సిన్దూరారుణ • త్రినయనామ్ • మాణిక్యమౌలి • రక్తోత్పలమ్ • పరామమ్బికామ్"
       },
-      "meaning": "I meditate upon the Divine Mother whose form glows with the crimson radiance of vermilion, who has three eyes, a ruby-studded crown adorned with the crescent moon, and a gentle, compassionate smile.",
+      "meaning": "Meditate on the supreme Mother, vermilion in hue, with three eyes and a crescent moon in her shining ruby crown. She smiles gently, holds a jeweled cup and a red lotus, and rests her red feet on a jeweled vessel.",
       "namas": [
         {
           "n": null,
           "scripts": {
-            "dev": "सिन्दूरारुणविग्रहां त्रिनयनां माणिक्यमौलिस्फुरत्\nतारानायकशेखरां स्मितमुखीमापीनवक्षोरुहाम् ।",
-            "iast": "sindūrāruṇavigrahāṃ trinayanāṃ māṇikyamaulisphurat\ntārānāyakaśekharāṃ smitamukhīmāpīnavakṣoruhām",
-            "tam": "ஸிந்தூ³ராருணவிக்³ரஹாம் த்ரிநயநாம் மாணிக்யமௌலிஸ்பு²ரத்\nதாராநாயகஶேக²ராம் ஸ்மிதமுகீ²மாபீநவக்ஷோருஹாம்",
-            "tel": "సిన్దూరారుణవిగ్రహాం త్రినయనాం మాణిక్యమౌలిస్ఫురత్\nతారానాయకశేఖరాం స్మితముఖీమాపీనవక్షోరుహామ్"
+            "dev": "सिन्दूरारुणविग्रहां त्रिनयनां माणिक्यमौलिस्फुरत्\nतारानायकशेखरां स्मितमुखीमापीनवक्षोरुहाम् ।\nपाणिभ्यामलिपूर्णरत्नचषकं रक्तोत्पलं विभ्रतीं\nसौम्यां रत्नघटस्थरक्तचरणां ध्यायेत्परामम्बिकाम् ॥",
+            "iast": "sindūrāruṇavigrahāṃ trinayanāṃ māṇikyamaulisphurat\ntārānāyakaśekharāṃ smitamukhīmāpīnavakṣoruhām |\npāṇibhyāmalipūrṇaratnacaṣakaṃ raktotpalaṃ vibhratīṃ\nsaumyāṃ ratnaghaṭastharaktacaraṇāṃ dhyāyetparāmambikām ‖",
+            "tam": "ஸிந்தூ³ராருணவிக்³ரஹாம் த்ரிநயநாம் மாணிக்யமௌலிஸ்பு²ரத்\nதாராநாயகஶேக²ராம் ஸ்மிதமுகீ²மாபீநவக்ஷோருஹாம் ।\nபாணிப்⁴யாமலிபூர்ணரத்நசஷகம் ரக்தோத்பலம் விப்⁴ரதீம்\nஸௌம்யாம் ரத்நக⁴டஸ்த²ரக்தசரணாம் த்⁴யாயேத்பராமம்பி³காம் ॥",
+            "tel": "సిన్దూరారుణవిగ్రహాం త్రినయనాం మాణిక్యమౌలిస్ఫురత్\nతారానాయకశేఖరాం స్మితముఖీమాపీనవక్షోరుహామ్ ।\nపాణిభ్యామలిపూర్ణరత్నచషకం రక్తోత్పలం విభ్రతీం\nసౌమ్యాం రత్నఘటస్థరక్తచరణాం ధ్యాయేత్పరామమ్బికామ్ ॥"
           },
           "sandhi": {
             "dev": [
-              "सिन्दूर",
-              "अरुण",
-              "विग्रहाम्",
+              "सिन्दूरारुण",
               "त्रिनयनाम्",
-              "माणिक्य",
-              "मौलि",
-              "स्फुरत्",
-              "तारानायक",
-              "शेखराम्",
-              "स्मित",
-              "मुखीम्",
-              "आपीन",
-              "वक्षोरुहाम्"
+              "माणिक्यमौलि",
+              "रक्तोत्पलम्",
+              "परामम्बिकाम्"
             ],
             "iast": [
-              "sindūra",
-              "aruṇa",
-              "vigrahām",
+              "sindūrāruṇa",
               "trinayanām",
-              "māṇikya",
-              "mauli",
-              "sphurat",
-              "tārānāyaka",
-              "śekharām",
-              "smita",
-              "mukhīm",
-              "āpīna",
-              "vakṣoruhām"
+              "māṇikyamauli",
+              "raktotpalam",
+              "parāmambikām"
             ],
             "tam": [
-              "ஸிந்தூ³ர",
-              "அருண",
-              "விக்³ரஹாம்",
+              "ஸிந்தூ³ராருண",
               "த்ரிநயநாம்",
-              "மாணிக்ய",
-              "மௌலி",
-              "ஸ்பு²ரத்",
-              "தாராநாயக",
-              "ஶேக²ராம்",
-              "ஸ்மித",
-              "முகீ²ம்",
-              "ஆபீந",
-              "வக்ஷோருஹாம்"
+              "மாணிக்யமௌலி",
+              "ரக்தோத்பலம்",
+              "பராமம்பி³காம்"
             ],
             "tel": [
-              "సిన్దూర",
-              "అరుణ",
-              "విగ్రహామ్",
+              "సిన్దూరారుణ",
               "త్రినయనామ్",
-              "మాణిక్య",
-              "మౌలి",
-              "స్ఫురత్",
-              "తారానాయక",
-              "శేఖరామ్",
-              "స్మిత",
-              "ముఖీమ్",
-              "ఆపీన",
-              "వక్షోరుహామ్"
+              "మాణిక్యమౌలి",
+              "రక్తోత్పలమ్",
+              "పరామమ్బికామ్"
             ]
           },
-          "gloss": "Meditation upon Śrī Lalitā Tripurasundarī",
-          "meaning": "I meditate upon the Divine Mother whose form glows with the crimson radiance of vermilion, who has three eyes, a ruby-studded crown adorned with the crescent moon, and a gentle, compassionate smile.",
+          "gloss": "Selected Sanskrit words",
+          "meaning": "Meditate on the supreme Mother, vermilion in hue, with three eyes and a crescent moon in her shining ruby crown. She smiles gently, holds a jeweled cup and a red lotus, and rests her red feet on a jeweled vessel.",
           "words": [
             {
-              "dev": "सिन्दूर-अरुण",
-              "iast": "sindūra-aruṇa",
-              "tam": "ஸிந்தூ³ர-அருண",
-              "tel": "సిన్దూర-అరుణ",
-              "gloss": "Crimson like vermilion dawn"
-            },
-            {
-              "dev": "विग्रहाम्",
-              "iast": "vigrahām",
-              "tam": "விக்³ரஹாம்",
-              "tel": "విగ్రహామ్",
-              "gloss": "Sacred embodied form"
+              "dev": "सिन्दूरारुण",
+              "iast": "sindūrāruṇa",
+              "tam": "ஸிந்தூ³ராருண",
+              "tel": "సిన్దూరారుణ",
+              "gloss": "Vermilion red"
             },
             {
               "dev": "त्रिनयनाम्",
               "iast": "trinayanām",
               "tam": "த்ரிநயநாம்",
               "tel": "త్రినయనామ్",
-              "gloss": "Three-eyed (Sun, Moon, Fire)"
+              "gloss": "Three-eyed"
             },
             {
-              "dev": "माणिक्य-मौलि",
-              "iast": "māṇikya-mauli",
-              "tam": "மாணிக்ய-மௌலி",
-              "tel": "మాణిక్య-మౌలి",
-              "gloss": "Ruby-studded crown"
+              "dev": "माणिक्यमौलि",
+              "iast": "māṇikyamauli",
+              "tam": "மாணிக்யமௌலி",
+              "tel": "మాణిక్యమౌలి",
+              "gloss": "Ruby crown"
             },
             {
-              "dev": "तारानायक-शेखराम्",
-              "iast": "tārānāyaka-śekharām",
-              "tam": "தாராநாயக-ஶேக²ராம்",
-              "tel": "తారానాయక-శేఖరామ్",
-              "gloss": "Adorned with the crescent moon as crest"
+              "dev": "रक्तोत्पलम्",
+              "iast": "raktotpalam",
+              "tam": "ரக்தோத்பலம்",
+              "tel": "రక్తోత్పలమ్",
+              "gloss": "Red lotus"
             },
             {
-              "dev": "स्मित-मुखीम्",
-              "iast": "smita-mukhīm",
-              "tam": "ஸ்மித-முகீ²ம்",
-              "tel": "స్మిత-ముఖీమ్",
-              "gloss": "Serene smiling countenance"
+              "dev": "परामम्बिकाम्",
+              "iast": "parāmambikām",
+              "tam": "பராமம்பி³காம்",
+              "tel": "పరామమ్బికామ్",
+              "gloss": "The supreme Mother"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "category": "dhyanam",
+      "sloka": "Dhyānam 2",
+      "namaRange": null,
+      "label": "Dhyānam • Verse 2",
+      "scripts": {
+        "dev": "अरुणां करुणातरङ्गिताक्षीं\nधृतपाशाङ्कुशपुष्पबाणचापाम् ।\nअणिमादिभिरावृतां मयूखैः\nअहमित्येव विभावये भवानीम् ॥",
+        "iast": "aruṇāṃ karuṇātaraṅgitākṣīṃ\ndhṛtapāśāṅkuśapuṣpabāṇacāpām |\naṇimādibhirāvṛtāṃ mayūkhaiḥ\nahamityeva vibhāvaye bhavānīm ‖",
+        "tam": "அருணாம் கருணாதரங்கி³தாக்ஷீம்\nத்⁴ருதபாஶாங்குஶபுஷ்பபா³ணசாபாம் ।\nஅணிமாதி³பி⁴ராவ்ருதாம் மயூகை²ஃ\nஅஹமித்யேவ விபா⁴வயே ப⁴வாநீம் ॥",
+        "tel": "అరుణాం కరుణాతరఙ్గితాక్షీం\nధృతపాశాఙ్కుశపుష్పబాణచాపామ్ ।\nఅణిమాదిభిరావృతాం మయూఖైః\nఅహమిత్యేవ విభావయే భవానీమ్ ॥"
+      },
+      "sandhi": {
+        "dev": [
+          [
+            "करुणा"
+          ],
+          [
+            "पाश"
+          ],
+          [
+            "अङ्कुश"
+          ],
+          [
+            "पुष्पबाण"
+          ],
+          [
+            "भवानीम्"
+          ]
+        ],
+        "iast": [
+          [
+            "karuṇā"
+          ],
+          [
+            "pāśa"
+          ],
+          [
+            "aṅkuśa"
+          ],
+          [
+            "puṣpabāṇa"
+          ],
+          [
+            "bhavānīm"
+          ]
+        ],
+        "tam": [
+          [
+            "கருணா"
+          ],
+          [
+            "பாஶ"
+          ],
+          [
+            "அங்குஶ"
+          ],
+          [
+            "புஷ்பபா³ண"
+          ],
+          [
+            "ப⁴வாநீம்"
+          ]
+        ],
+        "tel": [
+          [
+            "కరుణా"
+          ],
+          [
+            "పాశ"
+          ],
+          [
+            "అఙ్కుశ"
+          ],
+          [
+            "పుష్పబాణ"
+          ],
+          [
+            "భవానీమ్"
+          ]
+        ]
+      },
+      "sandhiDisplay": {
+        "dev": "करुणा • पाश • अङ्कुश • पुष्पबाण • भवानीम्",
+        "iast": "karuṇā • pāśa • aṅkuśa • puṣpabāṇa • bhavānīm",
+        "tam": "கருணா • பாஶ • அங்குஶ • புஷ்பபா³ண • ப⁴வாநீம்",
+        "tel": "కరుణా • పాశ • అఙ్కుశ • పుష్పబాణ • భవానీమ్"
+      },
+      "meaning": "Contemplate crimson Bhavānī, whose eyes brim with compassion. She bears a noose, a goad, flower arrows, and a bow. Surrounded by rays that are the powers beginning with aṇimā, she is contemplated as the very Self.",
+      "namas": [
+        {
+          "n": null,
+          "scripts": {
+            "dev": "अरुणां करुणातरङ्गिताक्षीं\nधृतपाशाङ्कुशपुष्पबाणचापाम् ।\nअणिमादिभिरावृतां मयूखैः\nअहमित्येव विभावये भवानीम् ॥",
+            "iast": "aruṇāṃ karuṇātaraṅgitākṣīṃ\ndhṛtapāśāṅkuśapuṣpabāṇacāpām |\naṇimādibhirāvṛtāṃ mayūkhaiḥ\nahamityeva vibhāvaye bhavānīm ‖",
+            "tam": "அருணாம் கருணாதரங்கி³தாக்ஷீம்\nத்⁴ருதபாஶாங்குஶபுஷ்பபா³ணசாபாம் ।\nஅணிமாதி³பி⁴ராவ்ருதாம் மயூகை²ஃ\nஅஹமித்யேவ விபா⁴வயே ப⁴வாநீம் ॥",
+            "tel": "అరుణాం కరుణాతరఙ్గితాక్షీం\nధృతపాశాఙ్కుశపుష్పబాణచాపామ్ ।\nఅణిమాదిభిరావృతాం మయూఖైః\nఅహమిత్యేవ విభావయే భవానీమ్ ॥"
+          },
+          "sandhi": {
+            "dev": [
+              "करुणा",
+              "पाश",
+              "अङ्कुश",
+              "पुष्पबाण",
+              "भवानीम्"
+            ],
+            "iast": [
+              "karuṇā",
+              "pāśa",
+              "aṅkuśa",
+              "puṣpabāṇa",
+              "bhavānīm"
+            ],
+            "tam": [
+              "கருணா",
+              "பாஶ",
+              "அங்குஶ",
+              "புஷ்பபா³ண",
+              "ப⁴வாநீம்"
+            ],
+            "tel": [
+              "కరుణా",
+              "పాశ",
+              "అఙ్కుశ",
+              "పుష్పబాణ",
+              "భవానీమ్"
+            ]
+          },
+          "gloss": "Selected Sanskrit words",
+          "meaning": "Contemplate crimson Bhavānī, whose eyes brim with compassion. She bears a noose, a goad, flower arrows, and a bow. Surrounded by rays that are the powers beginning with aṇimā, she is contemplated as the very Self.",
+          "words": [
+            {
+              "dev": "करुणा",
+              "iast": "karuṇā",
+              "tam": "கருணா",
+              "tel": "కరుణా",
+              "gloss": "Compassion"
             },
             {
-              "dev": "आपीन-वक्षोरुहाम्",
-              "iast": "āpīna-vakṣoruhām",
-              "tam": "ஆபீந-வக்ஷோருஹாம்",
-              "tel": "ఆపీన-వక్షోరుహామ్",
-              "gloss": "Full-bosomed Mother overflowing with grace"
+              "dev": "पाश",
+              "iast": "pāśa",
+              "tam": "பாஶ",
+              "tel": "పాశ",
+              "gloss": "Noose"
+            },
+            {
+              "dev": "अङ्कुश",
+              "iast": "aṅkuśa",
+              "tam": "அங்குஶ",
+              "tel": "అఙ్కుశ",
+              "gloss": "Goad"
+            },
+            {
+              "dev": "पुष्पबाण",
+              "iast": "puṣpabāṇa",
+              "tam": "புஷ்பபா³ண",
+              "tel": "పుష్పబాణ",
+              "gloss": "Flower arrow"
+            },
+            {
+              "dev": "भवानीम्",
+              "iast": "bhavānīm",
+              "tam": "ப⁴வாநீம்",
+              "tel": "భవానీమ్",
+              "gloss": "Bhavānī"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "category": "dhyanam",
+      "sloka": "Dhyānam 3",
+      "namaRange": null,
+      "label": "Dhyānam • Verse 3",
+      "scripts": {
+        "dev": "ध्यायेत्पद्मासनस्थां विकसितवदनां पद्मपत्रायताक्षीं\nहेमाभां पीतवस्त्रां करकलितलसद्धेमपद्मां वराङ्गीम् ।\nसर्वालङ्कारयुक्तां सततमभयदां भक्तनम्रां भवानीं\nश्रीविद्यां शान्तमूर्तिं सकलसुरनुतां सर्वसम्पत्प्रदात्रीम् ॥",
+        "iast": "dhyāyetpadmāsanasthāṃ vikasitavadanāṃ padmapatrāyatākṣīṃ\nhemābhāṃ pītavastrāṃ karakalitalasaddhemapadmāṃ varāṅgīm |\nsarvālaṅkārayuktāṃ satatamabhayadāṃ bhaktanamrāṃ bhavānīṃ\nśrīvidyāṃ śāntamūrtiṃ sakalasuranutāṃ sarvasampatpradātrīm ‖",
+        "tam": "த்⁴யாயேத்பத்³மாஸநஸ்தா²ம் விகஸிதவத³நாம் பத்³மபத்ராயதாக்ஷீம்\nஹேமாபா⁴ம் பீதவஸ்த்ராம் கரகலிதலஸத்³தே⁴மபத்³மாம் வராங்கீ³ம் ।\nஸர்வாலங்காரயுக்தாம் ஸததமப⁴யதா³ம் ப⁴க்தநம்ராம் ப⁴வாநீம்\nஸ்ரீவித்³யாம் ஶாந்தமூர்திம் ஸகலஸுரநுதாம் ஸர்வஸம்பத்ப்ரதா³த்ரீம் ॥",
+        "tel": "ధ్యాయేత్పద్మాసనస్థాం వికసితవదనాం పద్మపత్రాయతాక్షీం\nహేమాభాం పీతవస్త్రాం కరకలితలసద్ధేమపద్మాం వరాఙ్గీమ్ ।\nసర్వాలఙ్కారయుక్తాం సతతమభయదాం భక్తనమ్రాం భవానీం\nశ్రీవిద్యాం శాన్తమూర్తిం సకలసురనుతాం సర్వసమ్పత్ప్రదాత్రీమ్ ॥"
+      },
+      "sandhi": {
+        "dev": [
+          [
+            "पद्मासन"
+          ],
+          [
+            "हेमाभाम्"
+          ],
+          [
+            "अभयदाम्"
+          ],
+          [
+            "शान्तमूर्तिम्"
+          ]
+        ],
+        "iast": [
+          [
+            "padmāsana"
+          ],
+          [
+            "hemābhām"
+          ],
+          [
+            "abhayadām"
+          ],
+          [
+            "śāntamūrtim"
+          ]
+        ],
+        "tam": [
+          [
+            "பத்³மாஸந"
+          ],
+          [
+            "ஹேமாபா⁴ம்"
+          ],
+          [
+            "அப⁴யதா³ம்"
+          ],
+          [
+            "ஶாந்தமூர்திம்"
+          ]
+        ],
+        "tel": [
+          [
+            "పద్మాసన"
+          ],
+          [
+            "హేమాభామ్"
+          ],
+          [
+            "అభయదామ్"
+          ],
+          [
+            "శాన్తమూర్తిమ్"
+          ]
+        ]
+      },
+      "sandhiDisplay": {
+        "dev": "पद्मासन • हेमाभाम् • अभयदाम् • शान्तमूर्तिम्",
+        "iast": "padmāsana • hemābhām • abhayadām • śāntamūrtim",
+        "tam": "பத்³மாஸந • ஹேமாபா⁴ம் • அப⁴யதா³ம் • ஶாந்தமூர்திம்",
+        "tel": "పద్మాసన • హేమాభామ్ • అభయదామ్ • శాన్తమూర్తిమ్"
+      },
+      "meaning": "Meditate on Bhavānī seated on a lotus, with lotus-petal eyes and golden radiance. Clad in yellow and holding a golden lotus, she grants fearlessness, embodies peace, and is praised by all the gods.",
+      "namas": [
+        {
+          "n": null,
+          "scripts": {
+            "dev": "ध्यायेत्पद्मासनस्थां विकसितवदनां पद्मपत्रायताक्षीं\nहेमाभां पीतवस्त्रां करकलितलसद्धेमपद्मां वराङ्गीम् ।\nसर्वालङ्कारयुक्तां सततमभयदां भक्तनम्रां भवानीं\nश्रीविद्यां शान्तमूर्तिं सकलसुरनुतां सर्वसम्पत्प्रदात्रीम् ॥",
+            "iast": "dhyāyetpadmāsanasthāṃ vikasitavadanāṃ padmapatrāyatākṣīṃ\nhemābhāṃ pītavastrāṃ karakalitalasaddhemapadmāṃ varāṅgīm |\nsarvālaṅkārayuktāṃ satatamabhayadāṃ bhaktanamrāṃ bhavānīṃ\nśrīvidyāṃ śāntamūrtiṃ sakalasuranutāṃ sarvasampatpradātrīm ‖",
+            "tam": "த்⁴யாயேத்பத்³மாஸநஸ்தா²ம் விகஸிதவத³நாம் பத்³மபத்ராயதாக்ஷீம்\nஹேமாபா⁴ம் பீதவஸ்த்ராம் கரகலிதலஸத்³தே⁴மபத்³மாம் வராங்கீ³ம் ।\nஸர்வாலங்காரயுக்தாம் ஸததமப⁴யதா³ம் ப⁴க்தநம்ராம் ப⁴வாநீம்\nஸ்ரீவித்³யாம் ஶாந்தமூர்திம் ஸகலஸுரநுதாம் ஸர்வஸம்பத்ப்ரதா³த்ரீம் ॥",
+            "tel": "ధ్యాయేత్పద్మాసనస్థాం వికసితవదనాం పద్మపత్రాయతాక్షీం\nహేమాభాం పీతవస్త్రాం కరకలితలసద్ధేమపద్మాం వరాఙ్గీమ్ ।\nసర్వాలఙ్కారయుక్తాం సతతమభయదాం భక్తనమ్రాం భవానీం\nశ్రీవిద్యాం శాన్తమూర్తిం సకలసురనుతాం సర్వసమ్పత్ప్రదాత్రీమ్ ॥"
+          },
+          "sandhi": {
+            "dev": [
+              "पद्मासन",
+              "हेमाभाम्",
+              "अभयदाम्",
+              "शान्तमूर्तिम्"
+            ],
+            "iast": [
+              "padmāsana",
+              "hemābhām",
+              "abhayadām",
+              "śāntamūrtim"
+            ],
+            "tam": [
+              "பத்³மாஸந",
+              "ஹேமாபா⁴ம்",
+              "அப⁴யதா³ம்",
+              "ஶாந்தமூர்திம்"
+            ],
+            "tel": [
+              "పద్మాసన",
+              "హేమాభామ్",
+              "అభయదామ్",
+              "శాన్తమూర్తిమ్"
+            ]
+          },
+          "gloss": "Selected Sanskrit words",
+          "meaning": "Meditate on Bhavānī seated on a lotus, with lotus-petal eyes and golden radiance. Clad in yellow and holding a golden lotus, she grants fearlessness, embodies peace, and is praised by all the gods.",
+          "words": [
+            {
+              "dev": "पद्मासन",
+              "iast": "padmāsana",
+              "tam": "பத்³மாஸந",
+              "tel": "పద్మాసన",
+              "gloss": "Lotus seat"
+            },
+            {
+              "dev": "हेमाभाम्",
+              "iast": "hemābhām",
+              "tam": "ஹேமாபா⁴ம்",
+              "tel": "హేమాభామ్",
+              "gloss": "Golden in radiance"
+            },
+            {
+              "dev": "अभयदाम्",
+              "iast": "abhayadām",
+              "tam": "அப⁴யதா³ம்",
+              "tel": "అభయదామ్",
+              "gloss": "Giver of fearlessness"
+            },
+            {
+              "dev": "शान्तमूर्तिम्",
+              "iast": "śāntamūrtim",
+              "tam": "ஶாந்தமூர்திம்",
+              "tel": "శాన్తమూర్తిమ్",
+              "gloss": "Embodiment of peace"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "category": "dhyanam",
+      "sloka": "Dhyānam 4",
+      "namaRange": null,
+      "label": "Dhyānam • Verse 4",
+      "scripts": {
+        "dev": "सकुङ्कुमविलेपनामलिकचुम्बिकस्तूरिकां\nसमन्दहसितेक्षणां सशरचापपाशाङ्कुशाम् ।\nअशेषजनमोहिनीमरुणमाल्यभूषाम्बरां\nजपाकुसुमभासुरां जपविधौ स्मरेदम्बिकाम् ॥",
+        "iast": "sakuṅkumavilepanāmalikacumbikastūrikāṃ\nsamandahasitekṣaṇāṃ saśaracāpapāśāṅkuśām |\naśeṣajanamohinīmaruṇamālyabhūṣāmbarāṃ\njapākusumabhāsurāṃ japavidhau smaredambikām ‖",
+        "tam": "ஸகுங்குமவிலேபநாமலிகசும்பி³கஸ்தூரிகாம்\nஸமந்த³ஹஸிதேக்ஷணாம் ஸஶரசாபபாஶாங்குஶாம் ।\nஅஶேஷஜநமோஹிநீமருணமால்யபூ⁴ஷாம்ப³ராம்\nஜபாகுஸுமபா⁴ஸுராம் ஜபவிதௌ⁴ ஸ்மரேத³ம்பி³காம் ॥",
+        "tel": "సకుఙ్కుమవిలేపనామలికచుమ్బికస్తూరికాం\nసమన్దహసితేక్షణాం సశరచాపపాశాఙ్కుశామ్ ।\nఅశేషజనమోహినీమరుణమాల్యభూషామ్బరాం\nజపాకుసుమభాసురాం జపవిధౌ స్మరేదమ్బికామ్ ॥"
+      },
+      "sandhi": {
+        "dev": [
+          [
+            "कुङ्कुम"
+          ],
+          [
+            "मन्दहसित"
+          ],
+          [
+            "अरुणमाल्य"
+          ],
+          [
+            "जपाकुसुम"
+          ]
+        ],
+        "iast": [
+          [
+            "kuṅkuma"
+          ],
+          [
+            "mandahasita"
+          ],
+          [
+            "aruṇamālya"
+          ],
+          [
+            "japākusuma"
+          ]
+        ],
+        "tam": [
+          [
+            "குங்கும"
+          ],
+          [
+            "மந்த³ஹஸித"
+          ],
+          [
+            "அருணமால்ய"
+          ],
+          [
+            "ஜபாகுஸும"
+          ]
+        ],
+        "tel": [
+          [
+            "కుఙ్కుమ"
+          ],
+          [
+            "మన్దహసిత"
+          ],
+          [
+            "అరుణమాల్య"
+          ],
+          [
+            "జపాకుసుమ"
+          ]
+        ]
+      },
+      "sandhiDisplay": {
+        "dev": "कुङ्कुम • मन्दहसित • अरुणमाल्य • जपाकुसुम",
+        "iast": "kuṅkuma • mandahasita • aruṇamālya • japākusuma",
+        "tam": "குங்கும • மந்த³ஹஸித • அருணமால்ய • ஜபாகுஸும",
+        "tel": "కుఙ్కుమ • మన్దహసిత • అరుణమాల్య • జపాకుసుమ"
+      },
+      "meaning": "Remember Ambikā at the time of recitation. She wears crimson garlands and shines like a hibiscus, with a gentle smile in her eyes. She carries arrows, a bow, a noose, and a goad.",
+      "namas": [
+        {
+          "n": null,
+          "scripts": {
+            "dev": "सकुङ्कुमविलेपनामलिकचुम्बिकस्तूरिकां\nसमन्दहसितेक्षणां सशरचापपाशाङ्कुशाम् ।\nअशेषजनमोहिनीमरुणमाल्यभूषाम्बरां\nजपाकुसुमभासुरां जपविधौ स्मरेदम्बिकाम् ॥",
+            "iast": "sakuṅkumavilepanāmalikacumbikastūrikāṃ\nsamandahasitekṣaṇāṃ saśaracāpapāśāṅkuśām |\naśeṣajanamohinīmaruṇamālyabhūṣāmbarāṃ\njapākusumabhāsurāṃ japavidhau smaredambikām ‖",
+            "tam": "ஸகுங்குமவிலேபநாமலிகசும்பி³கஸ்தூரிகாம்\nஸமந்த³ஹஸிதேக்ஷணாம் ஸஶரசாபபாஶாங்குஶாம் ।\nஅஶேஷஜநமோஹிநீமருணமால்யபூ⁴ஷாம்ப³ராம்\nஜபாகுஸுமபா⁴ஸுராம் ஜபவிதௌ⁴ ஸ்மரேத³ம்பி³காம் ॥",
+            "tel": "సకుఙ్కుమవిలేపనామలికచుమ్బికస్తూరికాం\nసమన్దహసితేక్షణాం సశరచాపపాశాఙ్కుశామ్ ।\nఅశేషజనమోహినీమరుణమాల్యభూషామ్బరాం\nజపాకుసుమభాసురాం జపవిధౌ స్మరేదమ్బికామ్ ॥"
+          },
+          "sandhi": {
+            "dev": [
+              "कुङ्कुम",
+              "मन्दहसित",
+              "अरुणमाल्य",
+              "जपाकुसुम"
+            ],
+            "iast": [
+              "kuṅkuma",
+              "mandahasita",
+              "aruṇamālya",
+              "japākusuma"
+            ],
+            "tam": [
+              "குங்கும",
+              "மந்த³ஹஸித",
+              "அருணமால்ய",
+              "ஜபாகுஸும"
+            ],
+            "tel": [
+              "కుఙ్కుమ",
+              "మన్దహసిత",
+              "అరుణమాల్య",
+              "జపాకుసుమ"
+            ]
+          },
+          "gloss": "Selected Sanskrit words",
+          "meaning": "Remember Ambikā at the time of recitation. She wears crimson garlands and shines like a hibiscus, with a gentle smile in her eyes. She carries arrows, a bow, a noose, and a goad.",
+          "words": [
+            {
+              "dev": "कुङ्कुम",
+              "iast": "kuṅkuma",
+              "tam": "குங்கும",
+              "tel": "కుఙ్కుమ",
+              "gloss": "Vermilion powder"
+            },
+            {
+              "dev": "मन्दहसित",
+              "iast": "mandahasita",
+              "tam": "மந்த³ஹஸித",
+              "tel": "మన్దహసిత",
+              "gloss": "Gentle smile"
+            },
+            {
+              "dev": "अरुणमाल्य",
+              "iast": "aruṇamālya",
+              "tam": "அருணமால்ய",
+              "tel": "అరుణమాల్య",
+              "gloss": "Crimson garland"
+            },
+            {
+              "dev": "जपाकुसुम",
+              "iast": "japākusuma",
+              "tam": "ஜபாகுஸும",
+              "tel": "జపాకుసుమ",
+              "gloss": "Hibiscus flower"
             }
           ]
         }
@@ -282,10 +660,10 @@
       ],
       "label": "Nāmas 1–5 • Śloka 1",
       "scripts": {
-        "dev": "श्रीमाता श्रीमहाराज्ञी श्रीमत्सिंहासनेश्वरी ।\nचिदग्निकुण्डसंभूता देवकार्यसमुद्यता ॥",
-        "iast": "śrīmātā śrīmahārājñī śrīmatsiṃhāsaneśvarī |\ncidagnikuṇḍasaṃbhūtā devakāryasamudyatā",
-        "tam": "ஸ்ரீமாதா ஸ்ரீமஹாராஜ்ஞீ ஸ்ரீமத்ஸிம்ஹாஸநேஶ்வரீ\nசித³க்³நிகுண்ட³ஸம்பூ⁴தா தே³வகார்யஸமுத்³யதா",
-        "tel": "శ్రీమాతా శ్రీమహారాజ్ఞీ శ్రీమత్సింహాసనేశ్వరీ\nచిదగ్నికుణ్డసంభూతా దేవకార్యసముద్యతా"
+        "dev": "ॐ श्रीमाता श्रीमहाराज्ञी श्रीमत्सिंहासनेश्वरी ।\nचिदग्निकुण्डसम्भूता देवकार्यसमुद्यता ॥",
+        "iast": "oṃ śrīmātā śrīmahārājñī śrīmatsiṃhāsaneśvarī |\ncidagnikuṇḍasambhūtā devakāryasamudyatā ‖",
+        "tam": "ஓம் ஸ்ரீமாதா ஸ்ரீமஹாராஜ்ஞீ ஸ்ரீமத்ஸிம்ஹாஸநேஶ்வரீ ।\nசித³க்³நிகுண்ட³ஸம்பூ⁴தா தே³வகார்யஸமுத்³யதா ॥",
+        "tel": "ఓం శ్రీమాతా శ్రీమహారాజ్ఞీ శ్రీమత్సింహాసనేశ్వరీ ।\nచిదగ్నికుణ్డసమ్భూతా దేవకార్యసముద్యతా ॥"
       },
       "sandhi": {
         "dev": [
@@ -728,9 +1106,9 @@
       "label": "Nāmas 6–9 • Śloka 2",
       "scripts": {
         "dev": "उद्यद्भानुसहस्राभा चतुर्बाहुसमन्विता ।\nरागस्वरूपपाशाढ्या क्रोधाकाराङ्कुशोज्ज्वला ॥",
-        "iast": "udyadbhānusahasrābhā caturbāhusamanvitā |\nrāgasvarūpapāśāḍhyā krodhākārāṅkuśojjvalā",
-        "tam": "உத்³யத்³பா⁴நுஸஹஸ்ராபா⁴ சதுர்பா³ஹுஸமந்விதா\nராக³ஸ்வரூபபாஶாட்⁴யா க்ரோதா⁴காராங்குஶோஜ்ஜ்வலா",
-        "tel": "ఉద్యద్భానుసహస్రాభా చతుర్బాహుసమన్వితా\nరాగస్వరూపపాశాఢ్యా క్రోధాకారాఙ్కుశోజ్జ్వలా"
+        "iast": "udyadbhānusahasrābhā caturbāhusamanvitā |\nrāgasvarūpapāśāḍhyā krodhākārāṅkuśojjvalā ‖",
+        "tam": "உத்³யத்³பா⁴நுஸஹஸ்ராபா⁴ சதுர்பா³ஹுஸமந்விதா ।\nராக³ஸ்வரூபபாஶாட்⁴யா க்ரோதா⁴காராங்குஶோஜ்ஜ்வலா ॥",
+        "tel": "ఉద్యద్భానుసహస్రాభా చతుర్బాహుసమన్వితా ।\nరాగస్వరూపపాశాఢ్యా క్రోధాకారాఙ్కుశోజ్జ్వలా ॥"
       },
       "sandhi": {
         "dev": [
@@ -1127,9 +1505,9 @@
       "label": "Nāmas 10–12 • Śloka 3",
       "scripts": {
         "dev": "मनोरूपेक्षुकोदण्डा पञ्चतन्मात्रसायका ।\nनिजारुणप्रभापूरमज्जद्ब्रह्माण्डमण्डला ॥",
-        "iast": "manorūpekṣukodaṇḍā pañcatanmātrasāyakā |\nnijāruṇaprabhāpūramajjadbrahmāṇḍamaṇḍalā",
-        "tam": "மநோரூபேக்ஷுகோத³ண்டா³ பஞ்சதந்மாத்ரஸாயகா\nநிஜாருணப்ரபா⁴பூரமஜ்ஜத்³ப்³ரஹ்மாண்ட³மண்ட³லா",
-        "tel": "మనోరూపేక్షుకోదణ్డా పఞ్చతన్మాత్రసాయకా\nనిజారుణప్రభాపూరమజ్జద్బ్రహ్మాణ్డమణ్డలా"
+        "iast": "manorūpekṣukodaṇḍā pañcatanmātrasāyakā |\nnijāruṇaprabhāpūramajjadbrahmāṇḍamaṇḍalā ‖",
+        "tam": "மநோரூபேக்ஷுகோத³ண்டா³ பஞ்சதந்மாத்ரஸாயகா ।\nநிஜாருணப்ரபா⁴பூரமஜ்ஜத்³ப்³ரஹ்மாண்ட³மண்ட³லா ॥",
+        "tel": "మనోరూపేక్షుకోదణ్డా పఞ్చతన్మాత్రసాయకా ।\nనిజారుణప్రభాపూరమజ్జద్బ్రహ్మాణ్డమణ్డలా ॥"
       },
       "sandhi": {
         "dev": [
@@ -1465,9 +1843,9 @@
       "label": "Nāmas 13–14 • Śloka 4",
       "scripts": {
         "dev": "चम्पकाशोकपुन्नागसौगन्धिकलसत्कचा ।\nकुरुविन्दमणिश्रेणीकनत्कोटीरमण्डिता ॥",
-        "iast": "campakāśokapunnāgasaugandhikalasatkacā |\nkuruvindamaṇiśreṇīkanatkoṭīramaṇḍitā",
-        "tam": "சம்பகாஶோகபுந்நாக³ஸௌக³ந்தி⁴கலஸத்கசா\nகுருவிந்த³மணிஶ்ரேணீகநத்கோடீரமண்டி³தா",
-        "tel": "చమ్పకాశోకపున్నాగసౌగన్ధికలసత్కచా\nకురువిన్దమణిశ్రేణీకనత్కోటీరమణ్డితా"
+        "iast": "campakāśokapunnāgasaugandhikalasatkacā |\nkuruvindamaṇiśreṇīkanatkoṭīramaṇḍitā ‖",
+        "tam": "சம்பகாஶோகபுந்நாக³ஸௌக³ந்தி⁴கலஸத்கசா ।\nகுருவிந்த³மணிஶ்ரேணீகநத்கோடீரமண்டி³தா ॥",
+        "tel": "చమ్పకాశోకపున్నాగసౌగన్ధికలసత్కచా ।\nకురువిన్దమణిశ్రేణీకనత్కోటీరమణ్డితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -1742,9 +2120,9 @@
       "label": "Nāmas 15–16 • Śloka 5",
       "scripts": {
         "dev": "अष्टमीचन्द्रविभ्राजदलिकस्थलशोभिता ।\nमुखचन्द्रकलङ्काभमृगनाभिविशेषका ॥",
-        "iast": "aṣṭamīcandravibhrājadalikasthalaśobhitā |\nmukhacandrakalaṅkābhamṛganābhiviśeṣakā",
-        "tam": "அஷ்டமீசந்த்³ரவிப்⁴ராஜத³லிகஸ்த²லஶோபி⁴தா\nமுக²சந்த்³ரகலங்காப⁴ம்ருக³நாபி⁴விஶேஷகா",
-        "tel": "అష్టమీచన్ద్రవిభ్రాజదలికస్థలశోభితా\nముఖచన్ద్రకలఙ్కాభమృగనాభివిశేషకా"
+        "iast": "aṣṭamīcandravibhrājadalikasthalaśobhitā |\nmukhacandrakalaṅkābhamṛganābhiviśeṣakā ‖",
+        "tam": "அஷ்டமீசந்த்³ரவிப்⁴ராஜத³லிகஸ்த²லஶோபி⁴தா ।\nமுக²சந்த்³ரகலங்காப⁴ம்ருக³நாபி⁴விஶேஷகா ॥",
+        "tel": "అష్టమీచన్ద్రవిభ్రాజదలికస్థలశోభితా ।\nముఖచన్ద్రకలఙ్కాభమృగనాభివిశేషకా ॥"
       },
       "sandhi": {
         "dev": [
@@ -2034,9 +2412,9 @@
       "label": "Nāmas 17–18 • Śloka 6",
       "scripts": {
         "dev": "वदनस्मरमाङ्गल्यगृहतोरणचिल्लिका ।\nवक्त्रलक्ष्मीपरीवाहचलन्मीनाभलोचना ॥",
-        "iast": "vadanasmaramāṅgalyagṛhatoraṇacillikā |\nvaktralakṣmīparīvāhacalanmīnābhalocanā",
-        "tam": "வத³நஸ்மரமாங்க³ல்யக்³ருஹதோரணசில்லிகா\nவக்த்ரலக்ஷ்மீபரீவாஹசலந்மீநாப⁴லோசநா",
-        "tel": "వదనస్మరమాఙ్గల్యగృహతోరణచిల్లికా\nవక్త్రలక్ష్మీపరీవాహచలన్మీనాభలోచనా"
+        "iast": "vadanasmaramāṅgalyagṛhatoraṇacillikā |\nvaktralakṣmīparīvāhacalanmīnābhalocanā ‖",
+        "tam": "வத³நஸ்மரமாங்க³ல்யக்³ருஹதோரணசில்லிகா ।\nவக்த்ரலக்ஷ்மீபரீவாஹசலந்மீநாப⁴லோசநா ॥",
+        "tel": "వదనస్మరమాఙ్గల్యగృహతోరణచిల్లికా ।\nవక్త్రలక్ష్మీపరీవాహచలన్మీనాభలోచనా ॥"
       },
       "sandhi": {
         "dev": [
@@ -2326,9 +2704,9 @@
       "label": "Nāmas 19–20 • Śloka 7",
       "scripts": {
         "dev": "नवचम्पकपुष्पाभनासादण्डविराजिता ।\nताराकान्तितिरस्कारिनासाभरणभासुरा ॥",
-        "iast": "navacampakapuṣpābhanāsādaṇḍavirājitā |\ntārākāntitiraskārināsābharaṇabhāsurā",
-        "tam": "நவசம்பகபுஷ்பாப⁴நாஸாத³ண்ட³விராஜிதா\nதாராகாந்திதிரஸ்காரிநாஸாப⁴ரணபா⁴ஸுரா",
-        "tel": "నవచమ్పకపుష్పాభనాసాదణ్డవిరాజితా\nతారాకాన్తితిరస్కారినాసాభరణభాసురా"
+        "iast": "navacampakapuṣpābhanāsādaṇḍavirājitā |\ntārākāntitiraskārināsābharaṇabhāsurā ‖",
+        "tam": "நவசம்பகபுஷ்பாப⁴நாஸாத³ண்ட³விராஜிதா ।\nதாராகாந்திதிரஸ்காரிநாஸாப⁴ரணபா⁴ஸுரா ॥",
+        "tel": "నవచమ్పకపుష్పాభనాసాదణ్డవిరాజితా ।\nతారాకాన్తితిరస్కారినాసాభరణభాసురా ॥"
       },
       "sandhi": {
         "dev": [
@@ -2617,10 +2995,10 @@
       ],
       "label": "Nāmas 21–22 • Śloka 8",
       "scripts": {
-        "dev": "कदम्बमञ्जरीक्ऌप्तकर्णपूरमनोहरा ।\nताटङ्कयुगलीभूततपनोडुपमण्डला ॥",
-        "iast": "kadambamañjarīkḷptakarṇapūramanoharā |\ntāṭaṅkayugalībhūtatapanoḍupamaṇḍalā",
-        "tam": "கத³ம்ப³மஞ்ஜரீக்லுப்தகர்ணபூரமநோஹரா\nதாடங்கயுக³லீபூ⁴ததபநோடு³பமண்ட³லா",
-        "tel": "కదమ్బమఞ్జరీక్ఌప్తకర్ణపూరమనోహరా\nతాటఙ్కయుగలీభూతతపనోడుపమణ్డలా"
+        "dev": "कदम्बमञ्जरीकॢप्तकर्णपूरमनोहरा ।\nताटङ्कयुगलीभूततपनोडुपमण्डला ॥",
+        "iast": "kadambamañjarīkḷptakarṇapūramanoharā |\ntāṭaṅkayugalībhūtatapanoḍupamaṇḍalā ‖",
+        "tam": "கத³ம்ப³மஞ்ஜரீக்லுப்தகர்ணபூரமநோஹரா ।\nதாடங்கயுக³லீபூ⁴ததபநோடு³பமண்ட³லா ॥",
+        "tel": "కదమ్బమఞ్జరీకౢప్తకర్ణపూరమనోహరా ।\nతాటఙ్కయుగలీభూతతపనోడుపమణ్డలా ॥"
       },
       "sandhi": {
         "dev": [
@@ -2895,9 +3273,9 @@
       "label": "Nāmas 23–24 • Śloka 9",
       "scripts": {
         "dev": "पद्मरागशिलादर्शपरिभाविकपोलभूः ।\nनवविद्रुमबिम्बश्रीन्यक्कारिरदनच्छदा ॥",
-        "iast": "padmarāgaśilādarśaparibhāvikapolabhūḥ |\nnavavidrumabimbaśrīnyakkāriradanacchadā",
-        "tam": "பத்³மராக³ஶிலாத³ர்ஶபரிபா⁴விகபோலபூ⁴ஃ\nநவவித்³ருமபி³ம்ப³ஸ்ரீந்யக்காரிரத³நச்ச²தா³",
-        "tel": "పద్మరాగశిలాదర్శపరిభావికపోలభూః\nనవవిద్రుమబిమ్బశ్రీన్యక్కారిరదనచ్ఛదా"
+        "iast": "padmarāgaśilādarśaparibhāvikapolabhūḥ |\nnavavidrumabimbaśrīnyakkāriradanacchadā ‖",
+        "tam": "பத்³மராக³ஶிலாத³ர்ஶபரிபா⁴விகபோலபூ⁴ஃ ।\nநவவித்³ருமபி³ம்ப³ஸ்ரீந்யக்காரிரத³நச்ச²தா³ ॥",
+        "tel": "పద్మరాగశిలాదర్శపరిభావికపోలభూః ।\nనవవిద్రుమబిమ్బశ్రీన్యక్కారిరదనచ్ఛదా ॥"
       },
       "sandhi": {
         "dev": [
@@ -3201,10 +3579,10 @@
       ],
       "label": "Nāmas 25–26 • Śloka 10",
       "scripts": {
-        "dev": "शुद्धविद्याङ्कुराकारद्विजपङ्क्तिद्वयोज्ज्वला ।\nकर्पूरवीटिकामोदसमाकर्षद्दिगन्तरा ॥",
-        "iast": "śuddhavidyāṅkurākāradvijapaṅktidvayojjvalā |\nkarpūravīṭikāmodasamākarṣaddigantarā",
-        "tam": "ஶுத்³த⁴வித்³யாங்குராகாரத்³விஜபங்க்தித்³வயோஜ்ஜ்வலா\nகர்பூரவீடிகாமோத³ஸமாகர்ஷத்³தி³க³ந்தரா",
-        "tel": "శుద్ధవిద్యాఙ్కురాకారద్విజపఙ్క్తిద్వయోజ్జ్వలా\nకర్పూరవీటికామోదసమాకర్షద్దిగన్తరా"
+        "dev": "शुद्धविद्याङ्कुराकारद्विजपङ्क्तिद्वयोज्ज्वला ।\nकर्पूरवीटिकामोदसमाकर्षिदिगन्तरा ॥",
+        "iast": "śuddhavidyāṅkurākāradvijapaṅktidvayojjvalā |\nkarpūravīṭikāmodasamākarṣidigantarā ‖",
+        "tam": "ஶுத்³த⁴வித்³யாங்குராகாரத்³விஜபங்க்தித்³வயோஜ்ஜ்வலா ।\nகர்பூரவீடிகாமோத³ஸமாகர்ஷிதி³க³ந்தரா ॥",
+        "tel": "శుద్ధవిద్యాఙ్కురాకారద్విజపఙ్క్తిద్వయోజ్జ్వలా ।\nకర్పూరవీటికామోదసమాకర్షిదిగన్తరా ॥"
       },
       "sandhi": {
         "dev": [
@@ -3524,9 +3902,9 @@
       "label": "Nāmas 27–28 • Śloka 11",
       "scripts": {
         "dev": "निजसल्लापमाधुर्यविनिर्भर्त्सितकच्छपी ।\nमन्दस्मितप्रभापूरमज्जत्कामेशमानसा ॥",
-        "iast": "nijasallāpamādhuryavinirbhartsitakacchapī |\nmandasmitaprabhāpūramajjatkāmeśamānasā",
-        "tam": "நிஜஸல்லாபமாது⁴ர்யவிநிர்ப⁴ர்த்ஸிதகச்ச²பீ\nமந்த³ஸ்மிதப்ரபா⁴பூரமஜ்ஜத்காமேஶமாநஸா",
-        "tel": "నిజసల్లాపమాధుర్యవినిర్భర్త్సితకచ్ఛపీ\nమన్దస్మితప్రభాపూరమజ్జత్కామేశమానసా"
+        "iast": "nijasallāpamādhuryavinirbhartsitakacchapī |\nmandasmitaprabhāpūramajjatkāmeśamānasā ‖",
+        "tam": "நிஜஸல்லாபமாது⁴ர்யவிநிர்ப⁴ர்த்ஸிதகச்ச²பீ ।\nமந்த³ஸ்மிதப்ரபா⁴பூரமஜ்ஜத்காமேஶமாநஸா ॥",
+        "tel": "నిజసల్లాపమాధుర్యవినిర్భర్త్సితకచ్ఛపీ ।\nమన్దస్మితప్రభాపూరమజ్జత్కామేశమానసా ॥"
       },
       "sandhi": {
         "dev": [
@@ -3800,10 +4178,10 @@
       ],
       "label": "Nāmas 29–30 • Śloka 12",
       "scripts": {
-        "dev": "अनाकलितसादृश्यचुबुकश्रीविराजिता ।\nकामेशबद्धमाङ्गल्यसूत्रशोभितकन्धरा ॥",
-        "iast": "anākalitasādṛśyacubukaśrīvirājitā |\nkāmeśabaddhamāṅgalyasūtraśobhitakandharā",
-        "tam": "அநாகலிதஸாத்³ருஶ்யசுபு³கஸ்ரீவிராஜிதா\nகாமேஶப³த்³த⁴மாங்க³ல்யஸூத்ரஶோபி⁴தகந்த⁴ரா",
-        "tel": "అనాకలితసాదృశ్యచుబుకశ్రీవిరాజితా\nకామేశబద్ధమాఙ్గల్యసూత్రశోభితకన్ధరా"
+        "dev": "अनाकलितसादृश्यचिबुकश्रीविराजिता ।\nकामेशबद्धमाङ्गल्यसूत्रशोभितकन्धरा ॥",
+        "iast": "anākalitasādṛśyacibukaśrīvirājitā |\nkāmeśabaddhamāṅgalyasūtraśobhitakandharā ‖",
+        "tam": "அநாகலிதஸாத்³ருஶ்யசிபு³கஸ்ரீவிராஜிதா ।\nகாமேஶப³த்³த⁴மாங்க³ல்யஸூத்ரஶோபி⁴தகந்த⁴ரா ॥",
+        "tel": "అనాకలితసాదృశ్యచిబుకశ్రీవిరాజితా ।\nకామేశబద్ధమాఙ్గల్యసూత్రశోభితకన్ధరా ॥"
       },
       "sandhi": {
         "dev": [
@@ -4078,9 +4456,9 @@
       "label": "Nāmas 31–32 • Śloka 13",
       "scripts": {
         "dev": "कनकाङ्गदकेयूरकमनीयभुजान्विता ।\nरत्नग्रैवेयचिन्ताकलोलमुक्ताफलान्विता ॥",
-        "iast": "kanakāṅgadakeyūrakamanīyabhujānvitā |\nratnagraiveyacintākalolamuktāphalānvitā",
-        "tam": "கநகாங்க³த³கேயூரகமநீயபு⁴ஜாந்விதா\nரத்நக்³ரைவேயசிந்தாகலோலமுக்தாப²லாந்விதா",
-        "tel": "కనకాఙ్గదకేయూరకమనీయభుజాన్వితా\nరత్నగ్రైవేయచిన్తాకలోలముక్తాఫలాన్వితా"
+        "iast": "kanakāṅgadakeyūrakamanīyabhujānvitā |\nratnagraiveyacintākalolamuktāphalānvitā ‖",
+        "tam": "கநகாங்க³த³கேயூரகமநீயபு⁴ஜாந்விதா ।\nரத்நக்³ரைவேயசிந்தாகலோலமுக்தாப²லாந்விதா ॥",
+        "tel": "కనకాఙ్గదకేయూరకమనీయభుజాన్వితా ।\nరత్నగ్రైవేయచిన్తాకలోలముక్తాఫలాన్వితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -4370,9 +4748,9 @@
       "label": "Nāmas 33–34 • Śloka 14",
       "scripts": {
         "dev": "कामेश्वरप्रेमरत्नमणिप्रतिपणस्तनी ।\nनाभ्यालवालरोमालिलताफलकुचद्वयी ॥",
-        "iast": "kāmeśvarapremaratnamaṇipratipaṇastanī |\nnābhyālavālaromālilatāphalakucadvayī",
-        "tam": "காமேஶ்வரப்ரேமரத்நமணிப்ரதிபணஸ்தநீ\nநாப்⁴யாலவாலரோமாலிலதாப²லகுசத்³வயீ",
-        "tel": "కామేశ్వరప్రేమరత్నమణిప్రతిపణస్తనీ\nనాభ్యాలవాలరోమాలిలతాఫలకుచద్వయీ"
+        "iast": "kāmeśvarapremaratnamaṇipratipaṇastanī |\nnābhyālavālaromālilatāphalakucadvayī ‖",
+        "tam": "காமேஶ்வரப்ரேமரத்நமணிப்ரதிபணஸ்தநீ ।\nநாப்⁴யாலவாலரோமாலிலதாப²லகுசத்³வயீ ॥",
+        "tel": "కామేశ్వరప్రేమరత్నమణిప్రతిపణస్తనీ ।\nనాభ్యాలవాలరోమాలిలతాఫలకుచద్వయీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -4677,9 +5055,9 @@
       "label": "Nāmas 35–36 • Śloka 15",
       "scripts": {
         "dev": "लक्ष्यरोमलताधारतासमुन्नेयमध्यमा ।\nस्तनभारदलन्मध्यपट्टबन्धवलित्रया ॥",
-        "iast": "lakṣyaromalatādhāratāsamunneyamadhyamā |\nstanabhāradalanmadhyapaṭṭabandhavalitrayā",
-        "tam": "லக்ஷ்யரோமலதாதா⁴ரதாஸமுந்நேயமத்⁴யமா\nஸ்தநபா⁴ரத³லந்மத்⁴யபட்டப³ந்த⁴வலித்ரயா",
-        "tel": "లక్ష్యరోమలతాధారతాసమున్నేయమధ్యమా\nస్తనభారదలన్మధ్యపట్టబన్ధవలిత్రయా"
+        "iast": "lakṣyaromalatādhāratāsamunneyamadhyamā |\nstanabhāradalanmadhyapaṭṭabandhavalitrayā ‖",
+        "tam": "லக்ஷ்யரோமலதாதா⁴ரதாஸமுந்நேயமத்⁴யமா ।\nஸ்தநபா⁴ரத³லந்மத்⁴யபட்டப³ந்த⁴வலித்ரயா ॥",
+        "tel": "లక్ష్యరోమలతాధారతాసమున్నేయమధ్యమా ।\nస్తనభారదలన్మధ్యపట్టబన్ధవలిత్రయా ॥"
       },
       "sandhi": {
         "dev": [
@@ -4999,9 +5377,9 @@
       "label": "Nāmas 37–38 • Śloka 16",
       "scripts": {
         "dev": "अरुणारुणकौसुम्भवस्त्रभास्वत्कटीतटी ।\nरत्नकिङ्किणिकारम्यरशनादामभूषिता ॥",
-        "iast": "aruṇāruṇakausumbhavastrabhāsvatkaṭītaṭī |\nratnakiṅkiṇikāramyaraśanādāmabhūṣitā",
-        "tam": "அருணாருணகௌஸும்ப⁴வஸ்த்ரபா⁴ஸ்வத்கடீதடீ\nரத்நகிங்கிணிகாரம்யரஶநாதா³மபூ⁴ஷிதா",
-        "tel": "అరుణారుణకౌసుమ్భవస్త్రభాస్వత్కటీతటీ\nరత్నకిఙ్కిణికారమ్యరశనాదామభూషితా"
+        "iast": "aruṇāruṇakausumbhavastrabhāsvatkaṭītaṭī |\nratnakiṅkiṇikāramyaraśanādāmabhūṣitā ‖",
+        "tam": "அருணாருணகௌஸும்ப⁴வஸ்த்ரபா⁴ஸ்வத்கடீதடீ ।\nரத்நகிங்கிணிகாரம்யரஶநாதா³மபூ⁴ஷிதா ॥",
+        "tel": "అరుణారుణకౌసుమ్భవస్త్రభాస్వత్కటీతటీ ।\nరత్నకిఙ్కిణికారమ్యరశనాదామభూషితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -5283,10 +5661,10 @@
       ],
       "label": "Nāmas 39–40 • Śloka 17",
       "scripts": {
-        "dev": "कामेशज्ञातसौभाग्यमार्दवोरुद्वयान्विता ।\nमाणिक्यमकुटाकारजानुद्वयविराजिता ॥",
-        "iast": "kāmeśajñātasaubhāgyamārdavorudvayānvitā |\nmāṇikyamakuṭākārajānudvayavirājitā",
-        "tam": "காமேஶஜ்ஞாதஸௌபா⁴க்³யமார்த³வோருத்³வயாந்விதா\nமாணிக்யமகுடாகாரஜாநுத்³வயவிராஜிதா",
-        "tel": "కామేశజ్ఞాతసౌభాగ్యమార్దవోరుద్వయాన్వితా\nమాణిక్యమకుటాకారజానుద్వయవిరాజితా"
+        "dev": "कामेशज्ञातसौभाग्यमार्दवोरुद्वयान्विता ।\nमाणिक्यमुकुटाकारजानुद्वयविराजिता ॥",
+        "iast": "kāmeśajñātasaubhāgyamārdavorudvayānvitā |\nmāṇikyamukuṭākārajānudvayavirājitā ‖",
+        "tam": "காமேஶஜ்ஞாதஸௌபா⁴க்³யமார்த³வோருத்³வயாந்விதா ।\nமாணிக்யமுகுடாகாரஜாநுத்³வயவிராஜிதா ॥",
+        "tel": "కామేశజ్ఞాతసౌభాగ్యమార్దవోరుద్వయాన్వితా ।\nమాణిక్యముకుటాకారజానుద్వయవిరాజితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -5576,9 +5954,9 @@
       "label": "Nāmas 41–43 • Śloka 18",
       "scripts": {
         "dev": "इन्द्रगोपपरिक्षिप्तस्मरतूणाभजङ्घिका ।\nगूढगुल्फा कूर्मपृष्ठजयिष्णुप्रपदान्विता ॥",
-        "iast": "indragopaparikṣiptasmaratūṇābhajaṅghikā |\ngūḍhagulphā kūrmapṛṣṭhajayiṣṇuprapadānvitā",
-        "tam": "இந்த்³ரகோ³பபரிக்ஷிப்தஸ்மரதூணாப⁴ஜங்கி⁴கா\nகூ³ட⁴கு³ல்பா² கூர்மப்ருஷ்ட²ஜயிஷ்ணுப்ரபதா³ந்விதா",
-        "tel": "ఇన్ద్రగోపపరిక్షిప్తస్మరతూణాభజఙ్ఘికా\nగూఢగుల్ఫా కూర్మపృష్ఠజయిష్ణుప్రపదాన్వితా"
+        "iast": "indragopaparikṣiptasmaratūṇābhajaṅghikā |\ngūḍhagulphā kūrmapṛṣṭhajayiṣṇuprapadānvitā ‖",
+        "tam": "இந்த்³ரகோ³பபரிக்ஷிப்தஸ்மரதூணாப⁴ஜங்கி⁴கா ।\nகூ³ட⁴கு³ல்பா² கூர்மப்ருஷ்ட²ஜயிஷ்ணுப்ரபதா³ந்விதா ॥",
+        "tel": "ఇన్ద్రగోపపరిక్షిప్తస్మరతూణాభజఙ్ఘికా ।\nగూఢగుల్ఫా కూర్మపృష్ఠజయిష్ణుప్రపదాన్వితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -5899,9 +6277,9 @@
       "label": "Nāmas 44–45 • Śloka 19",
       "scripts": {
         "dev": "नखदीधितिसंछन्ननमज्जनतमोगुणा ।\nपदद्वयप्रभाजालपराकृतसरोरुहा ॥",
-        "iast": "nakhadīdhitisaṃchannanamajjanatamoguṇā |\npadadvayaprabhājālaparākṛtasaroruhā",
-        "tam": "நக²தீ³தி⁴திஸம்ச²ந்நநமஜ்ஜநதமோகு³ணா\nபத³த்³வயப்ரபா⁴ஜாலபராக்ருதஸரோருஹா",
-        "tel": "నఖదీధితిసంఛన్ననమజ్జనతమోగుణా\nపదద్వయప్రభాజాలపరాకృతసరోరుహా"
+        "iast": "nakhadīdhitisaṃchannanamajjanatamoguṇā |\npadadvayaprabhājālaparākṛtasaroruhā ‖",
+        "tam": "நக²தீ³தி⁴திஸம்ச²ந்நநமஜ்ஜநதமோகு³ணா ।\nபத³த்³வயப்ரபா⁴ஜாலபராக்ருதஸரோருஹா ॥",
+        "tel": "నఖదీధితిసంఛన్ననమజ్జనతమోగుణా ।\nపదద్వయప్రభాజాలపరాకృతసరోరుహా ॥"
       },
       "sandhi": {
         "dev": [
@@ -6205,10 +6583,10 @@
       ],
       "label": "Nāmas 46–48 • Śloka 20",
       "scripts": {
-        "dev": "शिञ्जानमणिमञ्जीरमण्डितश्रीपदाम्बुजा मरालीमन्दगमना ।\nमहालावण्यशेवधिः ॥",
-        "iast": "śiñjānamaṇimañjīramaṇḍitaśrīpadāmbujā marālīmandagamanā |\nmahālāvaṇyaśevadhiḥ",
-        "tam": "ஶிஞ்ஜாநமணிமஞ்ஜீரமண்டி³தஸ்ரீபதா³ம்பு³ஜா மராலீமந்த³க³மநா\nமஹாலாவண்யஶேவதி⁴ஃ",
-        "tel": "శిఞ్జానమణిమఞ్జీరమణ్డితశ్రీపదామ్బుజా మరాలీమన్దగమనా\nమహాలావణ్యశేవధిః"
+        "dev": "सिञ्जानमणिमञ्जीरमण्डितश्रीपदाम्बुजा ।\nमरालीमन्दगमना महालावण्यशेवधिः ॥",
+        "iast": "siñjānamaṇimañjīramaṇḍitaśrīpadāmbujā |\nmarālīmandagamanā mahālāvaṇyaśevadhiḥ ‖",
+        "tam": "ஸிஞ்ஜாநமணிமஞ்ஜீரமண்டி³தஸ்ரீபதா³ம்பு³ஜா ।\nமராலீமந்த³க³மநா மஹாலாவண்யஶேவதி⁴ஃ ॥",
+        "tel": "సిఞ్జానమణిమఞ్జీరమణ్డితశ్రీపదామ్బుజా ।\nమరాలీమన్దగమనా మహాలావణ్యశేవధిః ॥"
       },
       "sandhi": {
         "dev": [
@@ -6528,10 +6906,10 @@
       ],
       "label": "Nāmas 49–54 • Śloka 21",
       "scripts": {
-        "dev": "सर्वारुणा अनवद्याङ्गी सर्वाभरणभूषिता ।\nशिवकामेश्वराङ्कस्था शिवा स्वाधीनवल्लभा ॥",
-        "iast": "sarvāruṇā anavadyāṅgī sarvābharaṇabhūṣitā |\nśivakāmeśvarāṅkasthā śivā svādhīnavallabhā",
-        "tam": "ஸர்வாருணா அநவத்³யாங்கீ³ ஸர்வாப⁴ரணபூ⁴ஷிதா\nஶிவகாமேஶ்வராங்கஸ்தா² ஶிவா ஸ்வாதீ⁴நவல்லபா⁴",
-        "tel": "సర్వారుణా అనవద్యాఙ్గీ సర్వాభరణభూషితా\nశివకామేశ్వరాఙ్కస్థా శివా స్వాధీనవల్లభా"
+        "dev": "सर्वारुणाऽनवद्याङ्गी सर्वाभरणभूषिता ।\nशिवकामेश्वराङ्कस्था शिवा स्वाधीनवल्लभा ॥",
+        "iast": "sarvāruṇā'navadyāṅgī sarvābharaṇabhūṣitā |\nśivakāmeśvarāṅkasthā śivā svādhīnavallabhā ‖",
+        "tam": "ஸர்வாருணாʼநவத்³யாங்கீ³ ஸர்வாப⁴ரணபூ⁴ஷிதா ।\nஶிவகாமேஶ்வராங்கஸ்தா² ஶிவா ஸ்வாதீ⁴நவல்லபா⁴ ॥",
+        "tel": "సర్వారుణాఽనవద్యాఙ్గీ సర్వాభరణభూషితా ।\nశివకామేశ్వరాఙ్కస్థా శివా స్వాధీనవల్లభా ॥"
       },
       "sandhi": {
         "dev": [
@@ -6975,9 +7353,9 @@
       "label": "Nāmas 55–58 • Śloka 22",
       "scripts": {
         "dev": "सुमेरुमध्यशृङ्गस्था श्रीमन्नगरनायिका ।\nचिन्तामणिगृहान्तस्था पञ्चब्रह्मासनस्थिता ॥",
-        "iast": "sumerumadhyaśṛṅgasthā śrīmannagaranāyikā |\ncintāmaṇigṛhāntasthā pañcabrahmāsanasthitā",
-        "tam": "ஸுமேருமத்⁴யஶ்ருங்க³ஸ்தா² ஸ்ரீமந்நக³ரநாயிகா\nசிந்தாமணிக்³ருஹாந்தஸ்தா² பஞ்சப்³ரஹ்மாஸநஸ்தி²தா",
-        "tel": "సుమేరుమధ్యశృఙ్గస్థా శ్రీమన్నగరనాయికా\nచిన్తామణిగృహాన్తస్థా పఞ్చబ్రహ్మాసనస్థితా"
+        "iast": "sumerumadhyaśṛṅgasthā śrīmannagaranāyikā |\ncintāmaṇigṛhāntasthā pañcabrahmāsanasthitā ‖",
+        "tam": "ஸுமேருமத்⁴யஶ்ருங்க³ஸ்தா² ஸ்ரீமந்நக³ரநாயிகா ।\nசிந்தாமணிக்³ருஹாந்தஸ்தா² பஞ்சப்³ரஹ்மாஸநஸ்தி²தா ॥",
+        "tel": "సుమేరుమధ్యశృఙ్గస్థా శ్రీమన్నగరనాయికా ।\nచిన్తామణిగృహాన్తస్థా పఞ్చబ్రహ్మాసనస్థితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -7366,9 +7744,9 @@
       "label": "Nāmas 59–63 • Śloka 23",
       "scripts": {
         "dev": "महापद्माटवीसंस्था कदम्बवनवासिनी ।\nसुधासागरमध्यस्था कामाक्षी कामदायिनी ॥",
-        "iast": "mahāpadmāṭavīsaṃsthā kadambavanavāsinī |\nsudhāsāgaramadhyasthā kāmākṣī kāmadāyinī",
-        "tam": "மஹாபத்³மாடவீஸம்ஸ்தா² கத³ம்ப³வநவாஸிநீ\nஸுதா⁴ஸாக³ரமத்⁴யஸ்தா² காமாக்ஷீ காமதா³யிநீ",
-        "tel": "మహాపద్మాటవీసంస్థా కదమ్బవనవాసినీ\nసుధాసాగరమధ్యస్థా కామాక్షీ కామదాయినీ"
+        "iast": "mahāpadmāṭavīsaṃsthā kadambavanavāsinī |\nsudhāsāgaramadhyasthā kāmākṣī kāmadāyinī ‖",
+        "tam": "மஹாபத்³மாடவீஸம்ஸ்தா² கத³ம்ப³வநவாஸிநீ ।\nஸுதா⁴ஸாக³ரமத்⁴யஸ்தா² காமாக்ஷீ காமதா³யிநீ ॥",
+        "tel": "మహాపద్మాటవీసంస్థా కదమ్బవనవాసినీ ।\nసుధాసాగరమధ్యస్థా కామాక్షీ కామదాయినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -7781,9 +8159,9 @@
       "label": "Nāmas 64–65 • Śloka 24",
       "scripts": {
         "dev": "देवर्षिगणसंघातस्तूयमानात्मवैभवा ।\nभण्डासुरवधोद्युक्तशक्तिसेनासमन्विता ॥",
-        "iast": "devarṣigaṇasaṃghātastūyamānātmavaibhavā |\nbhaṇḍāsuravadhodyuktaśaktisenāsamanvitā",
-        "tam": "தே³வர்ஷிக³ணஸம்கா⁴தஸ்தூயமாநாத்மவைப⁴வா\nப⁴ண்டா³ஸுரவதோ⁴த்³யுக்தஶக்திஸேநாஸமந்விதா",
-        "tel": "దేవర్షిగణసంఘాతస్తూయమానాత్మవైభవా\nభణ్డాసురవధోద్యుక్తశక్తిసేనాసమన్వితా"
+        "iast": "devarṣigaṇasaṃghātastūyamānātmavaibhavā |\nbhaṇḍāsuravadhodyuktaśaktisenāsamanvitā ‖",
+        "tam": "தே³வர்ஷிக³ணஸம்கா⁴தஸ்தூயமாநாத்மவைப⁴வா ।\nப⁴ண்டா³ஸுரவதோ⁴த்³யுக்தஶக்திஸேநாஸமந்விதா ॥",
+        "tel": "దేవర్షిగణసంఘాతస్తూయమానాత్మవైభవా ।\nభణ్డాసురవధోద్యుక్తశక్తిసేనాసమన్వితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -8079,10 +8457,10 @@
       ],
       "label": "Nāmas 66–67 • Śloka 25",
       "scripts": {
-        "dev": "संपत्करीसमारूढसिंधुरव्रजसेविता ।\nअश्वारूढाधिष्ठिताश्वकोटिकोटिभिरावृता ॥",
-        "iast": "saṃpatkarīsamārūḍhasiṃdhuravrajasevitā |\naśvārūḍhādhiṣṭhitāśvakoṭikoṭibhirāvṛtā",
-        "tam": "ஸம்பத்கரீஸமாரூட⁴ஸிம்து⁴ரவ்ரஜஸேவிதா\nஅஶ்வாரூடா⁴தி⁴ஷ்டி²தாஶ்வகோடிகோடிபி⁴ராவ்ருதா",
-        "tel": "సంపత్కరీసమారూఢసింధురవ్రజసేవితా\nఅశ్వారూఢాధిష్ఠితాశ్వకోటికోటిభిరావృతా"
+        "dev": "सम्पत्करीसमारूढसिन्धुरव्रजसेविता ।\nअश्वारूढाधिष्ठिताश्वकोटिकोटिभिरावृता ॥",
+        "iast": "sampatkarīsamārūḍhasindhuravrajasevitā |\naśvārūḍhādhiṣṭhitāśvakoṭikoṭibhirāvṛtā ‖",
+        "tam": "ஸம்பத்கரீஸமாரூட⁴ஸிந்து⁴ரவ்ரஜஸேவிதா ।\nஅஶ்வாரூடா⁴தி⁴ஷ்டி²தாஶ்வகோடிகோடிபி⁴ராவ்ருதா ॥",
+        "tel": "సమ్పత్కరీసమారూఢసిన్ధురవ్రజసేవితా ।\nఅశ్వారూఢాధిష్ఠితాశ్వకోటికోటిభిరావృతా ॥"
       },
       "sandhi": {
         "dev": [
@@ -8335,9 +8713,9 @@
       "label": "Nāmas 68–69 • Śloka 26",
       "scripts": {
         "dev": "चक्रराजरथारूढसर्वायुधपरिष्कृता ।\nगेयचक्ररथारूढमन्त्रिणीपरिसेविता ॥",
-        "iast": "cakrarājarathārūḍhasarvāyudhapariṣkṛtā |\ngeyacakrarathārūḍhamantriṇīparisevitā",
-        "tam": "சக்ரராஜரதா²ரூட⁴ஸர்வாயுத⁴பரிஷ்க்ருதா\nகே³யசக்ரரதா²ரூட⁴மந்த்ரிணீபரிஸேவிதா",
-        "tel": "చక్రరాజరథారూఢసర్వాయుధపరిష్కృతా\nగేయచక్రరథారూఢమన్త్రిణీపరిసేవితా"
+        "iast": "cakrarājarathārūḍhasarvāyudhapariṣkṛtā |\ngeyacakrarathārūḍhamantriṇīparisevitā ‖",
+        "tam": "சக்ரராஜரதா²ரூட⁴ஸர்வாயுத⁴பரிஷ்க்ருதா ।\nகே³யசக்ரரதா²ரூட⁴மந்த்ரிணீபரிஸேவிதா ॥",
+        "tel": "చక్రరాజరథారూఢసర్వాయుధపరిష్కృతా ।\nగేయచక్రరథారూఢమన్త్రిణీపరిసేవితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -8611,9 +8989,9 @@
       "label": "Nāmas 70–71 • Śloka 27",
       "scripts": {
         "dev": "किरिचक्ररथारूढदण्डनाथापुरस्कृता ।\nज्वालामालिनिकाक्षिप्तवह्निप्राकारमध्यगा ॥",
-        "iast": "kiricakrarathārūḍhadaṇḍanāthāpuraskṛtā |\njvālāmālinikākṣiptavahniprākāramadhyagā",
-        "tam": "கிரிசக்ரரதா²ரூட⁴த³ண்ட³நாதா²புரஸ்க்ருதா\nஜ்வாலாமாலிநிகாக்ஷிப்தவஹ்நிப்ராகாரமத்⁴யகா³",
-        "tel": "కిరిచక్రరథారూఢదణ్డనాథాపురస్కృతా\nజ్వాలామాలినికాక్షిప్తవహ్నిప్రాకారమధ్యగా"
+        "iast": "kiricakrarathārūḍhadaṇḍanāthāpuraskṛtā |\njvālāmālinikākṣiptavahniprākāramadhyagā ‖",
+        "tam": "கிரிசக்ரரதா²ரூட⁴த³ண்ட³நாதா²புரஸ்க்ருதா ।\nஜ்வாலாமாலிநிகாக்ஷிப்தவஹ்நிப்ராகாரமத்⁴யகா³ ॥",
+        "tel": "కిరిచక్రరథారూఢదణ్డనాథాపురస్కృతా ।\nజ్వాలామాలినికాక్షిప్తవహ్నిప్రాకారమధ్యగా ॥"
       },
       "sandhi": {
         "dev": [
@@ -8894,9 +9272,9 @@
       "label": "Nāmas 72–73 • Śloka 28",
       "scripts": {
         "dev": "भण्डसैन्यवधोद्युक्तशक्तिविक्रमहर्षिता ।\nनित्यापराक्रमाटोपनिरीक्षणसमुत्सुका ॥",
-        "iast": "bhaṇḍasainyavadhodyuktaśaktivikramaharṣitā |\nnityāparākramāṭopanirīkṣaṇasamutsukā",
-        "tam": "ப⁴ண்ட³ஸைந்யவதோ⁴த்³யுக்தஶக்திவிக்ரமஹர்ஷிதா\nநித்யாபராக்ரமாடோபநிரீக்ஷணஸமுத்ஸுகா",
-        "tel": "భణ్డసైన్యవధోద్యుక్తశక్తివిక్రమహర్షితా\nనిత్యాపరాక్రమాటోపనిరీక్షణసముత్సుకా"
+        "iast": "bhaṇḍasainyavadhodyuktaśaktivikramaharṣitā |\nnityāparākramāṭopanirīkṣaṇasamutsukā ‖",
+        "tam": "ப⁴ண்ட³ஸைந்யவதோ⁴த்³யுக்தஶக்திவிக்ரமஹர்ஷிதா ।\nநித்யாபராக்ரமாடோபநிரீக்ஷணஸமுத்ஸுகா ॥",
+        "tel": "భణ్డసైన్యవధోద్యుక్తశక్తివిక్రమహర్షితా ।\nనిత్యాపరాక్రమాటోపనిరీక్షణసముత్సుకా ॥"
       },
       "sandhi": {
         "dev": [
@@ -9171,9 +9549,9 @@
       "label": "Nāmas 74–75 • Śloka 29",
       "scripts": {
         "dev": "भण्डपुत्रवधोद्युक्तबालाविक्रमनन्दिता ।\nमन्त्रिण्यम्बाविरचितविषङ्गवधतोषिता ॥",
-        "iast": "bhaṇḍaputravadhodyuktabālāvikramananditā |\nmantriṇyambāviracitaviṣaṅgavadhatoṣitā",
-        "tam": "ப⁴ண்ட³புத்ரவதோ⁴த்³யுக்தபா³லாவிக்ரமநந்தி³தா\nமந்த்ரிண்யம்பா³விரசிதவிஷங்க³வத⁴தோஷிதா",
-        "tel": "భణ్డపుత్రవధోద్యుక్తబాలావిక్రమనన్దితా\nమన్త్రిణ్యమ్బావిరచితవిషఙ్గవధతోషితా"
+        "iast": "bhaṇḍaputravadhodyuktabālāvikramananditā |\nmantriṇyambāviracitaviṣaṅgavadhatoṣitā ‖",
+        "tam": "ப⁴ண்ட³புத்ரவதோ⁴த்³யுக்தபா³லாவிக்ரமநந்தி³தா ।\nமந்த்ரிண்யம்பா³விரசிதவிஷங்க³வத⁴தோஷிதா ॥",
+        "tel": "భణ్డపుత్రవధోద్యుక్తబాలావిక్రమనన్దితా ।\nమన్త్రిణ్యమ్బావిరచితవిషఙ్గవధతోషితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -9462,10 +9840,10 @@
       ],
       "label": "Nāmas 76–77 • Śloka 30",
       "scripts": {
-        "dev": "विशुक्रप्राणहरणवाराहीवीर्यनन्दिता कामेश्वरमुखालोककल्पितश्रीगणेश्वरा ॥",
-        "iast": "viśukraprāṇaharaṇavārāhīvīryananditā kāmeśvaramukhālokakalpitaśrīgaṇeśvarā",
-        "tam": "விஶுக்ரப்ராணஹரணவாராஹீவீர்யநந்தி³தா காமேஶ்வரமுகா²லோககல்பிதஸ்ரீக³ணேஶ்வரா",
-        "tel": "విశుక్రప్రాణహరణవారాహీవీర్యనన్దితా కామేశ్వరముఖాలోకకల్పితశ్రీగణేశ్వరా"
+        "dev": "विशुक्रप्राणहरणवाराहीवीर्यनन्दिता ।\nकामेश्वरमुखालोककल्पितश्रीगणेश्वरा ॥",
+        "iast": "viśukraprāṇaharaṇavārāhīvīryananditā |\nkāmeśvaramukhālokakalpitaśrīgaṇeśvarā ‖",
+        "tam": "விஶுக்ரப்ராணஹரணவாராஹீவீர்யநந்தி³தா ।\nகாமேஶ்வரமுகா²லோககல்பிதஸ்ரீக³ணேஶ்வரா ॥",
+        "tel": "విశుక్రప్రాణహరణవారాహీవీర్యనన్దితా ।\nకామేశ్వరముఖాలోకకల్పితశ్రీగణేశ్వరా ॥"
       },
       "sandhi": {
         "dev": [
@@ -9739,10 +10117,10 @@
       ],
       "label": "Nāmas 78–79 • Śloka 31",
       "scripts": {
-        "dev": "महागणेशनिर्भिन्नविघ्नयन्त्रप्रहर्षिता भण्डासुरेन्द्रनिर्मुक्तशस्त्रप्रत्यस्त्रवर्षिणी ॥",
-        "iast": "mahāgaṇeśanirbhinnavighnayantrapraharṣitā bhaṇḍāsurendranirmuktaśastrapratyastravarṣiṇī",
-        "tam": "மஹாக³ணேஶநிர்பி⁴ந்நவிக்⁴நயந்த்ரப்ரஹர்ஷிதா ப⁴ண்டா³ஸுரேந்த்³ரநிர்முக்தஶஸ்த்ரப்ரத்யஸ்த்ரவர்ஷிணீ",
-        "tel": "మహాగణేశనిర్భిన్నవిఘ్నయన్త్రప్రహర్షితా భణ్డాసురేన్ద్రనిర్ముక్తశస్త్రప్రత్యస్త్రవర్షిణీ"
+        "dev": "महागणेशनिर्भिन्नविघ्नयन्त्रप्रहर्षिता ।\nभण्डासुरेन्द्रनिर्मुक्तशस्त्रप्रत्यस्त्रवर्षिणी ॥",
+        "iast": "mahāgaṇeśanirbhinnavighnayantrapraharṣitā |\nbhaṇḍāsurendranirmuktaśastrapratyastravarṣiṇī ‖",
+        "tam": "மஹாக³ணேஶநிர்பி⁴ந்நவிக்⁴நயந்த்ரப்ரஹர்ஷிதா ।\nப⁴ண்டா³ஸுரேந்த்³ரநிர்முக்தஶஸ்த்ரப்ரத்யஸ்த்ரவர்ஷிணீ ॥",
+        "tel": "మహాగణేశనిర్భిన్నవిఘ్నయన్త్రప్రహర్షితా ।\nభణ్డాసురేన్ద్రనిర్ముక్తశస్త్రప్రత్యస్త్రవర్షిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -10017,9 +10395,9 @@
       "label": "Nāmas 80–81 • Śloka 32",
       "scripts": {
         "dev": "कराङ्गुलिनखोत्पन्ननारायणदशाकृतिः ।\nमहापाशुपतास्त्राग्निनिर्दग्धासुरसैनिका ॥",
-        "iast": "karāṅgulinakhotpannanārāyaṇadaśākṛtiḥ |\nmahāpāśupatāstrāgninirdagdhāsurasainikā",
-        "tam": "கராங்கு³லிநகோ²த்பந்நநாராயணத³ஶாக்ருதிஃ\nமஹாபாஶுபதாஸ்த்ராக்³நிநிர்த³க்³தா⁴ஸுரஸைநிகா",
-        "tel": "కరాఙ్గులినఖోత్పన్ననారాయణదశాకృతిః\nమహాపాశుపతాస్త్రాగ్నినిర్దగ్ధాసురసైనికా"
+        "iast": "karāṅgulinakhotpannanārāyaṇadaśākṛtiḥ |\nmahāpāśupatāstrāgninirdagdhāsurasainikā ‖",
+        "tam": "கராங்கு³லிநகோ²த்பந்நநாராயணத³ஶாக்ருதிஃ ।\nமஹாபாஶுபதாஸ்த்ராக்³நிநிர்த³க்³தா⁴ஸுரஸைநிகா ॥",
+        "tel": "కరాఙ్గులినఖోత్పన్ననారాయణదశాకృతిః ।\nమహాపాశుపతాస్త్రాగ్నినిర్దగ్ధాసురసైనికా ॥"
       },
       "sandhi": {
         "dev": [
@@ -10295,10 +10673,10 @@
       ],
       "label": "Nāmas 82–83 • Śloka 33",
       "scripts": {
-        "dev": "कामेश्वरास्त्रनिर्दग्धसभण्डासुरशून्यका ब्रह्मोपेन्द्रमहेन्द्रादिदेवसंस्तुतवैभवा ॥",
-        "iast": "kāmeśvarāstranirdagdhasabhaṇḍāsuraśūnyakā brahmopendramahendrādidevasaṃstutavaibhavā",
-        "tam": "காமேஶ்வராஸ்த்ரநிர்த³க்³த⁴ஸப⁴ண்டா³ஸுரஶூந்யகா ப்³ரஹ்மோபேந்த்³ரமஹேந்த்³ராதி³தே³வஸம்ஸ்துதவைப⁴வா",
-        "tel": "కామేశ్వరాస్త్రనిర్దగ్ధసభణ్డాసురశూన్యకా బ్రహ్మోపేన్ద్రమహేన్ద్రాదిదేవసంస్తుతవైభవా"
+        "dev": "कामेश्वरास्त्रनिर्दग्धसभण्डासुरशून्यका ।\nब्रह्मोपेन्द्रमहेन्द्रादिदेवसंस्तुतवैभवा ॥",
+        "iast": "kāmeśvarāstranirdagdhasabhaṇḍāsuraśūnyakā |\nbrahmopendramahendrādidevasaṃstutavaibhavā ‖",
+        "tam": "காமேஶ்வராஸ்த்ரநிர்த³க்³த⁴ஸப⁴ண்டா³ஸுரஶூந்யகா ।\nப்³ரஹ்மோபேந்த்³ரமஹேந்த்³ராதி³தே³வஸம்ஸ்துதவைப⁴வா ॥",
+        "tel": "కామేశ్వరాస్త్రనిర్దగ్ధసభణ్డాసురశూన్యకా ।\nబ్రహ్మోపేన్ద్రమహేన్ద్రాదిదేవసంస్తుతవైభవా ॥"
       },
       "sandhi": {
         "dev": [
@@ -10587,10 +10965,10 @@
       ],
       "label": "Nāmas 84–85 • Śloka 34",
       "scripts": {
-        "dev": "हरनेत्राग्निसंदग्धकामसंजीवनौषधिः ।\nश्रीमद्वाग्भवकूटैकस्वरूपमुखपङ्कजा ॥",
-        "iast": "haranetrāgnisaṃdagdhakāmasaṃjīvanauṣadhiḥ |\nśrīmadvāgbhavakūṭaikasvarūpamukhapaṅkajā",
-        "tam": "ஹரநேத்ராக்³நிஸம்த³க்³த⁴காமஸம்ஜீவநௌஷதி⁴ஃ\nஸ்ரீமத்³வாக்³ப⁴வகூடைகஸ்வரூபமுக²பங்கஜா",
-        "tel": "హరనేత్రాగ్నిసందగ్ధకామసంజీవనౌషధిః\nశ్రీమద్వాగ్భవకూటైకస్వరూపముఖపఙ్కజా"
+        "dev": "हरनेत्राग्निसंदग्धकामसञ्जीवनौषधिः ।\nश्रीमद्वाग्भवकूटैकस्वरूपमुखपङ्कजा ॥",
+        "iast": "haranetrāgnisaṃdagdhakāmasañjīvanauṣadhiḥ |\nśrīmadvāgbhavakūṭaikasvarūpamukhapaṅkajā ‖",
+        "tam": "ஹரநேத்ராக்³நிஸம்த³க்³த⁴காமஸஞ்ஜீவநௌஷதி⁴ஃ ।\nஸ்ரீமத்³வாக்³ப⁴வகூடைகஸ்வரூபமுக²பங்கஜா ॥",
+        "tel": "హరనేత్రాగ్నిసందగ్ధకామసఞ్జీవనౌషధిః ।\nశ్రీమద్వాగ్భవకూటైకస్వరూపముఖపఙ్కజా ॥"
       },
       "sandhi": {
         "dev": [
@@ -10894,10 +11272,10 @@
       ],
       "label": "Nāmas 86–87 • Śloka 35",
       "scripts": {
-        "dev": "कण्ठाधःकटिपर्यन्तमध्यकूटस्वरूपिणी शक्तिकूटैकतापन्नकट्यधोभागधारिणी ॥",
-        "iast": "kaṇṭhādhaḥkaṭiparyantamadhyakūṭasvarūpiṇī śaktikūṭaikatāpannakaṭyadhobhāgadhāriṇī",
-        "tam": "கண்டா²த⁴ஃகடிபர்யந்தமத்⁴யகூடஸ்வரூபிணீ ஶக்திகூடைகதாபந்நகட்யதோ⁴பா⁴க³தா⁴ரிணீ",
-        "tel": "కణ్ఠాధఃకటిపర్యన్తమధ్యకూటస్వరూపిణీ శక్తికూటైకతాపన్నకట్యధోభాగధారిణీ"
+        "dev": "कण्ठाधःकटिपर्यन्तमध्यकूटस्वरूपिणी ।\nशक्तिकूटैकतापन्नकट्यधोभागधारिणी ॥",
+        "iast": "kaṇṭhādhaḥkaṭiparyantamadhyakūṭasvarūpiṇī |\nśaktikūṭaikatāpannakaṭyadhobhāgadhāriṇī ‖",
+        "tam": "கண்டா²த⁴ஃகடிபர்யந்தமத்⁴யகூடஸ்வரூபிணீ ।\nஶக்திகூடைகதாபந்நகட்யதோ⁴பா⁴க³தா⁴ரிணீ ॥",
+        "tel": "కణ్ఠాధఃకటిపర్యన్తమధ్యకూటస్వరూపిణీ ।\nశక్తికూటైకతాపన్నకట్యధోభాగధారిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -11216,10 +11594,10 @@
       ],
       "label": "Nāmas 88–91 • Śloka 36",
       "scripts": {
-        "dev": "मूलमन्त्रात्मिका मूलकूटत्रयकलेबरा ।\nकुलामृतैकरसिका कुलसंकेतपालिनी ॥",
-        "iast": "mūlamantrātmikā mūlakūṭatrayakalebarā |\nkulāmṛtaikarasikā kulasaṃketapālinī",
-        "tam": "மூலமந்த்ராத்மிகா மூலகூடத்ரயகலேப³ரா\nகுலாம்ருதைகரஸிகா குலஸம்கேதபாலிநீ",
-        "tel": "మూలమన్త్రాత్మికా మూలకూటత్రయకలేబరా\nకులామృతైకరసికా కులసంకేతపాలినీ"
+        "dev": "मूलमन्त्रात्मिका मूलकूटत्रयकलेवरा ।\nकुलामृतैकरसिका कुलसंकेतपालिनी ॥",
+        "iast": "mūlamantrātmikā mūlakūṭatrayakalevarā |\nkulāmṛtaikarasikā kulasaṃketapālinī ‖",
+        "tam": "மூலமந்த்ராத்மிகா மூலகூடத்ரயகலேவரா ।\nகுலாம்ருதைகரஸிகா குலஸம்கேதபாலிநீ ॥",
+        "tel": "మూలమన్త్రాత్మికా మూలకూటత్రయకలేవరా ।\nకులామృతైకరసికా కులసంకేతపాలినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -11586,9 +11964,9 @@
       "label": "Nāmas 92–98 • Śloka 37",
       "scripts": {
         "dev": "कुलाङ्गना कुलान्तस्था कौलिनी कुलयोगिनी ।\nअकुला समयान्तस्था समयाचारतत्परा ॥",
-        "iast": "kulāṅganā kulāntasthā kaulinī kulayoginī |\nakulā samayāntasthā samayācāratatparā",
-        "tam": "குலாங்க³நா குலாந்தஸ்தா² கௌலிநீ குலயோகி³நீ\nஅகுலா ஸமயாந்தஸ்தா² ஸமயாசாரதத்பரா",
-        "tel": "కులాఙ్గనా కులాన్తస్థా కౌలినీ కులయోగినీ\nఅకులా సమయాన్తస్థా సమయాచారతత్పరా"
+        "iast": "kulāṅganā kulāntasthā kaulinī kulayoginī |\nakulā samayāntasthā samayācāratatparā ‖",
+        "tam": "குலாங்க³நா குலாந்தஸ்தா² கௌலிநீ குலயோகி³நீ ।\nஅகுலா ஸமயாந்தஸ்தா² ஸமயாசாரதத்பரா ॥",
+        "tel": "కులాఙ్గనా కులాన్తస్థా కౌలినీ కులయోగినీ ।\nఅకులా సమయాన్తస్థా సమయాచారతత్పరా ॥"
       },
       "sandhi": {
         "dev": [
@@ -12085,9 +12463,9 @@
       "label": "Nāmas 99–102 • Śloka 38",
       "scripts": {
         "dev": "मूलाधारैकनिलया ब्रह्मग्रन्थिविभेदिनी ।\nमणिपूरान्तरुदिता विष्णुग्रन्थिविभेदिनी ॥",
-        "iast": "mūlādhāraikanilayā brahmagranthivibhedinī |\nmaṇipūrāntaruditā viṣṇugranthivibhedinī",
-        "tam": "மூலாதா⁴ரைகநிலயா ப்³ரஹ்மக்³ரந்தி²விபே⁴தி³நீ\nமணிபூராந்தருதி³தா விஷ்ணுக்³ரந்தி²விபே⁴தி³நீ",
-        "tel": "మూలాధారైకనిలయా బ్రహ్మగ్రన్థివిభేదినీ\nమణిపూరాన్తరుదితా విష్ణుగ్రన్థివిభేదినీ"
+        "iast": "mūlādhāraikanilayā brahmagranthivibhedinī |\nmaṇipūrāntaruditā viṣṇugranthivibhedinī ‖",
+        "tam": "மூலாதா⁴ரைகநிலயா ப்³ரஹ்மக்³ரந்தி²விபே⁴தி³நீ ।\nமணிபூராந்தருதி³தா விஷ்ணுக்³ரந்தி²விபே⁴தி³நீ ॥",
+        "tel": "మూలాధారైకనిలయా బ్రహ్మగ్రన్థివిభేదినీ ।\nమణిపూరాన్తరుదితా విష్ణుగ్రన్థివిభేదినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -12446,9 +12824,9 @@
       "label": "Nāmas 103–106 • Śloka 39",
       "scripts": {
         "dev": "आज्ञाचक्रान्तरालस्था रुद्रग्रन्थिविभेदिनी ।\nसहस्राराम्बुजारूढा सुधासाराभिवर्षिणी ॥",
-        "iast": "ājñācakrāntarālasthā rudragranthivibhedinī |\nsahasrārāmbujārūḍhā sudhāsārābhivarṣiṇī",
-        "tam": "ஆஜ்ஞாசக்ராந்தராலஸ்தா² ருத்³ரக்³ரந்தி²விபே⁴தி³நீ\nஸஹஸ்ராராம்பு³ஜாரூடா⁴ ஸுதா⁴ஸாராபி⁴வர்ஷிணீ",
-        "tel": "ఆజ్ఞాచక్రాన్తరాలస్థా రుద్రగ్రన్థివిభేదినీ\nసహస్రారామ్బుజారూఢా సుధాసారాభివర్షిణీ"
+        "iast": "ājñācakrāntarālasthā rudragranthivibhedinī |\nsahasrārāmbujārūḍhā sudhāsārābhivarṣiṇī ‖",
+        "tam": "ஆஜ்ஞாசக்ராந்தராலஸ்தா² ருத்³ரக்³ரந்தி²விபே⁴தி³நீ ।\nஸஹஸ்ராராம்பு³ஜாரூடா⁴ ஸுதா⁴ஸாராபி⁴வர்ஷிணீ ॥",
+        "tel": "ఆజ్ఞాచక్రాన్తరాలస్థా రుద్రగ్రన్థివిభేదినీ ।\nసహస్రారామ్బుజారూఢా సుధాసారాభివర్షిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -12799,10 +13177,10 @@
       ],
       "label": "Nāmas 107–111 • Śloka 40",
       "scripts": {
-        "dev": "तटिल्लतासमरुचिः षट्चक्रोपरिसंस्थिता महासक्तिः ।\nकुण्डलिनी बिसतन्तुतनीयसी ॥",
-        "iast": "taṭillatāsamaruciḥ ṣaṭcakroparisaṃsthitā mahāsaktiḥ |\nkuṇḍalinī bisatantutanīyasī",
-        "tam": "தடில்லதாஸமருசிஃ ஷட்சக்ரோபரிஸம்ஸ்தி²தா மஹாஸக்திஃ\nகுண்ட³லிநீ பி³ஸதந்துதநீயஸீ",
-        "tel": "తటిల్లతాసమరుచిః షట్చక్రోపరిసంస్థితా మహాసక్తిః\nకుణ్డలినీ బిసతన్తుతనీయసీ"
+        "dev": "तडिल्लतासमरुचिः षट्चक्रोपरिसंस्थिता ।\nमहासक्तिः कुण्डलिनी बिसतन्तुतनीयसी ॥",
+        "iast": "taḍillatāsamaruciḥ ṣaṭcakroparisaṃsthitā |\nmahāsaktiḥ kuṇḍalinī bisatantutanīyasī ‖",
+        "tam": "தடி³ல்லதாஸமருசிஃ ஷட்சக்ரோபரிஸம்ஸ்தி²தா ।\nமஹாஸக்திஃ குண்ட³லிநீ பி³ஸதந்துதநீயஸீ ॥",
+        "tel": "తడిల్లతాసమరుచిః షట్చక్రోపరిసంస్థితా ।\nమహాసక్తిః కుణ్డలినీ బిసతన్తుతనీయసీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -13214,10 +13592,10 @@
       ],
       "label": "Nāmas 112–117 • Śloka 41",
       "scripts": {
-        "dev": "भवानी भावनागम्या भवारण्यकुठारिका ।\nभद्रप्रिया भद्रमूर्ति भक्तसौभाग्यदायिनी ॥",
-        "iast": "bhavānī bhāvanāgamyā bhavāraṇyakuṭhārikā |\nbhadrapriyā bhadramūrti bhaktasaubhāgyadāyinī",
-        "tam": "ப⁴வாநீ பா⁴வநாக³ம்யா ப⁴வாரண்யகுடா²ரிகா\nப⁴த்³ரப்ரியா ப⁴த்³ரமூர்தி ப⁴க்தஸௌபா⁴க்³யதா³யிநீ",
-        "tel": "భవానీ భావనాగమ్యా భవారణ్యకుఠారికా\nభద్రప్రియా భద్రమూర్తి భక్తసౌభాగ్యదాయినీ"
+        "dev": "भवानी भावनागम्या भवारण्यकुठारिका ।\nभद्रप्रिया भद्रमूर्तिर्भक्तसौभाग्यदायिनी ॥",
+        "iast": "bhavānī bhāvanāgamyā bhavāraṇyakuṭhārikā |\nbhadrapriyā bhadramūrtirbhaktasaubhāgyadāyinī ‖",
+        "tam": "ப⁴வாநீ பா⁴வநாக³ம்யா ப⁴வாரண்யகுடா²ரிகா ।\nப⁴த்³ரப்ரியா ப⁴த்³ரமூர்திர்ப⁴க்தஸௌபா⁴க்³யதா³யிநீ ॥",
+        "tel": "భవానీ భావనాగమ్యా భవారణ్యకుఠారికా ।\nభద్రప్రియా భద్రమూర్తిర్భక్తసౌభాగ్యదాయినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -13645,10 +14023,10 @@
       ],
       "label": "Nāmas 118–125 • Śloka 42",
       "scripts": {
-        "dev": "भक्तिप्रिया भक्तिगम्या भक्तिवश्या भयापहा ।\nशांभवी शारदाराध्या शर्वाणी शर्मदायिनी ॥",
-        "iast": "bhaktipriyā bhaktigamyā bhaktivaśyā bhayāpahā |\nśāṃbhavī śāradārādhyā śarvāṇī śarmadāyinī",
-        "tam": "ப⁴க்திப்ரியா ப⁴க்திக³ம்யா ப⁴க்திவஶ்யா ப⁴யாபஹா\nஶாம்ப⁴வீ ஶாரதா³ராத்⁴யா ஶர்வாணீ ஶர்மதா³யிநீ",
-        "tel": "భక్తిప్రియా భక్తిగమ్యా భక్తివశ్యా భయాపహా\nశాంభవీ శారదారాధ్యా శర్వాణీ శర్మదాయినీ"
+        "dev": "भक्तिप्रिया भक्तिगम्या भक्तिवश्या भयापहा ।\nशाम्भवी शारदाराध्या शर्वाणी शर्मदायिनी ॥",
+        "iast": "bhaktipriyā bhaktigamyā bhaktivaśyā bhayāpahā |\nśāmbhavī śāradārādhyā śarvāṇī śarmadāyinī ‖",
+        "tam": "ப⁴க்திப்ரியா ப⁴க்திக³ம்யா ப⁴க்திவஶ்யா ப⁴யாபஹா ।\nஶாம்ப⁴வீ ஶாரதா³ராத்⁴யா ஶர்வாணீ ஶர்மதா³யிநீ ॥",
+        "tel": "భక్తిప్రియా భక్తిగమ్యా భక్తివశ్యా భయాపహా ।\nశామ్భవీ శారదారాధ్యా శర్వాణీ శర్మదాయినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -14153,10 +14531,10 @@
       ],
       "label": "Nāmas 126–133 • Śloka 43",
       "scripts": {
-        "dev": "शांकरी श्रीकरी साध्वी शरच्चन्द्रनिभानना ।\nशातोदरी शान्तिमती निराधारा निरञ्जना ॥",
-        "iast": "śāṃkarī śrīkarī sādhvī śaraccandranibhānanā |\nśātodarī śāntimatī nirādhārā nirañjanā",
-        "tam": "ஶாம்கரீ ஸ்ரீகரீ ஸாத்⁴வீ ஶரச்சந்த்³ரநிபா⁴நநா\nஶாதோத³ரீ ஶாந்திமதீ நிராதா⁴ரா நிரஞ்ஜநா",
-        "tel": "శాంకరీ శ్రీకరీ సాధ్వీ శరచ్చన్ద్రనిభాననా\nశాతోదరీ శాన్తిమతీ నిరాధారా నిరఞ్జనా"
+        "dev": "शाङ्करी श्रीकरी साध्वी शरच्चन्द्रनिभानना ।\nशातोदरी शान्तिमती निराधारा निरञ्जना ॥",
+        "iast": "śāṅkarī śrīkarī sādhvī śaraccandranibhānanā |\nśātodarī śāntimatī nirādhārā nirañjanā ‖",
+        "tam": "ஶாங்கரீ ஸ்ரீகரீ ஸாத்⁴வீ ஶரச்சந்த்³ரநிபா⁴நநா ।\nஶாதோத³ரீ ஶாந்திமதீ நிராதா⁴ரா நிரஞ்ஜநா ॥",
+        "tel": "శాఙ్కరీ శ్రీకరీ సాధ్వీ శరచ్చన్ద్రనిభాననా ।\nశాతోదరీ శాన్తిమతీ నిరాధారా నిరఞ్జనా ॥"
       },
       "sandhi": {
         "dev": [
@@ -14692,9 +15070,9 @@
       "label": "Nāmas 134–143 • Śloka 44",
       "scripts": {
         "dev": "निर्लेपा निर्मला नित्या निराकारा निराकुला ।\nनिर्गुणा निष्कला शान्ता निष्कामा निरुपप्लवा ॥",
-        "iast": "nirlepā nirmalā nityā nirākārā nirākulā |\nnirguṇā niṣkalā śāntā niṣkāmā nirupaplavā",
-        "tam": "நிர்லேபா நிர்மலா நித்யா நிராகாரா நிராகுலா\nநிர்கு³ணா நிஷ்கலா ஶாந்தா நிஷ்காமா நிருபப்லவா",
-        "tel": "నిర్లేపా నిర్మలా నిత్యా నిరాకారా నిరాకులా\nనిర్గుణా నిష్కలా శాన్తా నిష్కామా నిరుపప్లవా"
+        "iast": "nirlepā nirmalā nityā nirākārā nirākulā |\nnirguṇā niṣkalā śāntā niṣkāmā nirupaplavā ‖",
+        "tam": "நிர்லேபா நிர்மலா நித்யா நிராகாரா நிராகுலா ।\nநிர்கு³ணா நிஷ்கலா ஶாந்தா நிஷ்காமா நிருபப்லவா ॥",
+        "tel": "నిర్లేపా నిర్మలా నిత్యా నిరాకారా నిరాకులా ।\nనిర్గుణా నిష్కలా శాన్తా నిష్కామా నిరుపప్లవా ॥"
       },
       "sandhi": {
         "dev": [
@@ -15307,9 +15685,9 @@
       "label": "Nāmas 144–151 • Śloka 45",
       "scripts": {
         "dev": "नित्यमुक्ता निर्विकारा निष्प्रपञ्चा निराश्रया ।\nनित्यशुद्धा नित्यबुद्धा निरवद्या निरन्तरा ॥",
-        "iast": "nityamuktā nirvikārā niṣprapañcā nirāśrayā |\nnityaśuddhā nityabuddhā niravadyā nirantarā",
-        "tam": "நித்யமுக்தா நிர்விகாரா நிஷ்ப்ரபஞ்சா நிராஶ்ரயா\nநித்யஶுத்³தா⁴ நித்யபு³த்³தா⁴ நிரவத்³யா நிரந்தரா",
-        "tel": "నిత్యముక్తా నిర్వికారా నిష్ప్రపఞ్చా నిరాశ్రయా\nనిత్యశుద్ధా నిత్యబుద్ధా నిరవద్యా నిరన్తరా"
+        "iast": "nityamuktā nirvikārā niṣprapañcā nirāśrayā |\nnityaśuddhā nityabuddhā niravadyā nirantarā ‖",
+        "tam": "நித்யமுக்தா நிர்விகாரா நிஷ்ப்ரபஞ்சா நிராஶ்ரயா ।\nநித்யஶுத்³தா⁴ நித்யபு³த்³தா⁴ நிரவத்³யா நிரந்தரா ॥",
+        "tel": "నిత్యముక్తా నిర్వికారా నిష్ప్రపఞ్చా నిరాశ్రయా ।\nనిత్యశుద్ధా నిత్యబుద్ధా నిరవద్యా నిరన్తరా ॥"
       },
       "sandhi": {
         "dev": [
@@ -15829,10 +16207,10 @@
       ],
       "label": "Nāmas 152–159 • Śloka 46",
       "scripts": {
-        "dev": "निष्कारणा निष्कलङ्का निरुपाधिः निरीश्वरा ।\nनीरागा रागमथना निर्मदा मदनाशिनी ॥",
-        "iast": "niṣkāraṇā niṣkalaṅkā nirupādhiḥ nirīśvarā |\nnīrāgā rāgamathanā nirmadā madanāśinī",
-        "tam": "நிஷ்காரணா நிஷ்கலங்கா நிருபாதி⁴ஃ நிரீஶ்வரா\nநீராகா³ ராக³மத²நா நிர்மதா³ மத³நாஶிநீ",
-        "tel": "నిష్కారణా నిష్కలఙ్కా నిరుపాధిః నిరీశ్వరా\nనీరాగా రాగమథనా నిర్మదా మదనాశినీ"
+        "dev": "निष्कारणा निष्कलङ्का निरुपाधिर्निरीश्वरा ।\nनीरागा रागमथनी निर्मदा मदनाशिनी ॥",
+        "iast": "niṣkāraṇā niṣkalaṅkā nirupādhirnirīśvarā |\nnīrāgā rāgamathanī nirmadā madanāśinī ‖",
+        "tam": "நிஷ்காரணா நிஷ்கலங்கா நிருபாதி⁴ர்நிரீஶ்வரா ।\nநீராகா³ ராக³மத²நீ நிர்மதா³ மத³நாஶிநீ ॥",
+        "tel": "నిష్కారణా నిష్కలఙ్కా నిరుపాధిర్నిరీశ్వరా ।\nనీరాగా రాగమథనీ నిర్మదా మదనాశినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -16353,9 +16731,9 @@
       "label": "Nāmas 160–167 • Śloka 47",
       "scripts": {
         "dev": "निश्चिन्ता निरहंकारा निर्मोहा मोहनाशिनी ।\nनिर्ममा ममताहन्त्री निष्पापा पापनाशिनी ॥",
-        "iast": "niścintā nirahaṃkārā nirmohā mohanāśinī |\nnirmamā mamatāhantrī niṣpāpā pāpanāśinī",
-        "tam": "நிஶ்சிந்தா நிரஹம்காரா நிர்மோஹா மோஹநாஶிநீ\nநிர்மமா மமதாஹந்த்ரீ நிஷ்பாபா பாபநாஶிநீ",
-        "tel": "నిశ్చిన్తా నిరహంకారా నిర్మోహా మోహనాశినీ\nనిర్మమా మమతాహన్త్రీ నిష్పాపా పాపనాశినీ"
+        "iast": "niścintā nirahaṃkārā nirmohā mohanāśinī |\nnirmamā mamatāhantrī niṣpāpā pāpanāśinī ‖",
+        "tam": "நிஶ்சிந்தா நிரஹம்காரா நிர்மோஹா மோஹநாஶிநீ ।\nநிர்மமா மமதாஹந்த்ரீ நிஷ்பாபா பாபநாஶிநீ ॥",
+        "tel": "నిశ్చిన్తా నిరహంకారా నిర్మోహా మోహనాశినీ ।\nనిర్మమా మమతాహన్త్రీ నిష్పాపా పాపనాశినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -16876,9 +17254,9 @@
       "label": "Nāmas 168–175 • Śloka 48",
       "scripts": {
         "dev": "निष्क्रोधा क्रोधशमनी निर्लोभा लोभनाशिनी ।\nनिःसंशया संशयघ्नी निर्भवा भवनाशिनी ॥",
-        "iast": "niṣkrodhā krodhaśamanī nirlobhā lobhanāśinī |\nniḥsaṃśayā saṃśayaghnī nirbhavā bhavanāśinī",
-        "tam": "நிஷ்க்ரோதா⁴ க்ரோத⁴ஶமநீ நிர்லோபா⁴ லோப⁴நாஶிநீ\nநிஃஸம்ஶயா ஸம்ஶயக்⁴நீ நிர்ப⁴வா ப⁴வநாஶிநீ",
-        "tel": "నిష్క్రోధా క్రోధశమనీ నిర్లోభా లోభనాశినీ\nనిఃసంశయా సంశయఘ్నీ నిర్భవా భవనాశినీ"
+        "iast": "niṣkrodhā krodhaśamanī nirlobhā lobhanāśinī |\nniḥsaṃśayā saṃśayaghnī nirbhavā bhavanāśinī ‖",
+        "tam": "நிஷ்க்ரோதா⁴ க்ரோத⁴ஶமநீ நிர்லோபா⁴ லோப⁴நாஶிநீ ।\nநிஃஸம்ஶயா ஸம்ஶயக்⁴நீ நிர்ப⁴வா ப⁴வநாஶிநீ ॥",
+        "tel": "నిష్క్రోధా క్రోధశమనీ నిర్లోభా లోభనాశినీ ।\nనిఃసంశయా సంశయఘ్నీ నిర్భవా భవనాశినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -17398,10 +17776,10 @@
       ],
       "label": "Nāmas 176–183 • Śloka 49",
       "scripts": {
-        "dev": "निर्विकल्पा निराबाधा निर्भेदा भेदनाशिनी ।\nनिर्नाशा मृत्युमधनी निष्क्रिया निष्परिग्रहा ॥",
-        "iast": "nirvikalpā nirābādhā nirbhedā bhedanāśinī |\nnirnāśā mṛtyumadhanī niṣkriyā niṣparigrahā",
-        "tam": "நிர்விகல்பா நிராபா³தா⁴ நிர்பே⁴தா³ பே⁴த³நாஶிநீ\nநிர்நாஶா ம்ருத்யுமத⁴நீ நிஷ்க்ரியா நிஷ்பரிக்³ரஹா",
-        "tel": "నిర్వికల్పా నిరాబాధా నిర్భేదా భేదనాశినీ\nనిర్నాశా మృత్యుమధనీ నిష్క్రియా నిష్పరిగ్రహా"
+        "dev": "निर्विकल्पा निराबाधा निर्भेदा भेदनाशिनी ।\nनिर्नाशा मृत्युमथनी निष्क्रिया निष्परिग्रहा ॥",
+        "iast": "nirvikalpā nirābādhā nirbhedā bhedanāśinī |\nnirnāśā mṛtyumathanī niṣkriyā niṣparigrahā ‖",
+        "tam": "நிர்விகல்பா நிராபா³தா⁴ நிர்பே⁴தா³ பே⁴த³நாஶிநீ ।\nநிர்நாஶா ம்ருத்யுமத²நீ நிஷ்க்ரியா நிஷ்பரிக்³ரஹா ॥",
+        "tel": "నిర్వికల్పా నిరాబాధా నిర్భేదా భేదనాశినీ ।\nనిర్నాశా మృత్యుమథనీ నిష్క్రియా నిష్పరిగ్రహా ॥"
       },
       "sandhi": {
         "dev": [
@@ -17922,9 +18300,9 @@
       "label": "Nāmas 184–192 • Śloka 50",
       "scripts": {
         "dev": "निस्तुला नीलचिकुरा निरपाया निरत्यया ।\nदुर्लभा दुर्गमा दुर्गा दुःखहन्त्री सुखप्रदा ॥",
-        "iast": "nistulā nīlacikurā nirapāyā niratyayā |\ndurlabhā durgamā durgā duḥkhahantrī sukhapradā",
-        "tam": "நிஸ்துலா நீலசிகுரா நிரபாயா நிரத்யயா\nது³ர்லபா⁴ து³ர்க³மா து³ர்கா³ து³ஃக²ஹந்த்ரீ ஸுக²ப்ரதா³",
-        "tel": "నిస్తులా నీలచికురా నిరపాయా నిరత్యయా\nదుర్లభా దుర్గమా దుర్గా దుఃఖహన్త్రీ సుఖప్రదా"
+        "iast": "nistulā nīlacikurā nirapāyā niratyayā |\ndurlabhā durgamā durgā duḥkhahantrī sukhapradā ‖",
+        "tam": "நிஸ்துலா நீலசிகுரா நிரபாயா நிரத்யயா ।\nது³ர்லபா⁴ து³ர்க³மா து³ர்கா³ து³ஃக²ஹந்த்ரீ ஸுக²ப்ரதா³ ॥",
+        "tel": "నిస్తులా నీలచికురా నిరపాయా నిరత్యయా ।\nదుర్లభా దుర్గమా దుర్గా దుఃఖహన్త్రీ సుఖప్రదా ॥"
       },
       "sandhi": {
         "dev": [
@@ -18491,9 +18869,9 @@
       "label": "Nāmas 193–198 • Śloka 51",
       "scripts": {
         "dev": "दुष्टदूरा दुराचारशमनी दोषवर्जिता ।\nसर्वज्ञा सान्द्रकरुणा समानाधिकवर्जिता ॥",
-        "iast": "duṣṭadūrā durācāraśamanī doṣavarjitā |\nsarvajñā sāndrakaruṇā samānādhikavarjitā",
-        "tam": "து³ஷ்டதூ³ரா து³ராசாரஶமநீ தோ³ஷவர்ஜிதா\nஸர்வஜ்ஞா ஸாந்த்³ரகருணா ஸமாநாதி⁴கவர்ஜிதா",
-        "tel": "దుష్టదూరా దురాచారశమనీ దోషవర్జితా\nసర్వజ్ఞా సాన్ద్రకరుణా సమానాధికవర్జితా"
+        "iast": "duṣṭadūrā durācāraśamanī doṣavarjitā |\nsarvajñā sāndrakaruṇā samānādhikavarjitā ‖",
+        "tam": "து³ஷ்டதூ³ரா து³ராசாரஶமநீ தோ³ஷவர்ஜிதா ।\nஸர்வஜ்ஞா ஸாந்த்³ரகருணா ஸமாநாதி⁴கவர்ஜிதா ॥",
+        "tel": "దుష్టదూరా దురాచారశమనీ దోషవర్జితా ।\nసర్వజ్ఞా సాన్ద్రకరుణా సమానాధికవర్జితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -18922,9 +19300,9 @@
       "label": "Nāmas 199–204 • Śloka 52",
       "scripts": {
         "dev": "सर्वशक्तिमयी सर्वमङ्गला सद्गतिप्रदा ।\nसर्वेश्वरी सर्वमयी सर्वमन्त्रस्वरूपिणी ॥",
-        "iast": "sarvaśaktimayī sarvamaṅgalā sadgatipradā |\nsarveśvarī sarvamayī sarvamantrasvarūpiṇī",
-        "tam": "ஸர்வஶக்திமயீ ஸர்வமங்க³லா ஸத்³க³திப்ரதா³\nஸர்வேஶ்வரீ ஸர்வமயீ ஸர்வமந்த்ரஸ்வரூபிணீ",
-        "tel": "సర్వశక్తిమయీ సర్వమఙ్గలా సద్గతిప్రదా\nసర్వేశ్వరీ సర్వమయీ సర్వమన్త్రస్వరూపిణీ"
+        "iast": "sarvaśaktimayī sarvamaṅgalā sadgatipradā |\nsarveśvarī sarvamayī sarvamantrasvarūpiṇī ‖",
+        "tam": "ஸர்வஶக்திமயீ ஸர்வமங்க³லா ஸத்³க³திப்ரதா³ ।\nஸர்வேஶ்வரீ ஸர்வமயீ ஸர்வமந்த்ரஸ்வரூபிணீ ॥",
+        "tel": "సర్వశక్తిమయీ సర్వమఙ్గలా సద్గతిప్రదా ।\nసర్వేశ్వరీ సర్వమయీ సర్వమన్త్రస్వరూపిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -19382,10 +19760,10 @@
       ],
       "label": "Nāmas 205–211 • Śloka 53",
       "scripts": {
-        "dev": "सर्बयन्त्रात्मिका सर्वतन्त्ररूपा मनोन्मनी ।\nमाहेश्वरी महादेवी महालक्ष्मी मृडप्रिया ॥",
-        "iast": "sarbayantrātmikā sarvatantrarūpā manonmanī |\nmāheśvarī mahādevī mahālakṣmī mṛḍapriyā",
-        "tam": "ஸர்ப³யந்த்ராத்மிகா ஸர்வதந்த்ரரூபா மநோந்மநீ\nமாஹேஶ்வரீ மஹாதே³வீ மஹாலக்ஷ்மீ ம்ருட³ப்ரியா",
-        "tel": "సర్బయన్త్రాత్మికా సర్వతన్త్రరూపా మనోన్మనీ\nమాహేశ్వరీ మహాదేవీ మహాలక్ష్మీ మృడప్రియా"
+        "dev": "सर्वयन्त्रात्मिका सर्वतन्त्ररूपा मनोन्मनी ।\nमाहेश्वरी महादेवी महालक्ष्मीर्मृडप्रिया ॥",
+        "iast": "sarvayantrātmikā sarvatantrarūpā manonmanī |\nmāheśvarī mahādevī mahālakṣmīrmṛḍapriyā ‖",
+        "tam": "ஸர்வயந்த்ராத்மிகா ஸர்வதந்த்ரரூபா மநோந்மநீ ।\nமாஹேஶ்வரீ மஹாதே³வீ மஹாலக்ஷ்மீர்ம்ருட³ப்ரியா ॥",
+        "tel": "సర్వయన్త్రాత్మికా సర్వతన్త్రరూపా మనోన్మనీ ।\nమాహేశ్వరీ మహాదేవీ మహాలక్ష్మీర్మృడప్రియా ॥"
       },
       "sandhi": {
         "dev": [
@@ -19859,10 +20237,10 @@
       ],
       "label": "Nāmas 212–218 • Śloka 54",
       "scripts": {
-        "dev": "महारूपा महापूज्या महापातकनाशिनी ।\nमहामाया महासत्वा महाशक्ति महारतिः ॥",
-        "iast": "mahārūpā mahāpūjyā mahāpātakanāśinī |\nmahāmāyā mahāsatvā mahāśakti mahāratiḥ",
-        "tam": "மஹாரூபா மஹாபூஜ்யா மஹாபாதகநாஶிநீ\nமஹாமாயா மஹாஸத்வா மஹாஶக்தி மஹாரதிஃ",
-        "tel": "మహారూపా మహాపూజ్యా మహాపాతకనాశినీ\nమహామాయా మహాసత్వా మహాశక్తి మహారతిః"
+        "dev": "महारूपा महापूज्या महापातकनाशिनी ।\nमहामाया महासत्त्वा महाशक्तिर्महारतिः ॥",
+        "iast": "mahārūpā mahāpūjyā mahāpātakanāśinī |\nmahāmāyā mahāsattvā mahāśaktirmahāratiḥ ‖",
+        "tam": "மஹாரூபா மஹாபூஜ்யா மஹாபாதகநாஶிநீ ।\nமஹாமாயா மஹாஸத்த்வா மஹாஶக்திர்மஹாரதிஃ ॥",
+        "tel": "మహారూపా మహాపూజ్యా మహాపాతకనాశినీ ।\nమహామాయా మహాసత్త్వా మహాశక్తిర్మహారతిః ॥"
       },
       "sandhi": {
         "dev": [
@@ -20336,10 +20714,10 @@
       ],
       "label": "Nāmas 219–225 • Śloka 55",
       "scripts": {
-        "dev": "महाभोगा महेश्वर्या महावीर्या महाबला ।\nमहाबुद्धि महासिद्धिः महायोगीश्वरेश्वरी ॥",
-        "iast": "mahābhogā maheśvaryā mahāvīryā mahābalā |\nmahābuddhi mahāsiddhiḥ mahāyogīśvareśvarī",
-        "tam": "மஹாபோ⁴கா³ மஹேஶ்வர்யா மஹாவீர்யா மஹாப³லா\nமஹாபு³த்³தி⁴ மஹாஸித்³தி⁴ஃ மஹாயோகீ³ஶ்வரேஶ்வரீ",
-        "tel": "మహాభోగా మహేశ్వర్యా మహావీర్యా మహాబలా\nమహాబుద్ధి మహాసిద్ధిః మహాయోగీశ్వరేశ్వరీ"
+        "dev": "महाभोगा महैश्वर्या महावीर्या महाबला ।\nमहाबुद्धिर्महासिद्धिर्महायोगेश्वरेश्वरी ॥",
+        "iast": "mahābhogā mahaiśvaryā mahāvīryā mahābalā |\nmahābuddhirmahāsiddhirmahāyogeśvareśvarī ‖",
+        "tam": "மஹாபோ⁴கா³ மஹைஶ்வர்யா மஹாவீர்யா மஹாப³லா ।\nமஹாபு³த்³தி⁴ர்மஹாஸித்³தி⁴ர்மஹாயோகே³ஶ்வரேஶ்வரீ ॥",
+        "tel": "మహాభోగా మహైశ్వర్యా మహావీర్యా మహాబలా ।\nమహాబుద్ధిర్మహాసిద్ధిర్మహాయోగేశ్వరేశ్వరీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -20829,9 +21207,9 @@
       "label": "Nāmas 226–231 • Śloka 56",
       "scripts": {
         "dev": "महातन्त्रा महामन्त्रा महायन्त्रा महासना ।\nमहायागक्रमाराध्या महाभैरवपूजिता ॥",
-        "iast": "mahātantrā mahāmantrā mahāyantrā mahāsanā |\nmahāyāgakramārādhyā mahābhairavapūjitā",
-        "tam": "மஹாதந்த்ரா மஹாமந்த்ரா மஹாயந்த்ரா மஹாஸநா\nமஹாயாக³க்ரமாராத்⁴யா மஹாபை⁴ரவபூஜிதா",
-        "tel": "మహాతన్త్రా మహామన్త్రా మహాయన్త్రా మహాసనా\nమహాయాగక్రమారాధ్యా మహాభైరవపూజితా"
+        "iast": "mahātantrā mahāmantrā mahāyantrā mahāsanā |\nmahāyāgakramārādhyā mahābhairavapūjitā ‖",
+        "tam": "மஹாதந்த்ரா மஹாமந்த்ரா மஹாயந்த்ரா மஹாஸநா ।\nமஹாயாக³க்ரமாராத்⁴யா மஹாபை⁴ரவபூஜிதா ॥",
+        "tel": "మహాతన్త్రా మహామన్త్రా మహాయన్త్రా మహాసనా ।\nమహాయాగక్రమారాధ్యా మహాభైరవపూజితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -21275,9 +21653,9 @@
       "label": "Nāmas 232–234 • Śloka 57",
       "scripts": {
         "dev": "महेश्वरमहाकल्पमहाताण्डवसाक्षिणी ।\nमहाकामेशमहिषी महात्रिपुरसुन्दरी ॥",
-        "iast": "maheśvaramahākalpamahātāṇḍavasākṣiṇī |\nmahākāmeśamahiṣī mahātripurasundarī",
-        "tam": "மஹேஶ்வரமஹாகல்பமஹாதாண்ட³வஸாக்ஷிணீ\nமஹாகாமேஶமஹிஷீ மஹாத்ரிபுரஸுந்த³ரீ",
-        "tel": "మహేశ్వరమహాకల్పమహాతాణ్డవసాక్షిణీ\nమహాకామేశమహిషీ మహాత్రిపురసున్దరీ"
+        "iast": "maheśvaramahākalpamahātāṇḍavasākṣiṇī |\nmahākāmeśamahiṣī mahātripurasundarī ‖",
+        "tam": "மஹேஶ்வரமஹாகல்பமஹாதாண்ட³வஸாக்ஷிணீ ।\nமஹாகாமேஶமஹிஷீ மஹாத்ரிபுரஸுந்த³ரீ ॥",
+        "tel": "మహేశ్వరమహాకల్పమహాతాణ్డవసాక్షిణీ ।\nమహాకామేశమహిషీ మహాత్రిపురసున్దరీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -21569,9 +21947,9 @@
       "label": "Nāmas 235–237 • Śloka 58",
       "scripts": {
         "dev": "चतुःषष्ट्युपचाराढ्या चतुःषष्टिकलामयी ।\nमहाचतुःषष्टिकोटियोगिनीगणसेविता ॥",
-        "iast": "catuḥṣaṣṭyupacārāḍhyā catuḥṣaṣṭikalāmayī |\nmahācatuḥṣaṣṭikoṭiyoginīgaṇasevitā",
-        "tam": "சதுஃஷஷ்ட்யுபசாராட்⁴யா சதுஃஷஷ்டிகலாமயீ\nமஹாசதுஃஷஷ்டிகோடியோகி³நீக³ணஸேவிதா",
-        "tel": "చతుఃషష్ట్యుపచారాఢ్యా చతుఃషష్టికలామయీ\nమహాచతుఃషష్టికోటియోగినీగణసేవితా"
+        "iast": "catuḥṣaṣṭyupacārāḍhyā catuḥṣaṣṭikalāmayī |\nmahācatuḥṣaṣṭikoṭiyoginīgaṇasevitā ‖",
+        "tam": "சதுஃஷஷ்ட்யுபசாராட்⁴யா சதுஃஷஷ்டிகலாமயீ ।\nமஹாசதுஃஷஷ்டிகோடியோகி³நீக³ணஸேவிதா ॥",
+        "tel": "చతుఃషష్ట్యుపచారాఢ్యా చతుఃషష్టికలామయీ ।\nమహాచతుఃషష్టికోటియోగినీగణసేవితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -21876,10 +22254,10 @@
       ],
       "label": "Nāmas 238–248 • Ślokas 59–60",
       "scripts": {
-        "dev": "मनुविद्या चन्द्रविद्या चन्द्रमण्डलमध्यगा ।\nचारुरूपा चारुहासा चारुचन्द्रकलाधरा चराचरजगन्नाथा चक्रराजनिकेतना पार्वती पद्मनयना पद्मरागसमप्रभा ॥",
-        "iast": "manuvidyā candravidyā candramaṇḍalamadhyagā |\ncārurūpā cāruhāsā cārucandrakalādharā carācarajagannāthā cakrarājaniketanā pārvatī padmanayanā padmarāgasamaprabhā",
-        "tam": "மநுவித்³யா சந்த்³ரவித்³யா சந்த்³ரமண்ட³லமத்⁴யகா³\nசாருரூபா சாருஹாஸா சாருசந்த்³ரகலாத⁴ரா சராசரஜக³ந்நாதா² சக்ரராஜநிகேதநா பார்வதீ பத்³மநயநா பத்³மராக³ஸமப்ரபா⁴",
-        "tel": "మనువిద్యా చన్ద్రవిద్యా చన్ద్రమణ్డలమధ్యగా\nచారురూపా చారుహాసా చారుచన్ద్రకలాధరా చరాచరజగన్నాథా చక్రరాజనికేతనా పార్వతీ పద్మనయనా పద్మరాగసమప్రభా"
+        "dev": "मनुविद्या चन्द्रविद्या चन्द्रमण्डलमध्यगा ।\nचारुरूपा चारुहासा चारुचन्द्रकलाधरा ॥\nचराचरजगन्नाथा चक्रराजनिकेतना ।\nपार्वती पद्मनयना पद्मरागसमप्रभा ॥",
+        "iast": "manuvidyā candravidyā candramaṇḍalamadhyagā |\ncārurūpā cāruhāsā cārucandrakalādharā ‖\ncarācarajagannāthā cakrarājaniketanā |\npārvatī padmanayanā padmarāgasamaprabhā ‖",
+        "tam": "மநுவித்³யா சந்த்³ரவித்³யா சந்த்³ரமண்ட³லமத்⁴யகா³ ।\nசாருரூபா சாருஹாஸா சாருசந்த்³ரகலாத⁴ரா ॥\nசராசரஜக³ந்நாதா² சக்ரராஜநிகேதநா ।\nபார்வதீ பத்³மநயநா பத்³மராக³ஸமப்ரபா⁴ ॥",
+        "tel": "మనువిద్యా చన్ద్రవిద్యా చన్ద్రమణ్డలమధ్యగా ।\nచారురూపా చారుహాసా చారుచన్ద్రకలాధరా ॥\nచరాచరజగన్నాథా చక్రరాజనికేతనా ।\nపార్వతీ పద్మనయనా పద్మరాగసమప్రభా ॥"
       },
       "sandhi": {
         "dev": [
@@ -22703,9 +23081,9 @@
       "label": "Nāmas 249–253 • Śloka 61",
       "scripts": {
         "dev": "पञ्चप्रेतासनासीना पञ्चब्रह्मस्वरूपिणी ।\nचिन्मयी परमानन्दा विज्ञानघनरूपिणी ॥",
-        "iast": "pañcapretāsanāsīnā pañcabrahmasvarūpiṇī |\ncinmayī paramānandā vijñānaghanarūpiṇī",
-        "tam": "பஞ்சப்ரேதாஸநாஸீநா பஞ்சப்³ரஹ்மஸ்வரூபிணீ\nசிந்மயீ பரமாநந்தா³ விஜ்ஞாநக⁴நரூபிணீ",
-        "tel": "పఞ్చప్రేతాసనాసీనా పఞ్చబ్రహ్మస్వరూపిణీ\nచిన్మయీ పరమానన్దా విజ్ఞానఘనరూపిణీ"
+        "iast": "pañcapretāsanāsīnā pañcabrahmasvarūpiṇī |\ncinmayī paramānandā vijñānaghanarūpiṇī ‖",
+        "tam": "பஞ்சப்ரேதாஸநாஸீநா பஞ்சப்³ரஹ்மஸ்வரூபிணீ ।\nசிந்மயீ பரமாநந்தா³ விஜ்ஞாநக⁴நரூபிணீ ॥",
+        "tel": "పఞ్చప్రేతాసనాసీనా పఞ్చబ్రహ్మస్వరూపిణీ ।\nచిన్మయీ పరమానన్దా విజ్ఞానఘనరూపిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -23117,10 +23495,10 @@
       ],
       "label": "Nāmas 254–259 • Śloka 62",
       "scripts": {
-        "dev": "ध्यानध्यातृध्येयरूपा धर्माधर्मविवर्जिता विश्वरूपा ।\nजागरिणी स्वपन्ती तैजसात्मिका ॥",
-        "iast": "dhyānadhyātṛdhyeyarūpā dharmādharmavivarjitā viśvarūpā |\njāgariṇī svapantī taijasātmikā",
-        "tam": "த்⁴யாநத்⁴யாத்ருத்⁴யேயரூபா த⁴ர்மாத⁴ர்மவிவர்ஜிதா விஶ்வரூபா\nஜாக³ரிணீ ஸ்வபந்தீ தைஜஸாத்மிகா",
-        "tel": "ధ్యానధ్యాతృధ్యేయరూపా ధర్మాధర్మవివర్జితా విశ్వరూపా\nజాగరిణీ స్వపన్తీ తైజసాత్మికా"
+        "dev": "ध्यानध्यातृध्येयरूपा धर्माधर्मविवर्जिता ।\nविश्वरूपा जागरिणी स्वपन्ती तैजसात्मिका ॥",
+        "iast": "dhyānadhyātṛdhyeyarūpā dharmādharmavivarjitā |\nviśvarūpā jāgariṇī svapantī taijasātmikā ‖",
+        "tam": "த்⁴யாநத்⁴யாத்ருத்⁴யேயரூபா த⁴ர்மாத⁴ர்மவிவர்ஜிதா ।\nவிஶ்வரூபா ஜாக³ரிணீ ஸ்வபந்தீ தைஜஸாத்மிகா ॥",
+        "tel": "ధ్యానధ్యాతృధ్యేయరూపా ధర్మాధర్మవివర్జితా ।\nవిశ్వరూపా జాగరిణీ స్వపన్తీ తైజసాత్మికా ॥"
       },
       "sandhi": {
         "dev": [
@@ -23534,9 +23912,9 @@
       "label": "Nāmas 260–267 • Śloka 63",
       "scripts": {
         "dev": "सुप्ता प्राज्ञात्मिका तुर्या सर्वावस्थाविवर्जिता ।\nसृष्टिकर्त्री ब्रह्मरूपा गोप्त्री गोविन्दरूपिणी ॥",
-        "iast": "suptā prājñātmikā turyā sarvāvasthāvivarjitā |\nsṛṣṭikartrī brahmarūpā goptrī govindarūpiṇī",
-        "tam": "ஸுப்தா ப்ராஜ்ஞாத்மிகா துர்யா ஸர்வாவஸ்தா²விவர்ஜிதா\nஸ்ருஷ்டிகர்த்ரீ ப்³ரஹ்மரூபா கோ³ப்த்ரீ கோ³விந்த³ரூபிணீ",
-        "tel": "సుప్తా ప్రాజ్ఞాత్మికా తుర్యా సర్వావస్థావివర్జితా\nసృష్టికర్త్రీ బ్రహ్మరూపా గోప్త్రీ గోవిన్దరూపిణీ"
+        "iast": "suptā prājñātmikā turyā sarvāvasthāvivarjitā |\nsṛṣṭikartrī brahmarūpā goptrī govindarūpiṇī ‖",
+        "tam": "ஸுப்தா ப்ராஜ்ஞாத்மிகா துர்யா ஸர்வாவஸ்தா²விவர்ஜிதா ।\nஸ்ருஷ்டிகர்த்ரீ ப்³ரஹ்மரூபா கோ³ப்த்ரீ கோ³விந்த³ரூபிணீ ॥",
+        "tel": "సుప్తా ప్రాజ్ఞాత్మికా తుర్యా సర్వావస్థావివర్జితా ।\nసృష్టికర్త్రీ బ్రహ్మరూపా గోప్త్రీ గోవిన్దరూపిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -24026,10 +24404,10 @@
       ],
       "label": "Nāmas 268–280 • Ślokas 64–65",
       "scripts": {
-        "dev": "संहारिणी रुद्ररूपा तिरोधानकरी ईश्वरी ।\nसदाशिवा अनुग्रहदा पञ्चकृत्यपरायणा भानुमण्डलमध्यस्था भैरवी भगमालिनी पद्मासना भगवती पद्मनाभसहोदरी ॥",
-        "iast": "saṃhāriṇī rudrarūpā tirodhānakarī īśvarī |\nsadāśivā anugrahadā pañcakṛtyaparāyaṇā bhānumaṇḍalamadhyasthā bhairavī bhagamālinī padmāsanā bhagavatī padmanābhasahodarī",
-        "tam": "ஸம்ஹாரிணீ ருத்³ரரூபா திரோதா⁴நகரீ ஈஶ்வரீ\nஸதா³ஶிவா அநுக்³ரஹதா³ பஞ்சக்ருத்யபராயணா பா⁴நுமண்ட³லமத்⁴யஸ்தா² பை⁴ரவீ ப⁴க³மாலிநீ பத்³மாஸநா ப⁴க³வதீ பத்³மநாப⁴ஸஹோத³ரீ",
-        "tel": "సంహారిణీ రుద్రరూపా తిరోధానకరీ ఈశ్వరీ\nసదాశివా అనుగ్రహదా పఞ్చకృత్యపరాయణా భానుమణ్డలమధ్యస్థా భైరవీ భగమాలినీ పద్మాసనా భగవతీ పద్మనాభసహోదరీ"
+        "dev": "संहारिणी रुद्ररूपा तिरोधानकरीश्वरी ।\nसदाशिवाऽनुग्रहदा पञ्चकृत्यपरायणा ॥\nभानुमण्डलमध्यस्था भैरवी भगमालिनी ।\nपद्मासना भगवती पद्मनाभसहोदरी ॥",
+        "iast": "saṃhāriṇī rudrarūpā tirodhānakarīśvarī |\nsadāśivā'nugrahadā pañcakṛtyaparāyaṇā ‖\nbhānumaṇḍalamadhyasthā bhairavī bhagamālinī |\npadmāsanā bhagavatī padmanābhasahodarī ‖",
+        "tam": "ஸம்ஹாரிணீ ருத்³ரரூபா திரோதா⁴நகரீஶ்வரீ ।\nஸதா³ஶிவாʼநுக்³ரஹதா³ பஞ்சக்ருத்யபராயணா ॥\nபா⁴நுமண்ட³லமத்⁴யஸ்தா² பை⁴ரவீ ப⁴க³மாலிநீ ।\nபத்³மாஸநா ப⁴க³வதீ பத்³மநாப⁴ஸஹோத³ரீ ॥",
+        "tel": "సంహారిణీ రుద్రరూపా తిరోధానకరీశ్వరీ ।\nసదాశివాఽనుగ్రహదా పఞ్చకృత్యపరాయణా ॥\nభానుమణ్డలమధ్యస్థా భైరవీ భగమాలినీ ।\nపద్మాసనా భగవతీ పద్మనాభసహోదరీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -24854,10 +25232,10 @@
       ],
       "label": "Nāmas 281–284 • Śloka 66",
       "scripts": {
-        "dev": "उन्मेषनिमिषोत्पन्नविपन्नभुवनावलिः ।\nसहस्रशीर्षवदना सहस्राक्षी सहस्रपात् ॥",
-        "iast": "unmeṣanimiṣotpannavipannabhuvanāvaliḥ |\nsahasraśīrṣavadanā sahasrākṣī sahasrapāt",
-        "tam": "உந்மேஷநிமிஷோத்பந்நவிபந்நபு⁴வநாவலிஃ\nஸஹஸ்ரஶீர்ஷவத³நா ஸஹஸ்ராக்ஷீ ஸஹஸ்ரபாத்",
-        "tel": "ఉన్మేషనిమిషోత్పన్నవిపన్నభువనావలిః\nసహస్రశీర్షవదనా సహస్రాక్షీ సహస్రపాత్"
+        "dev": "उन्मेषनिमिषोत्पन्नविपन्नभुवनावली ।\nसहस्रशीर्षवदना सहस्राक्षी सहस्रपात् ॥",
+        "iast": "unmeṣanimiṣotpannavipannabhuvanāvalī |\nsahasraśīrṣavadanā sahasrākṣī sahasrapāt ‖",
+        "tam": "உந்மேஷநிமிஷோத்பந்நவிபந்நபு⁴வநாவலீ ।\nஸஹஸ்ரஶீர்ஷவத³நா ஸஹஸ்ராக்ஷீ ஸஹஸ்ரபாத் ॥",
+        "tel": "ఉన్మేషనిమిషోత్పన్నవిపన్నభువనావలీ ।\nసహస్రశీర్షవదనా సహస్రాక్షీ సహస్రపాత్ ॥"
       },
       "sandhi": {
         "dev": [
@@ -25209,9 +25587,9 @@
       "label": "Nāmas 285–288 • Śloka 67",
       "scripts": {
         "dev": "आब्रह्मकीटजननी वर्णाश्रमविधायिनी ।\nनिजाज्ञारूपनिगमा पुण्यापुण्यफलप्रदा ॥",
-        "iast": "ābrahmakīṭajananī varṇāśramavidhāyinī |\nnijājñārūpanigamā puṇyāpuṇyaphalapradā",
-        "tam": "ஆப்³ரஹ்மகீடஜநநீ வர்ணாஶ்ரமவிதா⁴யிநீ\nநிஜாஜ்ஞாரூபநிக³மா புண்யாபுண்யப²லப்ரதா³",
-        "tel": "ఆబ్రహ్మకీటజననీ వర్ణాశ్రమవిధాయినీ\nనిజాజ్ఞారూపనిగమా పుణ్యాపుణ్యఫలప్రదా"
+        "iast": "ābrahmakīṭajananī varṇāśramavidhāyinī |\nnijājñārūpanigamā puṇyāpuṇyaphalapradā ‖",
+        "tam": "ஆப்³ரஹ்மகீடஜநநீ வர்ணாஶ்ரமவிதா⁴யிநீ ।\nநிஜாஜ்ஞாரூபநிக³மா புண்யாபுண்யப²லப்ரதா³ ॥",
+        "tel": "ఆబ్రహ్మకీటజననీ వర్ణాశ్రమవిధాయినీ ।\nనిజాజ్ఞారూపనిగమా పుణ్యాపుణ్యఫలప్రదా ॥"
       },
       "sandhi": {
         "dev": [
@@ -25592,10 +25970,10 @@
       ],
       "label": "Nāmas 289–290 • Śloka 68",
       "scripts": {
-        "dev": "श्रुतिसीमन्तसिन्दूरीकृतपादाब्जधूलिका ।\nसकलागमसंदोहशुक्तिसंपुटमौक्तिका ॥",
-        "iast": "śrutisīmantasindūrīkṛtapādābjadhūlikā |\nsakalāgamasaṃdohaśuktisaṃpuṭamauktikā",
-        "tam": "ஶ்ருதிஸீமந்தஸிந்தூ³ரீக்ருதபாதா³ப்³ஜதூ⁴லிகா\nஸகலாக³மஸம்தோ³ஹஶுக்திஸம்புடமௌக்திகா",
-        "tel": "శ్రుతిసీమన్తసిన్దూరీకృతపాదాబ్జధూలికా\nసకలాగమసందోహశుక్తిసంపుటమౌక్తికా"
+        "dev": "श्रुतिसीमन्तसिन्दूरीकृतपादाब्जधूलिका ।\nसकलागमसन्दोहशुक्तिसम्पुटमौक्तिका ॥",
+        "iast": "śrutisīmantasindūrīkṛtapādābjadhūlikā |\nsakalāgamasandohaśuktisampuṭamauktikā ‖",
+        "tam": "ஶ்ருதிஸீமந்தஸிந்தூ³ரீக்ருதபாதா³ப்³ஜதூ⁴லிகா ।\nஸகலாக³மஸந்தோ³ஹஶுக்திஸம்புடமௌக்திகா ॥",
+        "tel": "శ్రుతిసీమన్తసిన్దూరీకృతపాదాబ్జధూలికా ।\nసకలాగమసన్దోహశుక్తిసమ్పుటమౌక్తికా ॥"
       },
       "sandhi": {
         "dev": [
@@ -25877,10 +26255,10 @@
       ],
       "label": "Nāmas 291–297 • Śloka 69",
       "scripts": {
-        "dev": "पुरुषार्थप्रदा पूर्णा भोगिनी भुवनेश्वरी ।\nअम्बिका अनादिनिधना हरिब्रह्मेन्द्रसेविता ॥",
-        "iast": "puruṣārthapradā pūrṇā bhoginī bhuvaneśvarī |\nambikā anādinidhanā haribrahmendrasevitā",
-        "tam": "புருஷார்த²ப்ரதா³ பூர்ணா போ⁴கி³நீ பு⁴வநேஶ்வரீ\nஅம்பி³கா அநாதி³நித⁴நா ஹரிப்³ரஹ்மேந்த்³ரஸேவிதா",
-        "tel": "పురుషార్థప్రదా పూర్ణా భోగినీ భువనేశ్వరీ\nఅమ్బికా అనాదినిధనా హరిబ్రహ్మేన్ద్రసేవితా"
+        "dev": "पुरुषार्थप्रदा पूर्णा भोगिनी भुवनेश्वरी ।\nअम्बिकाऽनादिनिधना हरिब्रह्मेन्द्रसेविता ॥",
+        "iast": "puruṣārthapradā pūrṇā bhoginī bhuvaneśvarī |\nambikā'nādinidhanā haribrahmendrasevitā ‖",
+        "tam": "புருஷார்த²ப்ரதா³ பூர்ணா போ⁴கி³நீ பு⁴வநேஶ்வரீ ।\nஅம்பி³காʼநாதி³நித⁴நா ஹரிப்³ரஹ்மேந்த்³ரஸேவிதா ॥",
+        "tel": "పురుషార్థప్రదా పూర్ణా భోగినీ భువనేశ్వరీ ।\nఅమ్బికాఽనాదినిధనా హరిబ్రహ్మేన్ద్రసేవితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -26355,9 +26733,9 @@
       "label": "Nāmas 298–304 • Śloka 70",
       "scripts": {
         "dev": "नारायणी नादरूपा नामरूपविवर्जिता ।\nह्रींकारी ह्रीमती हृद्या हेयोपादेयवर्जिता ॥",
-        "iast": "nārāyaṇī nādarūpā nāmarūpavivarjitā |\nhrīṃkārī hrīmatī hṛdyā heyopādeyavarjitā",
-        "tam": "நாராயணீ நாத³ரூபா நாமரூபவிவர்ஜிதா\nஹ்ரீம்காரீ ஹ்ரீமதீ ஹ்ருத்³யா ஹேயோபாதே³யவர்ஜிதா",
-        "tel": "నారాయణీ నాదరూపా నామరూపవివర్జితా\nహ్రీంకారీ హ్రీమతీ హృద్యా హేయోపాదేయవర్జితా"
+        "iast": "nārāyaṇī nādarūpā nāmarūpavivarjitā |\nhrīṃkārī hrīmatī hṛdyā heyopādeyavarjitā ‖",
+        "tam": "நாராயணீ நாத³ரூபா நாமரூபவிவர்ஜிதா ।\nஹ்ரீம்காரீ ஹ்ரீமதீ ஹ்ருத்³யா ஹேயோபாதே³யவர்ஜிதா ॥",
+        "tel": "నారాయణీ నాదరూపా నామరూపవివర్జితా ।\nహ్రీంకారీ హ్రీమతీ హృద్యా హేయోపాదేయవర్జితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -26817,9 +27195,9 @@
       "label": "Nāmas 305–312 • Śloka 71",
       "scripts": {
         "dev": "राजराजार्चिता राज्ञी रम्या राजीवलोचना ।\nरञ्जनी रमणी रस्या रणत्किङ्किणिमेखला ॥",
-        "iast": "rājarājārcitā rājñī ramyā rājīvalocanā |\nrañjanī ramaṇī rasyā raṇatkiṅkiṇimekhalā",
-        "tam": "ராஜராஜார்சிதா ராஜ்ஞீ ரம்யா ராஜீவலோசநா\nரஞ்ஜநீ ரமணீ ரஸ்யா ரணத்கிங்கிணிமேக²லா",
-        "tel": "రాజరాజార్చితా రాజ్ఞీ రమ్యా రాజీవలోచనా\nరఞ్జనీ రమణీ రస్యా రణత్కిఙ్కిణిమేఖలా"
+        "iast": "rājarājārcitā rājñī ramyā rājīvalocanā |\nrañjanī ramaṇī rasyā raṇatkiṅkiṇimekhalā ‖",
+        "tam": "ராஜராஜார்சிதா ராஜ்ஞீ ரம்யா ராஜீவலோசநா ।\nரஞ்ஜநீ ரமணீ ரஸ்யா ரணத்கிங்கிணிமேக²லா ॥",
+        "tel": "రాజరాజార్చితా రాజ్ఞీ రమ్యా రాజీవలోచనా ।\nరఞ్జనీ రమణీ రస్యా రణత్కిఙ్కిణిమేఖలా ॥"
       },
       "sandhi": {
         "dev": [
@@ -27279,10 +27657,10 @@
       ],
       "label": "Nāmas 313–320 • Śloka 72",
       "scripts": {
-        "dev": "रमा राकेन्दुवदना रतिरूपा रतिप्रिया ।\nरक्षाकरी राक्षसन्नी रामा रमणलम्पटा ॥",
-        "iast": "ramā rākenduvadanā ratirūpā ratipriyā |\nrakṣākarī rākṣasannī rāmā ramaṇalampaṭā",
-        "tam": "ரமா ராகேந்து³வத³நா ரதிரூபா ரதிப்ரியா\nரக்ஷாகரீ ராக்ஷஸந்நீ ராமா ரமணலம்படா",
-        "tel": "రమా రాకేన్దువదనా రతిరూపా రతిప్రియా\nరక్షాకరీ రాక్షసన్నీ రామా రమణలమ్పటా"
+        "dev": "रमा राकेन्दुवदना रतिरूपा रतिप्रिया ।\nरक्षाकरी राक्षसघ्नी रामा रमणलम्पटा ॥",
+        "iast": "ramā rākenduvadanā ratirūpā ratipriyā |\nrakṣākarī rākṣasaghnī rāmā ramaṇalampaṭā ‖",
+        "tam": "ரமா ராகேந்து³வத³நா ரதிரூபா ரதிப்ரியா ।\nரக்ஷாகரீ ராக்ஷஸக்⁴நீ ராமா ரமணலம்படா ॥",
+        "tel": "రమా రాకేన్దువదనా రతిరూపా రతిప్రియా ।\nరక్షాకరీ రాక్షసఘ్నీ రామా రమణలమ్పటా ॥"
       },
       "sandhi": {
         "dev": [
@@ -27788,9 +28166,9 @@
       "label": "Nāmas 321–326 • Śloka 73",
       "scripts": {
         "dev": "काम्या कामकलारूपा कदम्बकुसुमप्रिया ।\nकल्याणी जगतीकन्दा करुणारससागरा ॥",
-        "iast": "kāmyā kāmakalārūpā kadambakusumapriyā |\nkalyāṇī jagatīkandā karuṇārasasāgarā",
-        "tam": "காம்யா காமகலாரூபா கத³ம்ப³குஸுமப்ரியா\nகல்யாணீ ஜக³தீகந்தா³ கருணாரஸஸாக³ரா",
-        "tel": "కామ్యా కామకలారూపా కదమ్బకుసుమప్రియా\nకల్యాణీ జగతీకన్దా కరుణారససాగరా"
+        "iast": "kāmyā kāmakalārūpā kadambakusumapriyā |\nkalyāṇī jagatīkandā karuṇārasasāgarā ‖",
+        "tam": "காம்யா காமகலாரூபா கத³ம்ப³குஸுமப்ரியா ।\nகல்யாணீ ஜக³தீகந்தா³ கருணாரஸஸாக³ரா ॥",
+        "tel": "కామ్యా కామకలారూపా కదమ్బకుసుమప్రియా ।\nకల్యాణీ జగతీకన్దా కరుణారససాగరా ॥"
       },
       "sandhi": {
         "dev": [
@@ -28189,9 +28567,9 @@
       "label": "Nāmas 327–333 • Śloka 74",
       "scripts": {
         "dev": "कलावती कलालापा कान्ता कादम्बरीप्रिया ।\nवरदा वामनयना वारुणीमदविह्वला ॥",
-        "iast": "kalāvatī kalālāpā kāntā kādambarīpriyā |\nvaradā vāmanayanā vāruṇīmadavihvalā",
-        "tam": "கலாவதீ கலாலாபா காந்தா காத³ம்ப³ரீப்ரியா\nவரதா³ வாமநயநா வாருணீமத³விஹ்வலா",
-        "tel": "కలావతీ కలాలాపా కాన్తా కాదమ్బరీప్రియా\nవరదా వామనయనా వారుణీమదవిహ్వలా"
+        "iast": "kalāvatī kalālāpā kāntā kādambarīpriyā |\nvaradā vāmanayanā vāruṇīmadavihvalā ‖",
+        "tam": "கலாவதீ கலாலாபா காந்தா காத³ம்ப³ரீப்ரியா ।\nவரதா³ வாமநயநா வாருணீமத³விஹ்வலா ॥",
+        "tel": "కలావతీ కలాలాపా కాన్తా కాదమ్బరీప్రియా ।\nవరదా వామనయనా వారుణీమదవిహ్వలా ॥"
       },
       "sandhi": {
         "dev": [
@@ -28651,9 +29029,9 @@
       "label": "Nāmas 334–340 • Śloka 75",
       "scripts": {
         "dev": "विश्वाधिका वेदवेद्या विन्ध्याचलनिवासिनी ।\nविधात्री वेदजननी विष्णुमाया विलासिनी ॥",
-        "iast": "viśvādhikā vedavedyā vindhyācalanivāsinī |\nvidhātrī vedajananī viṣṇumāyā vilāsinī",
-        "tam": "விஶ்வாதி⁴கா வேத³வேத்³யா விந்த்⁴யாசலநிவாஸிநீ\nவிதா⁴த்ரீ வேத³ஜநநீ விஷ்ணுமாயா விலாஸிநீ",
-        "tel": "విశ్వాధికా వేదవేద్యా విన్ధ్యాచలనివాసినీ\nవిధాత్రీ వేదజననీ విష్ణుమాయా విలాసినీ"
+        "iast": "viśvādhikā vedavedyā vindhyācalanivāsinī |\nvidhātrī vedajananī viṣṇumāyā vilāsinī ‖",
+        "tam": "விஶ்வாதி⁴கா வேத³வேத்³யா விந்த்⁴யாசலநிவாஸிநீ ।\nவிதா⁴த்ரீ வேத³ஜநநீ விஷ்ணுமாயா விலாஸிநீ ॥",
+        "tel": "విశ్వాధికా వేదవేద్యా విన్ధ్యాచలనివాసినీ ।\nవిధాత్రీ వేదజననీ విష్ణుమాయా విలాసినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -29113,9 +29491,9 @@
       "label": "Nāmas 341–345 • Śloka 76",
       "scripts": {
         "dev": "क्षेत्रस्वरूपा क्षेत्रेशी क्षेत्रक्षेत्रज्ञपालिनी ।\nक्षयवृद्धिविनिर्मुक्ता क्षेत्रपालसमर्चिता ॥",
-        "iast": "kṣetrasvarūpā kṣetreśī kṣetrakṣetrajñapālinī |\nkṣayavṛddhivinirmuktā kṣetrapālasamarcitā",
-        "tam": "க்ஷேத்ரஸ்வரூபா க்ஷேத்ரேஶீ க்ஷேத்ரக்ஷேத்ரஜ்ஞபாலிநீ\nக்ஷயவ்ருத்³தி⁴விநிர்முக்தா க்ஷேத்ரபாலஸமர்சிதா",
-        "tel": "క్షేత్రస్వరూపా క్షేత్రేశీ క్షేత్రక్షేత్రజ్ఞపాలినీ\nక్షయవృద్ధివినిర్ముక్తా క్షేత్రపాలసమర్చితా"
+        "iast": "kṣetrasvarūpā kṣetreśī kṣetrakṣetrajñapālinī |\nkṣayavṛddhivinirmuktā kṣetrapālasamarcitā ‖",
+        "tam": "க்ஷேத்ரஸ்வரூபா க்ஷேத்ரேஶீ க்ஷேத்ரக்ஷேத்ரஜ்ஞபாலிநீ ।\nக்ஷயவ்ருத்³தி⁴விநிர்முக்தா க்ஷேத்ரபாலஸமர்சிதா ॥",
+        "tel": "క్షేత్రస్వరూపా క్షేత్రేశీ క్షేత్రక్షేత్రజ్ఞపాలినీ ।\nక్షయవృద్ధివినిర్ముక్తా క్షేత్రపాలసమర్చితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -29513,9 +29891,9 @@
       "label": "Nāmas 346–352 • Śloka 77",
       "scripts": {
         "dev": "विजया विमला वन्द्या वन्दारुजनवत्सला ।\nवाग्वादिनी वामकेशी वह्निमण्डलवासिनी ॥",
-        "iast": "vijayā vimalā vandyā vandārujanavatsalā |\nvāgvādinī vāmakeśī vahnimaṇḍalavāsinī",
-        "tam": "விஜயா விமலா வந்த்³யா வந்தா³ருஜநவத்ஸலா\nவாக்³வாதி³நீ வாமகேஶீ வஹ்நிமண்ட³லவாஸிநீ",
-        "tel": "విజయా విమలా వన్ద్యా వన్దారుజనవత్సలా\nవాగ్వాదినీ వామకేశీ వహ్నిమణ్డలవాసినీ"
+        "iast": "vijayā vimalā vandyā vandārujanavatsalā |\nvāgvādinī vāmakeśī vahnimaṇḍalavāsinī ‖",
+        "tam": "விஜயா விமலா வந்த்³யா வந்தா³ருஜநவத்ஸலா ।\nவாக்³வாதி³நீ வாமகேஶீ வஹ்நிமண்ட³லவாஸிநீ ॥",
+        "tel": "విజయా విమలా వన్ద్యా వన్దారుజనవత్సలా ।\nవాగ్వాదినీ వామకేశీ వహ్నిమణ్డలవాసినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -29990,9 +30368,9 @@
       "label": "Nāmas 353–356 • Śloka 78",
       "scripts": {
         "dev": "भक्तिमत्कल्पलतिका पशुपाशविमोचिनी ।\nसंहृताशेषपाषण्डा सदाचारप्रवर्तिका ॥",
-        "iast": "bhaktimatkalpalatikā paśupāśavimocinī |\nsaṃhṛtāśeṣapāṣaṇḍā sadācārapravartikā",
-        "tam": "ப⁴க்திமத்கல்பலதிகா பஶுபாஶவிமோசிநீ\nஸம்ஹ்ருதாஶேஷபாஷண்டா³ ஸதா³சாரப்ரவர்திகா",
-        "tel": "భక్తిమత్కల్పలతికా పశుపాశవిమోచినీ\nసంహృతాశేషపాషణ్డా సదాచారప్రవర్తికా"
+        "iast": "bhaktimatkalpalatikā paśupāśavimocinī |\nsaṃhṛtāśeṣapāṣaṇḍā sadācārapravartikā ‖",
+        "tam": "ப⁴க்திமத்கல்பலதிகா பஶுபாஶவிமோசிநீ ।\nஸம்ஹ்ருதாஶேஷபாஷண்டா³ ஸதா³சாரப்ரவர்திகா ॥",
+        "tel": "భక్తిమత్కల్పలతికా పశుపాశవిమోచినీ ।\nసంహృతాశేషపాషణ్డా సదాచారప్రవర్తికా ॥"
       },
       "sandhi": {
         "dev": [
@@ -30328,10 +30706,10 @@
       ],
       "label": "Nāmas 357–361 • Śloka 79",
       "scripts": {
-        "dev": "तापत्रयाभिसंतप्तसमाह्लादनचन्द्रिका ।\nतरुणी तापसाराध्या तनुमध्या तमोऽपहा ॥",
-        "iast": "tāpatrayābhisaṃtaptasamāhlādanacandrikā |\ntaruṇī tāpasārādhyā tanumadhyā tamo'pahā",
-        "tam": "தாபத்ரயாபி⁴ஸம்தப்தஸமாஹ்லாத³நசந்த்³ரிகா\nதருணீ தாபஸாராத்⁴யா தநுமத்⁴யா தமோʼபஹா",
-        "tel": "తాపత్రయాభిసంతప్తసమాహ్లాదనచన్ద్రికా\nతరుణీ తాపసారాధ్యా తనుమధ్యా తమోఽపహా"
+        "dev": "तापत्रयाग्निसन्तप्तसमाह्लादनचन्द्रिका ।\nतरुणी तापसाराध्या तनुमध्या तमोऽपहा ॥",
+        "iast": "tāpatrayāgnisantaptasamāhlādanacandrikā |\ntaruṇī tāpasārādhyā tanumadhyā tamo'pahā ‖",
+        "tam": "தாபத்ரயாக்³நிஸந்தப்தஸமாஹ்லாத³நசந்த்³ரிகா ।\nதருணீ தாபஸாராத்⁴யா தநுமத்⁴யா தமோʼபஹா ॥",
+        "tel": "తాపత్రయాగ్నిసన్తప్తసమాహ్లాదనచన్ద్రికా ।\nతరుణీ తాపసారాధ్యా తనుమధ్యా తమోఽపహా ॥"
       },
       "sandhi": {
         "dev": [
@@ -30713,10 +31091,10 @@
       ],
       "label": "Nāmas 362–365 • Śloka 80",
       "scripts": {
-        "dev": "चिति तत्पदलक्ष्यार्था चिदेकरसरूपिणी ।\nस्वात्मानन्दलवीभूतब्रह्माद्यानन्दसंततिः ॥",
-        "iast": "citi tatpadalakṣyārthā cidekarasarūpiṇī |\nsvātmānandalavībhūtabrahmādyānandasaṃtatiḥ",
-        "tam": "சிதி தத்பத³லக்ஷ்யார்தா² சிதே³கரஸரூபிணீ\nஸ்வாத்மாநந்த³லவீபூ⁴தப்³ரஹ்மாத்³யாநந்த³ஸம்ததிஃ",
-        "tel": "చితి తత్పదలక్ష్యార్థా చిదేకరసరూపిణీ\nస్వాత్మానన్దలవీభూతబ్రహ్మాద్యానన్దసంతతిః"
+        "dev": "चितिस्तत्पदलक्ष्यार्था चिदेकरसरूपिणी ।\nस्वात्मानन्दलवीभूतब्रह्माद्यानन्दसन्ततिः ॥",
+        "iast": "citistatpadalakṣyārthā cidekarasarūpiṇī |\nsvātmānandalavībhūtabrahmādyānandasantatiḥ ‖",
+        "tam": "சிதிஸ்தத்பத³லக்ஷ்யார்தா² சிதே³கரஸரூபிணீ ।\nஸ்வாத்மாநந்த³லவீபூ⁴தப்³ரஹ்மாத்³யாநந்த³ஸந்ததிஃ ॥",
+        "tel": "చితిస్తత్పదలక్ష్యార్థా చిదేకరసరూపిణీ ।\nస్వాత్మానన్దలవీభూతబ్రహ్మాద్యానన్దసన్తతిః ॥"
       },
       "sandhi": {
         "dev": [
@@ -31136,9 +31514,9 @@
       "label": "Nāmas 366–372 • Śloka 81",
       "scripts": {
         "dev": "परा प्रत्यक्चितीरूपा पश्यन्ती परदेवता ।\nमध्यमा वैखरीरूपा भक्तमानसहंसिका ॥",
-        "iast": "parā pratyakcitīrūpā paśyantī paradevatā |\nmadhyamā vaikharīrūpā bhaktamānasahaṃsikā",
-        "tam": "பரா ப்ரத்யக்சிதீரூபா பஶ்யந்தீ பரதே³வதா\nமத்⁴யமா வைக²ரீரூபா ப⁴க்தமாநஸஹம்ஸிகா",
-        "tel": "పరా ప్రత్యక్చితీరూపా పశ్యన్తీ పరదేవతా\nమధ్యమా వైఖరీరూపా భక్తమానసహంసికా"
+        "iast": "parā pratyakcitīrūpā paśyantī paradevatā |\nmadhyamā vaikharīrūpā bhaktamānasahaṃsikā ‖",
+        "tam": "பரா ப்ரத்யக்சிதீரூபா பஶ்யந்தீ பரதே³வதா ।\nமத்⁴யமா வைக²ரீரூபா ப⁴க்தமாநஸஹம்ஸிகா ॥",
+        "tel": "పరా ప్రత్యక్చితీరూపా పశ్యన్తీ పరదేవతా ।\nమధ్యమా వైఖరీరూపా భక్తమానసహంసికా ॥"
       },
       "sandhi": {
         "dev": [
@@ -31582,10 +31960,10 @@
       ],
       "label": "Nāmas 373–378 • Śloka 82",
       "scripts": {
-        "dev": "कामेश्वरप्राणनाडी कृतज्ञा कामपूजिता ।\nशृङ्गाररससंपूर्णा जया जालन्धरस्थिता ॥",
-        "iast": "kāmeśvaraprāṇanāḍī kṛtajñā kāmapūjitā |\nśṛṅgārarasasaṃpūrṇā jayā jālandharasthitā",
-        "tam": "காமேஶ்வரப்ராணநாடீ³ க்ருதஜ்ஞா காமபூஜிதா\nஶ்ருங்கா³ரரஸஸம்பூர்ணா ஜயா ஜாலந்த⁴ரஸ்தி²தா",
-        "tel": "కామేశ్వరప్రాణనాడీ కృతజ్ఞా కామపూజితా\nశృఙ్గారరససంపూర్ణా జయా జాలన్ధరస్థితా"
+        "dev": "कामेश्वरप्राणनाडी कृतज्ञा कामपूजिता ।\nशृङ्गाररससम्पूर्णा जया जालन्धरस्थिता ॥",
+        "iast": "kāmeśvaraprāṇanāḍī kṛtajñā kāmapūjitā |\nśṛṅgārarasasampūrṇā jayā jālandharasthitā ‖",
+        "tam": "காமேஶ்வரப்ராணநாடீ³ க்ருதஜ்ஞா காமபூஜிதா ।\nஶ்ருங்கா³ரரஸஸம்பூர்ணா ஜயா ஜாலந்த⁴ரஸ்தி²தா ॥",
+        "tel": "కామేశ్వరప్రాణనాడీ కృతజ్ఞా కామపూజితా ।\nశృఙ్గారరససమ్పూర్ణా జయా జాలన్ధరస్థితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -31999,9 +32377,9 @@
       "label": "Nāmas 379–382 • Śloka 83",
       "scripts": {
         "dev": "ओड्याणपीठनिलया बिन्दुमण्डलवासिनी ।\nरहोयागक्रमाराध्या रहस्तर्पणतर्पिता ॥",
-        "iast": "oḍyāṇapīṭhanilayā bindumaṇḍalavāsinī |\nrahoyāgakramārādhyā rahastarpaṇatarpitā",
-        "tam": "ஓட்³யாணபீட²நிலயா பி³ந்து³மண்ட³லவாஸிநீ\nரஹோயாக³க்ரமாராத்⁴யா ரஹஸ்தர்பணதர்பிதா",
-        "tel": "ఓడ్యాణపీఠనిలయా బిన్దుమణ్డలవాసినీ\nరహోయాగక్రమారాధ్యా రహస్తర్పణతర్పితా"
+        "iast": "oḍyāṇapīṭhanilayā bindumaṇḍalavāsinī |\nrahoyāgakramārādhyā rahastarpaṇatarpitā ‖",
+        "tam": "ஓட்³யாணபீட²நிலயா பி³ந்து³மண்ட³லவாஸிநீ ।\nரஹோயாக³க்ரமாராத்⁴யா ரஹஸ்தர்பணதர்பிதா ॥",
+        "tel": "ఓడ్యాణపీఠనిలయా బిన్దుమణ్డలవాసినీ ।\nరహోయాగక్రమారాధ్యా రహస్తర్పణతర్పితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -32352,10 +32730,10 @@
       ],
       "label": "Nāmas 383–387 • Śloka 84",
       "scripts": {
-        "dev": "सद्यःप्रसादिनी विश्वसाक्षिणी साक्षिवर्जिता षडङ्गदेवतायुक्ता ।\nषाड्गुण्यपरिपूरिता ॥",
-        "iast": "sadyaḥprasādinī viśvasākṣiṇī sākṣivarjitā ṣaḍaṅgadevatāyuktā |\nṣāḍguṇyaparipūritā",
-        "tam": "ஸத்³யஃப்ரஸாதி³நீ விஶ்வஸாக்ஷிணீ ஸாக்ஷிவர்ஜிதா ஷட³ங்க³தே³வதாயுக்தா\nஷாட்³கு³ண்யபரிபூரிதா",
-        "tel": "సద్యఃప్రసాదినీ విశ్వసాక్షిణీ సాక్షివర్జితా షడఙ్గదేవతాయుక్తా\nషాడ్గుణ్యపరిపూరితా"
+        "dev": "सद्यःप्रसादिनी विश्वसाक्षिणी साक्षिवर्जिता ।\nषडङ्गदेवतायुक्ता षाड्गुण्यपरिपूरिता ॥",
+        "iast": "sadyaḥprasādinī viśvasākṣiṇī sākṣivarjitā |\nṣaḍaṅgadevatāyuktā ṣāḍguṇyaparipūritā ‖",
+        "tam": "ஸத்³யஃப்ரஸாதி³நீ விஶ்வஸாக்ஷிணீ ஸாக்ஷிவர்ஜிதா ।\nஷட³ங்க³தே³வதாயுக்தா ஷாட்³கு³ண்யபரிபூரிதா ॥",
+        "tel": "సద్యఃప్రసాదినీ విశ్వసాక్షిణీ సాక్షివర్జితా ।\nషడఙ్గదేవతాయుక్తా షాడ్గుణ్యపరిపూరితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -32723,9 +33101,9 @@
       "label": "Nāmas 388–392 • Śloka 85",
       "scripts": {
         "dev": "नित्यक्लिन्ना निरुपमा निर्वाणसुखदायिनी ।\nनित्याषोडशिकारूपा श्रीकण्ठार्धशरीरिणी ॥",
-        "iast": "nityaklinnā nirupamā nirvāṇasukhadāyinī |\nnityāṣoḍaśikārūpā śrīkaṇṭhārdhaśarīriṇī",
-        "tam": "நித்யக்லிந்நா நிருபமா நிர்வாணஸுக²தா³யிநீ\nநித்யாஷோட³ஶிகாரூபா ஸ்ரீகண்டா²ர்த⁴ஶரீரிணீ",
-        "tel": "నిత్యక్లిన్నా నిరుపమా నిర్వాణసుఖదాయినీ\nనిత్యాషోడశికారూపా శ్రీకణ్ఠార్ధశరీరిణీ"
+        "iast": "nityaklinnā nirupamā nirvāṇasukhadāyinī |\nnityāṣoḍaśikārūpā śrīkaṇṭhārdhaśarīriṇī ‖",
+        "tam": "நித்யக்லிந்நா நிருபமா நிர்வாணஸுக²தா³யிநீ ।\nநித்யாஷோட³ஶிகாரூபா ஸ்ரீகண்டா²ர்த⁴ஶரீரிணீ ॥",
+        "tel": "నిత్యక్లిన్నా నిరుపమా నిర్వాణసుఖదాయినీ ।\nనిత్యాషోడశికారూపా శ్రీకణ్ఠార్ధశరీరిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -33107,10 +33485,10 @@
       ],
       "label": "Nāmas 393–399 • Śloka 86",
       "scripts": {
-        "dev": "प्रभावती प्रभारूपा प्रसिद्धा परमेश्वरी ।\nमूलप्रकृति व्यक्ता व्यक्ताव्यक्तस्वरूपिणी ॥",
-        "iast": "prabhāvatī prabhārūpā prasiddhā parameśvarī |\nmūlaprakṛti vyaktā vyaktāvyaktasvarūpiṇī",
-        "tam": "ப்ரபா⁴வதீ ப்ரபா⁴ரூபா ப்ரஸித்³தா⁴ பரமேஶ்வரீ\nமூலப்ரக்ருதி வ்யக்தா வ்யக்தாவ்யக்தஸ்வரூபிணீ",
-        "tel": "ప్రభావతీ ప్రభారూపా ప్రసిద్ధా పరమేశ్వరీ\nమూలప్రకృతి వ్యక్తా వ్యక్తావ్యక్తస్వరూపిణీ"
+        "dev": "प्रभावती प्रभारूपा प्रसिद्धा परमेश्वरी ।\nमूलप्रकृतिरव्यक्ता व्यक्ताव्यक्तस्वरूपिणी ॥",
+        "iast": "prabhāvatī prabhārūpā prasiddhā parameśvarī |\nmūlaprakṛtiravyaktā vyaktāvyaktasvarūpiṇī ‖",
+        "tam": "ப்ரபா⁴வதீ ப்ரபா⁴ரூபா ப்ரஸித்³தா⁴ பரமேஶ்வரீ ।\nமூலப்ரக்ருதிரவ்யக்தா வ்யக்தாவ்யக்தஸ்வரூபிணீ ॥",
+        "tel": "ప్రభావతీ ప్రభారూపా ప్రసిద్ధా పరమేశ్వరీ ।\nమూలప్రకృతిరవ్యక్తా వ్యక్తావ్యక్తస్వరూపిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -33600,9 +33978,9 @@
       "label": "Nāmas 400–403 • Śloka 87",
       "scripts": {
         "dev": "व्यापिनी विविधाकारा विद्याविद्यास्वरूपिणी ।\nमहाकामेशनयनकुमुदाह्लादकौमुदी ॥",
-        "iast": "vyāpinī vividhākārā vidyāvidyāsvarūpiṇī |\nmahākāmeśanayanakumudāhlādakaumudī",
-        "tam": "வ்யாபிநீ விவிதா⁴காரா வித்³யாவித்³யாஸ்வரூபிணீ\nமஹாகாமேஶநயநகுமுதா³ஹ்லாத³கௌமுதீ³",
-        "tel": "వ్యాపినీ వివిధాకారా విద్యావిద్యాస్వరూపిణీ\nమహాకామేశనయనకుముదాహ్లాదకౌముదీ"
+        "iast": "vyāpinī vividhākārā vidyāvidyāsvarūpiṇī |\nmahākāmeśanayanakumudāhlādakaumudī ‖",
+        "tam": "வ்யாபிநீ விவிதா⁴காரா வித்³யாவித்³யாஸ்வரூபிணீ ।\nமஹாகாமேஶநயநகுமுதா³ஹ்லாத³கௌமுதீ³ ॥",
+        "tel": "వ్యాపినీ వివిధాకారా విద్యావిద్యాస్వరూపిణీ ।\nమహాకామేశనయనకుముదాహ్లాదకౌముదీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -33953,10 +34331,10 @@
       ],
       "label": "Nāmas 404–408 • Śloka 88",
       "scripts": {
-        "dev": "भक्ताहार्दतमोभेदभानुमद्भानुसंततिः ।\nशिवदूती शिवाराध्या शिवमूर्तिः शिवंकरी ॥",
-        "iast": "bhaktāhārdatamobhedabhānumadbhānusaṃtatiḥ |\nśivadūtī śivārādhyā śivamūrtiḥ śivaṃkarī",
-        "tam": "ப⁴க்தாஹார்த³தமோபே⁴த³பா⁴நுமத்³பா⁴நுஸம்ததிஃ\nஶிவதூ³தீ ஶிவாராத்⁴யா ஶிவமூர்திஃ ஶிவம்கரீ",
-        "tel": "భక్తాహార్దతమోభేదభానుమద్భానుసంతతిః\nశివదూతీ శివారాధ్యా శివమూర్తిః శివంకరీ"
+        "dev": "भक्तहार्दतमोभेदभानुमद्भानुसन्ततिः ।\nशिवदूती शिवाराध्या शिवमूर्तिः शिवङ्करी ॥",
+        "iast": "bhaktahārdatamobhedabhānumadbhānusantatiḥ |\nśivadūtī śivārādhyā śivamūrtiḥ śivaṅkarī ‖",
+        "tam": "ப⁴க்தஹார்த³தமோபே⁴த³பா⁴நுமத்³பா⁴நுஸந்ததிஃ ।\nஶிவதூ³தீ ஶிவாராத்⁴யா ஶிவமூர்திஃ ஶிவங்கரீ ॥",
+        "tel": "భక్తహార్దతమోభేదభానుమద్భానుసన్తతిః ।\nశివదూతీ శివారాధ్యా శివమూర్తిః శివఙ్కరీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -34369,9 +34747,9 @@
       "label": "Nāmas 409–415 • Śloka 89",
       "scripts": {
         "dev": "शिवप्रिया शिवपरा शिष्टेष्टा शिष्टपूजिता ।\nअप्रमेया स्वप्रकाशा मनोवाचामगोचरा ॥",
-        "iast": "śivapriyā śivaparā śiṣṭeṣṭā śiṣṭapūjitā |\naprameyā svaprakāśā manovācāmagocarā",
-        "tam": "ஶிவப்ரியா ஶிவபரா ஶிஷ்டேஷ்டா ஶிஷ்டபூஜிதா\nஅப்ரமேயா ஸ்வப்ரகாஶா மநோவாசாமகோ³சரா",
-        "tel": "శివప్రియా శివపరా శిష్టేష్టా శిష్టపూజితా\nఅప్రమేయా స్వప్రకాశా మనోవాచామగోచరా"
+        "iast": "śivapriyā śivaparā śiṣṭeṣṭā śiṣṭapūjitā |\naprameyā svaprakāśā manovācāmagocarā ‖",
+        "tam": "ஶிவப்ரியா ஶிவபரா ஶிஷ்டேஷ்டா ஶிஷ்டபூஜிதா ।\nஅப்ரமேயா ஸ்வப்ரகாஶா மநோவாசாமகோ³சரா ॥",
+        "tel": "శివప్రియా శివపరా శిష్టేష్టా శిష్టపూజితా ।\nఅప్రమేయా స్వప్రకాశా మనోవాచామగోచరా ॥"
       },
       "sandhi": {
         "dev": [
@@ -34845,10 +35223,10 @@
       ],
       "label": "Nāmas 416–423 • Śloka 90",
       "scripts": {
-        "dev": "चिच्छक्तिः चेतनारूपा जडशक्ति जडात्मिका ।\nगायत्री व्याहृतिः सन्ध्या द्विजबृन्दनिषेविता ॥",
-        "iast": "cicchaktiḥ cetanārūpā jaḍaśakti jaḍātmikā |\ngāyatrī vyāhṛtiḥ sandhyā dvijabṛndaniṣevitā",
-        "tam": "சிச்ச²க்திஃ சேதநாரூபா ஜட³ஶக்தி ஜடா³த்மிகா\nகா³யத்ரீ வ்யாஹ்ருதிஃ ஸந்த்⁴யா த்³விஜப்³ருந்த³நிஷேவிதா",
-        "tel": "చిచ్ఛక్తిః చేతనారూపా జడశక్తి జడాత్మికా\nగాయత్రీ వ్యాహృతిః సన్ధ్యా ద్విజబృన్దనిషేవితా"
+        "dev": "चिच्छक्तिश् चेतनारूपा जडशक्तिर्जडात्मिका ।\nगायत्री व्याहृतिः सन्ध्या द्विजवृन्दनिषेविता ॥",
+        "iast": "cicchaktiś cetanārūpā jaḍaśaktirjaḍātmikā |\ngāyatrī vyāhṛtiḥ sandhyā dvijavṛndaniṣevitā ‖",
+        "tam": "சிச்ச²க்திஶ் சேதநாரூபா ஜட³ஶக்திர்ஜடா³த்மிகா ।\nகா³யத்ரீ வ்யாஹ்ருதிஃ ஸந்த்⁴யா த்³விஜவ்ருந்த³நிஷேவிதா ॥",
+        "tel": "చిచ్ఛక్తిశ్ చేతనారూపా జడశక్తిర్జడాత్మికా ।\nగాయత్రీ వ్యాహృతిః సన్ధ్యా ద్విజవృన్దనిషేవితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -35368,10 +35746,10 @@
       ],
       "label": "Nāmas 424–431 • Śloka 91",
       "scripts": {
-        "dev": "तत्त्वासना तत् त्वं अयी पञ्चकोशान्तरस्थिता निःसीममहिमा ।\nनित्ययौवना मदशालिनी ॥",
-        "iast": "tattvāsanā tat tvaṃ ayī pañcakośāntarasthitā niḥsīmamahimā |\nnityayauvanā madaśālinī",
-        "tam": "தத்த்வாஸநா தத் த்வம் அயீ பஞ்சகோஶாந்தரஸ்தி²தா நிஃஸீமமஹிமா\nநித்யயௌவநா மத³ஶாலிநீ",
-        "tel": "తత్త్వాసనా తత్ త్వం అయీ పఞ్చకోశాన్తరస్థితా నిఃసీమమహిమా\nనిత్యయౌవనా మదశాలినీ"
+        "dev": "तत्त्वासना तत्त्वमयी पञ्चकोशान्तरस्थिता ।\nनिःसीममहिमा नित्ययौवना मदशालिनी ॥",
+        "iast": "tattvāsanā tattvamayī pañcakośāntarasthitā |\nniḥsīmamahimā nityayauvanā madaśālinī ‖",
+        "tam": "தத்த்வாஸநா தத்த்வமயீ பஞ்சகோஶாந்தரஸ்தி²தா ।\nநிஃஸீமமஹிமா நித்யயௌவநா மத³ஶாலிநீ ॥",
+        "tel": "తత్త్వాసనా తత్త్వమయీ పఞ్చకోశాన్తరస్థితా ।\nనిఃసీమమహిమా నిత్యయౌవనా మదశాలినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -35877,9 +36255,9 @@
       "label": "Nāmas 432–435 • Śloka 92",
       "scripts": {
         "dev": "मदघूर्णितरक्ताक्षी मदपाटलगण्डभूः ।\nचन्दनद्रवदिग्धाङ्गी चाम्पेयकुसुमप्रिया ॥",
-        "iast": "madaghūrṇitaraktākṣī madapāṭalagaṇḍabhūḥ |\ncandanadravadigdhāṅgī cāmpeyakusumapriyā",
-        "tam": "மத³கூ⁴ர்ணிதரக்தாக்ஷீ மத³பாடலக³ண்ட³பூ⁴ஃ\nசந்த³நத்³ரவதி³க்³தா⁴ங்கீ³ சாம்பேயகுஸுமப்ரியா",
-        "tel": "మదఘూర్ణితరక్తాక్షీ మదపాటలగణ్డభూః\nచన్దనద్రవదిగ్ధాఙ్గీ చామ్పేయకుసుమప్రియా"
+        "iast": "madaghūrṇitaraktākṣī madapāṭalagaṇḍabhūḥ |\ncandanadravadigdhāṅgī cāmpeyakusumapriyā ‖",
+        "tam": "மத³கூ⁴ர்ணிதரக்தாக்ஷீ மத³பாடலக³ண்ட³பூ⁴ஃ ।\nசந்த³நத்³ரவதி³க்³தா⁴ங்கீ³ சாம்பேயகுஸுமப்ரியா ॥",
+        "tel": "మదఘూర్ణితరక్తాక్షీ మదపాటలగణ్డభూః ।\nచన్దనద్రవదిగ్ధాఙ్గీ చామ్పేయకుసుమప్రియా ॥"
       },
       "sandhi": {
         "dev": [
@@ -36261,9 +36639,9 @@
       "label": "Nāmas 436–441 • Śloka 93",
       "scripts": {
         "dev": "कुशला कोमलाकारा कुरुकुल्ला कुलेश्वरी ।\nकुलकुण्डालया कौलमार्गतत्परसेविता ॥",
-        "iast": "kuśalā komalākārā kurukullā kuleśvarī |\nkulakuṇḍālayā kaulamārgatatparasevitā",
-        "tam": "குஶலா கோமலாகாரா குருகுல்லா குலேஶ்வரீ\nகுலகுண்டா³லயா கௌலமார்க³தத்பரஸேவிதா",
-        "tel": "కుశలా కోమలాకారా కురుకుల్లా కులేశ్వరీ\nకులకుణ్డాలయా కౌలమార్గతత్పరసేవితా"
+        "iast": "kuśalā komalākārā kurukullā kuleśvarī |\nkulakuṇḍālayā kaulamārgatatparasevitā ‖",
+        "tam": "குஶலா கோமலாகாரா குருகுல்லா குலேஶ்வரீ ।\nகுலகுண்டா³லயா கௌலமார்க³தத்பரஸேவிதா ॥",
+        "tel": "కుశలా కోమలాకారా కురుకుల్లా కులేశ్వరీ ।\nకులకుణ్డాలయా కౌలమార్గతత్పరసేవితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -36683,10 +37061,10 @@
       ],
       "label": "Nāmas 442–458 • Ślokas 94–95",
       "scripts": {
-        "dev": "कुमारगणनाथाम्बा तुष्टिः पुष्टिः ।\nमतिः धृतिः शान्तिः स्वस्तिमती कान्तिः नन्दिनी विघ्ननाशिनी तेजोवती त्रिनयना लोलाक्षीकामरूपिणी मालिनी हंसिनी माता मलयाचलवासिनी ॥",
-        "iast": "kumāragaṇanāthāmbā tuṣṭiḥ puṣṭiḥ |\nmatiḥ dhṛtiḥ śāntiḥ svastimatī kāntiḥ nandinī vighnanāśinī tejovatī trinayanā lolākṣīkāmarūpiṇī mālinī haṃsinī mātā malayācalavāsinī",
-        "tam": "குமாரக³ணநாதா²ம்பா³ துஷ்டிஃ புஷ்டிஃ\nமதிஃ த்⁴ருதிஃ ஶாந்திஃ ஸ்வஸ்திமதீ காந்திஃ நந்தி³நீ விக்⁴நநாஶிநீ தேஜோவதீ த்ரிநயநா லோலாக்ஷீகாமரூபிணீ மாலிநீ ஹம்ஸிநீ மாதா மலயாசலவாஸிநீ",
-        "tel": "కుమారగణనాథామ్బా తుష్టిః పుష్టిః\nమతిః ధృతిః శాన్తిః స్వస్తిమతీ కాన్తిః నన్దినీ విఘ్ననాశినీ తేజోవతీ త్రినయనా లోలాక్షీకామరూపిణీ మాలినీ హంసినీ మాతా మలయాచలవాసినీ"
+        "dev": "कुमारगणनाथाम्बा तुष्टिः पुष्टिर्मतिर्धृतिः ।\nशान्तिः स्वस्तिमती कान्तिर्नन्दिनी विघ्ननाशिनी ॥\nतेजोवती त्रिनयना लोलाक्षीकामरूपिणी ।\nमालिनी हंसिनी माता मलयाचलवासिनी ॥",
+        "iast": "kumāragaṇanāthāmbā tuṣṭiḥ puṣṭirmatirdhṛtiḥ |\nśāntiḥ svastimatī kāntirnandinī vighnanāśinī ‖\ntejovatī trinayanā lolākṣīkāmarūpiṇī |\nmālinī haṃsinī mātā malayācalavāsinī ‖",
+        "tam": "குமாரக³ணநாதா²ம்பா³ துஷ்டிஃ புஷ்டிர்மதிர்த்⁴ருதிஃ ।\nஶாந்திஃ ஸ்வஸ்திமதீ காந்திர்நந்தி³நீ விக்⁴நநாஶிநீ ॥\nதேஜோவதீ த்ரிநயநா லோலாக்ஷீகாமரூபிணீ ।\nமாலிநீ ஹம்ஸிநீ மாதா மலயாசலவாஸிநீ ॥",
+        "tel": "కుమారగణనాథామ్బా తుష్టిః పుష్టిర్మతిర్ధృతిః ।\nశాన్తిః స్వస్తిమతీ కాన్తిర్నన్దినీ విఘ్ననాశినీ ॥\nతేజోవతీ త్రినయనా లోలాక్షీకామరూపిణీ ।\nమాలినీ హంసినీ మాతా మలయాచలవాసినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -37666,9 +38044,9 @@
       "label": "Nāmas 459–467 • Śloka 96",
       "scripts": {
         "dev": "सुमुखी नलिनी सुभ्रूः शोभना सुरनायिका ।\nकालकण्ठी कान्तिमती क्षोभिणी सूक्ष्मरूपिणी ॥",
-        "iast": "sumukhī nalinī subhrūḥ śobhanā suranāyikā |\nkālakaṇṭhī kāntimatī kṣobhiṇī sūkṣmarūpiṇī",
-        "tam": "ஸுமுகீ² நலிநீ ஸுப்⁴ரூஃ ஶோப⁴நா ஸுரநாயிகா\nகாலகண்டீ² காந்திமதீ க்ஷோபி⁴ணீ ஸூக்ஷ்மரூபிணீ",
-        "tel": "సుముఖీ నలినీ సుభ్రూః శోభనా సురనాయికా\nకాలకణ్ఠీ కాన్తిమతీ క్షోభిణీ సూక్ష్మరూపిణీ"
+        "iast": "sumukhī nalinī subhrūḥ śobhanā suranāyikā |\nkālakaṇṭhī kāntimatī kṣobhiṇī sūkṣmarūpiṇī ‖",
+        "tam": "ஸுமுகீ² நலிநீ ஸுப்⁴ரூஃ ஶோப⁴நா ஸுரநாயிகா ।\nகாலகண்டீ² காந்திமதீ க்ஷோபி⁴ணீ ஸூக்ஷ்மரூபிணீ ॥",
+        "tel": "సుముఖీ నలినీ సుభ్రూః శోభనా సురనాయికా ।\nకాలకణ్ఠీ కాన్తిమతీ క్షోభిణీ సూక్ష్మరూపిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -38204,10 +38582,10 @@
       ],
       "label": "Nāmas 468–474 • Śloka 97",
       "scripts": {
-        "dev": "वज्रेश्वरी वामदेवी वयोऽवस्थाविवर्जिता सिद्धेश्वरी ।\nसिद्धविद्या सिद्धमाता यशस्विनी ॥",
-        "iast": "vajreśvarī vāmadevī vayo'vasthāvivarjitā siddheśvarī |\nsiddhavidyā siddhamātā yaśasvinī",
-        "tam": "வஜ்ரேஶ்வரீ வாமதே³வீ வயோʼவஸ்தா²விவர்ஜிதா ஸித்³தே⁴ஶ்வரீ\nஸித்³த⁴வித்³யா ஸித்³த⁴மாதா யஶஸ்விநீ",
-        "tel": "వజ్రేశ్వరీ వామదేవీ వయోఽవస్థావివర్జితా సిద్ధేశ్వరీ\nసిద్ధవిద్యా సిద్ధమాతా యశస్వినీ"
+        "dev": "वज्रेश्वरी वामदेवी वयोऽवस्थाविवर्जिता ।\nसिद्धेश्वरी सिद्धविद्या सिद्धमाता यशस्विनी ॥",
+        "iast": "vajreśvarī vāmadevī vayo'vasthāvivarjitā |\nsiddheśvarī siddhavidyā siddhamātā yaśasvinī ‖",
+        "tam": "வஜ்ரேஶ்வரீ வாமதே³வீ வயோʼவஸ்தா²விவர்ஜிதா ।\nஸித்³தே⁴ஶ்வரீ ஸித்³த⁴வித்³யா ஸித்³த⁴மாதா யஶஸ்விநீ ॥",
+        "tel": "వజ్రేశ్వరీ వామదేవీ వయోఽవస్థావివర్జితా ।\nసిద్ధేశ్వరీ సిద్ధవిద్యా సిద్ధమాతా యశస్వినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -38681,10 +39059,10 @@
       ],
       "label": "Nāmas 475–479 • Śloka 98",
       "scripts": {
-        "dev": "विशुद्धचक्रनिलया रक्तवर्णा त्रिलोचना खट्वाङ्गादिप्रहरणा ।\nवदनैकसमन्विता ॥",
-        "iast": "viśuddhacakranilayā raktavarṇā trilocanā khaṭvāṅgādipraharaṇā |\nvadanaikasamanvitā",
-        "tam": "விஶுத்³த⁴சக்ரநிலயா ரக்தவர்ணா த்ரிலோசநா க²ட்வாங்கா³தி³ப்ரஹரணா\nவத³நைகஸமந்விதா",
-        "tel": "విశుద్ధచక్రనిలయా రక్తవర్ణా త్రిలోచనా ఖట్వాఙ్గాదిప్రహరణా\nవదనైకసమన్వితా"
+        "dev": "विशुद्धिचक्रनिलयाऽऽरक्तवर्णा त्रिलोचना ।\nखट्वाङ्गादिप्रहरणा वदनैकसमन्विता ॥",
+        "iast": "viśuddhicakranilayā''raktavarṇā trilocanā |\nkhaṭvāṅgādipraharaṇā vadanaikasamanvitā ‖",
+        "tam": "விஶுத்³தி⁴சக்ரநிலயாʼʼரக்தவர்ணா த்ரிலோசநா ।\nக²ட்வாங்கா³தி³ப்ரஹரணா வத³நைகஸமந்விதா ॥",
+        "tel": "విశుద్ధిచక్రనిలయాఽఽరక్తవర్ణా త్రిలోచనా ।\nఖట్వాఙ్గాదిప్రహరణా వదనైకసమన్వితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -39066,10 +39444,10 @@
       ],
       "label": "Nāmas 480–484 • Śloka 99",
       "scripts": {
-        "dev": "पायसान्नप्रिया त्वक्स्था पशुलोकभयंकरी ।\nअमृतादिमहाशक्तिसंवृता डाकिनीश्वरी ॥",
-        "iast": "pāyasānnapriyā tvaksthā paśulokabhayaṃkarī |\namṛtādimahāśaktisaṃvṛtā ḍākinīśvarī",
-        "tam": "பாயஸாந்நப்ரியா த்வக்ஸ்தா² பஶுலோகப⁴யம்கரீ\nஅம்ருதாதி³மஹாஶக்திஸம்வ்ருதா டா³கிநீஶ்வரீ",
-        "tel": "పాయసాన్నప్రియా త్వక్స్థా పశులోకభయంకరీ\nఅమృతాదిమహాశక్తిసంవృతా డాకినీశ్వరీ"
+        "dev": "पायसान्नप्रिया त्वक्स्था पशुलोकभयङ्करी ।\nअमृतादिमहाशक्तिसंवृता डाकिनीश्वरी ॥",
+        "iast": "pāyasānnapriyā tvaksthā paśulokabhayaṅkarī |\namṛtādimahāśaktisaṃvṛtā ḍākinīśvarī ‖",
+        "tam": "பாயஸாந்நப்ரியா த்வக்ஸ்தா² பஶுலோகப⁴யங்கரீ ।\nஅம்ருதாதி³மஹாஶக்திஸம்வ்ருதா டா³கிநீஶ்வரீ ॥",
+        "tel": "పాయసాన్నప్రియా త్వక్స్థా పశులోకభయఙ్కరీ ।\nఅమృతాదిమహాశక్తిసంవృతా డాకినీశ్వరీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -39481,10 +39859,10 @@
       ],
       "label": "Nāmas 485–490 • Śloka 100",
       "scripts": {
-        "dev": "अनाहताब्जनिलया श्यामाभा वदनद्वया ।\nदंष्ट्रोज्ज्वला अक्षमालादिधरा रुधिरसंस्थिता ॥",
-        "iast": "anāhatābjanilayā śyāmābhā vadanadvayā |\ndaṃṣṭrojjvalā akṣamālādidharā rudhirasaṃsthitā",
-        "tam": "அநாஹதாப்³ஜநிலயா ஶ்யாமாபா⁴ வத³நத்³வயா\nத³ம்ஷ்ட்ரோஜ்ஜ்வலா அக்ஷமாலாதி³த⁴ரா ருதி⁴ரஸம்ஸ்தி²தா",
-        "tel": "అనాహతాబ్జనిలయా శ్యామాభా వదనద్వయా\nదంష్ట్రోజ్జ్వలా అక్షమాలాదిధరా రుధిరసంస్థితా"
+        "dev": "अनाहताब्जनिलया श्यामाभा वदनद्वया ।\nदंष्ट्रोज्ज्वलाऽक्षमालादिधरा रुधिरसंस्थिता ॥",
+        "iast": "anāhatābjanilayā śyāmābhā vadanadvayā |\ndaṃṣṭrojjvalā'kṣamālādidharā rudhirasaṃsthitā ‖",
+        "tam": "அநாஹதாப்³ஜநிலயா ஶ்யாமாபா⁴ வத³நத்³வயா ।\nத³ம்ஷ்ட்ரோஜ்ஜ்வலாʼக்ஷமாலாதி³த⁴ரா ருதி⁴ரஸம்ஸ்தி²தா ॥",
+        "tel": "అనాహతాబ్జనిలయా శ్యామాభా వదనద్వయా ।\nదంష్ట్రోజ్జ్వలాఽక్షమాలాదిధరా రుధిరసంస్థితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -39928,9 +40306,9 @@
       "label": "Nāmas 491–494 • Śloka 101",
       "scripts": {
         "dev": "कालरात्र्यादिशक्त्यौघवृता स्निग्धौदनप्रिया ।\nमहावीरेन्द्रवरदा राकिण्यम्बास्वरूपिणी ॥",
-        "iast": "kālarātryādiśaktyaughavṛtā snigdhaudanapriyā |\nmahāvīrendravaradā rākiṇyambāsvarūpiṇī",
-        "tam": "காலராத்ர்யாதி³ஶக்த்யௌக⁴வ்ருதா ஸ்நிக்³தௌ⁴த³நப்ரியா\nமஹாவீரேந்த்³ரவரதா³ ராகிண்யம்பா³ஸ்வரூபிணீ",
-        "tel": "కాలరాత్ర్యాదిశక్త్యౌఘవృతా స్నిగ్ధౌదనప్రియా\nమహావీరేన్ద్రవరదా రాకిణ్యమ్బాస్వరూపిణీ"
+        "iast": "kālarātryādiśaktyaughavṛtā snigdhaudanapriyā |\nmahāvīrendravaradā rākiṇyambāsvarūpiṇī ‖",
+        "tam": "காலராத்ர்யாதி³ஶக்த்யௌக⁴வ்ருதா ஸ்நிக்³தௌ⁴த³நப்ரியா ।\nமஹாவீரேந்த்³ரவரதா³ ராகிண்யம்பா³ஸ்வரூபிணீ ॥",
+        "tel": "కాలరాత్ర్యాదిశక్త్యౌఘవృతా స్నిగ్ధౌదనప్రియా ।\nమహావీరేన్ద్రవరదా రాకిణ్యమ్బాస్వరూపిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -40327,9 +40705,9 @@
       "label": "Nāmas 495–498 • Śloka 102",
       "scripts": {
         "dev": "मणिपूराब्जनिलया वदनत्रयसंयुता ।\nवज्रादिकायुधोपेता डामर्यादिभिरावृता ॥",
-        "iast": "maṇipūrābjanilayā vadanatrayasaṃyutā |\nvajrādikāyudhopetā ḍāmaryādibhirāvṛtā",
-        "tam": "மணிபூராப்³ஜநிலயா வத³நத்ரயஸம்யுதா\nவஜ்ராதி³காயுதோ⁴பேதா டா³மர்யாதி³பி⁴ராவ்ருதா",
-        "tel": "మణిపూరాబ్జనిలయా వదనత్రయసంయుతా\nవజ్రాదికాయుధోపేతా డామర్యాదిభిరావృతా"
+        "iast": "maṇipūrābjanilayā vadanatrayasaṃyutā |\nvajrādikāyudhopetā ḍāmaryādibhirāvṛtā ‖",
+        "tam": "மணிபூராப்³ஜநிலயா வத³நத்ரயஸம்யுதா ।\nவஜ்ராதி³காயுதோ⁴பேதா டா³மர்யாதி³பி⁴ராவ்ருதா ॥",
+        "tel": "మణిపూరాబ్జనిలయా వదనత్రయసంయుతా ।\nవజ్రాదికాయుధోపేతా డామర్యాదిభిరావృతా ॥"
       },
       "sandhi": {
         "dev": [
@@ -40681,9 +41059,9 @@
       "label": "Nāmas 499–503 • Śloka 103",
       "scripts": {
         "dev": "रक्तवर्णा मांसनिष्ठा गुडान्नप्रीतमानसा ।\nसमस्तभक्तसुखदा लाकिन्यम्बास्वरूपिणी ॥",
-        "iast": "raktavarṇā māṃsaniṣṭhā guḍānnaprītamānasā |\nsamastabhaktasukhadā lākinyambāsvarūpiṇī",
-        "tam": "ரக்தவர்ணா மாம்ஸநிஷ்டா² கு³டா³ந்நப்ரீதமாநஸா\nஸமஸ்தப⁴க்தஸுக²தா³ லாகிந்யம்பா³ஸ்வரூபிணீ",
-        "tel": "రక్తవర్ణా మాంసనిష్ఠా గుడాన్నప్రీతమానసా\nసమస్తభక్తసుఖదా లాకిన్యమ్బాస్వరూపిణీ"
+        "iast": "raktavarṇā māṃsaniṣṭhā guḍānnaprītamānasā |\nsamastabhaktasukhadā lākinyambāsvarūpiṇī ‖",
+        "tam": "ரக்தவர்ணா மாம்ஸநிஷ்டா² கு³டா³ந்நப்ரீதமாநஸா ।\nஸமஸ்தப⁴க்தஸுக²தா³ லாகிந்யம்பா³ஸ்வரூபிணீ ॥",
+        "tel": "రక్తవర్ణా మాంసనిష్ఠా గుడాన్నప్రీతమానసా ।\nసమస్తభక్తసుఖదా లాకిన్యమ్బాస్వరూపిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -41110,10 +41488,10 @@
       ],
       "label": "Nāmas 504–508 • Śloka 104",
       "scripts": {
-        "dev": "स्वाधिष्ठानाम्बुजगता चतुर्वक्त्रमनोहरा ।\nशूलाद्यायुधसंपन्ना पीतवर्णा अतिगर्विता ॥",
-        "iast": "svādhiṣṭhānāmbujagatā caturvaktramanoharā |\nśūlādyāyudhasaṃpannā pītavarṇā atigarvitā",
-        "tam": "ஸ்வாதி⁴ஷ்டா²நாம்பு³ஜக³தா சதுர்வக்த்ரமநோஹரா\nஶூலாத்³யாயுத⁴ஸம்பந்நா பீதவர்ணா அதிக³ர்விதா",
-        "tel": "స్వాధిష్ఠానామ్బుజగతా చతుర్వక్త్రమనోహరా\nశూలాద్యాయుధసంపన్నా పీతవర్ణా అతిగర్వితా"
+        "dev": "स्वाधिष्ठानाम्बुजगता चतुर्वक्त्रमनोहरा ।\nशूलाद्यायुधसम्पन्ना पीतवर्णाऽतिगर्विता ॥",
+        "iast": "svādhiṣṭhānāmbujagatā caturvaktramanoharā |\nśūlādyāyudhasampannā pītavarṇā'tigarvitā ‖",
+        "tam": "ஸ்வாதி⁴ஷ்டா²நாம்பு³ஜக³தா சதுர்வக்த்ரமநோஹரா ।\nஶூலாத்³யாயுத⁴ஸம்பந்நா பீதவர்ணாʼதிக³ர்விதா ॥",
+        "tel": "స్వాధిష్ఠానామ్బుజగతా చతుర్వక్త్రమనోహరా ।\nశూలాద్యాయుధసమ్పన్నా పీతవర్ణాఽతిగర్వితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -41510,10 +41888,10 @@
       ],
       "label": "Nāmas 509–513 • Śloka 105",
       "scripts": {
-        "dev": "मेदोनिष्ठा मधुप्रीता बन्दिन्यादिसमन्विता ।\nदध्यन्नासक्तहृदया काकिनीरूपधारिणी ॥",
-        "iast": "medoniṣṭhā madhuprītā bandinyādisamanvitā |\ndadhyannāsaktahṛdayā kākinīrūpadhāriṇī",
-        "tam": "மேதோ³நிஷ்டா² மது⁴ப்ரீதா ப³ந்தி³ந்யாதி³ஸமந்விதா\nத³த்⁴யந்நாஸக்தஹ்ருத³யா காகிநீரூபதா⁴ரிணீ",
-        "tel": "మేదోనిష్ఠా మధుప్రీతా బన్దిన్యాదిసమన్వితా\nదధ్యన్నాసక్తహృదయా కాకినీరూపధారిణీ"
+        "dev": "मेदोनिष्ठा मधुप्रीता बन्धिन्यादिसमन्विता ।\nदध्यन्नासक्तहृदया काकिनीरूपधारिणी ॥",
+        "iast": "medoniṣṭhā madhuprītā bandhinyādisamanvitā |\ndadhyannāsaktahṛdayā kākinīrūpadhāriṇī ‖",
+        "tam": "மேதோ³நிஷ்டா² மது⁴ப்ரீதா ப³ந்தி⁴ந்யாதி³ஸமந்விதா ।\nத³த்⁴யந்நாஸக்தஹ்ருத³யா காகிநீரூபதா⁴ரிணீ ॥",
+        "tel": "మేదోనిష్ఠా మధుప్రీతా బన్ధిన్యాదిసమన్వితా ।\nదధ్యన్నాసక్తహృదయా కాకినీరూపధారిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -41910,10 +42288,10 @@
       ],
       "label": "Nāmas 514–518 • Śloka 106",
       "scripts": {
-        "dev": "मूलाधाराम्बुजारूढा पञ्चवक्त्रा अस्थिसंस्थिता ।\nअङ्कुशादिप्रहरणा वरदादिनिषेविता ॥",
-        "iast": "mūlādhārāmbujārūḍhā pañcavaktrā asthisaṃsthitā |\naṅkuśādipraharaṇā varadādiniṣevitā",
-        "tam": "மூலாதா⁴ராம்பு³ஜாரூடா⁴ பஞ்சவக்த்ரா அஸ்தி²ஸம்ஸ்தி²தா\nஅங்குஶாதி³ப்ரஹரணா வரதா³தி³நிஷேவிதா",
-        "tel": "మూలాధారామ్బుజారూఢా పఞ్చవక్త్రా అస్థిసంస్థితా\nఅఙ్కుశాదిప్రహరణా వరదాదినిషేవితా"
+        "dev": "मूलाधाराम्बुजारूढा पञ्चवक्त्राऽस्थिसंस्थिता ।\nअङ्कुशादिप्रहरणा वरदादिनिषेविता ॥",
+        "iast": "mūlādhārāmbujārūḍhā pañcavaktrā'sthisaṃsthitā |\naṅkuśādipraharaṇā varadādiniṣevitā ‖",
+        "tam": "மூலாதா⁴ராம்பு³ஜாரூடா⁴ பஞ்சவக்த்ராʼஸ்தி²ஸம்ஸ்தி²தா ।\nஅங்குஶாதி³ப்ரஹரணா வரதா³தி³நிஷேவிதா ॥",
+        "tel": "మూలాధారామ్బుజారూఢా పఞ్చవక్త్రాఽస్థిసంస్థితా ।\nఅఙ్కుశాదిప్రహరణా వరదాదినిషేవితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -42311,9 +42689,9 @@
       "label": "Nāmas 519–523 • Śloka 107",
       "scripts": {
         "dev": "मुद्गौदनासक्तचित्ता साकिन्यम्बास्वरूपिणी ।\nआज्ञाचक्राब्जनिलया शुक्लवर्णा षडानना ॥",
-        "iast": "mudgaudanāsaktacittā sākinyambāsvarūpiṇī |\nājñācakrābjanilayā śuklavarṇā ṣaḍānanā",
-        "tam": "முத்³கௌ³த³நாஸக்தசித்தா ஸாகிந்யம்பா³ஸ்வரூபிணீ\nஆஜ்ஞாசக்ராப்³ஜநிலயா ஶுக்லவர்ணா ஷடா³நநா",
-        "tel": "ముద్గౌదనాసక్తచిత్తా సాకిన్యమ్బాస్వరూపిణీ\nఆజ్ఞాచక్రాబ్జనిలయా శుక్లవర్ణా షడాననా"
+        "iast": "mudgaudanāsaktacittā sākinyambāsvarūpiṇī |\nājñācakrābjanilayā śuklavarṇā ṣaḍānanā ‖",
+        "tam": "முத்³கௌ³த³நாஸக்தசித்தா ஸாகிந்யம்பா³ஸ்வரூபிணீ ।\nஆஜ்ஞாசக்ராப்³ஜநிலயா ஶுக்லவர்ணா ஷடா³நநா ॥",
+        "tel": "ముద్గౌదనాసక్తచిత్తా సాకిన్యమ్బాస్వరూపిణీ ।\nఆజ్ఞాచక్రాబ్జనిలయా శుక్లవర్ణా షడాననా ॥"
       },
       "sandhi": {
         "dev": [
@@ -42741,9 +43119,9 @@
       "label": "Nāmas 524–527 • Śloka 108",
       "scripts": {
         "dev": "मज्जासंस्था हंसवतीमुख्यशक्तिसमन्विता ।\nहरिद्रान्नैकरसिका हाकिनीरूपधारिणी ॥",
-        "iast": "majjāsaṃsthā haṃsavatīmukhyaśaktisamanvitā |\nharidrānnaikarasikā hākinīrūpadhāriṇī",
-        "tam": "மஜ்ஜாஸம்ஸ்தா² ஹம்ஸவதீமுக்²யஶக்திஸமந்விதா\nஹரித்³ராந்நைகரஸிகா ஹாகிநீரூபதா⁴ரிணீ",
-        "tel": "మజ్జాసంస్థా హంసవతీముఖ్యశక్తిసమన్వితా\nహరిద్రాన్నైకరసికా హాకినీరూపధారిణీ"
+        "iast": "majjāsaṃsthā haṃsavatīmukhyaśaktisamanvitā |\nharidrānnaikarasikā hākinīrūpadhāriṇī ‖",
+        "tam": "மஜ்ஜாஸம்ஸ்தா² ஹம்ஸவதீமுக்²யஶக்திஸமந்விதா ।\nஹரித்³ராந்நைகரஸிகா ஹாகிநீரூபதா⁴ரிணீ ॥",
+        "tel": "మజ్జాసంస్థా హంసవతీముఖ్యశక్తిసమన్వితా ।\nహరిద్రాన్నైకరసికా హాకినీరూపధారిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -43125,9 +43503,9 @@
       "label": "Nāmas 528–532 • Śloka 109",
       "scripts": {
         "dev": "सहस्रदलपद्मस्था सर्ववर्णोपशोभिता ।\nसर्वायुधधरा शुक्लसंस्थिता सर्वतोमुखी ॥",
-        "iast": "sahasradalapadmasthā sarvavarṇopaśobhitā |\nsarvāyudhadharā śuklasaṃsthitā sarvatomukhī",
-        "tam": "ஸஹஸ்ரத³லபத்³மஸ்தா² ஸர்வவர்ணோபஶோபி⁴தா\nஸர்வாயுத⁴த⁴ரா ஶுக்லஸம்ஸ்தி²தா ஸர்வதோமுகீ²",
-        "tel": "సహస్రదలపద్మస్థా సర్వవర్ణోపశోభితా\nసర్వాయుధధరా శుక్లసంస్థితా సర్వతోముఖీ"
+        "iast": "sahasradalapadmasthā sarvavarṇopaśobhitā |\nsarvāyudhadharā śuklasaṃsthitā sarvatomukhī ‖",
+        "tam": "ஸஹஸ்ரத³லபத்³மஸ்தா² ஸர்வவர்ணோபஶோபி⁴தா ।\nஸர்வாயுத⁴த⁴ரா ஶுக்லஸம்ஸ்தி²தா ஸர்வதோமுகீ² ॥",
+        "tel": "సహస్రదలపద్మస్థా సర్వవర్ణోపశోభితా ।\nసర్వాయుధధరా శుక్లసంస్థితా సర్వతోముఖీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -43554,10 +43932,10 @@
       ],
       "label": "Nāmas 533–541 • Śloka 110",
       "scripts": {
-        "dev": "सर्वोदनप्रीतचित्ता याकिन्यम्बास्वरूपिणी ।\nस्वाहा स्वधा अमतिः मेधा श्रुति स्मृतिः अनुत्तमा ॥",
-        "iast": "sarvodanaprītacittā yākinyambāsvarūpiṇī |\nsvāhā svadhā amatiḥ medhā śruti smṛtiḥ anuttamā",
-        "tam": "ஸர்வோத³நப்ரீதசித்தா யாகிந்யம்பா³ஸ்வரூபிணீ\nஸ்வாஹா ஸ்வதா⁴ அமதிஃ மேதா⁴ ஶ்ருதி ஸ்ம்ருதிஃ அநுத்தமா",
-        "tel": "సర్వోదనప్రీతచిత్తా యాకిన్యమ్బాస్వరూపిణీ\nస్వాహా స్వధా అమతిః మేధా శ్రుతి స్మృతిః అనుత్తమా"
+        "dev": "सर्वौदनप्रीतचित्ता याकिन्यम्बास्वरूपिणी ।\nस्वाहा स्वधाऽमतिर्मेधा श्रुतिः स्मृतिरनुत्तमा ॥",
+        "iast": "sarvaudanaprītacittā yākinyambāsvarūpiṇī |\nsvāhā svadhā'matirmedhā śrutiḥ smṛtiranuttamā ‖",
+        "tam": "ஸர்வௌத³நப்ரீதசித்தா யாகிந்யம்பா³ஸ்வரூபிணீ ।\nஸ்வாஹா ஸ்வதா⁴ʼமதிர்மேதா⁴ ஶ்ருதிஃ ஸ்ம்ருதிரநுத்தமா ॥",
+        "tel": "సర్వౌదనప్రీతచిత్తా యాకిన్యమ్బాస్వరూపిణీ ।\nస్వాహా స్వధాఽమతిర్మేధా శ్రుతిః స్మృతిరనుత్తమా ॥"
       },
       "sandhi": {
         "dev": [
@@ -44123,10 +44501,10 @@
       ],
       "label": "Nāmas 542–547 • Śloka 111",
       "scripts": {
-        "dev": "पुण्यकीर्त्तिः पुण्यलभ्या पुण्यश्रवणकीर्तना ।\nपुलोमजार्चिता बन्धमोचनी बर्बरालका ॥",
-        "iast": "puṇyakīrttiḥ puṇyalabhyā puṇyaśravaṇakīrtanā |\npulomajārcitā bandhamocanī barbarālakā",
-        "tam": "புண்யகீர்த்திஃ புண்யலப்⁴யா புண்யஶ்ரவணகீர்தநா\nபுலோமஜார்சிதா ப³ந்த⁴மோசநீ ப³ர்ப³ராலகா",
-        "tel": "పుణ్యకీర్త్తిః పుణ్యలభ్యా పుణ్యశ్రవణకీర్తనా\nపులోమజార్చితా బన్ధమోచనీ బర్బరాలకా"
+        "dev": "पुण्यकीर्तिः पुण्यलभ्या पुण्यश्रवणकीर्तना ।\nपुलोमजार्चिता बन्धमोचनी बन्धुरालका ॥",
+        "iast": "puṇyakīrtiḥ puṇyalabhyā puṇyaśravaṇakīrtanā |\npulomajārcitā bandhamocanī bandhurālakā ‖",
+        "tam": "புண்யகீர்திஃ புண்யலப்⁴யா புண்யஶ்ரவணகீர்தநா ।\nபுலோமஜார்சிதா ப³ந்த⁴மோசநீ ப³ந்து⁴ராலகா ॥",
+        "tel": "పుణ్యకీర్తిః పుణ్యలభ్యా పుణ్యశ్రవణకీర్తనా ।\nపులోమజార్చితా బన్ధమోచనీ బన్ధురాలకా ॥"
       },
       "sandhi": {
         "dev": [
@@ -44540,9 +44918,9 @@
       "label": "Nāmas 548–552 • Śloka 112",
       "scripts": {
         "dev": "विमर्शरूपिणी विद्या वियदादिजगत्प्रसूः ।\nसर्वव्याधिप्रशमनी सर्वमृत्युनिवारिणी ॥",
-        "iast": "vimarśarūpiṇī vidyā viyadādijagatprasūḥ |\nsarvavyādhipraśamanī sarvamṛtyunivāriṇī",
-        "tam": "விமர்ஶரூபிணீ வித்³யா வியதா³தி³ஜக³த்ப்ரஸூஃ\nஸர்வவ்யாதி⁴ப்ரஶமநீ ஸர்வம்ருத்யுநிவாரிணீ",
-        "tel": "విమర్శరూపిణీ విద్యా వియదాదిజగత్ప్రసూః\nసర్వవ్యాధిప్రశమనీ సర్వమృత్యునివారిణీ"
+        "iast": "vimarśarūpiṇī vidyā viyadādijagatprasūḥ |\nsarvavyādhipraśamanī sarvamṛtyunivāriṇī ‖",
+        "tam": "விமர்ஶரூபிணீ வித்³யா வியதா³தி³ஜக³த்ப்ரஸூஃ ।\nஸர்வவ்யாதி⁴ப்ரஶமநீ ஸர்வம்ருத்யுநிவாரிணீ ॥",
+        "tel": "విమర్శరూపిణీ విద్యా వియదాదిజగత్ప్రసూః ।\nసర్వవ్యాధిప్రశమనీ సర్వమృత్యునివారిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -44954,10 +45332,10 @@
       ],
       "label": "Nāmas 553–558 • Śloka 113",
       "scripts": {
-        "dev": "अग्रगण्या अचिन्त्यरूपा कलिकल्मषनाशिनी ।\nकात्यायनी कालहन्त्री कमलाक्षनिषेविता ॥",
-        "iast": "agragaṇyā acintyarūpā kalikalmaṣanāśinī |\nkātyāyanī kālahantrī kamalākṣaniṣevitā",
-        "tam": "அக்³ரக³ண்யா அசிந்த்யரூபா கலிகல்மஷநாஶிநீ\nகாத்யாயநீ காலஹந்த்ரீ கமலாக்ஷநிஷேவிதா",
-        "tel": "అగ్రగణ్యా అచిన్త్యరూపా కలికల్మషనాశినీ\nకాత్యాయనీ కాలహన్త్రీ కమలాక్షనిషేవితా"
+        "dev": "अग्रगण्याऽचिन्त्यरूपा कलिकल्मषनाशिनी ।\nकात्यायनी कालहन्त्री कमलाक्षनिषेविता ॥",
+        "iast": "agragaṇyā'cintyarūpā kalikalmaṣanāśinī |\nkātyāyanī kālahantrī kamalākṣaniṣevitā ‖",
+        "tam": "அக்³ரக³ண்யாʼசிந்த்யரூபா கலிகல்மஷநாஶிநீ ।\nகாத்யாயநீ காலஹந்த்ரீ கமலாக்ஷநிஷேவிதா ॥",
+        "tel": "అగ్రగణ్యాఽచిన్త్యరూపా కలికల్మషనాశినీ ।\nకాత్యాయనీ కాలహన్త్రీ కమలాక్షనిషేవితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -45401,9 +45779,9 @@
       "label": "Nāmas 559–565 • Śloka 114",
       "scripts": {
         "dev": "ताम्बूलपूरितमुखी दाडिमीकुसुमप्रभा ।\nमृगाक्षी मोहिनी मुख्या मृडानी मित्ररूपिणी ॥",
-        "iast": "tāmbūlapūritamukhī dāḍimīkusumaprabhā |\nmṛgākṣī mohinī mukhyā mṛḍānī mitrarūpiṇī",
-        "tam": "தாம்பூ³லபூரிதமுகீ² தா³டி³மீகுஸுமப்ரபா⁴\nம்ருகா³க்ஷீ மோஹிநீ முக்²யா ம்ருடா³நீ மித்ரரூபிணீ",
-        "tel": "తామ్బూలపూరితముఖీ దాడిమీకుసుమప్రభా\nమృగాక్షీ మోహినీ ముఖ్యా మృడానీ మిత్రరూపిణీ"
+        "iast": "tāmbūlapūritamukhī dāḍimīkusumaprabhā |\nmṛgākṣī mohinī mukhyā mṛḍānī mitrarūpiṇī ‖",
+        "tam": "தாம்பூ³லபூரிதமுகீ² தா³டி³மீகுஸுமப்ரபா⁴ ।\nம்ருகா³க்ஷீ மோஹிநீ முக்²யா ம்ருடா³நீ மித்ரரூபிணீ ॥",
+        "tel": "తామ్బూలపూరితముఖీ దాడిమీకుసుమప్రభా ।\nమృగాక్షీ మోహినీ ముఖ్యా మృడానీ మిత్రరూపిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -45862,10 +46240,10 @@
       ],
       "label": "Nāmas 566–571 • Śloka 115",
       "scripts": {
-        "dev": "नित्यतृप्ता भक्तनिधि नियन्त्री निखिलेश्वरी ।\nमैत्र्यादिवासनालभ्या महाप्रलयसाक्षिणी ॥",
-        "iast": "nityatṛptā bhaktanidhi niyantrī nikhileśvarī |\nmaitryādivāsanālabhyā mahāpralayasākṣiṇī",
-        "tam": "நித்யத்ருப்தா ப⁴க்தநிதி⁴ நியந்த்ரீ நிகி²லேஶ்வரீ\nமைத்ர்யாதி³வாஸநாலப்⁴யா மஹாப்ரலயஸாக்ஷிணீ",
-        "tel": "నిత్యతృప్తా భక్తనిధి నియన్త్రీ నిఖిలేశ్వరీ\nమైత్ర్యాదివాసనాలభ్యా మహాప్రలయసాక్షిణీ"
+        "dev": "नित्यतृप्ता भक्तनिधिर्नियन्त्री निखिलेश्वरी ।\nमैत्र्यादिवासनालभ्या महाप्रलयसाक्षिणी ॥",
+        "iast": "nityatṛptā bhaktanidhirniyantrī nikhileśvarī |\nmaitryādivāsanālabhyā mahāpralayasākṣiṇī ‖",
+        "tam": "நித்யத்ருப்தா ப⁴க்தநிதி⁴ர்நியந்த்ரீ நிகி²லேஶ்வரீ ।\nமைத்ர்யாதி³வாஸநாலப்⁴யா மஹாப்ரலயஸாக்ஷிணீ ॥",
+        "tel": "నిత్యతృప్తా భక్తనిధిర్నియన్త్రీ నిఖిలేశ్వరీ ।\nమైత్ర్యాదివాసనాలభ్యా మహాప్రలయసాక్షిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -46300,10 +46678,10 @@
       ],
       "label": "Nāmas 572–577 • Śloka 116",
       "scripts": {
-        "dev": "पराशक्तिः परानिष्ठा प्रज्ञानघनरूपिणी ।\nमाध्वीपानालसा मत्ता मातृकावर्णरूपिणी ॥",
-        "iast": "parāśaktiḥ parāniṣṭhā prajñānaghanarūpiṇī |\nmādhvīpānālasā mattā mātṛkāvarṇarūpiṇī",
-        "tam": "பராஶக்திஃ பராநிஷ்டா² ப்ரஜ்ஞாநக⁴நரூபிணீ\nமாத்⁴வீபாநாலஸா மத்தா மாத்ருகாவர்ணரூபிணீ",
-        "tel": "పరాశక్తిః పరానిష్ఠా ప్రజ్ఞానఘనరూపిణీ\nమాధ్వీపానాలసా మత్తా మాతృకావర్ణరూపిణీ"
+        "dev": "परा शक्तिः परा निष्ठा प्रज्ञानघनरूपिणी ।\nमाध्वीपानालसा मत्ता मातृकावर्णरूपिणी ॥",
+        "iast": "parā śaktiḥ parā niṣṭhā prajñānaghanarūpiṇī |\nmādhvīpānālasā mattā mātṛkāvarṇarūpiṇī ‖",
+        "tam": "பரா ஶக்திஃ பரா நிஷ்டா² ப்ரஜ்ஞாநக⁴நரூபிணீ ।\nமாத்⁴வீபாநாலஸா மத்தா மாத்ருகாவர்ணரூபிணீ ॥",
+        "tel": "పరా శక్తిః పరా నిష్ఠా ప్రజ్ఞానఘనరూపిణీ ।\nమాధ్వీపానాలసా మత్తా మాతృకావర్ణరూపిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -46746,10 +47124,10 @@
       ],
       "label": "Nāmas 578–582 • Śloka 117",
       "scripts": {
-        "dev": "महाकैलासनिलया मृणालमृदुदोर्लता ।\nमहनीया दयामूर्ति महासाम्राज्यशालिनी ॥",
-        "iast": "mahākailāsanilayā mṛṇālamṛdudorlatā |\nmahanīyā dayāmūrti mahāsāmrājyaśālinī",
-        "tam": "மஹாகைலாஸநிலயா ம்ருணாலம்ருது³தோ³ர்லதா\nமஹநீயா த³யாமூர்தி மஹாஸாம்ராஜ்யஶாலிநீ",
-        "tel": "మహాకైలాసనిలయా మృణాలమృదుదోర్లతా\nమహనీయా దయామూర్తి మహాసామ్రాజ్యశాలినీ"
+        "dev": "महाकैलासनिलया मृणालमृदुदोर्लता ।\nमहनीया दयामूर्तिर्महासाम्राज्यशालिनी ॥",
+        "iast": "mahākailāsanilayā mṛṇālamṛdudorlatā |\nmahanīyā dayāmūrtirmahāsāmrājyaśālinī ‖",
+        "tam": "மஹாகைலாஸநிலயா ம்ருணாலம்ருது³தோ³ர்லதா ।\nமஹநீயா த³யாமூர்திர்மஹாஸாம்ராஜ்யஶாலிநீ ॥",
+        "tel": "మహాకైలాసనిలయా మృణాలమృదుదోర్లతా ।\nమహనీయా దయామూర్తిర్మహాసామ్రాజ్యశాలినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -47132,9 +47510,9 @@
       "label": "Nāmas 583–589 • Śloka 118",
       "scripts": {
         "dev": "आत्मविद्या महाविद्या श्रीविद्या कामसेविता ।\nश्रीषोडशाक्षरीविद्या त्रिकूटा कामकोटिका ॥",
-        "iast": "ātmavidyā mahāvidyā śrīvidyā kāmasevitā |\nśrīṣoḍaśākṣarīvidyā trikūṭā kāmakoṭikā",
-        "tam": "ஆத்மவித்³யா மஹாவித்³யா ஸ்ரீவித்³யா காமஸேவிதா\nஸ்ரீஷோட³ஶாக்ஷரீவித்³யா த்ரிகூடா காமகோடிகா",
-        "tel": "ఆత్మవిద్యా మహావిద్యా శ్రీవిద్యా కామసేవితా\nశ్రీషోడశాక్షరీవిద్యా త్రికూటా కామకోటికా"
+        "iast": "ātmavidyā mahāvidyā śrīvidyā kāmasevitā |\nśrīṣoḍaśākṣarīvidyā trikūṭā kāmakoṭikā ‖",
+        "tam": "ஆத்மவித்³யா மஹாவித்³யா ஸ்ரீவித்³யா காமஸேவிதா ।\nஸ்ரீஷோட³ஶாக்ஷரீவித்³யா த்ரிகூடா காமகோடிகா ॥",
+        "tel": "ఆత్మవిద్యా మహావిద్యా శ్రీవిద్యా కామసేవితా ।\nశ్రీషోడశాక్షరీవిద్యా త్రికూటా కామకోటికా ॥"
       },
       "sandhi": {
         "dev": [
@@ -47623,10 +48001,10 @@
       ],
       "label": "Nāmas 590–594 • Śloka 119",
       "scripts": {
-        "dev": "कटाक्षकिङ्करीभूतकमलाकोटिसेविता ।\nशिरःस्थिता चन्द्रनिभा भालस्था इन्द्रधनुःप्रभा ॥",
-        "iast": "kaṭākṣakiṅkarībhūtakamalākoṭisevitā śiraḥ |\nśiraḥsthitā candranibhā bhālasthā indradhanuḥprabhā",
-        "tam": "கடாக்ஷகிங்கரீபூ⁴தகமலாகோடிஸேவிதா\nஶிரஃஸ்தி²தா சந்த்³ரநிபா⁴ பா⁴லஸ்தா² இந்த்³ரத⁴நுஃப்ரபா⁴",
-        "tel": "కటాక్షకిఙ్కరీభూతకమలాకోటిసేవితా\nశిరఃస్థితా చన్ద్రనిభా భాలస్థా ఇన్ద్రధనుఃప్రభా"
+        "dev": "कटाक्षकिङ्करीभूतकमलाकोटिसेविता ।\nशिरःस्थिता चन्द्रनिभा भालस्थेन्द्रधनुःप्रभा ॥",
+        "iast": "kaṭākṣakiṅkarībhūtakamalākoṭisevitā |\nśiraḥsthitā candranibhā bhālasthendradhanuḥprabhā ‖",
+        "tam": "கடாக்ஷகிங்கரீபூ⁴தகமலாகோடிஸேவிதா ।\nஶிரஃஸ்தி²தா சந்த்³ரநிபா⁴ பா⁴லஸ்தே²ந்த்³ரத⁴நுஃப்ரபா⁴ ॥",
+        "tel": "కటాక్షకిఙ్కరీభూతకమలాకోటిసేవితా ।\nశిరఃస్థితా చన్ద్రనిభా భాలస్థేన్ద్రధనుఃప్రభా ॥"
       },
       "sandhi": {
         "dev": [
@@ -48039,9 +48417,9 @@
       "label": "Nāmas 595–600 • Śloka 120",
       "scripts": {
         "dev": "हृदयस्था रविप्रख्या त्रिकोणान्तरदीपिका ।\nदाक्षायणी दैत्यहन्त्री दक्षयज्ञविनाशिनी ॥",
-        "iast": "hṛdayasthā raviprakhyā trikoṇāntaradīpikā |\ndākṣāyaṇī daityahantrī dakṣayajñavināśinī",
-        "tam": "ஹ்ருத³யஸ்தா² ரவிப்ரக்²யா த்ரிகோணாந்தரதீ³பிகா\nதா³க்ஷாயணீ தை³த்யஹந்த்ரீ த³க்ஷயஜ்ஞவிநாஶிநீ",
-        "tel": "హృదయస్థా రవిప్రఖ్యా త్రికోణాన్తరదీపికా\nదాక్షాయణీ దైత్యహన్త్రీ దక్షయజ్ఞవినాశినీ"
+        "iast": "hṛdayasthā raviprakhyā trikoṇāntaradīpikā |\ndākṣāyaṇī daityahantrī dakṣayajñavināśinī ‖",
+        "tam": "ஹ்ருத³யஸ்தா² ரவிப்ரக்²யா த்ரிகோணாந்தரதீ³பிகா ।\nதா³க்ஷாயணீ தை³த்யஹந்த்ரீ த³க்ஷயஜ்ஞவிநாஶிநீ ॥",
+        "tel": "హృదయస్థా రవిప్రఖ్యా త్రికోణాన్తరదీపికా ।\nదాక్షాయణీ దైత్యహన్త్రీ దక్షయజ్ఞవినాశినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -48469,10 +48847,10 @@
       ],
       "label": "Nāmas 601–606 • Śloka 121",
       "scripts": {
-        "dev": "दरान्दोलितदीर्घाक्षी दरहासोज्ज्वलन्मुखी ।\nगुरुमूर्ति गुणनिधि गोमाता गुहजन्मभूः ॥",
-        "iast": "darāndolitadīrghākṣī darahāsojjvalanmukhī |\ngurumūrti guṇanidhi gomātā guhajanmabhūḥ",
-        "tam": "த³ராந்தோ³லிததீ³ர்கா⁴க்ஷீ த³ரஹாஸோஜ்ஜ்வலந்முகீ²\nகு³ருமூர்தி கு³ணநிதி⁴ கோ³மாதா கு³ஹஜந்மபூ⁴ஃ",
-        "tel": "దరాన్దోలితదీర్ఘాక్షీ దరహాసోజ్జ్వలన్ముఖీ\nగురుమూర్తి గుణనిధి గోమాతా గుహజన్మభూః"
+        "dev": "दरान्दोलितदीर्घाक्षी दरहासोज्ज्वलन्मुखी ।\nगुरुमूर्तिर्गुणनिधिर्गोमाता गुहजन्मभूः ॥",
+        "iast": "darāndolitadīrghākṣī darahāsojjvalanmukhī |\ngurumūrtirguṇanidhirgomātā guhajanmabhūḥ ‖",
+        "tam": "த³ராந்தோ³லிததீ³ர்கா⁴க்ஷீ த³ரஹாஸோஜ்ஜ்வலந்முகீ² ।\nகு³ருமூர்திர்கு³ணநிதி⁴ர்கோ³மாதா கு³ஹஜந்மபூ⁴ஃ ॥",
+        "tel": "దరాన్దోలితదీర్ఘాక్షీ దరహాసోజ్జ్వలన్ముఖీ ।\nగురుమూర్తిర్గుణనిధిర్గోమాతా గుహజన్మభూః ॥"
       },
       "sandhi": {
         "dev": [
@@ -48946,9 +49324,9 @@
       "label": "Nāmas 607–610 • Śloka 122",
       "scripts": {
         "dev": "देवेशी दण्डनीतिस्था दहराकाशरूपिणी ।\nप्रतिपन्मुख्यराकान्ततिथिमण्डलपूजिता ॥",
-        "iast": "deveśī daṇḍanītisthā daharākāśarūpiṇī |\npratipanmukhyarākāntatithimaṇḍalapūjitā",
-        "tam": "தே³வேஶீ த³ண்ட³நீதிஸ்தா² த³ஹராகாஶரூபிணீ\nப்ரதிபந்முக்²யராகாந்ததிதி²மண்ட³லபூஜிதா",
-        "tel": "దేవేశీ దణ్డనీతిస్థా దహరాకాశరూపిణీ\nప్రతిపన్ముఖ్యరాకాన్తతిథిమణ్డలపూజితా"
+        "iast": "deveśī daṇḍanītisthā daharākāśarūpiṇī |\npratipanmukhyarākāntatithimaṇḍalapūjitā ‖",
+        "tam": "தே³வேஶீ த³ண்ட³நீதிஸ்தா² த³ஹராகாஶரூபிணீ ।\nப்ரதிபந்முக்²யராகாந்ததிதி²மண்ட³லபூஜிதா ॥",
+        "tel": "దేవేశీ దణ్డనీతిస్థా దహరాకాశరూపిణీ ।\nప్రతిపన్ముఖ్యరాకాన్తతిథిమణ్డలపూజితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -49330,9 +49708,9 @@
       "label": "Nāmas 611–614 • Śloka 123",
       "scripts": {
         "dev": "कलात्मिका कलानाथा काव्यालापविनोदिनी ।\nसचामररमावाणीसव्यदक्षिणसेविता ॥",
-        "iast": "kalātmikā kalānāthā kāvyālāpavinodinī |\nsacāmararamāvāṇīsavyadakṣiṇasevitā",
-        "tam": "கலாத்மிகா கலாநாதா² காவ்யாலாபவிநோதி³நீ\nஸசாமரரமாவாணீஸவ்யத³க்ஷிணஸேவிதா",
-        "tel": "కలాత్మికా కలానాథా కావ్యాలాపవినోదినీ\nసచామరరమావాణీసవ్యదక్షిణసేవితా"
+        "iast": "kalātmikā kalānāthā kāvyālāpavinodinī |\nsacāmararamāvāṇīsavyadakṣiṇasevitā ‖",
+        "tam": "கலாத்மிகா கலாநாதா² காவ்யாலாபவிநோதி³நீ ।\nஸசாமரரமாவாணீஸவ்யத³க்ஷிணஸேவிதா ॥",
+        "tel": "కలాత్మికా కలానాథా కావ్యాలాపవినోదినీ ।\nసచామరరమావాణీసవ్యదక్షిణసేవితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -49698,10 +50076,10 @@
       ],
       "label": "Nāmas 615–621 • Śloka 124",
       "scripts": {
-        "dev": "आदिशक्तिर अमेया आत्मा परमा पावनाकृतिः ।\nअनेककोटिब्रह्माण्डजननी दिव्यविग्रहा ॥",
-        "iast": "ādiśaktira ameyā ātmā paramā pāvanākṛtiḥ |\nanekakoṭibrahmāṇḍajananī divyavigrahā",
-        "tam": "ஆதி³ஶக்திர அமேயா ஆத்மா பரமா பாவநாக்ருதிஃ\nஅநேககோடிப்³ரஹ்மாண்ட³ஜநநீ தி³வ்யவிக்³ரஹா",
-        "tel": "ఆదిశక్తిర అమేయా ఆత్మా పరమా పావనాకృతిః\nఅనేకకోటిబ్రహ్మాణ్డజననీ దివ్యవిగ్రహా"
+        "dev": "आदिशक्तिरमेयाऽऽत्मा परमा पावनाकृतिः ।\nअनेककोटिब्रह्माण्डजननी दिव्यविग्रहा ॥",
+        "iast": "ādiśaktirameyā''tmā paramā pāvanākṛtiḥ |\nanekakoṭibrahmāṇḍajananī divyavigrahā ‖",
+        "tam": "ஆதி³ஶக்திரமேயாʼʼத்மா பரமா பாவநாக்ருதிஃ ।\nஅநேககோடிப்³ரஹ்மாண்ட³ஜநநீ தி³வ்யவிக்³ரஹா ॥",
+        "tel": "ఆదిశక్తిరమేయాఽఽత్మా పరమా పావనాకృతిః ।\nఅనేకకోటిబ్రహ్మాణ్డజననీ దివ్యవిగ్రహా ॥"
       },
       "sandhi": {
         "dev": [
@@ -50160,10 +50538,10 @@
       ],
       "label": "Nāmas 622–629 • Śloka 125",
       "scripts": {
-        "dev": "क्लींकारी केवला गुह्या कैवल्यपददायिनी ।\nत्रिपुरा त्रिजगद्वन्द्या त्रिमूर्तिः त्रिदशेश्वरी ॥",
-        "iast": "klīṃkārī kevalā guhyā kaivalyapadadāyinī |\ntripurā trijagadvandyā trimūrtiḥ tridaśeśvarī",
-        "tam": "க்லீம்காரீ கேவலா கு³ஹ்யா கைவல்யபத³தா³யிநீ\nத்ரிபுரா த்ரிஜக³த்³வந்த்³யா த்ரிமூர்திஃ த்ரித³ஶேஶ்வரீ",
-        "tel": "క్లీంకారీ కేవలా గుహ్యా కైవల్యపదదాయినీ\nత్రిపురా త్రిజగద్వన్ద్యా త్రిమూర్తిః త్రిదశేశ్వరీ"
+        "dev": "क्लींकारी केवला गुह्या कैवल्यपददायिनी ।\nत्रिपुरा त्रिजगद्वन्द्या त्रिमूर्तिस्त्रिदशेश्वरी ॥",
+        "iast": "klīṃkārī kevalā guhyā kaivalyapadadāyinī |\ntripurā trijagadvandyā trimūrtistridaśeśvarī ‖",
+        "tam": "க்லீம்காரீ கேவலா கு³ஹ்யா கைவல்யபத³தா³யிநீ ।\nத்ரிபுரா த்ரிஜக³த்³வந்த்³யா த்ரிமூர்திஸ்த்ரித³ஶேஶ்வரீ ॥",
+        "tel": "క్లీంకారీ కేవలా గుహ్యా కైవల్యపదదాయినీ ।\nత్రిపురా త్రిజగద్వన్ద్యా త్రిమూర్తిస్త్రిదశేశ్వరీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -50669,9 +51047,9 @@
       "label": "Nāmas 630–636 • Śloka 126",
       "scripts": {
         "dev": "त्र्यक्षरी दिव्यगन्धाढ्या सिन्दूरतिलकाञ्चिता ।\nउमा शैलेन्द्रतनया गौरी गन्धर्वसेविता ॥",
-        "iast": "tryakṣarī divyagandhāḍhyā sindūratilakāñcitā |\numā śailendratanayā gaurī gandharvasevitā",
-        "tam": "த்ர்யக்ஷரீ தி³வ்யக³ந்தா⁴ட்⁴யா ஸிந்தூ³ரதிலகாஞ்சிதா\nஉமா ஶைலேந்த்³ரதநயா கௌ³ரீ க³ந்த⁴ர்வஸேவிதா",
-        "tel": "త్ర్యక్షరీ దివ్యగన్ధాఢ్యా సిన్దూరతిలకాఞ్చితా\nఉమా శైలేన్ద్రతనయా గౌరీ గన్ధర్వసేవితా"
+        "iast": "tryakṣarī divyagandhāḍhyā sindūratilakāñcitā |\numā śailendratanayā gaurī gandharvasevitā ‖",
+        "tam": "த்ர்யக்ஷரீ தி³வ்யக³ந்தா⁴ட்⁴யா ஸிந்தூ³ரதிலகாஞ்சிதா ।\nஉமா ஶைலேந்த்³ரதநயா கௌ³ரீ க³ந்த⁴ர்வஸேவிதா ॥",
+        "tel": "త్ర్యక్షరీ దివ్యగన్ధాఢ్యా సిన్దూరతిలకాఞ్చితా ।\nఉమా శైలేన్ద్రతనయా గౌరీ గన్ధర్వసేవితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -51145,10 +51523,10 @@
       ],
       "label": "Nāmas 637–644 • Śloka 127",
       "scripts": {
-        "dev": "विश्वगर्भा स्वर्णगर्भा वरदा वागधीश्वरी ।\nध्यानगम्या अपरिच्छेद्या ज्ञानदा ज्ञानविग्रहा ॥",
-        "iast": "viśvagarbhā svarṇagarbhā varadā vāgadhīśvarī |\ndhyānagamyā aparicchedyā jñānadā jñānavigrahā",
-        "tam": "விஶ்வக³ர்பா⁴ ஸ்வர்ணக³ர்பா⁴ வரதா³ வாக³தீ⁴ஶ்வரீ\nத்⁴யாநக³ம்யா அபரிச்சே²த்³யா ஜ்ஞாநதா³ ஜ்ஞாநவிக்³ரஹா",
-        "tel": "విశ్వగర్భా స్వర్ణగర్భా వరదా వాగధీశ్వరీ\nధ్యానగమ్యా అపరిచ్ఛేద్యా జ్ఞానదా జ్ఞానవిగ్రహా"
+        "dev": "विश्वगर्भा स्वर्णगर्भाऽवरदा वागधीश्वरी ।\nध्यानगम्याऽपरिच्छेद्या ज्ञानदा ज्ञानविग्रहा ॥",
+        "iast": "viśvagarbhā svarṇagarbhā'varadā vāgadhīśvarī |\ndhyānagamyā'paricchedyā jñānadā jñānavigrahā ‖",
+        "tam": "விஶ்வக³ர்பா⁴ ஸ்வர்ணக³ர்பா⁴ʼவரதா³ வாக³தீ⁴ஶ்வரீ ।\nத்⁴யாநக³ம்யாʼபரிச்சே²த்³யா ஜ்ஞாநதா³ ஜ்ஞாநவிக்³ரஹா ॥",
+        "tel": "విశ్వగర్భా స్వర్ణగర్భాఽవరదా వాగధీశ్వరీ ।\nధ్యానగమ్యాఽపరిచ్ఛేద్యా జ్ఞానదా జ్ఞానవిగ్రహా ॥"
       },
       "sandhi": {
         "dev": [
@@ -51698,10 +52076,10 @@
       ],
       "label": "Nāmas 645–648 • Śloka 128",
       "scripts": {
-        "dev": "सर्ववेदान्तसंवेद्या सत्यानन्दस्वरूपिणी ।\nलोपामुद्रार्चिता लीलाक्लृप्तब्रह्माण्डमण्डला ॥",
-        "iast": "sarvavedāntasaṃvedyā satyānandasvarūpiṇī |\nlopāmudrārcitā līlāklṛptabrahmāṇḍamaṇḍalā",
-        "tam": "ஸர்வவேதா³ந்தஸம்வேத்³யா ஸத்யாநந்த³ஸ்வரூபிணீ\nலோபாமுத்³ரார்சிதா லீலாக்ல்ருப்தப்³ரஹ்மாண்ட³மண்ட³லா",
-        "tel": "సర్వవేదాన్తసంవేద్యా సత్యానన్దస్వరూపిణీ\nలోపాముద్రార్చితా లీలాక్లృప్తబ్రహ్మాణ్డమణ్డలా"
+        "dev": "सर्ववेदान्तसंवेद्या सत्यानन्दस्वरूपिणी ।\nलोपामुद्रार्चिता लीलाकॢप्तब्रह्माण्डमण्डला ॥",
+        "iast": "sarvavedāntasaṃvedyā satyānandasvarūpiṇī |\nlopāmudrārcitā līlākḷptabrahmāṇḍamaṇḍalā ‖",
+        "tam": "ஸர்வவேதா³ந்தஸம்வேத்³யா ஸத்யாநந்த³ஸ்வரூபிணீ ।\nலோபாமுத்³ரார்சிதா லீலாக்லுப்தப்³ரஹ்மாண்ட³மண்ட³லா ॥",
+        "tel": "సర్వవేదాన్తసంవేద్యా సత్యానన్దస్వరూపిణీ ।\nలోపాముద్రార్చితా లీలాకౢప్తబ్రహ్మాణ్డమణ్డలా ॥"
       },
       "sandhi": {
         "dev": [
@@ -52083,9 +52461,9 @@
       "label": "Nāmas 649–657 • Śloka 129",
       "scripts": {
         "dev": "अदृश्या दृश्यरहिता विज्ञात्री वेद्यवर्जिता ।\nयोगिनी योगदा योग्या योगानन्दा युगन्धरा ॥",
-        "iast": "adṛśyā dṛśyarahitā vijñātrī vedyavarjitā |\nyoginī yogadā yogyā yogānandā yugandharā",
-        "tam": "அத்³ருஶ்யா த்³ருஶ்யரஹிதா விஜ்ஞாத்ரீ வேத்³யவர்ஜிதா\nயோகி³நீ யோக³தா³ யோக்³யா யோகா³நந்தா³ யுக³ந்த⁴ரா",
-        "tel": "అదృశ్యా దృశ్యరహితా విజ్ఞాత్రీ వేద్యవర్జితా\nయోగినీ యోగదా యోగ్యా యోగానన్దా యుగన్ధరా"
+        "iast": "adṛśyā dṛśyarahitā vijñātrī vedyavarjitā |\nyoginī yogadā yogyā yogānandā yugandharā ‖",
+        "tam": "அத்³ருஶ்யா த்³ருஶ்யரஹிதா விஜ்ஞாத்ரீ வேத்³யவர்ஜிதா ।\nயோகி³நீ யோக³தா³ யோக்³யா யோகா³நந்தா³ யுக³ந்த⁴ரா ॥",
+        "tel": "అదృశ్యా దృశ్యరహితా విజ్ఞాత్రీ వేద్యవర్జితా ।\nయోగినీ యోగదా యోగ్యా యోగానన్దా యుగన్ధరా ॥"
       },
       "sandhi": {
         "dev": [
@@ -52636,10 +53014,10 @@
       ],
       "label": "Nāmas 658–661 • Śloka 130",
       "scripts": {
-        "dev": "इच्छाशक्तिज्ञानशक्तिक्रियाशक्तिस्वरूपिणी सर्वाधारा ।\nसुप्रतिष्ठा सदसद्रूपधारिणी ॥",
-        "iast": "icchāśaktijñānaśaktikriyāśaktisvarūpiṇī sarvādhārā |\nsupratiṣṭhā sadasadrūpadhāriṇī",
-        "tam": "இச்சா²ஶக்திஜ்ஞாநஶக்திக்ரியாஶக்திஸ்வரூபிணீ ஸர்வாதா⁴ரா\nஸுப்ரதிஷ்டா² ஸத³ஸத்³ரூபதா⁴ரிணீ",
-        "tel": "ఇచ్ఛాశక్తిజ్ఞానశక్తిక్రియాశక్తిస్వరూపిణీ సర్వాధారా\nసుప్రతిష్ఠా సదసద్రూపధారిణీ"
+        "dev": "इच्छाशक्तिज्ञानशक्तिक्रियाशक्तिस्वरूपिणी ।\nसर्वाधारा सुप्रतिष्ठा सदसद्रूपधारिणी ॥",
+        "iast": "icchāśaktijñānaśaktikriyāśaktisvarūpiṇī |\nsarvādhārā supratiṣṭhā sadasadrūpadhāriṇī ‖",
+        "tam": "இச்சா²ஶக்திஜ்ஞாநஶக்திக்ரியாஶக்திஸ்வரூபிணீ ।\nஸர்வாதா⁴ரா ஸுப்ரதிஷ்டா² ஸத³ஸத்³ரூபதா⁴ரிணீ ॥",
+        "tel": "ఇచ్ఛాశక్తిజ్ఞానశక్తిక్రియాశక్తిస్వరూపిణీ ।\nసర్వాధారా సుప్రతిష్ఠా సదసద్రూపధారిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -53021,10 +53399,10 @@
       ],
       "label": "Nāmas 662–668 • Śloka 131",
       "scripts": {
-        "dev": "अष्टमूर्तिर अजाजैत्री लोकयात्राविधायिनी ।\nएकाकिनी भूमरूपा निर्द्वैता द्वैतवर्जिता ॥",
-        "iast": "aṣṭamūrtira ajājaitrī lokayātrāvidhāyinī |\nekākinī bhūmarūpā nirdvaitā dvaitavarjitā",
-        "tam": "அஷ்டமூர்திர அஜாஜைத்ரீ லோகயாத்ராவிதா⁴யிநீ\nஏகாகிநீ பூ⁴மரூபா நிர்த்³வைதா த்³வைதவர்ஜிதா",
-        "tel": "అష్టమూర్తిర అజాజైత్రీ లోకయాత్రావిధాయినీ\nఏకాకినీ భూమరూపా నిర్ద్వైతా ద్వైతవర్జితా"
+        "dev": "अष्टमूर्तिरजाजैत्री लोकयात्राविधायिनी ।\nएकाकिनी भूमरूपा निर्द्वैता द्वैतवर्जिता ॥",
+        "iast": "aṣṭamūrtirajājaitrī lokayātrāvidhāyinī |\nekākinī bhūmarūpā nirdvaitā dvaitavarjitā ‖",
+        "tam": "அஷ்டமூர்திரஜாஜைத்ரீ லோகயாத்ராவிதா⁴யிநீ ।\nஏகாகிநீ பூ⁴மரூபா நிர்த்³வைதா த்³வைதவர்ஜிதா ॥",
+        "tel": "అష్టమూర్తిరజాజైత్రీ లోకయాత్రావిధాయినీ ।\nఏకాకినీ భూమరూపా నిర్ద్వైతా ద్వైతవర్జితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -53484,9 +53862,9 @@
       "label": "Nāmas 669–677 • Śloka 132",
       "scripts": {
         "dev": "अन्नदा वसुदा वृद्धा ब्रह्मात्मैक्यस्वरूपिणी ।\nबृहती ब्राह्मणी ब्राह्मी ब्रह्मानन्दा बलिप्रिया ॥",
-        "iast": "annadā vasudā vṛddhā brahmātmaikyasvarūpiṇī |\nbṛhatī brāhmaṇī brāhmī brahmānandā balipriyā",
-        "tam": "அந்நதா³ வஸுதா³ வ்ருத்³தா⁴ ப்³ரஹ்மாத்மைக்யஸ்வரூபிணீ\nப்³ருஹதீ ப்³ராஹ்மணீ ப்³ராஹ்மீ ப்³ரஹ்மாநந்தா³ ப³லிப்ரியா",
-        "tel": "అన్నదా వసుదా వృద్ధా బ్రహ్మాత్మైక్యస్వరూపిణీ\nబృహతీ బ్రాహ్మణీ బ్రాహ్మీ బ్రహ్మానన్దా బలిప్రియా"
+        "iast": "annadā vasudā vṛddhā brahmātmaikyasvarūpiṇī |\nbṛhatī brāhmaṇī brāhmī brahmānandā balipriyā ‖",
+        "tam": "அந்நதா³ வஸுதா³ வ்ருத்³தா⁴ ப்³ரஹ்மாத்மைக்யஸ்வரூபிணீ ।\nப்³ருஹதீ ப்³ராஹ்மணீ ப்³ராஹ்மீ ப்³ரஹ்மாநந்தா³ ப³லிப்ரியா ॥",
+        "tel": "అన్నదా వసుదా వృద్ధా బ్రహ్మాత్మైక్యస్వరూపిణీ ।\nబృహతీ బ్రాహ్మణీ బ్రాహ్మీ బ్రహ్మానన్దా బలిప్రియా ॥"
       },
       "sandhi": {
         "dev": [
@@ -54052,10 +54430,10 @@
       ],
       "label": "Nāmas 678–683 • Śloka 133",
       "scripts": {
-        "dev": "भाषारूपा बृहत्सेना भावाभावविवर्जिता ।\nसुखाराध्या शुभकरी शोभनासुलभागतिः ॥",
-        "iast": "bhāṣārūpā bṛhatsenā bhāvābhāvavivarjitā |\nsukhārādhyā śubhakarī śobhanāsulabhāgatiḥ",
-        "tam": "பா⁴ஷாரூபா ப்³ருஹத்ஸேநா பா⁴வாபா⁴வவிவர்ஜிதா\nஸுகா²ராத்⁴யா ஶுப⁴கரீ ஶோப⁴நாஸுலபா⁴க³திஃ",
-        "tel": "భాషారూపా బృహత్సేనా భావాభావవివర్జితా\nసుఖారాధ్యా శుభకరీ శోభనాసులభాగతిః"
+        "dev": "भाषारूपा बृहत्सेना भावाभावविवर्जिता ।\nसुखाराध्या शुभकरी शोभना सुलभा गतिः ॥",
+        "iast": "bhāṣārūpā bṛhatsenā bhāvābhāvavivarjitā |\nsukhārādhyā śubhakarī śobhanā sulabhā gatiḥ ‖",
+        "tam": "பா⁴ஷாரூபா ப்³ருஹத்ஸேநா பா⁴வாபா⁴வவிவர்ஜிதா ।\nஸுகா²ராத்⁴யா ஶுப⁴கரீ ஶோப⁴நா ஸுலபா⁴ க³திஃ ॥",
+        "tel": "భాషారూపా బృహత్సేనా భావాభావవివర్జితా ।\nసుఖారాధ్యా శుభకరీ శోభనా సులభా గతిః ॥"
       },
       "sandhi": {
         "dev": [
@@ -54484,9 +54862,9 @@
       "label": "Nāmas 684–688 • Śloka 134",
       "scripts": {
         "dev": "राजराजेश्वरी राज्यदायिनी राज्यवल्लभा ।\nराजत्कृपा राजपीठनिवेशितनिजाश्रिता ॥",
-        "iast": "rājarājeśvarī rājyadāyinī rājyavallabhā |\nrājatkṛpā rājapīṭhaniveśitanijāśritā",
-        "tam": "ராஜராஜேஶ்வரீ ராஜ்யதா³யிநீ ராஜ்யவல்லபா⁴\nராஜத்க்ருபா ராஜபீட²நிவேஶிதநிஜாஶ்ரிதா",
-        "tel": "రాజరాజేశ్వరీ రాజ్యదాయినీ రాజ్యవల్లభా\nరాజత్కృపా రాజపీఠనివేశితనిజాశ్రితా"
+        "iast": "rājarājeśvarī rājyadāyinī rājyavallabhā |\nrājatkṛpā rājapīṭhaniveśitanijāśritā ‖",
+        "tam": "ராஜராஜேஶ்வரீ ராஜ்யதா³யிநீ ராஜ்யவல்லபா⁴ ।\nராஜத்க்ருபா ராஜபீட²நிவேஶிதநிஜாஶ்ரிதா ॥",
+        "tel": "రాజరాజేశ్వరీ రాజ్యదాయినీ రాజ్యవల్లభా ।\nరాజత్కృపా రాజపీఠనివేశితనిజాశ్రితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -54884,9 +55262,9 @@
       "label": "Nāmas 689–694 • Śloka 135",
       "scripts": {
         "dev": "राज्यलक्ष्मीः कोशनाथा चतुरङ्गबलेश्वरी ।\nसाम्राज्यदायिनी सत्यसन्धा सागरमेखला ॥",
-        "iast": "rājyalakṣmīḥ kośanāthā caturaṅgabaleśvarī |\nsāmrājyadāyinī satyasandhā sāgaramekhalā",
-        "tam": "ராஜ்யலக்ஷ்மீஃ கோஶநாதா² சதுரங்க³ப³லேஶ்வரீ\nஸாம்ராஜ்யதா³யிநீ ஸத்யஸந்தா⁴ ஸாக³ரமேக²லா",
-        "tel": "రాజ్యలక్ష్మీః కోశనాథా చతురఙ్గబలేశ్వరీ\nసామ్రాజ్యదాయినీ సత్యసన్ధా సాగరమేఖలా"
+        "iast": "rājyalakṣmīḥ kośanāthā caturaṅgabaleśvarī |\nsāmrājyadāyinī satyasandhā sāgaramekhalā ‖",
+        "tam": "ராஜ்யலக்ஷ்மீஃ கோஶநாதா² சதுரங்க³ப³லேஶ்வரீ ।\nஸாம்ராஜ்யதா³யிநீ ஸத்யஸந்தா⁴ ஸாக³ரமேக²லா ॥",
+        "tel": "రాజ్యలక్ష్మీః కోశనాథా చతురఙ్గబలేశ్వరీ ।\nసామ్రాజ్యదాయినీ సత్యసన్ధా సాగరమేఖలా ॥"
       },
       "sandhi": {
         "dev": [
@@ -55314,10 +55692,10 @@
       ],
       "label": "Nāmas 695–700 • Śloka 136",
       "scripts": {
-        "dev": "दीक्षिता दैत्यशमनी सर्वलोकवशंकरी ।\nसर्वार्थदात्री सावित्री सच्चिदानन्दरूपिणी ॥",
-        "iast": "dīkṣitā daityaśamanī sarvalokavaśaṃkarī |\nsarvārthadātrī sāvitrī saccidānandarūpiṇī",
-        "tam": "தீ³க்ஷிதா தை³த்யஶமநீ ஸர்வலோகவஶம்கரீ\nஸர்வார்த²தா³த்ரீ ஸாவித்ரீ ஸச்சிதா³நந்த³ரூபிணீ",
-        "tel": "దీక్షితా దైత్యశమనీ సర్వలోకవశంకరీ\nసర్వార్థదాత్రీ సావిత్రీ సచ్చిదానన్దరూపిణీ"
+        "dev": "दीक्षिता दैत्यशमनी सर्वलोकवशङ्करी ।\nसर्वार्थदात्री सावित्री सच्चिदानन्दरूपिणी ॥",
+        "iast": "dīkṣitā daityaśamanī sarvalokavaśaṅkarī |\nsarvārthadātrī sāvitrī saccidānandarūpiṇī ‖",
+        "tam": "தீ³க்ஷிதா தை³த்யஶமநீ ஸர்வலோகவஶங்கரீ ।\nஸர்வார்த²தா³த்ரீ ஸாவித்ரீ ஸச்சிதா³நந்த³ரூபிணீ ॥",
+        "tel": "దీక్షితా దైత్యశమనీ సర్వలోకవశఙ్కరీ ।\nసర్వార్థదాత్రీ సావిత్రీ సచ్చిదానన్దరూపిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -55761,9 +56139,9 @@
       "label": "Nāmas 701–707 • Śloka 137",
       "scripts": {
         "dev": "देशकालापरिच्छिन्ना सर्वगा सर्वमोहिनी ।\nसरस्वती शास्त्रमयी गुहाम्बा गुह्यरूपिणी ॥",
-        "iast": "deśakālāparicchinnā sarvagā sarvamohinī |\nsarasvatī śāstramayī guhāmbā guhyarūpiṇī",
-        "tam": "தே³ஶகாலாபரிச்சி²ந்நா ஸர்வகா³ ஸர்வமோஹிநீ\nஸரஸ்வதீ ஶாஸ்த்ரமயீ கு³ஹாம்பா³ கு³ஹ்யரூபிணீ",
-        "tel": "దేశకాలాపరిచ్ఛిన్నా సర్వగా సర్వమోహినీ\nసరస్వతీ శాస్త్రమయీ గుహామ్బా గుహ్యరూపిణీ"
+        "iast": "deśakālāparicchinnā sarvagā sarvamohinī |\nsarasvatī śāstramayī guhāmbā guhyarūpiṇī ‖",
+        "tam": "தே³ஶகாலாபரிச்சி²ந்நா ஸர்வகா³ ஸர்வமோஹிநீ ।\nஸரஸ்வதீ ஶாஸ்த்ரமயீ கு³ஹாம்பா³ கு³ஹ்யரூபிணீ ॥",
+        "tel": "దేశకాలాపరిచ్ఛిన్నా సర్వగా సర్వమోహినీ ।\nసరస్వతీ శాస్త్రమయీ గుహామ్బా గుహ్యరూపిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -56252,10 +56630,10 @@
       ],
       "label": "Nāmas 708–721 • Ślokas 138–139",
       "scripts": {
-        "dev": "सर्वोपाधिविनिर्मुक्ता सदाशिवपतिव्रता ।\nसंप्रदायेश्वरी साध्वी ई गुरुमण्डलरूपिणी कुलोत्तीर्णा भगाराध्या माया मधुमती मही गणाम्बा गुह्यकाराध्या कोमलाङ्गी ॥",
-        "iast": "sarvopādhivinirmuktā sadāśivapativratā |\nsaṃpradāyeśvarī sādhvī ī gurumaṇḍalarūpiṇī kulottīrṇā bhagārādhyā māyā madhumatī mahī gaṇāmbā guhyakārādhyā komalāṅgī",
-        "tam": "ஸர்வோபாதி⁴விநிர்முக்தா ஸதா³ஶிவபதிவ்ரதா\nஸம்ப்ரதா³யேஶ்வரீ ஸாத்⁴வீ ஈ கு³ருமண்ட³லரூபிணீ குலோத்தீர்ணா ப⁴கா³ராத்⁴யா மாயா மது⁴மதீ மஹீ க³ணாம்பா³ கு³ஹ்யகாராத்⁴யா கோமலாங்கீ³",
-        "tel": "సర్వోపాధివినిర్ముక్తా సదాశివపతివ్రతా\nసంప్రదాయేశ్వరీ సాధ్వీ ఈ గురుమణ్డలరూపిణీ కులోత్తీర్ణా భగారాధ్యా మాయా మధుమతీ మహీ గణామ్బా గుహ్యకారాధ్యా కోమలాఙ్గీ"
+        "dev": "सर्वोपाधिविनिर्मुक्ता सदाशिवपतिव्रता ।\nसम्प्रदायेश्वरी साध्वी गुरुमण्डलरूपिणी ॥\nकुलोत्तीर्णा भगाराध्या माया मधुमती मही ।\nगणाम्बा गुह्यकाराध्या कोमलाङ्गी गुरुप्रिया ॥",
+        "iast": "sarvopādhivinirmuktā sadāśivapativratā |\nsampradāyeśvarī sādhvī gurumaṇḍalarūpiṇī ‖\nkulottīrṇā bhagārādhyā māyā madhumatī mahī |\ngaṇāmbā guhyakārādhyā komalāṅgī gurupriyā ‖",
+        "tam": "ஸர்வோபாதி⁴விநிர்முக்தா ஸதா³ஶிவபதிவ்ரதா ।\nஸம்ப்ரதா³யேஶ்வரீ ஸாத்⁴வீ கு³ருமண்ட³லரூபிணீ ॥\nகுலோத்தீர்ணா ப⁴கா³ராத்⁴யா மாயா மது⁴மதீ மஹீ ।\nக³ணாம்பா³ கு³ஹ்யகாராத்⁴யா கோமலாங்கீ³ கு³ருப்ரியா ॥",
+        "tel": "సర్వోపాధివినిర్ముక్తా సదాశివపతివ్రతా ।\nసమ్ప్రదాయేశ్వరీ సాధ్వీ గురుమణ్డలరూపిణీ ॥\nకులోత్తీర్ణా భగారాధ్యా మాయా మధుమతీ మహీ ।\nగణామ్బా గుహ్యకారాధ్యా కోమలాఙ్గీ గురుప్రియా ॥"
       },
       "sandhi": {
         "dev": [
@@ -57141,10 +57519,10 @@
       ],
       "label": "Nāmas 722–727 • Śloka 140",
       "scripts": {
-        "dev": "गुरुप्रिया स्वतन्त्रा सर्वतन्त्रेशी ।\nदक्षिणामूर्तिरूपिणी सनकादिसमाराध्या शिवज्ञानप्रदायिनी ॥",
-        "iast": "gurupriyā svatantrā sarvatantreśī |\ndakṣiṇāmūrtirūpiṇī sanakādisamārādhyā śivajñānapradāyinī",
-        "tam": "கு³ருப்ரியா ஸ்வதந்த்ரா ஸர்வதந்த்ரேஶீ\nத³க்ஷிணாமூர்திரூபிணீ ஸநகாதி³ஸமாராத்⁴யா ஶிவஜ்ஞாநப்ரதா³யிநீ",
-        "tel": "గురుప్రియా స్వతన్త్రా సర్వతన్త్రేశీ\nదక్షిణామూర్తిరూపిణీ సనకాదిసమారాధ్యా శివజ్ఞానప్రదాయినీ"
+        "dev": "स्वतन्त्रा सर्वतन्त्रेशी दक्षिणामूर्तिरूपिणी ।\nसनकादिसमाराध्या शिवज्ञानप्रदायिनी ॥",
+        "iast": "svatantrā sarvatantreśī dakṣiṇāmūrtirūpiṇī |\nsanakādisamārādhyā śivajñānapradāyinī ‖",
+        "tam": "ஸ்வதந்த்ரா ஸர்வதந்த்ரேஶீ த³க்ஷிணாமூர்திரூபிணீ ।\nஸநகாதி³ஸமாராத்⁴யா ஶிவஜ்ஞாநப்ரதா³யிநீ ॥",
+        "tel": "స్వతన్త్రా సర్వతన్త్రేశీ దక్షిణామూర్తిరూపిణీ ।\nసనకాదిసమారాధ్యా శివజ్ఞానప్రదాయినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -57617,10 +57995,10 @@
       ],
       "label": "Nāmas 728–734 • Śloka 141",
       "scripts": {
-        "dev": "चित्कला आनन्दकलिका प्रेमरूपा प्रियंकरी ।\nनामपारायणप्रीता नन्दिविद्या नटेश्वरी ॥",
-        "iast": "citkalā ānandakalikā premarūpā priyaṃkarī |\nnāmapārāyaṇaprītā nandividyā naṭeśvarī",
-        "tam": "சித்கலா ஆநந்த³கலிகா ப்ரேமரூபா ப்ரியம்கரீ\nநாமபாராயணப்ரீதா நந்தி³வித்³யா நடேஶ்வரீ",
-        "tel": "చిత్కలా ఆనన్దకలికా ప్రేమరూపా ప్రియంకరీ\nనామపారాయణప్రీతా నన్దివిద్యా నటేశ్వరీ"
+        "dev": "चित्कलाऽऽनन्दकलिका प्रेमरूपा प्रियङ्करी ।\nनामपारायणप्रीता नन्दिविद्या नटेश्वरी ॥",
+        "iast": "citkalā''nandakalikā premarūpā priyaṅkarī |\nnāmapārāyaṇaprītā nandividyā naṭeśvarī ‖",
+        "tam": "சித்கலாʼʼநந்த³கலிகா ப்ரேமரூபா ப்ரியங்கரீ ।\nநாமபாராயணப்ரீதா நந்தி³வித்³யா நடேஶ்வரீ ॥",
+        "tel": "చిత్కలాఽఽనన్దకలికా ప్రేమరూపా ప్రియఙ్కరీ ।\nనామపారాయణప్రీతా నన్దివిద్యా నటేశ్వరీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -58095,9 +58473,9 @@
       "label": "Nāmas 735–741 • Śloka 142",
       "scripts": {
         "dev": "मिथ्याजगदधिष्ठाना मुक्तिदा मुक्तिरूपिणी ।\nलास्यप्रिया लयकरी लज्जा रम्भादिवन्दिता ॥",
-        "iast": "mithyājagadadhiṣṭhānā muktidā muktirūpiṇī |\nlāsyapriyā layakarī lajjā rambhādivanditā",
-        "tam": "மித்²யாஜக³த³தி⁴ஷ்டா²நா முக்திதா³ முக்திரூபிணீ\nலாஸ்யப்ரியா லயகரீ லஜ்ஜா ரம்பா⁴தி³வந்தி³தா",
-        "tel": "మిథ్యాజగదధిష్ఠానా ముక్తిదా ముక్తిరూపిణీ\nలాస్యప్రియా లయకరీ లజ్జా రమ్భాదివన్దితా"
+        "iast": "mithyājagadadhiṣṭhānā muktidā muktirūpiṇī |\nlāsyapriyā layakarī lajjā rambhādivanditā ‖",
+        "tam": "மித்²யாஜக³த³தி⁴ஷ்டா²நா முக்திதா³ முக்திரூபிணீ ।\nலாஸ்யப்ரியா லயகரீ லஜ்ஜா ரம்பா⁴தி³வந்தி³தா ॥",
+        "tel": "మిథ్యాజగదధిష్ఠానా ముక్తిదా ముక్తిరూపిణీ ।\nలాస్యప్రియా లయకరీ లజ్జా రమ్భాదివన్దితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -58572,9 +58950,9 @@
       "label": "Nāmas 742–745 • Śloka 143",
       "scripts": {
         "dev": "भवदावसुधावृष्टिः पापारण्यदवानला ।\nदौर्भाग्यतूलवातूला जराध्वान्तरविप्रभा ॥",
-        "iast": "bhavadāvasudhāvṛṣṭiḥ pāpāraṇyadavānalā |\ndaurbhāgyatūlavātūlā jarādhvāntaraviprabhā",
-        "tam": "ப⁴வதா³வஸுதா⁴வ்ருஷ்டிஃ பாபாரண்யத³வாநலா\nதௌ³ர்பா⁴க்³யதூலவாதூலா ஜராத்⁴வாந்தரவிப்ரபா⁴",
-        "tel": "భవదావసుధావృష్టిః పాపారణ్యదవానలా\nదౌర్భాగ్యతూలవాతూలా జరాధ్వాన్తరవిప్రభా"
+        "iast": "bhavadāvasudhāvṛṣṭiḥ pāpāraṇyadavānalā |\ndaurbhāgyatūlavātūlā jarādhvāntaraviprabhā ‖",
+        "tam": "ப⁴வதா³வஸுதா⁴வ்ருஷ்டிஃ பாபாரண்யத³வாநலா ।\nதௌ³ர்பா⁴க்³யதூலவாதூலா ஜராத்⁴வாந்தரவிப்ரபா⁴ ॥",
+        "tel": "భవదావసుధావృష్టిః పాపారణ్యదవానలా ।\nదౌర్భాగ్యతూలవాతూలా జరాధ్వాన్తరవిప్రభా ॥"
       },
       "sandhi": {
         "dev": [
@@ -58955,10 +59333,10 @@
       ],
       "label": "Nāmas 746–749 • Śloka 144",
       "scripts": {
-        "dev": "भाग्याब्धिचन्द्रिका भक्तचित्तकेकिघनाघना ।\nरोगपर्वतदम्भोलि मृत्युदारुकुठारिका ॥",
-        "iast": "bhāgyābdhicandrikā bhaktacittakekighanāghanā |\nrogaparvatadambholi mṛtyudārukuṭhārikā",
-        "tam": "பா⁴க்³யாப்³தி⁴சந்த்³ரிகா ப⁴க்தசித்தகேகிக⁴நாக⁴நா\nரோக³பர்வதத³ம்போ⁴லி ம்ருத்யுதா³ருகுடா²ரிகா",
-        "tel": "భాగ్యాబ్ధిచన్ద్రికా భక్తచిత్తకేకిఘనాఘనా\nరోగపర్వతదమ్భోలి మృత్యుదారుకుఠారికా"
+        "dev": "भाग्याब्धिचन्द्रिका भक्तचित्तकेकिघनाघना ।\nरोगपर्वतदम्भोलिर्मृत्युदारुकुठारिका ॥",
+        "iast": "bhāgyābdhicandrikā bhaktacittakekighanāghanā |\nrogaparvatadambholirmṛtyudārukuṭhārikā ‖",
+        "tam": "பா⁴க்³யாப்³தி⁴சந்த்³ரிகா ப⁴க்தசித்தகேகிக⁴நாக⁴நா ।\nரோக³பர்வதத³ம்போ⁴லிர்ம்ருத்யுதா³ருகுடா²ரிகா ॥",
+        "tel": "భాగ్యాబ్ధిచన్ద్రికా భక్తచిత్తకేకిఘనాఘనా ।\nరోగపర్వతదమ్భోలిర్మృత్యుదారుకుఠారికా ॥"
       },
       "sandhi": {
         "dev": [
@@ -59325,9 +59703,9 @@
       "label": "Nāmas 750–756 • Śloka 145",
       "scripts": {
         "dev": "महेश्वरी महाकाली महाग्रासा महाशना ।\nअपर्णा चण्डिका चण्डमुण्डासुरनिषूदिनी ॥",
-        "iast": "maheśvarī mahākālī mahāgrāsā mahāśanā |\naparṇā caṇḍikā caṇḍamuṇḍāsuraniṣūdinī",
-        "tam": "மஹேஶ்வரீ மஹாகாலீ மஹாக்³ராஸா மஹாஶநா\nஅபர்ணா சண்டி³கா சண்ட³முண்டா³ஸுரநிஷூதி³நீ",
-        "tel": "మహేశ్వరీ మహాకాలీ మహాగ్రాసా మహాశనా\nఅపర్ణా చణ్డికా చణ్డముణ్డాసురనిషూదినీ"
+        "iast": "maheśvarī mahākālī mahāgrāsā mahāśanā |\naparṇā caṇḍikā caṇḍamuṇḍāsuraniṣūdinī ‖",
+        "tam": "மஹேஶ்வரீ மஹாகாலீ மஹாக்³ராஸா மஹாஶநா ।\nஅபர்ணா சண்டி³கா சண்ட³முண்டா³ஸுரநிஷூதி³நீ ॥",
+        "tel": "మహేశ్వరీ మహాకాలీ మహాగ్రాసా మహాశనా ।\nఅపర్ణా చణ్డికా చణ్డముణ్డాసురనిషూదినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -59801,10 +60179,10 @@
       ],
       "label": "Nāmas 757–762 • Śloka 146",
       "scripts": {
-        "dev": "क्षाराक्षरात्मिका सर्वलोकेशी विश्वधारिणी ।\nत्रिवर्गदात्री सुभगा त्र्यम्बका ॥",
-        "iast": "kṣārākṣarātmikā sarvalokeśī viśvadhāriṇī |\ntrivargadātrī subhagā tryambakā",
-        "tam": "க்ஷாராக்ஷராத்மிகா ஸர்வலோகேஶீ விஶ்வதா⁴ரிணீ\nத்ரிவர்க³தா³த்ரீ ஸுப⁴கா³ த்ர்யம்ப³கா",
-        "tel": "క్షారాక్షరాత్మికా సర్వలోకేశీ విశ్వధారిణీ\nత్రివర్గదాత్రీ సుభగా త్ర్యమ్బకా"
+        "dev": "क्षराक्षरात्मिका सर्वलोकेशी विश्वधारिणी ।\nत्रिवर्गदात्री सुभगा त्र्यम्बका त्रिगुणात्मिका ॥",
+        "iast": "kṣarākṣarātmikā sarvalokeśī viśvadhāriṇī |\ntrivargadātrī subhagā tryambakā triguṇātmikā ‖",
+        "tam": "க்ஷராக்ஷராத்மிகா ஸர்வலோகேஶீ விஶ்வதா⁴ரிணீ ।\nத்ரிவர்க³தா³த்ரீ ஸுப⁴கா³ த்ர்யம்ப³கா த்ரிகு³ணாத்மிகா ॥",
+        "tel": "క్షరాక్షరాత్మికా సర్వలోకేశీ విశ్వధారిణీ ।\nత్రివర్గదాత్రీ సుభగా త్ర్యమ్బకా త్రిగుణాత్మికా ॥"
       },
       "sandhi": {
         "dev": [
@@ -60232,10 +60610,10 @@
       ],
       "label": "Nāmas 763–770 • Śloka 147",
       "scripts": {
-        "dev": "त्रिगुणात्मिका स्वर्गापवर्गदा शुद्धा ।\nजपापुष्पनिभाकृतिः ओजोवती द्युतिधरा यज्ञरूपा प्रियव्रता ॥",
-        "iast": "triguṇātmikā svargāpavargadā śuddhā |\njapāpuṣpanibhākṛtiḥ ojovatī dyutidharā yajñarūpā priyavratā",
-        "tam": "த்ரிகு³ணாத்மிகா ஸ்வர்கா³பவர்க³தா³ ஶுத்³தா⁴\nஜபாபுஷ்பநிபா⁴க்ருதிஃ ஓஜோவதீ த்³யுதித⁴ரா யஜ்ஞரூபா ப்ரியவ்ரதா",
-        "tel": "త్రిగుణాత్మికా స్వర్గాపవర్గదా శుద్ధా\nజపాపుష్పనిభాకృతిః ఓజోవతీ ద్యుతిధరా యజ్ఞరూపా ప్రియవ్రతా"
+        "dev": "स्वर्गापवर्गदा शुद्धा जपापुष्पनिभाकृतिः ।\nओजोवती द्युतिधरा यज्ञरूपा प्रियव्रता ॥",
+        "iast": "svargāpavargadā śuddhā japāpuṣpanibhākṛtiḥ |\nojovatī dyutidharā yajñarūpā priyavratā ‖",
+        "tam": "ஸ்வர்கா³பவர்க³தா³ ஶுத்³தா⁴ ஜபாபுஷ்பநிபா⁴க்ருதிஃ ।\nஓஜோவதீ த்³யுதித⁴ரா யஜ்ஞரூபா ப்ரியவ்ரதா ॥",
+        "tel": "స్వర్గాపవర్గదా శుద్ధా జపాపుష్పనిభాకృతిః ।\nఓజోవతీ ద్యుతిధరా యజ్ఞరూపా ప్రియవ్రతా ॥"
       },
       "sandhi": {
         "dev": [
@@ -60801,9 +61179,9 @@
       "label": "Nāmas 771–776 • Śloka 148",
       "scripts": {
         "dev": "दुराराध्या दुराधर्षा पाटलीकुसुमप्रिया ।\nमहती मेरुनिलया मन्दारकुसुमप्रिया ॥",
-        "iast": "durārādhyā durādharṣā pāṭalīkusumapriyā |\nmahatī merunilayā mandārakusumapriyā",
-        "tam": "து³ராராத்⁴யா து³ராத⁴ர்ஷா பாடலீகுஸுமப்ரியா\nமஹதீ மேருநிலயா மந்தா³ரகுஸுமப்ரியா",
-        "tel": "దురారాధ్యా దురాధర్షా పాటలీకుసుమప్రియా\nమహతీ మేరునిలయా మన్దారకుసుమప్రియా"
+        "iast": "durārādhyā durādharṣā pāṭalīkusumapriyā |\nmahatī merunilayā mandārakusumapriyā ‖",
+        "tam": "து³ராராத்⁴யா து³ராத⁴ர்ஷா பாடலீகுஸுமப்ரியா ।\nமஹதீ மேருநிலயா மந்தா³ரகுஸுமப்ரியா ॥",
+        "tel": "దురారాధ్యా దురాధర్షా పాటలీకుసుమప్రియా ।\nమహతీ మేరునిలయా మన్దారకుసుమప్రియా ॥"
       },
       "sandhi": {
         "dev": [
@@ -61217,9 +61595,9 @@
       "label": "Nāmas 777–784 • Śloka 149",
       "scripts": {
         "dev": "वीराराध्या विराड्रूपा विरजा विश्वतोमुखी ।\nप्रत्यग्रूपा पराकाशा प्राणदा प्राणरूपिणी ॥",
-        "iast": "vīrārādhyā virāḍrūpā virajā viśvatomukhī |\npratyagrūpā parākāśā prāṇadā prāṇarūpiṇī",
-        "tam": "வீராராத்⁴யா விராட்³ரூபா விரஜா விஶ்வதோமுகீ²\nப்ரத்யக்³ரூபா பராகாஶா ப்ராணதா³ ப்ராணரூபிணீ",
-        "tel": "వీరారాధ్యా విరాడ్రూపా విరజా విశ్వతోముఖీ\nప్రత్యగ్రూపా పరాకాశా ప్రాణదా ప్రాణరూపిణీ"
+        "iast": "vīrārādhyā virāḍrūpā virajā viśvatomukhī |\npratyagrūpā parākāśā prāṇadā prāṇarūpiṇī ‖",
+        "tam": "வீராராத்⁴யா விராட்³ரூபா விரஜா விஶ்வதோமுகீ² ।\nப்ரத்யக்³ரூபா பராகாஶா ப்ராணதா³ ப்ராணரூபிணீ ॥",
+        "tel": "వీరారాధ్యా విరాడ్రూపా విరజా విశ్వతోముఖీ ।\nప్రత్యగ్రూపా పరాకాశా ప్రాణదా ప్రాణరూపిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -61739,10 +62117,10 @@
       ],
       "label": "Nāmas 785–790 • Śloka 150",
       "scripts": {
-        "dev": "मार्ताण्डभैरवाराध्या मन्त्रिणीन्यस्तराज्यधूः त्रिपुरेशी ।\nजयत्सेना निस्त्रैगुण्या परापरा ॥",
-        "iast": "mārtāṇḍabhairavārādhyā mantriṇīnyastarājyadhūḥ tripureśī |\njayatsenā nistraiguṇyā parāparā",
-        "tam": "மார்தாண்ட³பை⁴ரவாராத்⁴யா மந்த்ரிணீந்யஸ்தராஜ்யதூ⁴ஃ த்ரிபுரேஶீ\nஜயத்ஸேநா நிஸ்த்ரைகு³ண்யா பராபரா",
-        "tel": "మార్తాణ్డభైరవారాధ్యా మన్త్రిణీన్యస్తరాజ్యధూః త్రిపురేశీ\nజయత్సేనా నిస్త్రైగుణ్యా పరాపరా"
+        "dev": "मार्ताण्डभैरवाराध्या मन्त्रिणीन्यस्तराज्यधूः ।\nत्रिपुरेशी जयत्सेना निस्त्रैगुण्या परापरा ॥",
+        "iast": "mārtāṇḍabhairavārādhyā mantriṇīnyastarājyadhūḥ |\ntripureśī jayatsenā nistraiguṇyā parāparā ‖",
+        "tam": "மார்தாண்ட³பை⁴ரவாராத்⁴யா மந்த்ரிணீந்யஸ்தராஜ்யதூ⁴ஃ ।\nத்ரிபுரேஶீ ஜயத்ஸேநா நிஸ்த்ரைகு³ண்யா பராபரா ॥",
+        "tel": "మార్తాణ్డభైరవారాధ్యా మన్త్రిణీన్యస్తరాజ్యధూః ।\nత్రిపురేశీ జయత్సేనా నిస్త్రైగుణ్యా పరాపరా ॥"
       },
       "sandhi": {
         "dev": [
@@ -62186,9 +62564,9 @@
       "label": "Nāmas 791–796 • Śloka 151",
       "scripts": {
         "dev": "सत्यज्ञानानन्दरूपा सामरस्यपरायणा ।\nकपर्दिनी कलामाला कामधुक् कामरूपिणी ॥",
-        "iast": "satyajñānānandarūpā sāmarasyaparāyaṇā |\nkapardinī kalāmālā kāmadhuk kāmarūpiṇī",
-        "tam": "ஸத்யஜ்ஞாநாநந்த³ரூபா ஸாமரஸ்யபராயணா\nகபர்தி³நீ கலாமாலா காமது⁴க் காமரூபிணீ",
-        "tel": "సత్యజ్ఞానానన్దరూపా సామరస్యపరాయణా\nకపర్దినీ కలామాలా కామధుక్ కామరూపిణీ"
+        "iast": "satyajñānānandarūpā sāmarasyaparāyaṇā |\nkapardinī kalāmālā kāmadhuk kāmarūpiṇī ‖",
+        "tam": "ஸத்யஜ்ஞாநாநந்த³ரூபா ஸாமரஸ்யபராயணா ।\nகபர்தி³நீ கலாமாலா காமது⁴க் காமரூபிணீ ॥",
+        "tel": "సత్యజ్ఞానానన్దరూపా సామరస్యపరాయణా ।\nకపర్దినీ కలామాలా కామధుక్ కామరూపిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -62617,9 +62995,9 @@
       "label": "Nāmas 797–805 • Śloka 152",
       "scripts": {
         "dev": "कलानिधिः काव्यकला रसज्ञा रसशेवधिः ।\nपुष्टा पुरातना पूज्या पुष्करा पुष्करेक्षणा ॥",
-        "iast": "kalānidhiḥ kāvyakalā rasajñā rasaśevadhiḥ |\npuṣṭā purātanā pūjyā puṣkarā puṣkarekṣaṇā",
-        "tam": "கலாநிதி⁴ஃ காவ்யகலா ரஸஜ்ஞா ரஸஶேவதி⁴ஃ\nபுஷ்டா புராதநா பூஜ்யா புஷ்கரா புஷ்கரேக்ஷணா",
-        "tel": "కలానిధిః కావ్యకలా రసజ్ఞా రసశేవధిః\nపుష్టా పురాతనా పూజ్యా పుష్కరా పుష్కరేక్షణా"
+        "iast": "kalānidhiḥ kāvyakalā rasajñā rasaśevadhiḥ |\npuṣṭā purātanā pūjyā puṣkarā puṣkarekṣaṇā ‖",
+        "tam": "கலாநிதி⁴ஃ காவ்யகலா ரஸஜ்ஞா ரஸஶேவதி⁴ஃ ।\nபுஷ்டா புராதநா பூஜ்யா புஷ்கரா புஷ்கரேக்ஷணா ॥",
+        "tel": "కలానిధిః కావ్యకలా రసజ్ఞా రసశేవధిః ।\nపుష్టా పురాతనా పూజ్యా పుష్కరా పుష్కరేక్షణా ॥"
       },
       "sandhi": {
         "dev": [
@@ -63141,9 +63519,9 @@
       "label": "Nāmas 806–812 • Śloka 153",
       "scripts": {
         "dev": "परंज्योतिः परंधाम परमाणुः परात्परा ।\nपाशहस्ता पाशहन्त्री परमन्त्रविभेदिनी ॥",
-        "iast": "paraṃjyotiḥ paraṃdhāma paramāṇuḥ parātparā |\npāśahastā pāśahantrī paramantravibhedinī",
-        "tam": "பரம்ஜ்யோதிஃ பரம்தா⁴ம பரமாணுஃ பராத்பரா\nபாஶஹஸ்தா பாஶஹந்த்ரீ பரமந்த்ரவிபே⁴தி³நீ",
-        "tel": "పరంజ్యోతిః పరంధామ పరమాణుః పరాత్పరా\nపాశహస్తా పాశహన్త్రీ పరమన్త్రవిభేదినీ"
+        "iast": "paraṃjyotiḥ paraṃdhāma paramāṇuḥ parātparā |\npāśahastā pāśahantrī paramantravibhedinī ‖",
+        "tam": "பரம்ஜ்யோதிஃ பரம்தா⁴ம பரமாணுஃ பராத்பரா ।\nபாஶஹஸ்தா பாஶஹந்த்ரீ பரமந்த்ரவிபே⁴தி³நீ ॥",
+        "tel": "పరంజ్యోతిః పరంధామ పరమాణుః పరాత్పరా ।\nపాశహస్తా పాశహన్త్రీ పరమన్త్రవిభేదినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -63617,10 +63995,10 @@
       ],
       "label": "Nāmas 813–820 • Śloka 154",
       "scripts": {
-        "dev": "मूर्ता अमूर्ता अनित्यतृप्ता मुनिमानसहंसिका ।\nसत्यत्रता सत्यरूपा सर्वान्तर्यामिणी सती ॥",
-        "iast": "mūrtā amūrtā anityatṛptā munimānasahaṃsikā |\nsatyatratā satyarūpā sarvāntaryāmiṇī satī",
-        "tam": "மூர்தா அமூர்தா அநித்யத்ருப்தா முநிமாநஸஹம்ஸிகா\nஸத்யத்ரதா ஸத்யரூபா ஸர்வாந்தர்யாமிணீ ஸதீ",
-        "tel": "మూర్తా అమూర్తా అనిత్యతృప్తా మునిమానసహంసికా\nసత్యత్రతా సత్యరూపా సర్వాన్తర్యామిణీ సతీ"
+        "dev": "मूर्ताऽमूर्ताऽनित्यतृप्ता मुनिमानसहंसिका ।\nसत्यव्रता सत्यरूपा सर्वान्तर्यामिनी सती ॥",
+        "iast": "mūrtā'mūrtā'nityatṛptā munimānasahaṃsikā |\nsatyavratā satyarūpā sarvāntaryāminī satī ‖",
+        "tam": "மூர்தாʼமூர்தாʼநித்யத்ருப்தா முநிமாநஸஹம்ஸிகா ।\nஸத்யவ்ரதா ஸத்யரூபா ஸர்வாந்தர்யாமிநீ ஸதீ ॥",
+        "tel": "మూర్తాఽమూర్తాఽనిత్యతృప్తా మునిమానసహంసికా ।\nసత్యవ్రతా సత్యరూపా సర్వాన్తర్యామినీ సతీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -64155,10 +64533,10 @@
       ],
       "label": "Nāmas 821–829 • Śloka 155",
       "scripts": {
-        "dev": "ब्रह्माणी ब्रह्म जननी बहुरूपा बुधार्चिता ।\nप्रसवित्री प्रचण्डा आज्ञा प्रतिष्ठा ॥",
-        "iast": "brahmāṇī brahma jananī bahurūpā budhārcitā |\nprasavitrī pracaṇḍā ājñā pratiṣṭhā",
-        "tam": "ப்³ரஹ்மாணீ ப்³ரஹ்ம ஜநநீ ப³ஹுரூபா பு³தா⁴ர்சிதா\nப்ரஸவித்ரீ ப்ரசண்டா³ ஆஜ்ஞா ப்ரதிஷ்டா²",
-        "tel": "బ్రహ్మాణీ బ్రహ్మ జననీ బహురూపా బుధార్చితా\nప్రసవిత్రీ ప్రచణ్డా ఆజ్ఞా ప్రతిష్ఠా"
+        "dev": "ब्रह्माणी ब्रह्मजननी बहुरूपा बुधार्चिता ।\nप्रसवित्री प्रचण्डाऽऽज्ञा प्रतिष्ठा प्रकटाकृतिः ॥",
+        "iast": "brahmāṇī brahmajananī bahurūpā budhārcitā |\nprasavitrī pracaṇḍā''jñā pratiṣṭhā prakaṭākṛtiḥ ‖",
+        "tam": "ப்³ரஹ்மாணீ ப்³ரஹ்மஜநநீ ப³ஹுரூபா பு³தா⁴ர்சிதா ।\nப்ரஸவித்ரீ ப்ரசண்டா³ʼʼஜ்ஞா ப்ரதிஷ்டா² ப்ரகடாக்ருதிஃ ॥",
+        "tel": "బ్రహ్మాణీ బ్రహ్మజననీ బహురూపా బుధార్చితా ।\nప్రసవిత్రీ ప్రచణ్డాఽఽజ్ఞా ప్రతిష్ఠా ప్రకటాకృతిః ॥"
       },
       "sandhi": {
         "dev": [
@@ -64709,10 +65087,10 @@
       ],
       "label": "Nāmas 830–837 • Śloka 156",
       "scripts": {
-        "dev": "प्रकटाकृतिः प्राणेश्वरी प्राणदात्री ।\nपञ्चाशत्पीठरूपिणी विशृङ्खला विविक्तस्था वीरमाता वियत्प्रसूः ॥",
-        "iast": "prakaṭākṛtiḥ prāṇeśvarī prāṇadātrī |\npañcāśatpīṭharūpiṇī viśṛṅkhalā viviktasthā vīramātā viyatprasūḥ",
-        "tam": "ப்ரகடாக்ருதிஃ ப்ராணேஶ்வரீ ப்ராணதா³த்ரீ\nபஞ்சாஶத்பீட²ரூபிணீ விஶ்ருங்க²லா விவிக்தஸ்தா² வீரமாதா வியத்ப்ரஸூஃ",
-        "tel": "ప్రకటాకృతిః ప్రాణేశ్వరీ ప్రాణదాత్రీ\nపఞ్చాశత్పీఠరూపిణీ విశృఙ్ఖలా వివిక్తస్థా వీరమాతా వియత్ప్రసూః"
+        "dev": "प्राणेश्वरी प्राणदात्री पञ्चाशत्पीठरूपिणी ।\nविशृङ्खला विविक्तस्था वीरमाता वियत्प्रसूः ॥",
+        "iast": "prāṇeśvarī prāṇadātrī pañcāśatpīṭharūpiṇī |\nviśṛṅkhalā viviktasthā vīramātā viyatprasūḥ ‖",
+        "tam": "ப்ராணேஶ்வரீ ப்ராணதா³த்ரீ பஞ்சாஶத்பீட²ரூபிணீ ।\nவிஶ்ருங்க²லா விவிக்தஸ்தா² வீரமாதா வியத்ப்ரஸூஃ ॥",
+        "tel": "ప్రాణేశ్వరీ ప్రాణదాత్రీ పఞ్చాశత్పీఠరూపిణీ ।\nవిశృఙ్ఖలా వివిక్తస్థా వీరమాతా వియత్ప్రసూః ॥"
       },
       "sandhi": {
         "dev": [
@@ -65248,9 +65626,9 @@
       "label": "Nāmas 838–843 • Śloka 157",
       "scripts": {
         "dev": "मुकुन्दा मुक्तिनिलया मूलविग्रहरूपिणी ।\nभावज्ञा भवरोगघ्नी भवचक्रप्रवर्तिनी ॥",
-        "iast": "mukundā muktinilayā mūlavigraharūpiṇī |\nbhāvajñā bhavarogaghnī bhavacakrapravartinī",
-        "tam": "முகுந்தா³ முக்திநிலயா மூலவிக்³ரஹரூபிணீ\nபா⁴வஜ்ஞா ப⁴வரோக³க்⁴நீ ப⁴வசக்ரப்ரவர்திநீ",
-        "tel": "ముకున్దా ముక్తినిలయా మూలవిగ్రహరూపిణీ\nభావజ్ఞా భవరోగఘ్నీ భవచక్రప్రవర్తినీ"
+        "iast": "mukundā muktinilayā mūlavigraharūpiṇī |\nbhāvajñā bhavarogaghnī bhavacakrapravartinī ‖",
+        "tam": "முகுந்தா³ முக்திநிலயா மூலவிக்³ரஹரூபிணீ ।\nபா⁴வஜ்ஞா ப⁴வரோக³க்⁴நீ ப⁴வசக்ரப்ரவர்திநீ ॥",
+        "tel": "ముకున్దా ముక్తినిలయా మూలవిగ్రహరూపిణీ ।\nభావజ్ఞా భవరోగఘ్నీ భవచక్రప్రవర్తినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -65685,10 +66063,10 @@
       ],
       "label": "Nāmas 844–850 • Śloka 158",
       "scripts": {
-        "dev": "छन्दःसारा शास्त्रसारा मन्त्रसारा तलोदरी उदारकीर्ति उद्दामवैभवा वर्णरूपिणी ॥",
-        "iast": "chandaḥsārā śāstrasārā mantrasārā talodarī udārakīrti uddāmavaibhavā varṇarūpiṇī",
-        "tam": "ச²ந்த³ஃஸாரா ஶாஸ்த்ரஸாரா மந்த்ரஸாரா தலோத³ரீ உதா³ரகீர்தி உத்³தா³மவைப⁴வா வர்ணரூபிணீ",
-        "tel": "ఛన్దఃసారా శాస్త్రసారా మన్త్రసారా తలోదరీ ఉదారకీర్తి ఉద్దామవైభవా వర్ణరూపిణీ"
+        "dev": "छन्दःसारा शास्त्रसारा मन्त्रसारा तलोदरी ।\nउदारकीर्तिरुद्दामवैभवा वर्णरूपिणी ॥",
+        "iast": "chandaḥsārā śāstrasārā mantrasārā talodarī |\nudārakīrtiruddāmavaibhavā varṇarūpiṇī ‖",
+        "tam": "ச²ந்த³ஃஸாரா ஶாஸ்த்ரஸாரா மந்த்ரஸாரா தலோத³ரீ ।\nஉதா³ரகீர்திருத்³தா³மவைப⁴வா வர்ணரூபிணீ ॥",
+        "tel": "ఛన్దఃసారా శాస్త్రసారా మన్త్రసారా తలోదరీ ।\nఉదారకీర్తిరుద్దామవైభవా వర్ణరూపిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -66147,10 +66525,10 @@
       ],
       "label": "Nāmas 851–853 • Śloka 159",
       "scripts": {
-        "dev": "जन्ममृत्युजरातप्तजनविश्रान्तिदायिनी सर्वोपनिषदुद्घुष्टा ।\nशान्त्यतीतकलात्मिका ॥",
-        "iast": "janmamṛtyujarātaptajanaviśrāntidāyinī sarvopaniṣadudghuṣṭā |\nśāntyatītakalātmikā",
-        "tam": "ஜந்மம்ருத்யுஜராதப்தஜநவிஶ்ராந்திதா³யிநீ ஸர்வோபநிஷது³த்³கு⁴ஷ்டா\nஶாந்த்யதீதகலாத்மிகா",
-        "tel": "జన్మమృత్యుజరాతప్తజనవిశ్రాన్తిదాయినీ సర్వోపనిషదుద్ఘుష్టా\nశాన్త్యతీతకలాత్మికా"
+        "dev": "जन्ममृत्युजरातप्तजनविश्रान्तिदायिनी ।\nसर्वोपनिषदुद्घुष्टा शान्त्यतीतकलात्मिका ॥",
+        "iast": "janmamṛtyujarātaptajanaviśrāntidāyinī |\nsarvopaniṣadudghuṣṭā śāntyatītakalātmikā ‖",
+        "tam": "ஜந்மம்ருத்யுஜராதப்தஜநவிஶ்ராந்திதா³யிநீ ।\nஸர்வோபநிஷது³த்³கு⁴ஷ்டா ஶாந்த்யதீதகலாத்மிகா ॥",
+        "tel": "జన్మమృత్యుజరాతప్తజనవిశ్రాన్తిదాయినీ ।\nసర్వోపనిషదుద్ఘుష్టా శాన్త్యతీతకలాత్మికా ॥"
       },
       "sandhi": {
         "dev": [
@@ -66485,10 +66863,10 @@
       ],
       "label": "Nāmas 854–861 • Śloka 160",
       "scripts": {
-        "dev": "गम्भीरा गगनान्तस्था गर्विता गानलोलुपा ।\nकल्पनारहिता काष्ठा कान्ता कान्तार्धविग्रहा ॥",
-        "iast": "gambhīrā gaganāntasthā garvitā gānalolupā |\nkalpanārahitā kāṣṭhā kāntā kāntārdhavigrahā",
-        "tam": "க³ம்பீ⁴ரா க³க³நாந்தஸ்தா² க³ர்விதா கா³நலோலுபா\nகல்பநாரஹிதா காஷ்டா² காந்தா காந்தார்த⁴விக்³ரஹா",
-        "tel": "గమ్భీరా గగనాన్తస్థా గర్వితా గానలోలుపా\nకల్పనారహితా కాష్ఠా కాన్తా కాన్తార్ధవిగ్రహా"
+        "dev": "गम्भीरा गगनान्तस्था गर्विता गानलोलुपा ।\nकल्पनारहिता काष्ठाऽकान्ता कान्तार्धविग्रहा ॥",
+        "iast": "gambhīrā gaganāntasthā garvitā gānalolupā |\nkalpanārahitā kāṣṭhā'kāntā kāntārdhavigrahā ‖",
+        "tam": "க³ம்பீ⁴ரா க³க³நாந்தஸ்தா² க³ர்விதா கா³நலோலுபா ।\nகல்பநாரஹிதா காஷ்டா²ʼகாந்தா காந்தார்த⁴விக்³ரஹா ॥",
+        "tel": "గమ్భీరా గగనాన్తస్థా గర్వితా గానలోలుపా ।\nకల్పనారహితా కాష్ఠాఽకాన్తా కాన్తార్ధవిగ్రహా ॥"
       },
       "sandhi": {
         "dev": [
@@ -66978,10 +67356,10 @@
       ],
       "label": "Nāmas 862–865 • Śloka 161",
       "scripts": {
-        "dev": "कार्यकारणनिर्मुक्ता कामकेलितरङ्गिता ।\nफनत्कनकताटङ्का लीलाविग्रहधारिणी ॥",
-        "iast": "kāryakāraṇanirmuktā kāmakelitaraṅgitā |\nphanatkanakatāṭaṅkā līlāvigrahadhāriṇī",
-        "tam": "கார்யகாரணநிர்முக்தா காமகேலிதரங்கி³தா\nப²நத்கநகதாடங்கா லீலாவிக்³ரஹதா⁴ரிணீ",
-        "tel": "కార్యకారణనిర్ముక్తా కామకేలితరఙ్గితా\nఫనత్కనకతాటఙ్కా లీలావిగ్రహధారిణీ"
+        "dev": "कार्यकारणनिर्मुक्ता कामकेलितरङ्गिता ।\nकनत्कनकताटङ्का लीलाविग्रहधारिणी ॥",
+        "iast": "kāryakāraṇanirmuktā kāmakelitaraṅgitā |\nkanatkanakatāṭaṅkā līlāvigrahadhāriṇī ‖",
+        "tam": "கார்யகாரணநிர்முக்தா காமகேலிதரங்கி³தா ।\nகநத்கநகதாடங்கா லீலாவிக்³ரஹதா⁴ரிணீ ॥",
+        "tel": "కార్యకారణనిర్ముక్తా కామకేలితరఙ్గితా ।\nకనత్కనకతాటఙ్కా లీలావిగ్రహధారిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -67318,9 +67696,9 @@
       "label": "Nāmas 866–871 • Śloka 162",
       "scripts": {
         "dev": "अजा क्षयविनिर्मुक्ता मुग्धा क्षिप्रप्रसादिनी ।\nअन्तर्मुखसमाराध्या बहिर्मुखसुदुर्लभा ॥",
-        "iast": "ajā kṣayavinirmuktā mugdhā kṣipraprasādinī |\nantarmukhasamārādhyā bahirmukhasudurlabhā",
-        "tam": "அஜா க்ஷயவிநிர்முக்தா முக்³தா⁴ க்ஷிப்ரப்ரஸாதி³நீ\nஅந்தர்முக²ஸமாராத்⁴யா ப³ஹிர்முக²ஸுது³ர்லபா⁴",
-        "tel": "అజా క్షయవినిర్ముక్తా ముగ్ధా క్షిప్రప్రసాదినీ\nఅన్తర్ముఖసమారాధ్యా బహిర్ముఖసుదుర్లభా"
+        "iast": "ajā kṣayavinirmuktā mugdhā kṣipraprasādinī |\nantarmukhasamārādhyā bahirmukhasudurlabhā ‖",
+        "tam": "அஜா க்ஷயவிநிர்முக்தா முக்³தா⁴ க்ஷிப்ரப்ரஸாதி³நீ ।\nஅந்தர்முக²ஸமாராத்⁴யா ப³ஹிர்முக²ஸுது³ர்லபா⁴ ॥",
+        "tel": "అజా క్షయవినిర్ముక్తా ముగ్ధా క్షిప్రప్రసాదినీ ।\nఅన్తర్ముఖసమారాధ్యా బహిర్ముఖసుదుర్లభా ॥"
       },
       "sandhi": {
         "dev": [
@@ -67779,9 +68157,9 @@
       "label": "Nāmas 872–879 • Śloka 163",
       "scripts": {
         "dev": "त्रयी त्रिवर्गनिलया त्रिस्था त्रिपुरमालिनी ।\nनिरामया निरालम्बा स्वात्मारामा सुधासृतिः ॥",
-        "iast": "trayī trivarganilayā tristhā tripuramālinī |\nnirāmayā nirālambā svātmārāmā sudhāsṛtiḥ",
-        "tam": "த்ரயீ த்ரிவர்க³நிலயா த்ரிஸ்தா² த்ரிபுரமாலிநீ\nநிராமயா நிராலம்பா³ ஸ்வாத்மாராமா ஸுதா⁴ஸ்ருதிஃ",
-        "tel": "త్రయీ త్రివర్గనిలయా త్రిస్థా త్రిపురమాలినీ\nనిరామయా నిరాలమ్బా స్వాత్మారామా సుధాసృతిః"
+        "iast": "trayī trivarganilayā tristhā tripuramālinī |\nnirāmayā nirālambā svātmārāmā sudhāsṛtiḥ ‖",
+        "tam": "த்ரயீ த்ரிவர்க³நிலயா த்ரிஸ்தா² த்ரிபுரமாலிநீ ।\nநிராமயா நிராலம்பா³ ஸ்வாத்மாராமா ஸுதா⁴ஸ்ருதிஃ ॥",
+        "tel": "త్రయీ త్రివర్గనిలయా త్రిస్థా త్రిపురమాలినీ ।\nనిరామయా నిరాలమ్బా స్వాత్మారామా సుధాసృతిః ॥"
       },
       "sandhi": {
         "dev": [
@@ -68301,10 +68679,10 @@
       ],
       "label": "Nāmas 880–883 • Śloka 164",
       "scripts": {
-        "dev": "संसारपङ्कनिर्मग्नसमुद्धरणपण्डिता यज्ञप्रिया ।\nयज्ञकर्त्री यजमानस्वरूपिणी ॥",
-        "iast": "saṃsārapaṅkanirmagnasamuddharaṇapaṇḍitā yajñapriyā |\nyajñakartrī yajamānasvarūpiṇī",
-        "tam": "ஸம்ஸாரபங்கநிர்மக்³நஸமுத்³த⁴ரணபண்டி³தா யஜ்ஞப்ரியா\nயஜ்ஞகர்த்ரீ யஜமாநஸ்வரூபிணீ",
-        "tel": "సంసారపఙ్కనిర్మగ్నసముద్ధరణపణ్డితా యజ్ఞప్రియా\nయజ్ఞకర్త్రీ యజమానస్వరూపిణీ"
+        "dev": "संसारपङ्कनिर्मग्नसमुद्धरणपण्डिता ।\nयज्ञप्रिया यज्ञकर्त्री यजमानस्वरूपिणी ॥",
+        "iast": "saṃsārapaṅkanirmagnasamuddharaṇapaṇḍitā |\nyajñapriyā yajñakartrī yajamānasvarūpiṇī ‖",
+        "tam": "ஸம்ஸாரபங்கநிர்மக்³நஸமுத்³த⁴ரணபண்டி³தா ।\nயஜ்ஞப்ரியா யஜ்ஞகர்த்ரீ யஜமாநஸ்வரூபிணீ ॥",
+        "tel": "సంసారపఙ్కనిర్మగ్నసముద్ధరణపణ్డితా ।\nయజ్ఞప్రియా యజ్ఞకర్త్రీ యజమానస్వరూపిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -68655,10 +69033,10 @@
       ],
       "label": "Nāmas 884–889 • Śloka 165",
       "scripts": {
-        "dev": "धर्माधारा धनाध्यक्षा धनधान्यविवर्धिनी ।\nविप्रप्रिय विप्ररूपा विश्वभ्रमणकारिणी ॥",
-        "iast": "dharmādhārā dhanādhyakṣā dhanadhānyavivardhinī |\nviprapriya viprarūpā viśvabhramaṇakāriṇī",
-        "tam": "த⁴ர்மாதா⁴ரா த⁴நாத்⁴யக்ஷா த⁴நதா⁴ந்யவிவர்தி⁴நீ\nவிப்ரப்ரிய விப்ரரூபா விஶ்வப்⁴ரமணகாரிணீ",
-        "tel": "ధర్మాధారా ధనాధ్యక్షా ధనధాన్యవివర్ధినీ\nవిప్రప్రియ విప్రరూపా విశ్వభ్రమణకారిణీ"
+        "dev": "धर्माधारा धनाध्यक्षा धनधान्यविवर्धिनी ।\nविप्रप्रिया विप्ररूपा विश्वभ्रमणकारिणी ॥",
+        "iast": "dharmādhārā dhanādhyakṣā dhanadhānyavivardhinī |\nviprapriyā viprarūpā viśvabhramaṇakāriṇī ‖",
+        "tam": "த⁴ர்மாதா⁴ரா த⁴நாத்⁴யக்ஷா த⁴நதா⁴ந்யவிவர்தி⁴நீ ।\nவிப்ரப்ரியா விப்ரரூபா விஶ்வப்⁴ரமணகாரிணீ ॥",
+        "tel": "ధర్మాధారా ధనాధ్యక్షా ధనధాన్యవివర్ధినీ ।\nవిప్రప్రియా విప్రరూపా విశ్వభ్రమణకారిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -69086,10 +69464,10 @@
       ],
       "label": "Nāmas 890–897 • Śloka 166",
       "scripts": {
-        "dev": "विश्वग्रासा विद्रुमाभा वैष्णवी विष्णुरूपिणी ।\nअयोनि योनिनिलया कूटस्था कुलरूपिणी ॥",
-        "iast": "viśvagrāsā vidrumābhā vaiṣṇavī viṣṇurūpiṇī |\nayoni yoninilayā kūṭasthā kularūpiṇī",
-        "tam": "விஶ்வக்³ராஸா வித்³ருமாபா⁴ வைஷ்ணவீ விஷ்ணுரூபிணீ\nஅயோநி யோநிநிலயா கூடஸ்தா² குலரூபிணீ",
-        "tel": "విశ్వగ్రాసా విద్రుమాభా వైష్ణవీ విష్ణురూపిణీ\nఅయోని యోనినిలయా కూటస్థా కులరూపిణీ"
+        "dev": "विश्वग्रासा विद्रुमाभा वैष्णवी विष्णुरूपिणी ।\nअयोनिर्योनिनिलया कूटस्था कुलरूपिणी ॥",
+        "iast": "viśvagrāsā vidrumābhā vaiṣṇavī viṣṇurūpiṇī |\nayoniryoninilayā kūṭasthā kularūpiṇī ‖",
+        "tam": "விஶ்வக்³ராஸா வித்³ருமாபா⁴ வைஷ்ணவீ விஷ்ணுரூபிணீ ।\nஅயோநிர்யோநிநிலயா கூடஸ்தா² குலரூபிணீ ॥",
+        "tel": "విశ్వగ్రాసా విద్రుమాభా వైష్ణవీ విష్ణురూపిణీ ।\nఅయోనిర్యోనినిలయా కూటస్థా కులరూపిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -69595,9 +69973,9 @@
       "label": "Nāmas 898–905 • Śloka 167",
       "scripts": {
         "dev": "वीरगोष्ठीप्रिया वीरा नैष्कर्म्या नादरूपिणी ।\nविज्ञानकलना कल्या विदग्धा बैन्दवासना ॥",
-        "iast": "vīragoṣṭhīpriyā vīrā naiṣkarmyā nādarūpiṇī |\nvijñānakalanā kalyā vidagdhā baindavāsanā",
-        "tam": "வீரகோ³ஷ்டீ²ப்ரியா வீரா நைஷ்கர்ம்யா நாத³ரூபிணீ\nவிஜ்ஞாநகலநா கல்யா வித³க்³தா⁴ பை³ந்த³வாஸநா",
-        "tel": "వీరగోష్ఠీప్రియా వీరా నైష్కర్మ్యా నాదరూపిణీ\nవిజ్ఞానకలనా కల్యా విదగ్ధా బైన్దవాసనా"
+        "iast": "vīragoṣṭhīpriyā vīrā naiṣkarmyā nādarūpiṇī |\nvijñānakalanā kalyā vidagdhā baindavāsanā ‖",
+        "tam": "வீரகோ³ஷ்டீ²ப்ரியா வீரா நைஷ்கர்ம்யா நாத³ரூபிணீ ।\nவிஜ்ஞாநகலநா கல்யா வித³க்³தா⁴ பை³ந்த³வாஸநா ॥",
+        "tel": "వీరగోష్ఠీప్రియా వీరా నైష్కర్మ్యా నాదరూపిణీ ।\nవిజ్ఞానకలనా కల్యా విదగ్ధా బైన్దవాసనా ॥"
       },
       "sandhi": {
         "dev": [
@@ -70073,9 +70451,9 @@
       "label": "Nāmas 906–911 • Śloka 168",
       "scripts": {
         "dev": "तत्त्वाधिका तत्त्वमयी तत्त्वमर्थस्वरूपिणी ।\nसामगानप्रिया सौम्या सदाशिवकुटुम्बिनी ॥",
-        "iast": "tattvādhikā tattvamayī tattvamarthasvarūpiṇī |\nsāmagānapriyā saumyā sadāśivakuṭumbinī",
-        "tam": "தத்த்வாதி⁴கா தத்த்வமயீ தத்த்வமர்த²ஸ்வரூபிணீ\nஸாமகா³நப்ரியா ஸௌம்யா ஸதா³ஶிவகுடும்பி³நீ",
-        "tel": "తత్త్వాధికా తత్త్వమయీ తత్త్వమర్థస్వరూపిణీ\nసామగానప్రియా సౌమ్యా సదాశివకుటుమ్బినీ"
+        "iast": "tattvādhikā tattvamayī tattvamarthasvarūpiṇī |\nsāmagānapriyā saumyā sadāśivakuṭumbinī ‖",
+        "tam": "தத்த்வாதி⁴கா தத்த்வமயீ தத்த்வமர்த²ஸ்வரூபிணீ ।\nஸாமகா³நப்ரியா ஸௌம்யா ஸதா³ஶிவகுடும்பி³நீ ॥",
+        "tel": "తత్త్వాధికా తత్త్వమయీ తత్త్వమర్థస్వరూపిణీ ।\nసామగానప్రియా సౌమ్యా సదాశివకుటుమ్బినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -70518,10 +70896,10 @@
       ],
       "label": "Nāmas 912–917 • Śloka 169",
       "scripts": {
-        "dev": "सव्यापसव्यमार्गस्था सर्वापद्विनिवारिणी स्वस्था ।\nस्वभावमधुरा धीरा धीरसमर्चिता ॥",
-        "iast": "savyāpasavyamārgasthā sarvāpadvinivāriṇī svasthā |\nsvabhāvamadhurā dhīrā dhīrasamarcitā",
-        "tam": "ஸவ்யாபஸவ்யமார்க³ஸ்தா² ஸர்வாபத்³விநிவாரிணீ ஸ்வஸ்தா²\nஸ்வபா⁴வமது⁴ரா தீ⁴ரா தீ⁴ரஸமர்சிதா",
-        "tel": "సవ్యాపసవ్యమార్గస్థా సర్వాపద్వినివారిణీ స్వస్థా\nస్వభావమధురా ధీరా ధీరసమర్చితా"
+        "dev": "सव्यापसव्यमार्गस्था सर्वापद्विनिवारिणी ।\nस्वस्था स्वभावमधुरा धीरा धीरसमर्चिता ॥",
+        "iast": "savyāpasavyamārgasthā sarvāpadvinivāriṇī |\nsvasthā svabhāvamadhurā dhīrā dhīrasamarcitā ‖",
+        "tam": "ஸவ்யாபஸவ்யமார்க³ஸ்தா² ஸர்வாபத்³விநிவாரிணீ ।\nஸ்வஸ்தா² ஸ்வபா⁴வமது⁴ரா தீ⁴ரா தீ⁴ரஸமர்சிதா ॥",
+        "tel": "సవ్యాపసవ్యమార్గస్థా సర్వాపద్వినివారిణీ ।\nస్వస్థా స్వభావమధురా ధీరా ధీరసమర్చితా ॥"
       },
       "sandhi": {
         "dev": [
@@ -70980,9 +71358,9 @@
       "label": "Nāmas 918–922 • Śloka 170",
       "scripts": {
         "dev": "चैतन्यार्घ्यसमाराध्या चैतन्यकुसुमप्रिया ।\nसदोदिता सदातुष्टा तरुणादित्यपाटला ॥",
-        "iast": "caitanyārghyasamārādhyā caitanyakusumapriyā |\nsadoditā sadātuṣṭā taruṇādityapāṭalā",
-        "tam": "சைதந்யார்க்⁴யஸமாராத்⁴யா சைதந்யகுஸுமப்ரியா\nஸதோ³தி³தா ஸதா³துஷ்டா தருணாதி³த்யபாடலா",
-        "tel": "చైతన్యార్ఘ్యసమారాధ్యా చైతన్యకుసుమప్రియా\nసదోదితా సదాతుష్టా తరుణాదిత్యపాటలా"
+        "iast": "caitanyārghyasamārādhyā caitanyakusumapriyā |\nsadoditā sadātuṣṭā taruṇādityapāṭalā ‖",
+        "tam": "சைதந்யார்க்⁴யஸமாராத்⁴யா சைதந்யகுஸுமப்ரியா ।\nஸதோ³தி³தா ஸதா³துஷ்டா தருணாதி³த்யபாடலா ॥",
+        "tel": "చైతన్యార్ఘ్యసమారాధ్యా చైతన్యకుసుమప్రియా ।\nసదోదితా సదాతుష్టా తరుణాదిత్యపాటలా ॥"
       },
       "sandhi": {
         "dev": [
@@ -71379,10 +71757,10 @@
       ],
       "label": "Nāmas 923–926 • Śloka 171",
       "scripts": {
-        "dev": "दक्षिणादक्षिणाराध्या दरस्मेरमुखाम्बुजा ।\nकौलिनीकेवला अनर्घ्यकैवल्यपददायिनी ॥",
-        "iast": "dakṣiṇādakṣiṇārādhyā darasmeramukhāmbujā |\nkaulinīkevalā anarghyakaivalyapadadāyinī",
-        "tam": "த³க்ஷிணாத³க்ஷிணாராத்⁴யா த³ரஸ்மேரமுகா²ம்பு³ஜா\nகௌலிநீகேவலா அநர்க்⁴யகைவல்யபத³தா³யிநீ",
-        "tel": "దక్షిణాదక్షిణారాధ్యా దరస్మేరముఖామ్బుజా\nకౌలినీకేవలా అనర్ఘ్యకైవల్యపదదాయినీ"
+        "dev": "दक्षिणादक्षिणाराध्या दरस्मेरमुखाम्बुजा ।\nकौलिनीकेवलाऽनर्घ्यकैवल्यपददायिनी ॥",
+        "iast": "dakṣiṇādakṣiṇārādhyā darasmeramukhāmbujā |\nkaulinīkevalā'narghyakaivalyapadadāyinī ‖",
+        "tam": "த³க்ஷிணாத³க்ஷிணாராத்⁴யா த³ரஸ்மேரமுகா²ம்பு³ஜா ।\nகௌலிநீகேவலாʼநர்க்⁴யகைவல்யபத³தா³யிநீ ॥",
+        "tel": "దక్షిణాదక్షిణారాధ్యా దరస్మేరముఖామ్బుజా ।\nకౌలినీకేవలాఽనర్ఘ్యకైవల్యపదదాయినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -71749,9 +72127,9 @@
       "label": "Nāmas 927–933 • Śloka 172",
       "scripts": {
         "dev": "स्तोत्रप्रिया स्तुतिमती श्रुतिसंस्तुतवैभवा ।\nमनस्विनी मानवती महेशी मङ्गलाकृतिः ॥",
-        "iast": "stotrapriyā stutimatī śrutisaṃstutavaibhavā |\nmanasvinī mānavatī maheśī maṅgalākṛtiḥ",
-        "tam": "ஸ்தோத்ரப்ரியா ஸ்துதிமதீ ஶ்ருதிஸம்ஸ்துதவைப⁴வா\nமநஸ்விநீ மாநவதீ மஹேஶீ மங்க³லாக்ருதிஃ",
-        "tel": "స్తోత్రప్రియా స్తుతిమతీ శ్రుతిసంస్తుతవైభవా\nమనస్వినీ మానవతీ మహేశీ మఙ్గలాకృతిః"
+        "iast": "stotrapriyā stutimatī śrutisaṃstutavaibhavā |\nmanasvinī mānavatī maheśī maṅgalākṛtiḥ ‖",
+        "tam": "ஸ்தோத்ரப்ரியா ஸ்துதிமதீ ஶ்ருதிஸம்ஸ்துதவைப⁴வா ।\nமநஸ்விநீ மாநவதீ மஹேஶீ மங்க³லாக்ருதிஃ ॥",
+        "tel": "స్తోత్రప్రియా స్తుతిమతీ శ్రుతిసంస్తుతవైభవా ।\nమనస్వినీ మానవతీ మహేశీ మఙ్గలాకృతిః ॥"
       },
       "sandhi": {
         "dev": [
@@ -72240,10 +72618,10 @@
       ],
       "label": "Nāmas 934–941 • Śloka 173",
       "scripts": {
-        "dev": "विश्वमाता जगद्धात्री विशालाक्षी विरागिणी ।\nप्रगल्भा परमोदारा परमोदा मनोमयी ॥",
-        "iast": "viśvamātā jagaddhātrī viśālākṣī virāgiṇī |\npragalbhā paramodārā paramodā manomayī",
-        "tam": "விஶ்வமாதா ஜக³த்³தா⁴த்ரீ விஶாலாக்ஷீ விராகி³ணீ\nப்ரக³ல்பா⁴ பரமோதா³ரா பரமோதா³ மநோமயீ",
-        "tel": "విశ్వమాతా జగద్ధాత్రీ విశాలాక్షీ విరాగిణీ\nప్రగల్భా పరమోదారా పరమోదా మనోమయీ"
+        "dev": "विश्वमाता जगद्धात्री विशालाक्षी विरागिणी ।\nप्रगल्भा परमोदारा परामोदा मनोमयी ॥",
+        "iast": "viśvamātā jagaddhātrī viśālākṣī virāgiṇī |\npragalbhā paramodārā parāmodā manomayī ‖",
+        "tam": "விஶ்வமாதா ஜக³த்³தா⁴த்ரீ விஶாலாக்ஷீ விராகி³ணீ ।\nப்ரக³ல்பா⁴ பரமோதா³ரா பராமோதா³ மநோமயீ ॥",
+        "tel": "విశ్వమాతా జగద్ధాత్రీ విశాలాక్షీ విరాగిణీ ।\nప్రగల్భా పరమోదారా పరామోదా మనోమయీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -72764,9 +73142,9 @@
       "label": "Nāmas 942–947 • Śloka 174",
       "scripts": {
         "dev": "व्योमकेशी विमानस्था वज्रिणी वामकेश्वरी ।\nपञ्चयज्ञप्रिया पञ्चप्रेतमञ्चाधिशायिनी ॥",
-        "iast": "vyomakeśī vimānasthā vajriṇī vāmakeśvarī |\npañcayajñapriyā pañcapretamañcādhiśāyinī",
-        "tam": "வ்யோமகேஶீ விமாநஸ்தா² வஜ்ரிணீ வாமகேஶ்வரீ\nபஞ்சயஜ்ஞப்ரியா பஞ்சப்ரேதமஞ்சாதி⁴ஶாயிநீ",
-        "tel": "వ్యోమకేశీ విమానస్థా వజ్రిణీ వామకేశ్వరీ\nపఞ్చయజ్ఞప్రియా పఞ్చప్రేతమఞ్చాధిశాయినీ"
+        "iast": "vyomakeśī vimānasthā vajriṇī vāmakeśvarī |\npañcayajñapriyā pañcapretamañcādhiśāyinī ‖",
+        "tam": "வ்யோமகேஶீ விமாநஸ்தா² வஜ்ரிணீ வாமகேஶ்வரீ ।\nபஞ்சயஜ்ஞப்ரியா பஞ்சப்ரேதமஞ்சாதி⁴ஶாயிநீ ॥",
+        "tel": "వ్యోమకేశీ విమానస్థా వజ్రిణీ వామకేశ్వరీ ।\nపఞ్చయజ్ఞప్రియా పఞ్చప్రేతమఞ్చాధిశాయినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -73224,10 +73602,10 @@
       ],
       "label": "Nāmas 948–954 • Śloka 175",
       "scripts": {
-        "dev": "पञ्चमी पञ्चभूतेशी पञ्चसङ्ख्योपचारिणी ।\nशाश्वती शाश्वतैश्वर्या शर्मदा शंभुमोहिनी ॥",
-        "iast": "pañcamī pañcabhūteśī pañcasaṅkhyopacāriṇī |\nśāśvatī śāśvataiśvaryā śarmadā śaṃbhumohinī",
-        "tam": "பஞ்சமீ பஞ்சபூ⁴தேஶீ பஞ்சஸங்க்²யோபசாரிணீ\nஶாஶ்வதீ ஶாஶ்வதைஶ்வர்யா ஶர்மதா³ ஶம்பு⁴மோஹிநீ",
-        "tel": "పఞ్చమీ పఞ్చభూతేశీ పఞ్చసఙ్ఖ్యోపచారిణీ\nశాశ్వతీ శాశ్వతైశ్వర్యా శర్మదా శంభుమోహినీ"
+        "dev": "पञ्चमी पञ्चभूतेशी पञ्चसंख्योपचारिणी ।\nशाश्वती शाश्वतैश्वर्या शर्मदा शम्भुमोहिनी ॥",
+        "iast": "pañcamī pañcabhūteśī pañcasaṃkhyopacāriṇī |\nśāśvatī śāśvataiśvaryā śarmadā śambhumohinī ‖",
+        "tam": "பஞ்சமீ பஞ்சபூ⁴தேஶீ பஞ்சஸம்க்²யோபசாரிணீ ।\nஶாஶ்வதீ ஶாஶ்வதைஶ்வர்யா ஶர்மதா³ ஶம்பு⁴மோஹிநீ ॥",
+        "tel": "పఞ్చమీ పఞ్చభూతేశీ పఞ్చసంఖ్యోపచారిణీ ।\nశాశ్వతీ శాశ్వతైశ్వర్యా శర్మదా శమ్భుమోహినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -73686,10 +74064,10 @@
       ],
       "label": "Nāmas 955–963 • Śloka 176",
       "scripts": {
-        "dev": "धरा धरसुता धन्या धर्मिणी धर्मवर्धिनी ।\nलोकातीता गुणातीता सर्वातीता शमात्मिका ॥",
-        "iast": "dharā dharasutā dhanyā dharmiṇī dharmavardhinī |\nlokātītā guṇātītā sarvātītā śamātmikā",
-        "tam": "த⁴ரா த⁴ரஸுதா த⁴ந்யா த⁴ர்மிணீ த⁴ர்மவர்தி⁴நீ\nலோகாதீதா கு³ணாதீதா ஸர்வாதீதா ஶமாத்மிகா",
-        "tel": "ధరా ధరసుతా ధన్యా ధర్మిణీ ధర్మవర్ధినీ\nలోకాతీతా గుణాతీతా సర్వాతీతా శమాత్మికా"
+        "dev": "धराधरसुता धन्या धर्मिणी धर्मवर्धिनी ।\nलोकातीता गुणातीता सर्वातीता शमात्मिका ॥",
+        "iast": "dharādharasutā dhanyā dharmiṇī dharmavardhinī |\nlokātītā guṇātītā sarvātītā śamātmikā ‖",
+        "tam": "த⁴ராத⁴ரஸுதா த⁴ந்யா த⁴ர்மிணீ த⁴ர்மவர்தி⁴நீ ।\nலோகாதீதா கு³ணாதீதா ஸர்வாதீதா ஶமாத்மிகா ॥",
+        "tel": "ధరాధరసుతా ధన్యా ధర్మిణీ ధర్మవర్ధినీ ।\nలోకాతీతా గుణాతీతా సర్వాతీతా శమాత్మికా ॥"
       },
       "sandhi": {
         "dev": [
@@ -74240,10 +74618,10 @@
       ],
       "label": "Nāmas 964–970 • Śloka 177",
       "scripts": {
-        "dev": "बन्धककुसुमप्रख्या बाला लीलाविनोदिनी ।\nसुमङ्गली सुखकरी सुवेषाढ्या सुवासिनी ॥",
-        "iast": "bandhūkakusumaprakhyā bālā līlāvinodinī |\nsumaṅgalī sukhakarī suveṣāḍhyā suvāsinī",
-        "tam": "ப³ந்த⁴ககுஸுமப்ரக்²யா பா³லா லீலாவிநோதி³நீ\nஸுமங்க³லீ ஸுக²கரீ ஸுவேஷாட்⁴யா ஸுவாஸிநீ",
-        "tel": "బన్ధకకుసుమప్రఖ్యా బాలా లీలావినోదినీ\nసుమఙ్గలీ సుఖకరీ సువేషాఢ్యా సువాసినీ"
+        "dev": "बन्धूककुसुमप्रख्या बाला लीलाविनोदिनी ।\nसुमङ्गली सुखकरी सुवेषाढ्या सुवासिनी ॥",
+        "iast": "bandhūkakusumaprakhyā bālā līlāvinodinī |\nsumaṅgalī sukhakarī suveṣāḍhyā suvāsinī ‖",
+        "tam": "ப³ந்தூ⁴ககுஸுமப்ரக்²யா பா³லா லீலாவிநோதி³நீ ।\nஸுமங்க³லீ ஸுக²கரீ ஸுவேஷாட்⁴யா ஸுவாஸிநீ ॥",
+        "tel": "బన్ధూకకుసుమప్రఖ్యా బాలా లీలావినోదినీ ।\nసుమఙ్గలీ సుఖకరీ సువేషాఢ్యా సువాసినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -74717,10 +75095,10 @@
       ],
       "label": "Nāmas 971–976 • Śloka 178",
       "scripts": {
-        "dev": "सुवासिन्यर्चनप्रीता आशोभना शुद्धमानसा ।\nबिन्दुतर्पणसंतुष्टा पूर्वजा त्रिपुराम्बिका ॥",
-        "iast": "suvāsinyarcanaprītā āśobhanā śuddhamānasā |\nbindutarpaṇasaṃtuṣṭā pūrvajā tripurāmbikā",
-        "tam": "ஸுவாஸிந்யர்சநப்ரீதா ஆஶோப⁴நா ஶுத்³த⁴மாநஸா\nபி³ந்து³தர்பணஸம்துஷ்டா பூர்வஜா த்ரிபுராம்பி³கா",
-        "tel": "సువాసిన్యర్చనప్రీతా ఆశోభనా శుద్ధమానసా\nబిన్దుతర్పణసంతుష్టా పూర్వజా త్రిపురామ్బికా"
+        "dev": "सुवासिन्यर्चनप्रीताऽऽशोभना शुद्धमानसा ।\nबिन्दुतर्पणसन्तुष्टा पूर्वजा त्रिपुराम्बिका ॥",
+        "iast": "suvāsinyarcanaprītā''śobhanā śuddhamānasā |\nbindutarpaṇasantuṣṭā pūrvajā tripurāmbikā ‖",
+        "tam": "ஸுவாஸிந்யர்சநப்ரீதாʼʼஶோப⁴நா ஶுத்³த⁴மாநஸா ।\nபி³ந்து³தர்பணஸந்துஷ்டா பூர்வஜா த்ரிபுராம்பி³கா ॥",
+        "tel": "సువాసిన్యర్చనప్రీతాఽఽశోభనా శుద్ధమానసా ।\nబిన్దుతర్పణసన్తుష్టా పూర్వజా త్రిపురామ్బికా ॥"
       },
       "sandhi": {
         "dev": [
@@ -75163,10 +75541,10 @@
       ],
       "label": "Nāmas 977–981 • Śloka 179",
       "scripts": {
-        "dev": "दशमुद्रासमाराध्या त्रिपुराश्रीवशंकरी ज्ञानमुद्रा ।\nज्ञानगम्या ज्ञातृज्ञेयस्वरूपिणी ॥",
-        "iast": "daśamudrāsamārādhyā tripurāśrīvaśaṃkarī jñānamudrā |\njñānagamyā jñātṛjñeyasvarūpiṇī",
-        "tam": "த³ஶமுத்³ராஸமாராத்⁴யா த்ரிபுராஸ்ரீவஶம்கரீ ஜ்ஞாநமுத்³ரா\nஜ்ஞாநக³ம்யா ஜ்ஞாத்ருஜ்ஞேயஸ்வரூபிணீ",
-        "tel": "దశముద్రాసమారాధ్యా త్రిపురాశ్రీవశంకరీ జ్ఞానముద్రా\nజ్ఞానగమ్యా జ్ఞాతృజ్ఞేయస్వరూపిణీ"
+        "dev": "दशमुद्रासमाराध्या त्रिपुराश्रीवशङ्करी ।\nज्ञानमुद्रा ज्ञानगम्या ज्ञानज्ञेयस्वरूपिणी ॥",
+        "iast": "daśamudrāsamārādhyā tripurāśrīvaśaṅkarī |\njñānamudrā jñānagamyā jñānajñeyasvarūpiṇī ‖",
+        "tam": "த³ஶமுத்³ராஸமாராத்⁴யா த்ரிபுராஸ்ரீவஶங்கரீ ।\nஜ்ஞாநமுத்³ரா ஜ்ஞாநக³ம்யா ஜ்ஞாநஜ்ஞேயஸ்வரூபிணீ ॥",
+        "tel": "దశముద్రాసమారాధ్యా త్రిపురాశ్రీవశఙ్కరీ ।\nజ్ఞానముద్రా జ్ఞానగమ్యా జ్ఞానజ్ఞేయస్వరూపిణీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -75593,10 +75971,10 @@
       ],
       "label": "Nāmas 982–989 • Śloka 180",
       "scripts": {
-        "dev": "योनिमुद्रा त्रिखण्डेशी त्रिगुणा अम्बा त्रिकोणगा ।\nअनघा अद्भुतचारित्रा वाञ्छितार्थप्रदायिनी ॥",
-        "iast": "yonimudrā trikhaṇḍeśī triguṇā ambā trikoṇagā |\nanaghā adbhutacāritrā vāñchitārthapradāyinī",
-        "tam": "யோநிமுத்³ரா த்ரிக²ண்டே³ஶீ த்ரிகு³ணா அம்பா³ த்ரிகோணகா³\nஅநகா⁴ அத்³பு⁴தசாரித்ரா வாஞ்சி²தார்த²ப்ரதா³யிநீ",
-        "tel": "యోనిముద్రా త్రిఖణ్డేశీ త్రిగుణా అమ్బా త్రికోణగా\nఅనఘా అద్భుతచారిత్రా వాఞ్ఛితార్థప్రదాయినీ"
+        "dev": "योनिमुद्रा त्रिखण्डेशी त्रिगुणाम्बा त्रिकोणगा ।\nअनघाऽद्भुतचारित्रा वाञ्छितार्थप्रदायिनी ॥",
+        "iast": "yonimudrā trikhaṇḍeśī triguṇāmbā trikoṇagā |\nanaghā'dbhutacāritrā vāñchitārthapradāyinī ‖",
+        "tam": "யோநிமுத்³ரா த்ரிக²ண்டே³ஶீ த்ரிகு³ணாம்பா³ த்ரிகோணகா³ ।\nஅநகா⁴ʼத்³பு⁴தசாரித்ரா வாஞ்சி²தார்த²ப்ரதா³யிநீ ॥",
+        "tel": "యోనిముద్రా త్రిఖణ్డేశీ త్రిగుణామ్బా త్రికోణగా ।\nఅనఘాఽద్భుతచారిత్రా వాఞ్ఛితార్థప్రదాయినీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -76146,10 +76524,10 @@
       ],
       "label": "Nāmas 990–993 • Śloka 181",
       "scripts": {
-        "dev": "अभ्यासातिशयज्ञाता षडध्वातीतरूपिणी ।\nअव्याजकरुणामूर्तिर ज्ञानध्वान्तदीपिका ॥",
-        "iast": "abhyāsātiśayajñātā ṣaḍadhvātītarūpiṇī |\navyājakaruṇāmūrtira jñānadhvāntadīpikā",
-        "tam": "அப்⁴யாஸாதிஶயஜ்ஞாதா ஷட³த்⁴வாதீதரூபிணீ\nஅவ்யாஜகருணாமூர்திர ஜ்ஞாநத்⁴வாந்ததீ³பிகா",
-        "tel": "అభ్యాసాతిశయజ్ఞాతా షడధ్వాతీతరూపిణీ\nఅవ్యాజకరుణామూర్తిర జ్ఞానధ్వాన్తదీపికా"
+        "dev": "अभ्यासातिशयज्ञाता षडध्वातीतरूपिणी ।\nअव्याजकरुणामूर्तिरज्ञानध्वान्तदीपिका ॥",
+        "iast": "abhyāsātiśayajñātā ṣaḍadhvātītarūpiṇī |\navyājakaruṇāmūrtirajñānadhvāntadīpikā ‖",
+        "tam": "அப்⁴யாஸாதிஶயஜ்ஞாதா ஷட³த்⁴வாதீதரூபிணீ ।\nஅவ்யாஜகருணாமூர்திரஜ்ஞாநத்⁴வாந்ததீ³பிகா ॥",
+        "tel": "అభ్యాసాతిశయజ్ఞాతా షడధ్వాతీతరూపిణీ ।\nఅవ్యాజకరుణామూర్తిరజ్ఞానధ్వాన్తదీపికా ॥"
       },
       "sandhi": {
         "dev": [
@@ -76515,10 +76893,10 @@
       ],
       "label": "Nāmas 994–997 • Śloka 182a",
       "scripts": {
-        "dev": "आबालगोपविदिता सर्वानुल्लङ्घ्यशासना ।\nश्रीचक्रराजनिलया श्रीमत्रिपुरसुन्दरी ॥",
-        "iast": "ābālagopaviditā sarvānullaṅghyaśāsanā |\nśrīcakrarājanilayā śrīmatripurasundarī",
-        "tam": "ஆபா³லகோ³பவிதி³தா ஸர்வாநுல்லங்க்⁴யஶாஸநா\nஸ்ரீசக்ரராஜநிலயா ஸ்ரீமத்ரிபுரஸுந்த³ரீ",
-        "tel": "ఆబాలగోపవిదితా సర్వానుల్లఙ్ఘ్యశాసనా\nశ్రీచక్రరాజనిలయా శ్రీమత్రిపురసున్దరీ"
+        "dev": "आबालगोपविदिता सर्वानुल्लङ्घ्यशासना ।\nश्रीचक्रराजनिलया श्रीमत्त्रिपुरसुन्दरी ॥",
+        "iast": "ābālagopaviditā sarvānullaṅghyaśāsanā |\nśrīcakrarājanilayā śrīmattripurasundarī ‖",
+        "tam": "ஆபா³லகோ³பவிதி³தா ஸர்வாநுல்லங்க்⁴யஶாஸநா ।\nஸ்ரீசக்ரராஜநிலயா ஸ்ரீமத்த்ரிபுரஸுந்த³ரீ ॥",
+        "tel": "ఆబాలగోపవిదితా సర్వానుల్లఙ్ఘ్యశాసనా ।\nశ్రీచక్రరాజనిలయా శ్రీమత్త్రిపురసున్దరీ ॥"
       },
       "sandhi": {
         "dev": [
@@ -76899,10 +77277,10 @@
       ],
       "label": "Nāmas 998–1000 • Śloka 182b",
       "scripts": {
-        "dev": "श्रीशिवा शिवशक्त्यैक्यरूपिणी ललिताम्बिका ॥",
-        "iast": "śrīśivā śivaśaktyaikyarūpiṇī lalitāmbikā",
-        "tam": "ஸ்ரீஶிவா ஶிவஶக்த்யைக்யரூபிணீ லலிதாம்பி³கா",
-        "tel": "శ్రీశివా శివశక్త్యైక్యరూపిణీ లలితామ్బికా"
+        "dev": "श्रीशिवा शिवशक्त्यैक्यरूपिणी ललिताम्बिका ।\nएवं श्रीललिता देव्या नाम्नां साहस्रकं जगुः ॥",
+        "iast": "śrīśivā śivaśaktyaikyarūpiṇī lalitāmbikā |\nevaṃ śrīlalitā devyā nāmnāṃ sāhasrakaṃ jaguḥ ‖",
+        "tam": "ஸ்ரீஶிவா ஶிவஶக்த்யைக்யரூபிணீ லலிதாம்பி³கா ।\nஏவம் ஸ்ரீலலிதா தே³வ்யா நாம்நாம் ஸாஹஸ்ரகம் ஜகு³ஃ ॥",
+        "tel": "శ్రీశివా శివశక్త్యైక్యరూపిణీ లలితామ్బికా ।\nఏవం శ్రీలలితా దేవ్యా నామ్నాం సాహస్రకం జగుః ॥"
       },
       "sandhi": {
         "dev": [

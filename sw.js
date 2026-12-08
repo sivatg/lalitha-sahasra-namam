@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'lalitha-sahasranamam-';
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v11';
 const SHELL_CACHE = `${CACHE_PREFIX}${CACHE_VERSION}-shell`;
 const DATA_CACHE = `${CACHE_PREFIX}${CACHE_VERSION}-data`;
 const FONTS_CACHE = `${CACHE_PREFIX}${CACHE_VERSION}-fonts`;
@@ -8,10 +8,14 @@ const ACTIVE_CACHES = new Set([SHELL_CACHE, DATA_CACHE, FONTS_CACHE]);
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './design.css',
+  './sripura-cover.webp',
+  './reader.js',
+  './recitation-cues.js',
+  './audio/opening-verses.mp3',
   './manifest.json',
   './icon.svg',
+  './icon-32.png',
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
@@ -52,7 +56,7 @@ function offlineJsonResponse() {
 self.addEventListener('install', (event) => {
   event.waitUntil(
     Promise.all([
-      caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS)),
+      caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS.map(asset => new Request(asset, { cache: 'reload' })))),
       caches.open(DATA_CACHE).then((cache) => cache.addAll(DATA_ASSETS))
     ]).then(() => self.skipWaiting())
   );
@@ -143,16 +147,42 @@ async function handleFonts(request, url) {
   }
 }
 
+async function serveAudioRange(request, cached) {
+  const bytes = await cached.arrayBuffer();
+  const match = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('range'));
+  if (!match || (!match[1] && !match[2])) return new Response(null, {
+    status: 416, headers: { 'Content-Range': `bytes */${bytes.byteLength}` }
+  });
+
+  const start = match[1] ? Number(match[1]) : Math.max(0, bytes.byteLength - Number(match[2]));
+  const end = match[1] && match[2] ? Math.min(Number(match[2]), bytes.byteLength - 1) : bytes.byteLength - 1;
+  if (start > end || start >= bytes.byteLength) return new Response(null, {
+    status: 416, headers: { 'Content-Range': `bytes */${bytes.byteLength}` }
+  });
+  return new Response(bytes.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Range': `bytes ${start}-${end}/${bytes.byteLength}`,
+      'Content-Length': String(end - start + 1),
+      'Content-Type': 'audio/mpeg',
+      'Accept-Ranges': 'bytes'
+    }
+  });
+}
+
 async function handleStaticAsset(request) {
   const cache = await caches.open(SHELL_CACHE);
   const cached = await cache.match(request, { ignoreSearch: true });
   if (cached) {
+    if (request.headers.has('range') && new URL(request.url).pathname.endsWith('/audio/opening-verses.mp3')) {
+      return serveAudioRange(request, cached);
+    }
     return cached;
   }
 
   try {
     const networkResponse = await fetch(request);
-    if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
+    if (networkResponse.status === 200 && networkResponse.type === 'basic') {
       await cache.put(request, networkResponse.clone());
     }
     return networkResponse;

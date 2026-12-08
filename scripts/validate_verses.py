@@ -44,6 +44,7 @@ def validate_script_text(text: Any, script: str, loc: str, errors: list[str]) ->
         errors.append(f"Empty or non-string {script} text at {loc}")
         return
 
+    letters = text.replace("।", "").replace("॥", "")
     if script == "dev":
         if not RE_DEV.search(text):
             errors.append(f"Missing Devanagari characters at {loc}: {text!r}")
@@ -52,19 +53,19 @@ def validate_script_text(text: Any, script: str, loc: str, errors: list[str]) ->
     elif script == "iast":
         if not RE_LATIN.search(text):
             errors.append(f"Missing Latin/IAST characters at {loc}: {text!r}")
-        if RE_DEV.search(text) or RE_TAM.search(text) or RE_TEL.search(text):
+        if RE_DEV.search(letters) or RE_TAM.search(text) or RE_TEL.search(text):
             errors.append(f"Indic codepoint leaked into IAST at {loc}: {text!r}")
     elif script == "tam":
         if not RE_TAM.search(text):
             errors.append(f"Missing Tamil characters at {loc}: {text!r}")
-        if RE_DEV.search(text) or RE_TEL.search(text):
+        if RE_DEV.search(letters) or RE_TEL.search(text):
             errors.append(f"Foreign Indic script in tam at {loc}: {text!r}")
         if RE_BROKEN_TAM_SUP.search(text):
             errors.append(f"Broken Tamil superscript ordering before vowel/pulli at {loc}: {text!r}")
     elif script == "tel":
         if not RE_TEL.search(text):
             errors.append(f"Missing Telugu characters at {loc}: {text!r}")
-        if RE_DEV.search(text) or RE_TAM.search(text):
+        if RE_DEV.search(letters) or RE_TAM.search(text):
             errors.append(f"Foreign Indic script in tel at {loc}: {text!r}")
 
 
@@ -86,10 +87,10 @@ def main() -> int:
         errors.append(f"meta.normalization must be 'NFC', got {meta.get('normalization')!r}")
     if tuple(meta.get("scripts", [])) != SCRIPTS:
         errors.append(f"meta.scripts mismatch: {meta.get('scripts')!r}")
-    if meta.get("totalVerses") != len(verses) or len(verses) != 180:
-        errors.append(f"Expected 180 verses, got meta={meta.get('totalVerses')}, len={len(verses)}")
-    if meta.get("dhyanamCount") != 1:
-        errors.append(f"Expected dhyanamCount=1, got {meta.get('dhyanamCount')}")
+    if meta.get("totalVerses") != len(verses) or len(verses) != 183:
+        errors.append(f"Expected 183 passages, got meta={meta.get('totalVerses')}, len={len(verses)}")
+    if meta.get("dhyanamCount") != 4:
+        errors.append(f"Expected dhyanamCount=4, got {meta.get('dhyanamCount')}")
     if meta.get("namaVerseCount") != 179:
         errors.append(f"Expected namaVerseCount=179, got {meta.get('namaVerseCount')}")
     if meta.get("totalNamas") != 1000:
@@ -226,7 +227,7 @@ def main() -> int:
     size_kb = DATA_PATH.stat().st_size / 1024
     print("VALIDATION PASSED")
     print(f"  Dataset: {DATA_PATH} ({size_kb:.1f} KB)")
-    print(f"  Verses: {len(verses)} (1 Dhyānam + 179 Ślokas), Nāmas: {len(seen_nama_nums)} (contiguous 1..1000)")
+    print(f"  Verses: {len(verses)} (4 Dhyānam + 179 stotram passages), Nāmas: {len(seen_nama_nums)} (contiguous 1..1000)")
     print(f"  NFC strings verified: {nfc_strings_checked}")
     print(f"  Sandhi groups verified: {sandhi_groups_checked} ({sandhi_segments_checked} multi-script segments)")
     print(f"  Word-by-word chips verified: {word_chips_checked}")
