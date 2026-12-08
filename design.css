@@ -484,3 +484,12 @@ body:has(#fullRecitationDialog[open]) { overflow: hidden; }
 @media (max-height: 590px) {
   .full-recitation-header { min-height: 0; }
 }
+
+.recitation-follow { display: flex; align-items: baseline; gap: 2px 13px; flex-wrap: wrap; margin-top: 7px; }
+.recitation-follow label { display: inline-flex; align-items: center; min-height: 44px; gap: 7px; font-size: .9rem; font-weight: 650; }
+.recitation-follow input { margin: 0; accent-color: var(--accent); }
+.recitation-follow p, .timing-tools p { color: var(--muted); font-size: .82rem; }
+.timing-tools p { margin: 0 0 7px; }
+.timing-actions { display: flex; gap: 6px; flex-wrap: wrap; margin: 5px 0; }
+.timing-import { cursor: pointer; position: relative; }
+.timing-import:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }

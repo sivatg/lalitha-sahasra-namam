@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'lalitha-sahasranamam-';
-const CACHE_VERSION = 'v11';
+const CACHE_VERSION = 'v12';
 const SHELL_CACHE = `${CACHE_PREFIX}${CACHE_VERSION}-shell`;
 const DATA_CACHE = `${CACHE_PREFIX}${CACHE_VERSION}-data`;
 const FONTS_CACHE = `${CACHE_PREFIX}${CACHE_VERSION}-fonts`;

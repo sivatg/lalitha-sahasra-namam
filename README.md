@@ -31,6 +31,21 @@ Import the repository with the app directory as the project root. `vercel.json` 
 - `npm run cap:sync` packages the shared web assets and synchronizes the Android wrapper.
 - `npm run verify:android` builds the debug APK and runs Android unit tests. It requires JDK 21 and the Android SDK.
 
+## YouTube verse timings
+
+The Listening Room follows the video clock when the current recording has timed verses. Each recording has its own cue map. Use **Verse timings** to import a JSON file or mark verse starts directly with the player. The app saves maps on the device and can export them for review.
+
+The JSON format has a `videoId` and an ascending list of `[seconds, verseId]` cues. A `null` verse ID stops following during introductions, commentary, or at the end. A starting cue needs a later cue to establish the end of its interval. Example format with illustrative times:
+
+```json
+{
+  "videoId": "FShZ6fCUcyw",
+  "cues": [[60.2, "S1"], [67.8, "S2"], [75.1, null]]
+}
+```
+
+The app ships without verified YouTube verse timings. The timestamps in the example only demonstrate the file format.
+
 ## Listening room artwork
 
 The original square cover, [sripura-cover.webp](./sripura-cover.webp), depicts Śrīpura as a jewel pavilion among kadamba trees and lotus waters. The imagery comes from [Ślokas 22–23 of the stotram](https://sanskritdocuments.org/doc_devii/lalita.html). The visual research included the [Lalbhai Dalpatbhai Museum’s Chamba Tripurasundarī painting](https://ldmuseum.co.in/shaktirupa.php), a [Mewari folio of a palace in a lotus lake](https://www.bonhams.com/auction/23200/lot/100/folio-16-from-the-mewari-sakunavali-book-of-omensa-white-palace-in-a-lotus-lake-udaipur-circa-1720/), and recorded editions by the [Bombay Sisters](https://music.apple.com/in/album/lalitha-sahasranamam/1781376387) and [M.S. Sheela](https://theavdigital.in/products/lalitha-sahasranamam-by-m-s-sheela-sanskrit-music-s-y-krishnaswami).

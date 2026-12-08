@@ -16,9 +16,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Tamil:wght@400;500&family=Noto+Sans+Telugu:wght@400;500&family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./design.css?v=11">
+  <link rel="stylesheet" href="./design.css?v=12">
   <script src="./recitation-cues.js" defer></script>
-  <script src="./reader.js?v=11" defer></script>
+  <script src="./reader.js?v=12" defer></script>
 </head>
 <body>
   <a class="skip-link" id="skipLink" href="#mainContent">Skip to content</a>
@@ -241,12 +241,30 @@
             <option value="dev">Devanagari</option><option value="iast">IAST</option><option value="tam">தமிழ்</option><option value="tel">తెలుగు</option>
           </select></label>
         </header>
+        <div class="recitation-follow">
+          <label><input id="listenFollow" type="checkbox" aria-describedby="listenFollowStatus" disabled> Follow recitation</label>
+          <p id="listenFollowStatus"></p>
+        </div>
         <div id="fullRecitationText" class="full-recitation-text"></div>
         <div class="full-recitation-steps">
           <button type="button" class="button button-outline" data-recitation-step="-1"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg>Previous</button>
           <button type="button" class="button button-outline" data-recitation-step="1">Next<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
         </div>
-        <p class="full-recitation-fallback">Turn verses as you listen. <a id="listeningSource" href="https://www.youtube.com/watch?v=FShZ6fCUcyw" target="_blank" rel="noopener noreferrer">Open on YouTube <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p>
+        <details class="audio-sources timing-tools">
+          <summary>Verse timings</summary>
+          <p>Import timings for this video, or mark each verse start while it plays. Mark the end of a timed section to pause auto-follow during an untimed section.</p>
+          <p id="timingVerse"></p>
+          <div class="timing-actions">
+            <button type="button" class="button button-outline" id="timingMarkVerse" data-action="mark-timing-verse" disabled>Mark verse &amp; advance</button>
+            <button type="button" class="button button-outline" id="timingMarkEnd" data-action="mark-timing-end" disabled>Mark end of section</button>
+          </div>
+          <div class="timing-actions">
+            <label class="button button-outline timing-import">Import timing file<input type="file" id="timingImport" class="sr-only" accept=".json,application/json" aria-label="Import timing file"></label>
+            <button type="button" class="button button-outline" id="timingExport" data-action="export-timings" disabled>Export timings</button>
+          </div>
+          <p id="timingStatus" role="status"></p>
+        </details>
+        <p class="full-recitation-fallback"><a id="listeningSource" href="https://www.youtube.com/watch?v=FShZ6fCUcyw" target="_blank" rel="noopener noreferrer">Open on YouTube <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p>
       </section>
     </div>
   </dialog>
