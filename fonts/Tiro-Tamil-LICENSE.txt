@@ -1,4 +1,4 @@
-Copyright (c) 2003-2022 SIL International GentiumBookPlus-Italic.ttf: Copyright (c) 2003-2022 SIL International GentiumBookPlus-Bold.ttf: Copyright (c) 2003-2022 SIL International GentiumBookPlus-BoldItalic.ttf: Copyright (c) 2003-2022 SIL International
+Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo) TiroTamil-Italic.ttf: Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

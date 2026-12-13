@@ -37,13 +37,15 @@ Toggles on the screen: **Picture**, **Meaning**, **All text** (one continuous sc
 
 The paintings change every 45 seconds and are matched to the text or chapter in `ART` and `CHAPTER_ART` in `listen.js`. They are AI-generated study illustrations that no practitioner has reviewed yet.
 
+On a phone, swipe the text to change passage, and drag the handle above it to give the painting or the text more room.
+
 ## Durgā text and recitation
 
 The thirteen chapters in `scripts/source/saptashati.txt` use the [recitation edition from Baba Rampuri](https://rampuri.com/durga-saptashati-text/), based on [Sanskrit Wikisource contributors, Mārkaṇḍeya Purāṇa 81–93](https://sa.wikisource.org/wiki/मार्कण्डेयपुराणम्) and the 1894 Nirṇaya Sāgar edition. Text, script adaptations and synthesized Durgā recitations are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The recitation omits the bracketed optional half at 1.101 and rejoins typeset line breaks. Chapter 5 gives ranges for repeated salutations. There are 656 passages and 700 numbered mantras. The seven core verses are supplied without the prefatory dialogue or viniyoga.
 
 Run `python3 scripts/build_devi.py` to regenerate all four scripts and verify every number and the seven source matches. Run `~/vagdhenu/.venv/bin/python scripts/render_devi.py` to render all chapters or append chapter numbers (0 for Saptaślokī). Completed dry passages stay under `Archive/dry/` for resumption. The renderer uses [Vāgdhenu](https://prathosh.in/vagdhenu/) MLX with sandhi and a 0.08 tanpura. Audio timings derive from the segment lengths. The web build checks each completed chapter against the text digest and cue count. These study renditions have not received teacher review.
 
-The two main paintings draw on [Lalitā’s Dhyānam](https://sanskritdocuments.org/doc_devii/lalitacomplete.html) and Durgā’s lion in the Devī Māhātmya. Gentium and Noto Serif license files ship alongside the fonts.
+The two main paintings draw on [Lalitā’s Dhyānam](https://sanskritdocuments.org/doc_devii/lalitacomplete.html) and Durgā’s lion in the Devī Māhātmya. Tiro font license files ship alongside the fonts.
 
 ## Opening recitation
 

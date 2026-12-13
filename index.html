@@ -13,12 +13,13 @@
   <link rel="icon" href="./icon-32.png?v=3" type="image/png" sizes="32x32">
   <link rel="icon" href="./icon.svg?v=3" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3" sizes="180x180">
-  <link rel="stylesheet" href="./design.css?v=15">
+  <link rel="stylesheet" href="./design.css?v=16">
+  <link rel="stylesheet" href="./theme.css">
   <link rel="stylesheet" href="./listen.css">
   <script src="./recitation-cues.js" defer></script>
   <script src="./listen.js" defer></script>
   <script src="./devi.js" defer></script>
-  <script src="./reader.js?v=15" defer></script>
+  <script src="./reader.js?v=16" defer></script>
 </head>
 <body>
   <a class="skip-link" id="skipLink" href="#mainContent">Skip to content</a>
@@ -39,6 +40,8 @@
     <symbol id="i-chant" viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></symbol>
     <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 17 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9" r="1.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
   </svg>
   <header class="site-header">
@@ -64,16 +67,19 @@
   <div class="sr-only" id="srAnnouncer" role="status" aria-live="polite"></div>
   <main class="shell" id="mainContent" tabindex="-1">
     <section id="home" class="shrine" aria-labelledby="welcomeTitle">
-      <img class="painting" src="./lalita.webp" alt="Lalitā seated on a lotus beneath a crescent moon, flanked by parrots">
-      <div class="collection">
-        <p class="invocation script-dev" lang="sa">श्रीमात्रे नमः</p>
-        <h1 id="welcomeTitle">Devī Pārāyaṇa</h1>
-        <a class="sitting" href="#listen/lalita"><svg class="icon"><use href="#i-lotus"></use></svg><span>Lalitā Sahasranāmam<small>Dhyānam and 182 ślokas</small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
-        <a class="sitting" href="#durga"><svg class="icon"><use href="#i-durga"></use></svg><span>Durgā Saptaśatī<small id="durgaDetail">13 chapters · 700 mantras</small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
-        <a class="sitting" href="#listen/durga/0"><svg class="icon"><use href="#i-chant"></use></svg><span>Saptaślokī Durgā<small>Seven verses</small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
-        <a class="button button-primary continue" id="continue" href="#listen/lalita/D1">Begin with Dhyānam</a>
+      <div class="hero">
+        <img class="painting" src="./lalita.webp" alt="Lalitā seated on a lotus beneath a crescent moon, flanked by parrots">
+        <div class="hero-text"><p class="invocation script-dev" lang="sa">श्रीमात्रे नमः</p><h1 id="welcomeTitle">Devī Pārāyaṇa</h1></div>
+      </div>
+      <a class="now continue" id="continue" href="#listen/lalita/D1"><img id="continueArt" src="./art/s-lalita-sripura.jpg" alt="" width="56" height="56"><span class="now-text"><small id="continueKicker">Begin</small><b id="continueTitle">Dhyānam</b></span><span class="now-play"><svg class="icon"><use href="#i-play"></use></svg></span></a>
+      <h2 class="section-label">Recite</h2>
+      <div class="cards">
+        <a class="card" href="#listen/lalita"><img src="./art/s-lalita.jpg" alt="" width="72" height="72"><span><b>Lalitā Sahasranāmam</b><small>Dhyānam and 182 ślokas</small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+        <a class="card" href="#durga"><img src="./art/s-durga.jpg" alt="" width="72" height="72"><span><b>Durgā Saptaśatī</b><small><span id="durgaDetail">13 chapters · 700 mantras</span></small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+        <a class="card" href="#listen/durga/0"><img src="./art/s-durga-stuti.jpg" alt="" width="72" height="72"><span><b>Saptaślokī Durgā</b><small>Seven verses</small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
       </div>
     </section>
+
     <section id="durga" hidden aria-label="Durgā recitations"></section>
     <section id="library" aria-labelledby="learnTitle" hidden>
       <div class="page-title">

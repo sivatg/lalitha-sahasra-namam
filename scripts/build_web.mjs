@@ -35,6 +35,7 @@ const RUNTIME_FILES = [
   'index.html',
   ...fs.readdirSync(path.join(rootDir, 'fonts')).map(name => 'fonts/' + name),
   'design.css',
+  'theme.css',
   'reader.js',
   'recitation-cues.js',
   'audio/opening-sruti.mp3',

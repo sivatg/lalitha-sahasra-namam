@@ -216,9 +216,10 @@
     const behind = () => [document.querySelector('.site-header'), document.getElementById('mainContent'),
       document.querySelector('.site-footer'), document.getElementById('skipLink')];
     const backend = (plugin ? nativeBackend : webBackend)(onState);
+    const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     let durga = null, loading = null, deck = null, index = 0, playing = false, position = 0;
     let open = false, opened = null, token = 0, hideTimer = 0, artTimer = 0, artIndex = 0, artList = [];
-    let repeat = 0, lastRoute = null, hidden = false, listKey = '', rate = SPEEDS.includes(saved.rate) ? saved.rate : 1;
+    let repeat = 0, direction = 1, lastRoute = null, hidden = false, listKey = '', rate = SPEEDS.includes(saved.rate) ? saved.rate : 1;
     let wakeLock = null, enteredFromApp = false, lastSave = 0, sleepTimer = 0;
 
     async function loadDurga() {
@@ -287,22 +288,27 @@
       return slot >= 0 && slot < deck.audio?.cues.length - 1 ? slot : -1;
     };
 
+    const TOGGLES = [['picture', 'Picture', 'image'], ['meaning', 'Meaning', 'book'], ['all', 'All text', 'list'],
+      ['hide', 'Hide text', 'eye'], ['save', 'Save', 'bookmark']];
+
     function frame() {
       stage.innerHTML =
-        '<div class="stage-art"><div class="stage-frame" data-el="frame"></div>' +
+        '<div class="stage-art"><div class="stage-ambient" data-el="ambient" aria-hidden="true"></div>' +
+          '<div class="stage-frame" data-el="frame"></div>' +
           '<button type="button" class="stage-caption" data-stage="art" data-el="caption" aria-label="Show the next painting"></button></div>' +
+        '<header class="stage-top stage-chrome"><button type="button" data-stage="back" aria-label="Back">' + icon('back') + '</button>' +
+          '<button type="button" data-dialog="settingsDialog" aria-label="Script and text size">Aa</button></header>' +
         '<div class="stage-main">' +
-          '<header class="stage-top stage-chrome"><button type="button" class="icon-button" data-stage="back" aria-label="Leave listening view">' + icon('back') + '</button>' +
-            '<div><p class="eyebrow" data-el="album"></p><h1 data-el="heading"></h1></div>' +
-            '<button type="button" class="icon-button type-button" data-dialog="settingsDialog" aria-label="Script and text size">Aa</button></header>' +
+          '<button type="button" class="stage-grab" data-stage="size" data-el="grab" aria-label="Resize the text sheet"></button>' +
+          '<div class="stage-title stage-chrome"><h1 data-el="heading"></h1>' +
+            '<div class="stage-passage"><select data-el="pick" aria-label="Go to passage"></select></div></div>' +
           '<div class="stage-reading" data-el="reading" tabindex="-1">' +
-            '<div class="stage-passage stage-chrome"><select data-el="pick" aria-label="Go to passage"></select></div>' +
             '<div class="stage-verse" data-el="verse"></div>' +
             '<section class="stage-meaning" data-el="meaning" hidden aria-label="Meaning"></section></div>' +
           '<div class="stage-controls stage-chrome">' +
             '<p class="stage-status" data-el="status" role="status"></p>' +
             '<div class="stage-track" data-el="track"><input type="range" data-el="seek" min="0" step=".01" aria-label="Recitation position">' +
-              '<span data-el="clock"></span></div>' +
+              '<span><em data-el="clock"></em><em data-el="total"></em></span></div>' +
             '<div class="stage-buttons">' +
               '<button type="button" data-stage="repeat" data-el="repeat" aria-label="Repeat passage">' + icon('repeat') + '</button>' +
               '<button type="button" data-stage="previous" data-el="previous" aria-label="Previous passage">' + icon('back') + '</button>' +
@@ -310,18 +316,29 @@
               '<button type="button" data-stage="next" data-el="next" aria-label="Next passage">' + icon('arrow') + '</button>' +
               '<button type="button" data-stage="rate" data-el="rate" aria-label="Playback speed"></button>' +
             '</div>' +
-            '<div class="stage-toggles" role="group" aria-label="View">' +
-              [['picture', 'Picture'], ['meaning', 'Meaning'], ['all', 'All text'], ['hide', 'Hide text'], ['save', 'Save']]
-                .map(([name, label]) => '<button type="button" data-stage="' + name + '" data-el="' + name + 'Toggle">' + label + '</button>').join('') +
+            '<div class="stage-toggles" role="group" aria-label="View">' + TOGGLES.map(([name, label, glyph]) =>
+              '<button type="button" data-stage="' + name + '" data-el="' + name + 'Toggle">' + icon(glyph) + label + '</button>').join('') +
             '</div></div></div>' +
         '<p class="sr-only" aria-live="polite" data-el="announce"></p>';
       $('seek').tabIndex = isTv() ? -1 : 0;
+      size(SIZES.includes(saved.size) ? saved.size : SIZES[0]);
     }
+
+    /* The sheet rests at one of these painting heights on a portrait phone. */
+    const SIZES = [40, 56, 26];
+    function size(value) {
+      // The resting height is left to CSS, which shrinks it on short screens.
+      if (value === SIZES[0]) stage.style.removeProperty('--art');
+      else stage.style.setProperty('--art', value + 'dvh');
+    }
+
+    const thumbnail = src => 'art/s-' + src.replace(/^art\//, '').replace('.webp', '.jpg');
 
     function showArt(next, instant = false) {
       artIndex = (next + artList.length) % artList.length;
       const [src, caption] = ART[artList[artIndex]];
       const frameEl = $('frame');
+      $('ambient').style.backgroundImage = 'url("./' + thumbnail(src) + '")';
       $('caption').textContent = caption;
       if (frameEl.lastElementChild?.dataset.src === src) return;
       const image = new Image();
@@ -388,9 +405,9 @@
         item.after(meaning);
         item.scrollIntoView({ block: rebuilt ? 'start' : 'nearest' });
       } else if (rebuilt) reading.scrollTop = 0;
-      if (animate && !saved.all && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        verse.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
-          { duration: 280, easing: 'cubic-bezier(.2,0,0,1)' });
+      if (animate && !saved.all && !calm()) {
+        verse.animate([{ opacity: 0, transform: 'translateX(' + direction * 56 + 'px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 420, easing: 'cubic-bezier(.2,0,0,1)' });
       }
     }
 
@@ -435,7 +452,9 @@
         $('seek').value = slot >= 0 ? position : 0;
         $('seek').disabled = slot < 0;
         $('seek').setAttribute('aria-valuetext', clock($('seek').valueAsNumber));
-        $('clock').textContent = clock($('seek').valueAsNumber) + ' / ' + clock(end);
+        $('clock').textContent = clock($('seek').valueAsNumber);
+        $('total').textContent = clock(end);
+        $('seek').style.setProperty('--fill', $('seek').valueAsNumber / end * 100 + '%');
       }
     }
 
@@ -485,6 +504,7 @@
         return;
       }
       if (!deck.passages[next] || next === index) return;
+      direction = next > index ? 1 : -1;
       index = next;
       stage.classList.remove('revealed');
       const slot = audioSlot();
@@ -611,6 +631,13 @@
       }
       const action = button.dataset.stage;
       if (action === 'back') leave();
+      // A tap on the grabber steps through the sheet heights, for those who do not drag.
+      if (action === 'size' && !dragged) {
+        saved.size = SIZES[(SIZES.indexOf(saved.size ?? SIZES[0]) + 1) % SIZES.length];
+        size(saved.size);
+        store();
+      }
+      if (action === 'size') dragged = false;
       if (!deck) return;
       if (action === 'play') play();
       if (action === 'previous') go(index - 1);
@@ -654,16 +681,66 @@
       renderControls();
     });
 
-    let touch = null;
+    let swipe = null, drag = null, dragged = false;
+
+    function spring() {
+      const verse = $('verse');
+      if (!verse?.style.transform) return;
+      const from = verse.style.transform, faded = verse.style.opacity;
+      verse.style.transform = verse.style.opacity = '';
+      if (!calm()) verse.animate([{ transform: from, opacity: faded }, { transform: 'none', opacity: 1 }],
+        { duration: 380, easing: 'cubic-bezier(.22,1.25,.36,1)' });
+    }
+
     stage.addEventListener('pointerdown', event => {
-      touch = event.pointerType === 'mouse' || event.target.closest('input') ? null : [event.clientX, event.clientY];
+      dragged = false;
+      if (event.target.closest('[data-stage="size"]')) {
+        drag = { y: event.clientY, height: stage.querySelector('.stage-art').offsetHeight - 28 };
+        event.target.setPointerCapture(event.pointerId);
+        return;
+      }
+      swipe = event.pointerType === 'mouse' || !event.target.closest('.stage-reading') ? null
+        : { x: event.clientX, y: event.clientY, live: false };
     });
-    stage.addEventListener('pointerup', event => {
-      if (!touch || !deck) return;
-      const dx = event.clientX - touch[0], dy = event.clientY - touch[1];
-      touch = null;
-      if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.7) go(index + (dx < 0 ? 1 : -1));
+    stage.addEventListener('pointermove', event => {
+      if (drag) {
+        const percent = (drag.height + event.clientY - drag.y) / innerHeight * 100;
+        if (Math.abs(event.clientY - drag.y) > 6) dragged = true;
+        stage.classList.add('dragging');
+        size(Math.max(18, Math.min(62, percent)));
+        return;
+      }
+      if (!swipe || !deck || saved.all) return;
+      const dx = event.clientX - swipe.x, dy = event.clientY - swipe.y;
+      if (!swipe.live && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5) swipe.live = true;
+      if (!swipe.live) return;
+      const edge = (dx > 0 && index === 0) || (dx < 0 && index === deck.passages.length - 1 && !deck.next);
+      $('verse').style.transform = 'translateX(' + dx * (edge ? .2 : .7) + 'px)';
+      $('verse').style.opacity = String(Math.max(.25, 1 - Math.abs(dx) / 420));
     });
+    const letGo = event => {
+      if (drag) {
+        stage.classList.remove('dragging');
+        if (dragged) {
+          const percent = (drag.height + event.clientY - drag.y) / innerHeight * 100;
+          saved.size = SIZES.reduce((best, item) => Math.abs(item - percent) < Math.abs(best - percent) ? item : best);
+          size(saved.size);
+          store();
+        }
+        drag = null;
+        return;
+      }
+      if (!swipe || !deck) return;
+      const dx = event.clientX - swipe.x, dy = event.clientY - swipe.y;
+      const far = event.type !== 'pointercancel' && Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.7;
+      swipe = null;
+      if (far) {
+        $('verse').style.transform = $('verse').style.opacity = '';
+        go(index + (dx < 0 ? 1 : -1));
+      } else spring();
+    };
+    stage.addEventListener('pointerup', letGo);
+    stage.addEventListener('pointercancel', letGo);
     stage.addEventListener('pointermove', event => { if (event.pointerType === 'mouse' && open) wake(); });
     stage.addEventListener('focusin', () => { if (!isTv()) wake(); });
 
@@ -756,7 +833,6 @@
         hidden = false;
         if (repeat === 2) repeat = 1;
         artList = [];
-        $('album').textContent = deck.album;
         $('heading').textContent = deck.heading;
         $('pick').innerHTML = deck.passages.map((passage, i) => '<option value="' + i + '">' + escape(passage.title) + '</option>').join('');
         const slot = audioSlot();

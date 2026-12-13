@@ -7,6 +7,8 @@ function createDeviReader({ icon, escape }) {
     'Dhūmralocana', 'Caṇḍa and Muṇḍa', 'Raktabīja', 'Niśumbha', 'Śumbha',
     'Nārāyaṇī Stuti', 'Devī’s promise', 'Boons for Suratha and Samādhi'];
   const divisions = {1:'Prathama carita · Mahākālī', 2:'Madhyama carita · Mahālakṣmī', 5:'Uttama carita · Mahāsarasvatī'};
+  const thumbs = ['stuti', 'yoganidra', 'mahishasura', 'mahishasura', 'stuti', 'stuti', 'chamunda', 'chamunda',
+    'matrikas', 'matrikas', 'matrikas', 'stuti', 'boon', 'boon'];
   const storageKey = 'devi-reading-1';
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
@@ -32,8 +34,8 @@ function createDeviReader({ icon, escape }) {
       const sub = row ? 'Resume ' + (i ? 'mantra ' : 'verse ') + row.n.replace('-', '–')
         : (i ? chapters[i].at(-1).n + ' mantras' : 'Seven verses');
       return (divisions[i] ? '<h2 class="division">' + divisions[i] + '</h2>' : '') +
-        '<a href="#listen/durga/' + i + '" class="sitting"><span class="ordinal">' + (i || icon('lotus')) + '</span>' +
-        '<span>' + title + '<small>' + sub + (tracks[i] ? ' · ' + coverage(i) : '') + '</small></span>' + icon('arrow') + '</a>';
+        '<a href="#listen/durga/' + i + '" class="sitting"><img src="./art/s-durga-' + thumbs[i] + '.jpg" alt="" loading="lazy" width="62" height="62">' +
+        '<span>' + (i ? '<span class="number">' + i + '</span>' : '') + title + '<small>' + sub + (tracks[i] ? ' · ' + coverage(i) : '') + '</small></span>' + icon('arrow') + '</a>';
     });
     root.innerHTML = '<div class="shrine chapters"><div class="frontispiece"><img class="painting" src="./durga.webp" alt="Durgā seated on a lion beneath a vermilion halo">' +
       '<p class="invocation script-dev" lang="sa">या देवी सर्वभूतेषु</p><h1>Durgā Saptaśatī</h1>' +

@@ -116,9 +116,11 @@
   function updateResume() {
     const listened = stage.last();
     const verse = state.hasChanted && verseById.get(state.chantId);
-    $('continue').href = listened?.hash || '#listen/lalita/' + (verse ? verse.id : 'D1');
-    $('continue').textContent = listened ? 'Continue · ' + listened.label
-      : verse ? 'Continue · ' + passageTitle(verse) : 'Begin with Dhyānam';
+    const href = listened?.hash || '#listen/lalita/' + (verse ? verse.id : 'D1');
+    $('continue').href = href;
+    $('continueKicker').textContent = listened || verse ? 'Continue' : 'Begin';
+    $('continueTitle').textContent = listened ? listened.label : verse ? passageTitle(verse) : 'Dhyānam';
+    $('continueArt').src = './art/s-' + (href.includes('durga') ? 'durga' : 'lalita') + '.jpg';
   }
 
   function renderPage() {
