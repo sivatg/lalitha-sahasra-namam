@@ -1,5 +1,16 @@
 # Remaining work
 
+## P0 · Varalakṣmī Vratham pūjā vidhanam
+
+Create a complete, priest-guided Varalakṣmī Vratham experience that feels like following an experienced vādhiyār through an in-person pūjā. Research and document the chosen textual and regional tradition before building the flow. Existing references show that the saṅkalpa explicitly includes place and that the sequence commonly moves through saṅkalpa, kalaśa pūjā and invocation, while detailed procedures vary by edition and community ([Śubhakāla pūjā vidhi](https://shubhakala.com/festivals/varalakshmi-vratam/vidhi/en/), [OHTCC pūjā library](https://www.ohtccwa.org/pooja_library/varalakshmi_vrata_puja_en), [Vaachaspathi procedure PDF](https://www.vaachaspathi.com/puja/Varalakshmi_Vratham_Eng.pdf)).
+
+- Offer location entry or device-location lookup with clear consent. Use the selected place, local date and time zone in a transparent saṅkalpa preview. Let the devotee correct the place-name and review every generated field before beginning. Do not silently invent gotra, family details, calendar elements or regional forms.
+- Let the devotee select a named tradition or priest-approved edition. Clearly label regional variants and make the chosen source traceable to a text or reviewer. Keep an adaptable path for household pūjā and an expert-led path that preserves the full sequence.
+- Guide the rite in the order a vādhiyār would lead it, with preparation and materials first, then each action, mantra, offering and transition at the moment it is needed. Give concise spoken and written cues for what the devotee does, says and prepares next. Include pause, repeat, previous and resume controls so the devotee can perform each action hands-on.
+- Present Sanskrit in the selected script, optional transliteration, and a faithful English meaning beside each mantra. Cite the text and translator or subject the rendering to qualified review. Mark uncertain or tradition-specific language instead of presenting it as universal.
+- Keep the interface calm and legible beside the pūjā altar. Use large type, minimal taps, voice-friendly pacing, persistent progress and an always-available materials list. Support screen awake during the rite, interruptions and local/offline use. Avoid gamification, timers that rush the devotee, and decorative UI that competes with the altar.
+- Have the complete procedure, saṅkalpa templates, pronunciation, translation and regional variants reviewed by experienced Varalakṣmī Vratham vādhiyārs. Test a full end-to-end pūjā with practitioners on phone and TV before release.
+
 ## P0 · Immersive recitation and contextual meaning
 
 Build a focused, full-screen audio experience for Lalitā Sahasranāmam, Durgā Saptaśatī and Saptaślokī Durgā.
