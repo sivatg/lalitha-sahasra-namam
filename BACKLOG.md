@@ -11,6 +11,17 @@ Build a focused, full-screen audio experience for Lalitā Sahasranāmam, Durgā 
 - Support offline playback and reading in the installed PWA and Android app. Download or precache a chapter deliberately, show its availability, and make playback state recoverable after an interruption.
 - Validate the experience at phone and tablet sizes, in all four scripts, with large text, reduced motion, keyboard and screen-reader controls, offline launch, and a physical-device audio session. Have Sanskrit pronunciation and meanings reviewed by qualified readers before labeling them authoritative.
 
+## P0 · Immersive Android TV app
+
+Deliver a dedicated TV APK for recitation and study from across the room.
+
+- Shape the layout for landscape screens and viewing distance, with large readable śloka text, contextual Pattachitra artwork, restrained information density and a clear audio focus.
+- Make every workflow usable with a D-pad and standard TV remote. Provide visible focus, predictable directional movement, large focus targets, Back behavior and no touch-only controls.
+- Keep playback controls, chapter and verse selection, script choice, meanings and saved position reachable without leaving the listening experience. Support play/pause, seek, repeat and previous/next passage from the remote.
+- Keep typography, artwork and controls fluid across common TV resolutions and overscan areas. Respect TV safe areas and handle audio focus, interruptions, resume and screen sleep appropriately.
+- Bundle or deliberately cache the text, artwork and available Śruti audio for offline use. Keep TV behavior in parity with the approved phone experience where the remote permits it.
+- Test on an Android TV emulator and physical TV device at 720p and 1080p with D-pad-only navigation, text scaling, audio focus changes and offline launch before release.
+
 ## Durgā Saptaśatī audio
 
 - Resume `~/vagdhenu/.venv/bin/python -u scripts/render_devi.py` when long rendering is requested. It resumes from verified dry FLAC passages in `Archive/dry/devi/` and existing chapter masters.
