@@ -13,10 +13,12 @@
   <link rel="icon" href="./icon-32.png?v=3" type="image/png" sizes="32x32">
   <link rel="icon" href="./icon.svg?v=3" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3" sizes="180x180">
-  <link rel="stylesheet" href="./design.css?v=14">
+  <link rel="stylesheet" href="./design.css?v=15">
+  <link rel="stylesheet" href="./listen.css">
   <script src="./recitation-cues.js" defer></script>
+  <script src="./listen.js" defer></script>
   <script src="./devi.js" defer></script>
-  <script src="./reader.js?v=14" defer></script>
+  <script src="./reader.js?v=15" defer></script>
 </head>
 <body>
   <a class="skip-link" id="skipLink" href="#mainContent">Skip to content</a>
@@ -47,7 +49,7 @@
       </a>
       <nav class="primary-nav" aria-label="Main navigation">
         <a href="#home" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg>Home</a>
-        <a href="#lalita" data-nav="lalita"><svg class="icon" aria-hidden="true"><use href="#i-lotus"></use></svg>Lalitā</a>
+        <a href="#listen/lalita" data-nav="lalita"><svg class="icon" aria-hidden="true"><use href="#i-lotus"></use></svg>Lalitā</a>
         <a href="#durga" data-nav="durga"><svg class="icon" aria-hidden="true"><use href="#i-durga"></use></svg>Durgā</a>
         <a href="#learn" data-nav="learn"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>Names</a>
       </nav>
@@ -66,36 +68,12 @@
       <div class="collection">
         <p class="invocation script-dev" lang="sa">श्रीमात्रे नमः</p>
         <h1 id="welcomeTitle">Devī Pārāyaṇa</h1>
-        <a class="sitting" href="#lalita"><svg class="icon"><use href="#i-lotus"></use></svg><span>Lalitā Sahasranāmam<small id="continueLalita"></small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+        <a class="sitting" href="#listen/lalita"><svg class="icon"><use href="#i-lotus"></use></svg><span>Lalitā Sahasranāmam<small>Dhyānam and 182 ślokas</small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
         <a class="sitting" href="#durga"><svg class="icon"><use href="#i-durga"></use></svg><span>Durgā Saptaśatī<small id="durgaDetail">13 chapters · 700 mantras</small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
-        <a class="sitting" href="#durga/0"><svg class="icon"><use href="#i-chant"></use></svg><span>Saptaślokī Durgā<small>Seven verses with Śruti</small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
-        <a class="button button-primary continue" id="continue" href="#chant">Begin with Dhyānam</a>
+        <a class="sitting" href="#listen/durga/0"><svg class="icon"><use href="#i-chant"></use></svg><span>Saptaślokī Durgā<small>Seven verses</small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+        <a class="button button-primary continue" id="continue" href="#listen/lalita/D1">Begin with Dhyānam</a>
       </div>
     </section>
-    <section id="lalita" class="shrine" aria-labelledby="homeTitle" hidden>
-      <img class="painting" src="./lalita.webp" alt="Lalitā Tripurasundarī">
-      <div class="listening-copy">
-        <p class="eyebrow">The thousand names</p>
-        <h1 id="homeTitle">Śrī Lalitā Sahasranāmam</h1>
-        <p class="credit">Ram Karan Sharma · Śruti by Vāgdhenu</p>
-        <div class="opening">
-          <button type="button" id="openingPlay" disabled data-action="opening" aria-label="Play opening recitation"></button>
-          <div><strong id="openingLabel">Ślokas 1–5 · Offline</strong>
-            <input id="openingSeek" type="range" min="0" max="74.17" step=".01" value="0" aria-label="Opening recitation position">
-          </div>
-          <time id="openingTime">1:14</time>
-        </div>
-        <p id="openingError" role="status"></p>
-        <div id="openingLine" hidden></div>
-        <a class="sitting" id="homePractice" href="#practice/S1">
-          <svg class="icon"><use href="#i-repeat"></use></svg>
-          <span><span id="practiceResumeLabel">Practice Śloka 1</span><small id="practiceResumeDetail"></small></span>
-          <svg class="icon"><use href="#i-arrow"></use></svg>
-        </a>
-        <a class="button button-primary" href="#chant"><span id="resumeLabel">Begin with Dhyānam</span><svg class="icon"><use href="#i-arrow"></use></svg></a>
-      </div>
-    </section>
-
     <section id="durga" hidden aria-label="Durgā recitations"></section>
     <section id="library" aria-labelledby="learnTitle" hidden>
       <div class="page-title">
@@ -112,31 +90,6 @@
         </div>
       </div>
       <div id="libraryList" class="library-list"></div>
-    </section>
-
-    <section id="reader" aria-labelledby="readerTitle" hidden>
-      <div class="page-title reader-heading">
-        <div><p class="eyebrow" id="readerKicker">The stotram</p><h1 id="readerTitle">Chant</h1></div>
-        <div class="reader-tools">
-          <label class="script-select"><span class="sr-only">Reading script</span><select data-setting="script">
-            <option value="dev">Devanagari</option><option value="iast">IAST</option><option value="tam">தமிழ்</option><option value="tel">తెలుగు</option>
-          </select></label>
-          <button type="button" class="button button-outline" data-dialog="indexDialog"><svg class="icon"><use href="#i-list"></use></svg> Verse index</button>
-        </div>
-      </div>
-      <div class="chant-format" id="chantFormat" hidden>
-        <div class="filter-group" aria-label="Chant display">
-          <button type="button" data-format="passage" aria-pressed="true">One passage</button>
-          <button type="button" data-format="continuous" aria-pressed="false">Continuous text</button>
-        </div>
-
-      </div>
-      <div class="reader-layout">
-        <div id="versePanel" class="verse-panel"></div>
-        <aside class="reader-aside">
-          <div id="readerAside"></div>
-        </aside>
-      </div>
     </section>
 
     <section id="guide" aria-labelledby="guideTitle" hidden>
@@ -156,7 +109,7 @@
           <h2>Devī Māhātmya</h2>
           <p>The thirteen chapters follow <a href="https://rampuri.com/durga-saptashati-text/">Baba Rampuri’s recitation edition</a>, based on <a href="https://sa.wikisource.org/wiki/मार्कण्डेयपुराणम्">Wikisource’s Mārkaṇḍeya Purāṇa</a>, chapters 81–93, and the 1894 Nirṇaya Sāgar edition. The optional half at 1.101 is omitted. Chapter 5 groups repeated salutations under their original number ranges.</p>
           <p>The seven verses of Saptaślokī are drawn from chapters 1, 4 and 11. The Durgā readings are synthesized with Vāgdhenu and a tanpura for study. Please check pronunciation with your teacher.</p>
-          <p>Adapted Sanskrit text, script conversions and Durgā audio are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The original illustrations are inspired by Odisha Pattachitra.</p>
+          <p>Adapted Sanskrit text, script conversions and Durgā audio are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The paintings are AI-generated study illustrations, not the work of a traditional artisan.</p>
         </article>
         <article class="aside-card">
           <h2>About this reading</h2>
@@ -175,73 +128,7 @@
     </div>
   </footer>
 
-  <audio id="recitationAudio" preload="none"></audio>
-  <dialog id="onboardingDialog" aria-labelledby="onboardingTitle0" aria-describedby="onboardingProgress">
-    <div class="onboarding-shell">
-      <header class="onboarding-top">
-        <img src="./icon.svg?v=3" width="34" height="34" alt="">
-        <div class="onboarding-progress">
-          <span class="sr-only" id="onboardingProgress">Step 1 of 3</span>
-          <span aria-hidden="true" data-onboarding-dot="0"></span>
-          <span aria-hidden="true" data-onboarding-dot="1"></span>
-          <span aria-hidden="true" data-onboarding-dot="2"></span>
-        </div>
-        <button type="button" class="onboarding-skip" data-onboarding="skip">Skip</button>
-      </header>
-      <div class="onboarding-scroll" id="onboardingScroll">
-        <section data-onboarding-page="0" class="onboarding-welcome" aria-labelledby="onboardingTitle0">
-          <div class="welcome-cover">
-            <div class="welcome-photo" aria-hidden="true"></div>
-            <div class="welcome-heading">
-              <p class="eyebrow">The thousand names<br>of the Divine Mother</p>
-              <h1 id="onboardingTitle0" tabindex="-1">Śrī Lalitā<br><em>Sahasranāmam</em></h1>
-              <p class="welcome-sanskrit" lang="sa">श्रीललितासहस्रनामम्</p>
-            </div>
-          </div>
-          <p class="welcome-note">Chant the stotram, practice a line at a time, or discover the meaning of a name.</p>
-        </section>
-        <section data-onboarding-page="1" class="onboarding-panel" aria-labelledby="onboardingTitle1" hidden>
-          <h1 id="onboardingTitle1" tabindex="-1">Choose your script</h1>
-          <p class="onboarding-lede">The stotram stays in Sanskrit. Choose how you’d like to read it.</p>
-          <div class="onboarding-preview" id="onboardingPreview" aria-live="polite">
-            <p class="eyebrow">The first name</p>
-            <p id="onboardingSample"></p>
-            <p class="onboarding-translation">The Divine Mother</p>
-          </div>
-          <fieldset class="onboarding-scripts">
-            <legend class="sr-only">Reading script</legend>
-            <label><input type="radio" name="onboarding-script" value="dev" data-sample="श्रीमाता"><span><b lang="hi">देवनागरी</b><small>Devanagari</small></span></label>
-            <label><input type="radio" name="onboarding-script" value="iast" data-sample="śrīmātā"><span><b lang="sa-Latn">IAST</b><small>Roman transliteration</small></span></label>
-            <label><input type="radio" name="onboarding-script" value="tam" data-sample="ஸ்ரீமாதா"><span><b lang="ta">தமிழ்</b><small>Tamil</small></span></label>
-            <label><input type="radio" name="onboarding-script" value="tel" data-sample="శ్రీమాతా"><span><b lang="te">తెలుగు</b><small>Telugu</small></span></label>
-          </fieldset>
-          <p class="onboarding-hint">You can change this in Aa at any time.</p>
-        </section>
-        <section data-onboarding-page="2" class="onboarding-panel" aria-labelledby="onboardingTitle2" hidden>
-          <h1 id="onboardingTitle2" tabindex="-1">Where would you like to begin?</h1>
-          <div class="onboarding-listen">
-            <button type="button" class="onboarding-audio" id="onboardingPlay" data-onboarding="audio"></button>
-            <p><strong>Hear the opening line</strong><small>Ram Karan Sharma</small></p>
-            <p id="onboardingAudioError" role="status"></p>
-          </div>
-          <fieldset class="onboarding-paths">
-            <legend class="sr-only">Choose how to begin</legend>
-            <label><input type="radio" name="onboarding-path" value="chant"><span><svg class="icon" aria-hidden="true"><use href="#i-chant"></use></svg><span><b>Chant</b><small id="onboardingChantHint">Begin with the Dhyānam</small></span></span></label>
-            <label><input type="radio" name="onboarding-path" value="practice" checked><span><svg class="icon" aria-hidden="true"><use href="#i-repeat"></use></svg><span><b>Practice</b><small id="onboardingPracticeHint">Listen, repeat, and recall a line</small></span></span></label>
-            <label><input type="radio" name="onboarding-path" value="learn"><span><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg><span><b>Learn</b><small>Explore the names in Śloka 1</small></span></span></label>
-          </fieldset>
-          <details class="audio-sources onboarding-sources">
-            <summary>Recording credit</summary>
-            <p class="audio-source-body"><a href="https://mywhatever.com/home/sanskrit/ram-karan-sharma-archive/rks-original-mywhatever-collection/lalita-sahasranama/" target="_blank" rel="noopener noreferrer">Ram Karan Sharma’s recitation</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 3.0</a></p>
-          </details>
-        </section>
-      </div>
-      <footer class="onboarding-footer">
-        <button type="button" class="button onboarding-back" id="onboardingBack" data-onboarding="back" hidden aria-label="Previous step"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg></button>
-        <button type="button" class="button onboarding-next" data-onboarding="next"><span id="onboardingNextLabel">Choose a script</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
-      </footer>
-    </div>
-  </dialog>
+  <div id="stage" role="region" aria-label="Recitation" hidden></div>
   <dialog id="meaningDialog" aria-labelledby="meaningTitle">
     <div class="dialog-heading">
       <div><p class="eyebrow" id="meaningNumber"></p><h2 id="meaningTitle"></h2></div>
@@ -267,7 +154,6 @@
         <button id="installApp" type="button" class="button button-outline" hidden>Install Devī Pārāyaṇa</button>
         <p id="installHelp" hidden>In Safari, choose Share, then Add to Home Screen.</p>
       </div>
-      <button type="button" class="button button-outline onboarding-replay" data-onboarding="replay">Lalitā introduction <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
     </div>
   </dialog>
 </body>

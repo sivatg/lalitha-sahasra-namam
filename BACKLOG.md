@@ -1,6 +1,44 @@
 # Remaining work
 
-## P0 · Varalakṣmī Vratham pūjā vidhanam
+## P0 · Durgā Saptaśatī audio (offline batch, start now)
+
+- Run `~/vagdhenu/.venv/bin/python -u scripts/render_devi.py` in the background. Rendering is local Python and uses no AI tokens, so it does not compete with development work. It resumes from verified dry FLAC passages in `Archive/dry/devi/` and existing chapter masters.
+- Render full audio for Saptaśatī chapters 1–13. Chapter 1 currently contains a six mantra excerpt. Its full text is already available in the reader.
+- Tune chapter audio with the same Vāgdhenu tanpura underlay, retain dry versions, and check each rendered passage and chapter mix before publishing.
+- Before publishing more chapters, stop precaching every chapter MP3 in the service worker (`scripts/build_web.mjs` adds each rendered track to `sw.js`). Download chapters on demand instead. The full set is roughly 90 minutes and 65 MB, estimated from the Chapter 1 excerpt.
+- Run `npm run build:web`, sync Android, deploy the Cloudflare PWA, and verify chapter playback and verse following after each completed chapter.
+- Ask a Sanskrit recitation teacher to review pronunciation, sandhi and pacing before presenting the generated chant as an authoritative recitation.
+
+## P0 · Immersive recitation and contextual meaning
+
+Depends on: nothing. Player work can proceed while audio renders.
+
+Build a focused, full-screen audio experience for Lalitā Sahasranāmam, Durgā Saptaśatī and Saptaślokī Durgā.
+
+Status: first version built (see "Daily use" in the README). Still open:
+
+- Physical-device audio session on a phone and on iOS Safari, including lock screen, calls and headphones. TalkBack and VoiceOver pass.
+- Practitioner review of the paintings.
+
+- Use original, text-specific Pattachitra artwork as the listening backdrop. Match the visual scene to the hymn, chapter or narrative episode. Keep controls and text legible over the artwork, with a quiet display option for uninterrupted listening.
+- Provide reliable play/pause, seeking, previous/next passage, repeat, speed, progress and background playback where supported. Keep the current chapter, verse and listening position visible, and retain them across navigation and app restarts.
+- Display the current śloka in the selected script, with optional IAST and phrase highlighting synchronized to the audio. Make script choice and text scale consistent across the player and reader.
+- Include an English meaning for each passage beside or beneath its Sanskrit text. Source meanings to a named, reputable translation or commentary, cite the edition and translator, and distinguish literal translation from explanatory notes. Do not present generated prose as an authoritative translation. Where no reviewed meaning is available, label it clearly as unavailable or unreviewed.
+- Support offline playback and reading in the installed PWA and Android app. Download or precache a chapter deliberately, show its availability, and make playback state recoverable after an interruption.
+- Validate the experience at phone and tablet sizes, in all four scripts, with large text, reduced motion, keyboard and screen-reader controls, offline launch, and a physical-device audio session. Have Sanskrit pronunciation and meanings reviewed by qualified readers before labeling them authoritative.
+
+## P1 · Editorial review
+
+Runs alongside rendering and does not block it: passage audio is cached by text, so a correction re-renders only the changed passages. Complete before calling any text or chant authoritative.
+
+- Review the full 656 passage text, grouped mantra ranges, transliterations and four script conversions against a chosen printed edition and recitation lineage.
+- Confirm whether the bracketed optional half verse at 1.101 should remain omitted, as it is in the current reader.
+- Review generated Pattachitra inspired Lalitā and Durgā artwork with an Odisha Pattachitra practitioner if cultural approval is desired.
+- Test installed PWA and Android behavior on physical devices, including offline first launch, large text, keyboard use and audio backgrounding.
+
+## P1 · Varalakṣmī Vratham pūjā vidhanam
+
+Target: ready before the vratham, expected around August 2027 (confirm against a panchāṅgam). Start tradition research and vādhiyār outreach early, since review is likely to take the longest.
 
 Create a complete, priest-guided Varalakṣmī Vratham experience that feels like following an experienced vādhiyār through an in-person pūjā. Research and document the chosen textual and regional tradition before building the flow. Existing references show that the saṅkalpa explicitly includes place and that the sequence commonly moves through saṅkalpa, kalaśa pūjā and invocation, while detailed procedures vary by edition and community ([Śubhakāla pūjā vidhi](https://shubhakala.com/festivals/varalakshmi-vratam/vidhi/en/), [OHTCC pūjā library](https://www.ohtccwa.org/pooja_library/varalakshmi_vrata_puja_en), [Vaachaspathi procedure PDF](https://www.vaachaspathi.com/puja/Varalakshmi_Vratham_Eng.pdf)).
 
@@ -11,18 +49,11 @@ Create a complete, priest-guided Varalakṣmī Vratham experience that feels lik
 - Keep the interface calm and legible beside the pūjā altar. Use large type, minimal taps, voice-friendly pacing, persistent progress and an always-available materials list. Support screen awake during the rite, interruptions and local/offline use. Avoid gamification, timers that rush the devotee, and decorative UI that competes with the altar.
 - Have the complete procedure, saṅkalpa templates, pronunciation, translation and regional variants reviewed by experienced Varalakṣmī Vratham vādhiyārs. Test a full end-to-end pūjā with practitioners on phone and TV before release.
 
-## P0 · Immersive recitation and contextual meaning
+## P2 · Immersive Android TV app
 
-Build a focused, full-screen audio experience for Lalitā Sahasranāmam, Durgā Saptaśatī and Saptaślokī Durgā.
+Depends on: the P0 recitation player, so TV reuses it.
 
-- Use original, text-specific Pattachitra artwork as the listening backdrop. Match the visual scene to the hymn, chapter or narrative episode. Keep controls and text legible over the artwork, with a quiet display option for uninterrupted listening.
-- Provide reliable play/pause, seeking, previous/next passage, repeat, speed, progress and background playback where supported. Keep the current chapter, verse and listening position visible, and retain them across navigation and app restarts.
-- Display the current śloka in the selected script, with optional IAST and phrase highlighting synchronized to the audio. Make script choice and text scale consistent across the player and reader.
-- Include an English meaning for each passage beside or beneath its Sanskrit text. Source meanings to a named, reputable translation or commentary, cite the edition and translator, and distinguish literal translation from explanatory notes. Do not present generated prose as an authoritative translation. Where no reviewed meaning is available, label it clearly as unavailable or unreviewed.
-- Support offline playback and reading in the installed PWA and Android app. Download or precache a chapter deliberately, show its availability, and make playback state recoverable after an interruption.
-- Validate the experience at phone and tablet sizes, in all four scripts, with large text, reduced motion, keyboard and screen-reader controls, offline launch, and a physical-device audio session. Have Sanskrit pronunciation and meanings reviewed by qualified readers before labeling them authoritative.
-
-## P0 · Immersive Android TV app
+Status: ships in the same APK as the phone app. Checked on an Android 14 TV emulator at 1080p. Still open: a physical TV, 720p, D-pad passes through Names, search and settings, and whether a separate TV-only APK is still wanted.
 
 Deliver a dedicated TV APK for recitation and study from across the room.
 
@@ -32,18 +63,3 @@ Deliver a dedicated TV APK for recitation and study from across the room.
 - Keep typography, artwork and controls fluid across common TV resolutions and overscan areas. Respect TV safe areas and handle audio focus, interruptions, resume and screen sleep appropriately.
 - Bundle or deliberately cache the text, artwork and available Śruti audio for offline use. Keep TV behavior in parity with the approved phone experience where the remote permits it.
 - Test on an Android TV emulator and physical TV device at 720p and 1080p with D-pad-only navigation, text scaling, audio focus changes and offline launch before release.
-
-## Durgā Saptaśatī audio
-
-- Resume `~/vagdhenu/.venv/bin/python -u scripts/render_devi.py` when long rendering is requested. It resumes from verified dry FLAC passages in `Archive/dry/devi/` and existing chapter masters.
-- Render full audio for Saptaśatī chapters 1–13. Chapter 1 currently contains a six mantra excerpt. Its full text is already available in the reader.
-- Tune chapter audio with the same Vāgdhenu tanpura underlay, retain dry versions, and check each rendered passage and chapter mix before publishing.
-- Run `npm run build:web`, sync Android, deploy the Cloudflare PWA, and verify chapter playback and verse following after each completed chapter.
-- Ask a Sanskrit recitation teacher to review pronunciation, sandhi and pacing before presenting the generated chant as an authoritative recitation.
-
-## Editorial review
-
-- Review the full 656 passage text, grouped mantra ranges, transliterations and four script conversions against a chosen printed edition and recitation lineage.
-- Confirm whether the bracketed optional half verse at 1.101 should remain omitted, as it is in the current reader.
-- Review generated Pattachitra inspired Lalitā and Durgā artwork with an Odisha Pattachitra practitioner if cultural approval is desired.
-- Test installed PWA and Android behavior on physical devices, including offline first launch, large text, keyboard use and audio backgrounding.

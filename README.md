@@ -13,7 +13,7 @@ Open `http://localhost:8000`. After the service worker finishes installing, the 
 
 ## Publish on Cloudflare
 
-Run `npm run build:web` and then `../sandhyavandanam/node_modules/.bin/wrangler deploy`. Only `www/` is deployed to the dedicated `devi-parayana` Worker. The service worker precaches the release under a content hash. The manifest has direct shortcuts to both texts, the seven verses and practice.
+Run `npm run build:web` and then `../sandhyavandanam/node_modules/.bin/wrangler deploy`. Only `www/` is deployed to the dedicated `devi-parayana` Worker. The service worker precaches the release under a content hash. The manifest has direct shortcuts to both texts and the seven verses.
 
 ## Text and data
 
@@ -25,7 +25,17 @@ Run `npm run build:web` and then `../sandhyavandanam/node_modules/.bin/wrangler 
 
 ## Daily use
 
-Home offers the three readings and resumes the last sitting. Lalitā has separate chant and practice positions. Durgā has a chapter menu, a one-passage or continuous view, saved passages and source links for Saptaślokī. Names searches the 1,000 names by number, spelling or meaning. The Aa menu includes script, companion IAST, scale, dark mode and offline status.
+There is one reading and listening screen (`listen.js`, `listen.css`) for Lalitā, each Durgā chapter and Saptaślokī. Home continues the last passage, the Durgā menu lists chapters and saved mantras, and Names searches the 1,000 names. The Aa menu has script, companion IAST, scale, dark mode and offline status.
+
+Toggles on the screen: **Picture**, **Meaning**, **All text** (one continuous scroll), **Hide text** (recite from memory, tap to reveal) and **Save**. Repeat cycles off, passage and, where line timings exist, line. Passages without a recording are read one at a time. Older `#chant`, `#practice` and `#learn` links open this screen.
+
+| Platform | Playback | Input |
+|---|---|---|
+| Android | Media3 `RecitationService`: background, lock screen, audio focus, pause on headphone removal | Tap, swipe, system Back |
+| Android TV | Same APK and service, with a leanback launcher entry | Hidden controls: Center plays, Left/Right change passage, Up/Down show controls. Media keys and Back |
+| PWA | `<audio>` with Media Session and screen wake lock. iOS may still suspend background audio | Space, arrows, R, M, Esc |
+
+The paintings change every 45 seconds and are matched to the text or chapter in `ART` and `CHAPTER_ART` in `listen.js`. They are AI-generated study illustrations that no practitioner has reviewed yet.
 
 ## Durgā text and recitation
 
@@ -33,7 +43,7 @@ The thirteen chapters in `scripts/source/saptashati.txt` use the [recitation edi
 
 Run `python3 scripts/build_devi.py` to regenerate all four scripts and verify every number and the seven source matches. Run `~/vagdhenu/.venv/bin/python scripts/render_devi.py` to render all chapters or append chapter numbers (0 for Saptaślokī). Completed dry passages stay under `Archive/dry/` for resumption. The renderer uses [Vāgdhenu](https://prathosh.in/vagdhenu/) MLX with sandhi and a 0.08 tanpura. Audio timings derive from the segment lengths. The web build checks each completed chapter against the text digest and cue count. These study renditions have not received teacher review.
 
-The two generated paintings take inspiration from [Odisha Pattachitra](https://www.odisha.gov.in/en/odisha-tourism/patta-chitra), [Lalitā’s Dhyānam](https://sanskritdocuments.org/doc_devii/lalitacomplete.html) and Durgā’s lion in the Devī Māhātmya. The two paintings are original interpretations. Gentium and Noto Serif license files ship alongside the fonts.
+The two main paintings draw on [Lalitā’s Dhyānam](https://sanskritdocuments.org/doc_devii/lalitacomplete.html) and Durgā’s lion in the Devī Māhātmya. Gentium and Noto Serif license files ship alongside the fonts.
 
 ## Opening recitation
 

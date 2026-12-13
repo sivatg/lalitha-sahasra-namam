@@ -26,7 +26,10 @@ for (const [i, rows] of chapters.entries()) {
 if (!tracks[0]) throw Error('Missing Saptaślokī');
 fs.writeFileSync(path.join(rootDir,'data/tracks.json'), JSON.stringify(tracks));
 
+const paintings = fs.readdirSync(path.join(rootDir, 'art')).filter(name => /\.(webp|jpg)$/.test(name)).map(name => 'art/' + name);
+
 const RUNTIME_FILES = [
+  'listen.js', 'listen.css', ...paintings,
   'devi.js', 'data/devi.json', 'data/tracks.json', 'durga.webp', 'lalita.webp',
   ...Object.keys(tracks).map(i => 'audio/devi-' + i + '.mp3'),
   'index.html',
@@ -68,6 +71,7 @@ const hash = createHash('sha256');
 for (const file of RUNTIME_FILES) hash.update(fs.readFileSync(path.join(wwwDir,file)));
 fs.writeFileSync(sw, fs.readFileSync(sw,'utf8')
   .replace('v14-dev', hash.digest('hex').slice(0,16))
+  .replace('/* paintings */', paintings.map(file => "'./" + file + "',").join('\n  '))
   .replace('/* additional chapters */', Object.keys(tracks).filter(i => i !== '0')
     .map(i => "'./audio/devi-" + i + ".mp3',").join('\n  ')));
 fs.copyFileSync(path.join(rootDir,'_headers'),path.join(wwwDir,'_headers'));

@@ -14,6 +14,9 @@ const SHELL_ASSETS = [
   './fonts/telugu.woff2',
 
   './lalita.webp', './durga.webp', './devi.js',
+  './listen.js',
+  './listen.css',
+  /* paintings */
   './audio/devi-0.mp3',
   /* additional chapters */
   './reader.js',
@@ -102,21 +105,22 @@ async function handleData(request) {
 }
 
 async function serveAudioRange(request, cached) {
-  const bytes = await cached.arrayBuffer();
+  // A Blob slices without copying the whole recording into memory on every seek.
+  const bytes = await cached.blob();
   const match = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('range'));
   if (!match || (!match[1] && !match[2])) return new Response(null, {
-    status: 416, headers: { 'Content-Range': `bytes */${bytes.byteLength}` }
+    status: 416, headers: { 'Content-Range': `bytes */${bytes.size}` }
   });
 
-  const start = match[1] ? Number(match[1]) : Math.max(0, bytes.byteLength - Number(match[2]));
-  const end = match[1] && match[2] ? Math.min(Number(match[2]), bytes.byteLength - 1) : bytes.byteLength - 1;
-  if (start > end || start >= bytes.byteLength) return new Response(null, {
-    status: 416, headers: { 'Content-Range': `bytes */${bytes.byteLength}` }
+  const start = match[1] ? Number(match[1]) : Math.max(0, bytes.size - Number(match[2]));
+  const end = match[1] && match[2] ? Math.min(Number(match[2]), bytes.size - 1) : bytes.size - 1;
+  if (start > end || start >= bytes.size) return new Response(null, {
+    status: 416, headers: { 'Content-Range': `bytes */${bytes.size}` }
   });
   return new Response(bytes.slice(start, end + 1), {
     status: 206,
     headers: {
-      'Content-Range': `bytes ${start}-${end}/${bytes.byteLength}`,
+      'Content-Range': `bytes ${start}-${end}/${bytes.size}`,
       'Content-Length': String(end - start + 1),
       'Content-Type': 'audio/mpeg',
       'Accept-Ranges': 'bytes'
