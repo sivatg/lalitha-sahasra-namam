@@ -1,16 +1,16 @@
 {
   "appId": "com.sivatg.lalithasahasranamam",
-  "appName": "Lalitha Sahasranamam",
+  "appName": "Devī Pārāyaṇa",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#FAF6F0",
+    "backgroundColor": "#F5EEDF",
     "allowMixedContent": false
   },
   "plugins": {
     "StatusBar": {
       "overlaysWebView": false,
       "style": "LIGHT",
-      "backgroundColor": "#FAF6F0"
+      "backgroundColor": "#F5EEDF"
     }
   }
 }

@@ -1,18 +1,24 @@
 const CACHE_PREFIX = 'lalitha-sahasranamam-';
-const CACHE_VERSION = 'v12';
+const CACHE_VERSION = 'v14-dev';
 const SHELL_CACHE = `${CACHE_PREFIX}${CACHE_VERSION}-shell`;
 const DATA_CACHE = `${CACHE_PREFIX}${CACHE_VERSION}-data`;
-const FONTS_CACHE = `${CACHE_PREFIX}${CACHE_VERSION}-fonts`;
-const ACTIVE_CACHES = new Set([SHELL_CACHE, DATA_CACHE, FONTS_CACHE]);
+const ACTIVE_CACHES = new Set([SHELL_CACHE, DATA_CACHE]);
 
 const SHELL_ASSETS = [
   './',
-  './index.html',
   './design.css',
-  './sripura-cover.webp',
+  './fonts/gentium-book-plus-latin-400-normal.woff2',
+  './fonts/gentium-book-plus-latin-ext-400-normal.woff2',
+  './fonts/noto-serif-devanagari-devanagari-wght-normal.woff2',
+  './fonts/noto-serif-tamil-tamil-wght-normal.woff2',
+  './fonts/telugu.woff2',
+
+  './lalita.webp', './durga.webp', './devi.js',
+  './audio/devi-0.mp3',
+  /* additional chapters */
   './reader.js',
   './recitation-cues.js',
-  './audio/opening-verses.mp3',
+  './audio/opening-sruti.mp3',
   './manifest.json',
   './icon.svg',
   './icon-32.png',
@@ -23,13 +29,13 @@ const SHELL_ASSETS = [
 ];
 
 const DATA_ASSETS = [
-  './data/verses.json'
+  './data/devi.json', './data/tracks.json', './data/verses.json'
 ];
 
 function offlineHtmlResponse() {
   const html = `<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline — Śrī Lalitā Sahasranāmam</title></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline — Devī Pārāyaṇa</title></head>
 <body style="font-family:system-ui,sans-serif;background:#FAF6F0;color:#231815;padding:2rem;max-width:34rem;margin:0 auto;">
   <h1 style="color:#B83B2B;">Offline</h1>
   <p>The app shell is not yet cached in this browser. Reconnect once to finish offline setup.</p>
@@ -57,7 +63,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     Promise.all([
       caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS.map(asset => new Request(asset, { cache: 'reload' })))),
-      caches.open(DATA_CACHE).then((cache) => cache.addAll(DATA_ASSETS))
+      caches.open(DATA_CACHE).then((cache) => cache.addAll(DATA_ASSETS.map(asset => new Request(asset, { cache: 'reload' }))))
     ]).then(() => self.skipWaiting())
   );
 });
@@ -84,67 +90,15 @@ self.addEventListener('message', (event) => {
 
 async function handleNavigation(request) {
   const cache = await caches.open(SHELL_CACHE);
-  try {
-    const networkResponse = await fetch(request);
-    if (networkResponse && networkResponse.ok) {
-      await cache.put('./index.html', networkResponse.clone());
-      return networkResponse;
-    }
-  } catch {
-    // Fall through to cached shell
-  }
-  const cached = (await cache.match(request, { ignoreSearch: true })) || (await cache.match('./index.html'));
+  const cached = (await cache.match(request, { ignoreSearch: true })) || (await cache.match('./'));
   return cached || offlineHtmlResponse();
 }
 
 async function handleData(request) {
   const cache = await caches.open(DATA_CACHE);
   const cached = await cache.match(request, { ignoreSearch: true });
-
-  const networkFetch = fetch(request)
-    .then(async (networkResponse) => {
-      if (networkResponse && networkResponse.ok) {
-        await cache.put(request, networkResponse.clone());
-      }
-      return networkResponse;
-    })
-    .catch(() => null);
-
-  if (cached) {
-    // Keep cached dataset fresh in background without blocking offline/instant reads.
-    networkFetch.catch(() => null);
-    return cached;
-  }
-
-  const networkResponse = await networkFetch;
-  if (networkResponse && networkResponse.ok) {
-    return networkResponse;
-  }
-  return offlineJsonResponse();
-}
-
-async function handleFonts(request, url) {
-  const cache = await caches.open(FONTS_CACHE);
-  const cached = await cache.match(request);
-  if (cached) {
-    return cached;
-  }
-
-  try {
-    const networkResponse = await fetch(request);
-    if (networkResponse && (networkResponse.ok || networkResponse.type === 'opaque')) {
-      await cache.put(request, networkResponse.clone());
-    }
-    return networkResponse;
-  } catch {
-    if (url.hostname === 'fonts.googleapis.com') {
-      return new Response('', {
-        status: 200,
-        headers: { 'Content-Type': 'text/css; charset=utf-8' }
-      });
-    }
-    return new Response('', { status: 504, statusText: 'Font Unavailable Offline' });
-  }
+  if (cached) return cached;
+  try { return await fetch(request); } catch { return offlineJsonResponse(); }
 }
 
 async function serveAudioRange(request, cached) {
@@ -174,7 +128,7 @@ async function handleStaticAsset(request) {
   const cache = await caches.open(SHELL_CACHE);
   const cached = await cache.match(request, { ignoreSearch: true });
   if (cached) {
-    if (request.headers.has('range') && new URL(request.url).pathname.endsWith('/audio/opening-verses.mp3')) {
+    if (request.headers.has('range') && new URL(request.url).pathname.endsWith('.mp3')) {
       return serveAudioRange(request, cached);
     }
     return cached;
@@ -214,11 +168,6 @@ self.addEventListener('fetch', (event) => {
   const isSameOrigin = url.origin === self.location.origin;
   if (isSameOrigin && /\/data\/[^/]+\.json$/.test(url.pathname)) {
     event.respondWith(handleData(request));
-    return;
-  }
-
-  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    event.respondWith(handleFonts(request, url));
     return;
   }
 

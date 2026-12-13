@@ -4,25 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#faf6ee">
-  <meta name="description" content="Chant, practice, and study the thousand names of Śrī Lalitā in Devanagari, IAST, Tamil, and Telugu.">
+  <meta name="theme-color" content="#f5eedf">
+  <meta name="description" content="Chant Lalitā Sahasranāmam, Durgā Saptaśatī and Saptaślokī in four scripts with offline Śruti audio.">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Lalitā Sahasranāmam">
-  <title>Śrī Lalitā Sahasranāmam</title>
+  <meta name="apple-mobile-web-app-title" content="Devī Pārāyaṇa">
+  <title>Devī Pārāyaṇa</title>
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./icon-32.png?v=2" type="image/png" sizes="32x32">
-  <link rel="icon" href="./icon.svg?v=2" type="image/svg+xml" sizes="any">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=2" sizes="180x180">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Tamil:wght@400;500&family=Noto+Sans+Telugu:wght@400;500&family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./design.css?v=12">
+  <link rel="icon" href="./icon-32.png?v=3" type="image/png" sizes="32x32">
+  <link rel="icon" href="./icon.svg?v=3" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3" sizes="180x180">
+  <link rel="stylesheet" href="./design.css?v=14">
   <script src="./recitation-cues.js" defer></script>
-  <script src="./reader.js?v=12" defer></script>
+  <script src="./devi.js" defer></script>
+  <script src="./reader.js?v=14" defer></script>
 </head>
 <body>
   <a class="skip-link" id="skipLink" href="#mainContent">Skip to content</a>
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M2 10 12 2l10 8M5 8v13h14V8M10 21v-8h4v8"/></symbol>
+    <symbol id="i-durga" viewBox="0 0 24 24"><path d="M12 22V3m-2 3 2-4 2 4M5 5c-1 7 1 10 7 10s8-3 7-10M4 8l1-4 3 3m8 0 3-3 1 4M9 18h6"/></symbol>
     <symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 20C7 20 3 17 2 12c3-.4 6.3.6 10 5.5 3.7-4.9 7-5.9 10-5.5-1 5-5 8-10 8Z"/><path d="M12 17.5c-3.8-4-4.2-8.8 0-13.5 4.2 4.7 3.8 9.5 0 13.5Z"/><path d="M5 12c-.5-1.5-.6-3.1-.4-4.7 1.6.5 3 1.3 4 2.4m10.4 2.3c.5-1.5.6-3.1.4-4.7-1.6.5-3 1.3-4 2.4"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.3 15.3 4.2 4.2"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
@@ -42,16 +42,17 @@
   <header class="site-header">
     <div class="header-inner shell">
       <a href="#home" class="brand">
-        <img class="brand-mark" src="./icon.svg?v=2" width="32" height="32" alt="">
-        <span>Śrī Lalitā <span>Sahasranāmam</span></span>
+        <img class="brand-mark" src="./icon.svg?v=3" width="32" height="32" alt="">
+        <span>Devī Pārāyaṇa</span>
       </a>
       <nav class="primary-nav" aria-label="Main navigation">
-        <a href="#chant" data-nav="chant">Chant</a>
-        <a href="#practice" data-nav="practice">Practice</a>
-        <a href="#learn" data-nav="learn">Learn</a>
+        <a href="#home" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg>Home</a>
+        <a href="#lalita" data-nav="lalita"><svg class="icon" aria-hidden="true"><use href="#i-lotus"></use></svg>Lalitā</a>
+        <a href="#durga" data-nav="durga"><svg class="icon" aria-hidden="true"><use href="#i-durga"></use></svg>Durgā</a>
+        <a href="#learn" data-nav="learn"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>Names</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="icon-button" data-dialog="indexDialog" aria-label="Find a verse or name" title="Find a verse or name (Ctrl/⌘ K)"><svg class="icon"><use href="#i-search"></use></svg></button>
+        <button type="button" class="icon-button" id="searchButton" data-dialog="indexDialog" aria-label="Find a verse or name" title="Find a verse or name (Ctrl/⌘ K)"><svg class="icon"><use href="#i-search"></use></svg></button>
         <button type="button" class="icon-button type-button" data-dialog="settingsDialog" aria-label="Reading settings" title="Reading settings">Aa</button>
       </div>
     </div>
@@ -60,61 +61,53 @@
   <div class="storage-banner shell" id="storageBanner" hidden>Reading settings and saved verses are available for this session only.</div>
   <div class="sr-only" id="srAnnouncer" role="status" aria-live="polite"></div>
   <main class="shell" id="mainContent" tabindex="-1">
-    <section id="home" aria-labelledby="homeTitle">
-      <div class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow hero-kicker">The thousand names of the Divine Mother</p>
-          <h1 id="homeTitle">Śrī Lalitā<br><em>Sahasranāmam</em></h1>
-          <p class="hero-dev" lang="sa">श्रीललितासहस्रनामम्</p>
-          <p class="hero-intro">Read the stotram, practice the verses, and discover the meaning of each name.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#chant"><svg class="icon"><use href="#i-chant"></use></svg><span id="resumeLabel">Begin with Dhyānam</span></a>
-            <a class="text-link" href="#learn">Explore the names <svg class="icon"><use href="#i-arrow"></use></svg></a>
+    <section id="home" class="shrine" aria-labelledby="welcomeTitle">
+      <img class="painting" src="./lalita.webp" alt="Lalitā seated on a lotus beneath a crescent moon, flanked by parrots">
+      <div class="collection">
+        <p class="invocation script-dev" lang="sa">श्रीमात्रे नमः</p>
+        <h1 id="welcomeTitle">Devī Pārāyaṇa</h1>
+        <a class="sitting" href="#lalita"><svg class="icon"><use href="#i-lotus"></use></svg><span>Lalitā Sahasranāmam<small id="continueLalita"></small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+        <a class="sitting" href="#durga"><svg class="icon"><use href="#i-durga"></use></svg><span>Durgā Saptaśatī<small id="durgaDetail">13 chapters · 700 mantras</small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+        <a class="sitting" href="#durga/0"><svg class="icon"><use href="#i-chant"></use></svg><span>Saptaślokī Durgā<small>Seven verses with Śruti</small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+        <a class="button button-primary continue" id="continue" href="#chant">Begin with Dhyānam</a>
+      </div>
+    </section>
+    <section id="lalita" class="shrine" aria-labelledby="homeTitle" hidden>
+      <img class="painting" src="./lalita.webp" alt="Lalitā Tripurasundarī">
+      <div class="listening-copy">
+        <p class="eyebrow">The thousand names</p>
+        <h1 id="homeTitle">Śrī Lalitā Sahasranāmam</h1>
+        <p class="credit">Ram Karan Sharma · Śruti by Vāgdhenu</p>
+        <div class="opening">
+          <button type="button" id="openingPlay" disabled data-action="opening" aria-label="Play opening recitation"></button>
+          <div><strong id="openingLabel">Ślokas 1–5 · Offline</strong>
+            <input id="openingSeek" type="range" min="0" max="74.17" step=".01" value="0" aria-label="Opening recitation position">
           </div>
+          <time id="openingTime">1:14</time>
         </div>
-        <div class="hero-art" aria-hidden="true"></div>
-      </div>
-
-      <a href="#practice/S1" class="home-practice" id="homePractice">
-        <span class="path-icon"><svg class="icon"><use href="#i-repeat"></use></svg></span>
-        <span><strong id="practiceResumeLabel">Practice Śloka 1</strong><span id="practiceResumeDetail">Listen, repeat, then recite from memory</span></span>
-        <svg class="icon path-arrow"><use href="#i-arrow"></use></svg>
-      </a>
-      <div class="home-section-title"><h2>Make this your practice</h2></div>
-      <div class="paths">
-        <a href="#chant" class="path">
-          <span class="path-icon"><svg class="icon"><use href="#i-chant"></use></svg></span>
-          <span><strong>Chant</strong><span class="path-desc">Follow the stotram at your own pace, beginning with the Dhyānam.</span></span>
-          <svg class="icon path-arrow"><use href="#i-arrow"></use></svg>
+        <p id="openingError" role="status"></p>
+        <div id="openingLine" hidden></div>
+        <a class="sitting" id="homePractice" href="#practice/S1">
+          <svg class="icon"><use href="#i-repeat"></use></svg>
+          <span><span id="practiceResumeLabel">Practice Śloka 1</span><small id="practiceResumeDetail"></small></span>
+          <svg class="icon"><use href="#i-arrow"></use></svg>
         </a>
-        <a href="#practice" class="path">
-          <span class="path-icon"><svg class="icon"><use href="#i-repeat"></use></svg></span>
-          <span><strong>Practice</strong><span class="path-desc">Work through one line at a time and revisit verses you’ve saved.</span></span>
-          <svg class="icon path-arrow"><use href="#i-arrow"></use></svg>
-        </a>
-        <a href="#learn" class="path">
-          <span class="path-icon"><svg class="icon"><use href="#i-book"></use></svg></span>
-          <span><strong>Learn</strong><span class="path-desc">Look up any of the 1,000 names and explore its meaning.</span></span>
-          <svg class="icon path-arrow"><use href="#i-arrow"></use></svg>
-        </a>
-      </div>
-      <div class="home-foot">
-        <span>Devanagari <span aria-hidden="true">·</span> IAST <span aria-hidden="true">·</span> தமிழ் <span aria-hidden="true">·</span> తెలుగు</span>
-        <a class="text-link" href="#guide">Pronunciation &amp; sources <svg class="icon"><use href="#i-arrow"></use></svg></a>
+        <a class="button button-primary" href="#chant"><span id="resumeLabel">Begin with Dhyānam</span><svg class="icon"><use href="#i-arrow"></use></svg></a>
       </div>
     </section>
 
+    <section id="durga" hidden aria-label="Durgā recitations"></section>
     <section id="library" aria-labelledby="learnTitle" hidden>
       <div class="page-title">
-        <div><p class="eyebrow">The stotram</p><h1 id="learnTitle">Learn the names</h1></div>
+        <div><p class="eyebrow">The stotram</p><h1 id="learnTitle">The thousand names</h1></div>
         <a class="button button-outline" href="#guide">Pronunciation &amp; sources <svg class="icon"><use href="#i-arrow"></use></svg></a>
       </div>
       <div class="library-search">
-        <label class="search-field"><svg class="icon"><use href="#i-search"></use></svg><span class="sr-only">Search verses and names</span><input id="learnSearch" type="search" placeholder="Search by name, meaning, or #number"></label>
+        <label class="search-field"><svg class="icon"><use href="#i-search"></use></svg><span class="sr-only">Search verses and names</span><input id="learnSearch" type="search" placeholder="Search by name, meaning or number"></label>
         <div class="filter-group" aria-label="Filter the index">
-          <button type="button" data-filter="all" aria-pressed="true">All verses</button>
+          <button type="button" data-filter="names" aria-pressed="true">Names</button>
+          <button type="button" data-filter="all" aria-pressed="false">Verses</button>
           <button type="button" data-filter="dhyanam" aria-pressed="false">Dhyānam</button>
-          <button type="button" data-filter="namas" aria-pressed="false">Stotram</button>
           <button type="button" data-filter="saved" aria-pressed="false">Saved</button>
         </div>
       </div>
@@ -136,9 +129,7 @@
           <button type="button" data-format="passage" aria-pressed="true">One passage</button>
           <button type="button" data-format="continuous" aria-pressed="false">Continuous text</button>
         </div>
-        <button type="button" class="button button-outline" data-action="open-full-recitation" aria-haspopup="dialog">
-          <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg> Open listening room
-        </button>
+
       </div>
       <div class="reader-layout">
         <div id="versePanel" class="verse-panel"></div>
@@ -146,14 +137,6 @@
           <div id="readerAside"></div>
         </aside>
       </div>
-      <details class="audio-sources" id="readerAudioSources">
-        <summary>Recordings &amp; credits</summary>
-        <div class="audio-source-body">
-          <p>In-app recitation by <a href="https://mywhatever.com/home/sanskrit/ram-karan-sharma-archive/rks-original-mywhatever-collection/lalita-sahasranama/" target="_blank" rel="noopener noreferrer">Ram Karan Sharma</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 3.0</a></p>
-          <div id="verseRecordingLinks" class="aside-links"></div>
-          <a class="text-link" href="https://www.youtube.com/watch?v=FShZ6fCUcyw" target="_blank" rel="noopener noreferrer">Bhaskara Prakasha Ashram full recitation on YouTube <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a>
-        </div>
-      </details>
     </section>
 
     <section id="guide" aria-labelledby="guideTitle" hidden>
@@ -161,9 +144,8 @@
       <div class="guide-grid">
         <article class="aside-card">
           <h2>Listen before joining in</h2>
-          <p>In-app audio for Ślokas 1–5 is an excerpt of <a href="https://mywhatever.com/home/sanskrit/ram-karan-sharma-archive/rks-original-mywhatever-collection/lalita-sahasranama/" target="_blank" rel="noopener noreferrer">Ram Karan Sharma’s 2009 recitation</a>, shared under <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 3.0</a>. The excerpt starts with Śrīmātā, after the invocation.</p>
+          <p>In-app audio for Ślokas 1–5 is an excerpt of <a href="https://mywhatever.com/home/sanskrit/ram-karan-sharma-archive/rks-original-mywhatever-collection/lalita-sahasranama/" target="_blank" rel="noopener noreferrer">Ram Karan Sharma’s 2009 recitation</a>, shared under <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 3.0</a>. This adaptation adds a Vāgdhenu tanpura tuned to the recitation. The excerpt starts with Śrīmātā, after the invocation.</p>
           <p>Listen to a short passage, say it back, and then read both lines together. Start slowly enough to hear where one sound ends and the next begins.</p>
-          <a class="text-link" href="https://www.svbfcanada.com/SVBF/LS.html" target="_blank" rel="noopener noreferrer">Slow recitation by Ramakrishna Bhat <svg class="icon"><use href="#i-external"></use></svg></a>
         </article>
         <article class="aside-card">
           <h2>Read the marks in IAST</h2>
@@ -171,9 +153,10 @@
           <a class="text-link" href="https://chinmayaottawa.com/chanting-and-pronunciation-guidelines/" target="_blank" rel="noopener noreferrer">Chinmaya Mission pronunciation guide <svg class="icon"><use href="#i-external"></use></svg></a>
         </article>
         <article class="aside-card">
-          <h2>Learn with a teacher</h2>
-          <p>Follow a guided recitation to hear how vowel length, compound words, and pauses fit together in this hymn.</p>
-          <a class="text-link" href="https://bhaskaraprakasha.org/learn-lalitha-sahasranamam" target="_blank" rel="noopener noreferrer">Bhaskara Prakasha Ashram lessons <svg class="icon"><use href="#i-external"></use></svg></a>
+          <h2>Devī Māhātmya</h2>
+          <p>The thirteen chapters follow <a href="https://rampuri.com/durga-saptashati-text/">Baba Rampuri’s recitation edition</a>, based on <a href="https://sa.wikisource.org/wiki/मार्कण्डेयपुराणम्">Wikisource’s Mārkaṇḍeya Purāṇa</a>, chapters 81–93, and the 1894 Nirṇaya Sāgar edition. The optional half at 1.101 is omitted. Chapter 5 groups repeated salutations under their original number ranges.</p>
+          <p>The seven verses of Saptaślokī are drawn from chapters 1, 4 and 11. The Durgā readings are synthesized with Vāgdhenu and a tanpura for study. Please check pronunciation with your teacher.</p>
+          <p>Adapted Sanskrit text, script conversions and Durgā audio are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The original illustrations are inspired by Odisha Pattachitra.</p>
         </article>
         <article class="aside-card">
           <h2>About this reading</h2>
@@ -187,91 +170,16 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <a href="#home" class="footer-brand"><svg class="icon"><use href="#i-lotus"></use></svg> Śrī Lalitā Sahasranāmam</a>
+      <a href="#home" class="footer-brand"><svg class="icon"><use href="#i-lotus"></use></svg> Devī Pārāyaṇa</a>
       <a href="#guide">Pronunciation &amp; sources</a>
     </div>
   </footer>
 
   <audio id="recitationAudio" preload="none"></audio>
-  <dialog id="fullRecitationDialog" aria-labelledby="fullRecitationTitle">
-    <div class="full-recitation-layout">
-      <header class="full-recitation-header">
-        <div>
-          <p class="full-recitation-source">Bhaskara Prakasha Ashram · YouTube</p>
-          <h2 id="fullRecitationTitle">Listening room</h2>
-        </div>
-        <div class="listening-header-actions">
-          <button type="button" class="icon-button" id="listeningLight" data-action="listening-light" aria-label="Night lighting" aria-pressed="true">
-            <svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>
-          </button>
-          <button type="button" class="icon-button" data-close aria-label="Close listening room">
-            <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
-          </button>
-        </div>
-      </header>
-      <div class="full-recitation-video">
-        <div id="fullRecitationPlayer"></div>
-        <div class="full-recitation-status" id="fullRecitationStatus" hidden>
-          <p id="fullRecitationMessage" role="status"></p>
-          <button type="button" class="button button-outline" data-action="load-full-recitation">Load YouTube player</button>
-        </div>
-      </div>
-      <section class="full-recitation-reading" aria-labelledby="fullRecitationVerseTitle">
-        <div class="listening-desk">
-          <div class="listening-desk-top">
-            <label class="listening-recording"><span>Recording</span><select id="listeningTrack"></select></label>
-            <label class="youtube-speed-control" id="youtubeSpeedControl" hidden>
-              <span>Speed</span><select id="youtubeSpeed" aria-label="YouTube playback speed"></select>
-            </label>
-          </div>
-          <div class="listening-progress" id="listeningProgress" hidden>
-            <span id="listeningElapsed">0:00</span>
-            <input id="listeningSeek" type="range" min="0" max="1" step="1" value="0" aria-label="Seek recording" disabled>
-            <span id="listeningDuration">0:00</span>
-          </div>
-          <div class="listening-transport" aria-label="Recording controls">
-            <button class="icon-button" type="button" data-recording-step="-1" aria-label="Previous recording"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg></button>
-            <button class="icon-button listening-play" type="button" data-action="listening-play" id="listeningPlay" aria-label="Play recording" disabled><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
-            <button class="icon-button" type="button" data-recording-step="1" aria-label="Next recording"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
-          </div>
-        </div>
-        <header class="full-recitation-passage">
-          <div><p class="eyebrow">Read along</p><h3 id="fullRecitationVerseTitle" tabindex="-1" aria-live="polite"></h3></div>
-          <label class="script-select"><span class="sr-only">Reading script</span><select data-setting="script">
-            <option value="dev">Devanagari</option><option value="iast">IAST</option><option value="tam">தமிழ்</option><option value="tel">తెలుగు</option>
-          </select></label>
-        </header>
-        <div class="recitation-follow">
-          <label><input id="listenFollow" type="checkbox" aria-describedby="listenFollowStatus" disabled> Follow recitation</label>
-          <p id="listenFollowStatus"></p>
-        </div>
-        <div id="fullRecitationText" class="full-recitation-text"></div>
-        <div class="full-recitation-steps">
-          <button type="button" class="button button-outline" data-recitation-step="-1"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg>Previous</button>
-          <button type="button" class="button button-outline" data-recitation-step="1">Next<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
-        </div>
-        <details class="audio-sources timing-tools">
-          <summary>Verse timings</summary>
-          <p>Import timings for this video, or mark each verse start while it plays. Mark the end of a timed section to pause auto-follow during an untimed section.</p>
-          <p id="timingVerse"></p>
-          <div class="timing-actions">
-            <button type="button" class="button button-outline" id="timingMarkVerse" data-action="mark-timing-verse" disabled>Mark verse &amp; advance</button>
-            <button type="button" class="button button-outline" id="timingMarkEnd" data-action="mark-timing-end" disabled>Mark end of section</button>
-          </div>
-          <div class="timing-actions">
-            <label class="button button-outline timing-import">Import timing file<input type="file" id="timingImport" class="sr-only" accept=".json,application/json" aria-label="Import timing file"></label>
-            <button type="button" class="button button-outline" id="timingExport" data-action="export-timings" disabled>Export timings</button>
-          </div>
-          <p id="timingStatus" role="status"></p>
-        </details>
-        <p class="full-recitation-fallback"><a id="listeningSource" href="https://www.youtube.com/watch?v=FShZ6fCUcyw" target="_blank" rel="noopener noreferrer">Open on YouTube <svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg></a></p>
-      </section>
-    </div>
-  </dialog>
   <dialog id="onboardingDialog" aria-labelledby="onboardingTitle0" aria-describedby="onboardingProgress">
     <div class="onboarding-shell">
       <header class="onboarding-top">
-        <img src="./icon.svg?v=2" width="34" height="34" alt="">
+        <img src="./icon.svg?v=3" width="34" height="34" alt="">
         <div class="onboarding-progress">
           <span class="sr-only" id="onboardingProgress">Step 1 of 3</span>
           <span aria-hidden="true" data-onboarding-dot="0"></span>
@@ -352,9 +260,14 @@
       <label>Reading script<select data-setting="script"><option value="dev">Devanagari</option><option value="iast">IAST (Roman)</option><option value="tam">Tamil</option><option value="tel">Telugu</option></select></label>
       <label>Text size <input data-setting="fontScale" type="range" min="0.85" max="1.35" step="0.05"></label>
       <label>Show IAST alongside the main script <input data-setting="dualScript" type="checkbox"></label>
-      <label>Show word breaks in Learn <input data-setting="sandhi" type="checkbox"></label>
+      <label>Show word breaks in Names <input data-setting="sandhi" type="checkbox"></label>
       <label>Appearance <select data-setting="theme"><option value="sandstone">Light</option><option value="sandhya">Dark</option></select></label>
-      <button type="button" class="button button-outline onboarding-replay" data-onboarding="replay">Replay introduction <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+      <div class="offline-info" id="installArea" hidden>
+        <p id="offlineStatus" role="status">Preparing offline reading…</p>
+        <button id="installApp" type="button" class="button button-outline" hidden>Install Devī Pārāyaṇa</button>
+        <p id="installHelp" hidden>In Safari, choose Share, then Add to Home Screen.</p>
+      </div>
+      <button type="button" class="button button-outline onboarding-replay" data-onboarding="replay">Lalitā introduction <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
     </div>
   </dialog>
 </body>

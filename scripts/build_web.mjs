@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -6,13 +7,34 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const wwwDir = path.join(rootDir, 'www');
 
+const tracks = {};
+const chapters = JSON.parse(fs.readFileSync(path.join(rootDir, 'data/devi.json')));
+for (const [i, rows] of chapters.entries()) {
+  const metadata = path.join(rootDir, 'audio', 'devi-' + i + '.json');
+  if (!fs.existsSync(metadata)) continue;
+  const { cues, digest } = JSON.parse(fs.readFileSync(metadata));
+  // Python json.dumps uses one space after each field and item separator.
+  const serialized = JSON.stringify(rows.slice(0,cues.length-1)).replace(/"(?:[^"\\]|\\.)*"|[:,]/g, token =>
+    token.length === 1 ? token + ' ' : token);
+  if (createHash('sha256').update(serialized).digest('hex') !== digest ||
+      cues.length < 2 || cues.length > rows.length + 1 || (i === 0 && cues.length !== 8) || cues[0] !== 0 ||
+      cues.some((t,j) => !Number.isFinite(t) || (j && t <= cues[j-1]))) {
+    throw Error('Invalid recitation or text mismatch in chapter ' + i);
+  }
+  tracks[i] = { cues };
+}
+if (!tracks[0]) throw Error('Missing Saptaślokī');
+fs.writeFileSync(path.join(rootDir,'data/tracks.json'), JSON.stringify(tracks));
+
 const RUNTIME_FILES = [
+  'devi.js', 'data/devi.json', 'data/tracks.json', 'durga.webp', 'lalita.webp',
+  ...Object.keys(tracks).map(i => 'audio/devi-' + i + '.mp3'),
   'index.html',
-  'sripura-cover.webp',
+  ...fs.readdirSync(path.join(rootDir, 'fonts')).map(name => 'fonts/' + name),
   'design.css',
   'reader.js',
   'recitation-cues.js',
-  'audio/opening-verses.mp3',
+  'audio/opening-sruti.mp3',
   'manifest.json',
   'sw.js',
   'icon.svg',
@@ -41,4 +63,12 @@ for (const relPath of RUNTIME_FILES) {
   fs.copyFileSync(src, dest);
 }
 
+const sw = path.join(wwwDir, 'sw.js');
+const hash = createHash('sha256');
+for (const file of RUNTIME_FILES) hash.update(fs.readFileSync(path.join(wwwDir,file)));
+fs.writeFileSync(sw, fs.readFileSync(sw,'utf8')
+  .replace('v14-dev', hash.digest('hex').slice(0,16))
+  .replace('/* additional chapters */', Object.keys(tracks).filter(i => i !== '0')
+    .map(i => "'./audio/devi-" + i + ".mp3',").join('\n  ')));
+fs.copyFileSync(path.join(rootDir,'_headers'),path.join(wwwDir,'_headers'));
 console.log(`Built www/ with ${RUNTIME_FILES.length} verified runtime files.`);

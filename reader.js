@@ -8,9 +8,8 @@
   const native = window.Capacitor?.isNativePlatform?.();
   const defaults = {
     script: 'dev', theme: 'sandstone', fontScale: 1, speed: 1, practiceLine: 0, sandhi: true, dualScript: false,
-    listeningTrack: 0, listeningTime: 0, youtubeRate: 1, listeningLight: 'night', listenFollow: true,
   };
-  const state = { ...defaults, bookmarks: [], chantId: 'D1', practiceId: 'S1', learnId: 'S1', hasChanted: false, listeningTimings: {} };
+  const state = { ...defaults, bookmarks: [], chantId: 'D1', practiceId: 'S1', learnId: 'S1', hasChanted: false };
   let verses = [];
   let verseById = new Map();
   let namaByNumber = new Map();
@@ -22,7 +21,7 @@
   const PHASES = [['listen', 'Listen'], ['repeat', 'Repeat'], ['recall', 'Recall']];
   const SPEEDS = [0.65, 0.8, 1, 1.5, 2];
   const CUES = window.lalitaRecitationCues || {};
-  const AUDIO_PATH = './audio/opening-verses.mp3';
+  const AUDIO_PATH = './audio/opening-sruti.mp3';
   const audio = $('recitationAudio');
   let currentClip = null;
   let audioFrame = 0;
@@ -39,28 +38,6 @@
   let onboardingStep = 0;
   const onboarding = $('onboardingDialog');
   const START_LABELS = { chant: 'Open Chant', practice: 'Start practicing', learn: 'Open Learn' };
-  const fullRecitation = $('fullRecitationDialog');
-  const ASHRAM_RECORDINGS = [
-    { id: 'FShZ6fCUcyw', label: 'Full stotram' },
-    { id: 'e5mdcoxX9Dg', label: 'Guided class · Ślokas 1–14', firstSloka: 1 },
-    { id: 'ExohWY8lTlc', label: 'Recitation · Ślokas 15–35', firstSloka: 15 },
-    { id: 'mHmosuqBnUw', label: 'Guided class · Ślokas 36–56', firstSloka: 36 },
-  ];
-  let fullRecitationIndex = 0;
-  let youtubeApi;
-  let youtubePlayer;
-  const youtubeSpeed = $('youtubeSpeed');
-  const listeningTrack = $('listeningTrack');
-  const listeningSeek = $('listeningSeek');
-  const listeningPlay = $('listeningPlay');
-  const listenFollow = $('listenFollow');
-  const timingStatus = $('timingStatus');
-  const MAX_TIMING_BYTES = 128 * 1024;
-  const MAX_TIMING_CUES = 500;
-  let youtubeReady = false;
-  let youtubeRateApplied = false;
-  let listeningClock;
-  let listeningScrub = false;
   const START_ROUTES = { chant: '#chant', practice: '#practice', learn: '#learn/S1' };
 
   function continuousChant() {
@@ -81,20 +58,14 @@
       const fontScale = Number(previous.fontScale);
       if (fontScale >= 0.85 && fontScale <= 1.35) state.fontScale = fontScale;
       if (SPEEDS.includes(previous.speed)) state.speed = previous.speed;
-      if (Number.isInteger(previous.listeningTrack) && ASHRAM_RECORDINGS[previous.listeningTrack]) {
-        state.listeningTrack = previous.listeningTrack;
-        if (Number.isFinite(previous.listeningTime) && previous.listeningTime >= 0) state.listeningTime = previous.listeningTime;
+      if (previous.openingTime > 0 && previous.openingTime < Number(openingSeek.max) && Number.isFinite(previous.openingTime)) {
+        state.openingTime = previous.openingTime;
+        displayOpening(previous.openingTime);
       }
-      if (Number.isFinite(previous.youtubeRate) && previous.youtubeRate > 0) state.youtubeRate = previous.youtubeRate;
-      if (previous.listeningLight === 'day') state.listeningLight = 'day';
       if (Number.isInteger(previous.practiceLine) && previous.practiceLine >= 0) state.practiceLine = previous.practiceLine;
       practiceLine = state.practiceLine;
-      for (const key of ['sandhi', 'dualScript', 'hasChanted', 'onboardingSeen', 'listenFollow']) {
+      for (const key of ['sandhi', 'dualScript', 'hasChanted', 'continuous']) {
         if (typeof previous[key] === 'boolean') state[key] = previous[key];
-      }
-      for (const track of ASHRAM_RECORDINGS) {
-        const cues = previous.listeningTimings?.[track.id];
-        if (Array.isArray(cues) && cues.length <= MAX_TIMING_CUES) state.listeningTimings[track.id] = cues;
       }
       if (Array.isArray(previous.bookmarks)) {
         state.bookmarks = [...new Set(previous.bookmarks.filter(id => typeof id === 'string'))];
@@ -125,7 +96,7 @@
     document.documentElement.dataset.theme = state.theme;
     document.documentElement.style.setProperty('--reading-scale', state.fontScale);
     const dark = state.theme === 'sandhya';
-    const color = dark ? '#1e1617' : '#faf6ee';
+    const color = dark ? '#0a0a0a' : '#f5eedf';
     document.querySelector('meta[name="theme-color"]').content = color;
     const statusBar = window.Capacitor?.Plugins?.StatusBar;
     statusBar?.setBackgroundColor({ color }).catch(() => {});
@@ -149,7 +120,7 @@
 
   function indic(text, script = state.script, tag = 'span', className = '') {
     return '<' + tag + ' class="script script-' + script + ' ' + className + '" lang="' + LANG[script] + '">' +
-      escape(text) + '</' + tag + '>';
+      escape(text).replace(/ (?=[।॥|‖])/g, '&nbsp;') + '</' + tag + '>';
   }
 
   function fold(text) {
@@ -200,9 +171,15 @@
   function parseRoute() {
     const hash = location.hash.slice(1);
     if (['saved', 'dhyanam', 'namas'].includes(hash)) return { page: 'library', filter: hash };
-    if (hash === 'learn') return { page: 'library' };
+    if (hash === 'learn') return { page: 'library', filter: 'names' };
+    if (hash === 'lalita') return {page:'lalita'};
+    if (/^durga(?:\/(?:[0-9]|1[0-3])(?:\/\d+)?)?$/.test(hash)) {
+      const [, chapter, mantra] = hash.split('/');
+      return { page:'durga', chapter:chapter === undefined ? null : Number(chapter), mantra };
+    }
     if (hash === 'guide') return { page: 'guide' };
     const [mode, target, passage] = hash.split('/');
+    if (mode === 'chant' && !target && state.continuous) return { page: 'chant', continuous: true };
     if (mode === 'chant' && target === 'text') return { page: 'chant', target: passage, continuous: true };
     if (READER_MODES.includes(mode)) return { page: mode, target };
     if (/^[sd]\d+$/i.test(hash)) return { page: 'learn', target: hash.toUpperCase() };
@@ -213,18 +190,24 @@
   function renderPage() {
     const reader = READER_MODES.includes(route.page);
     const requiresData = reader || route.page === 'library';
-    for (const page of ['home', 'library', 'reader', 'guide']) {
+    for (const page of ['home', 'lalita', 'durga', 'library', 'reader', 'guide']) {
       $(page).hidden = (page === 'reader' ? !reader : route.page !== page) || (requiresData && !verses.length);
     }
     $('loadStatus').hidden = !requiresData || Boolean(verses.length);
     $('loadMessage').textContent = loadFailed ? 'The text could not be loaded. Please try again.' : 'Loading the stotram…';
     $('retryLoad').hidden = !loadFailed;
-    const active = route.page === 'library' ? 'learn' : route.page;
+    const active = ({ library:'learn', chant:'lalita', practice:'lalita', guide:'home' })[route.page] || route.page;
+    $('searchButton').hidden = route.page === 'durga';
+    devi.show(route, state);
+    $('continueLalita').textContent = state.hasChanted && verseById.has(state.chantId)
+      ? 'Resume ' + passageTitle(verseById.get(state.chantId)) : 'Dhyānam and 182 ślokas';
     for (const link of document.querySelectorAll('[data-nav]')) {
       if (link.dataset.nav === active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
     updateResume();
+    $('openingPlay').disabled = false;
+    if (openingSeek.valueAsNumber || !$('openingLine').hidden) displayOpening(openingSeek.valueAsNumber);
     $('chantFormat').hidden = route.page !== 'chant' || !verses.length;
     if (!verses.length) return;
     for (const button of document.querySelectorAll('[data-format]')) {
@@ -232,6 +215,7 @@
     }
     if (route.page === 'library') renderLibrary();
     if (reader) renderReader();
+    else if (route.page === 'lalita' && currentClip?.key === 'opening') displayOpening(audio.currentTime);
     else if (currentClip?.key !== 'onboarding') stopRecitation();
   }
 
@@ -244,6 +228,7 @@
       if (route.page === 'practice' && !state.bookmarks.includes(state.practiceId)) savedOnly = false;
     }
     renderPage();
+    if (route.page === 'durga' && route.chapter !== null) return;
     if (moveFocus || (continuousChant() && verses.length)) {
       if (continuousChant() && state.chantId !== 'D1') {
         $('chant-' + state.chantId)?.scrollIntoView();
@@ -298,12 +283,21 @@
     const query = $('learnSearch').value;
     const subset = verses.filter(verse => filter === 'all' ||
       (filter === 'saved' ? state.bookmarks.includes(verse.id) : verse.category === filter));
-    const rows = passageRows(subset, query);
+    const term = fold(query.trim());
+    const number = /^(?:#|n(?:ama\s*)?)?(\d+)$/i.exec(term);
+    const tokens = term.split(/\s+/);
+    const rows = filter === 'names'
+      ? [...namaByNumber.values()].filter(({ name }) => number
+        ? Number(number[1]) === name.n
+        : tokens.every(token => name.search.includes(token)))
+      : passageRows(subset, query);
+    $('learnSearch').placeholder = filter === 'names' ? 'Search by name, meaning or number' : 'Search verses, meanings or #name';
     for (const button of document.querySelectorAll('[data-filter]')) {
       button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
     }
-    $('libraryList').innerHTML = rows.length ? rows.map(({ verse, name }) =>
-      '<a class="index-row" href="' + (name ? '#n' + name.n : '#learn/' + escape(verse.id)) + '">' +
+    $('libraryList').innerHTML = rows.length ? rows.map(({ verse, name }) => filter === 'names'
+      ? '<button type="button" class="index-row" data-meaning="' + name.n + '">' + rowContent(verse, name) + '</button>'
+      : '<a class="index-row" href="' + (name ? '#n' + name.n : '#learn/' + escape(verse.id)) + '">' +
       rowContent(verse, name) + '</a>').join('') :
       '<p class="empty-state">' + (filter === 'saved' && !query ? 'Use the bookmark icon on any verse to save it here.' : 'No matches. Try a different spelling, a verse number, or # followed by a name number.') + '</p>';
   }
@@ -367,17 +361,10 @@
     $('meaningTitle').innerHTML = indic(name.scripts[state.script]);
     $('meaningBody').innerHTML = '<p class="meaning-gloss">' + escape(name.gloss) + '</p><p>' +
       escape(name.meaning) + '</p>' + (state.sandhi && parts.length > 1
-        ? '<p class="word-breaks">' + indic(parts.join(' · ')) + '</p>' : '') + wordList(name);
+        ? '<p class="word-breaks">' + indic(parts.join(' · ')) + '</p>' : '') + wordList(name) +
+        (route.page === 'library' ? '<a class="text-link" href="#learn/' + escape(verse.id) + '">Study ' +
+          escape(passageTitle(verse)) + icon('arrow') + '</a>' : '');
     openDialog('meaningDialog', trigger);
-  }
-
-  function listenLink(verse) {
-    if (verse.category !== 'namas') {
-      return '<a class="text-link" href="https://www.svbfcanada.com/SVBF/LS.html" target="_blank" rel="noopener noreferrer">Slow recitation on the Sringeri Foundation site ' + icon('external') + '</a>';
-    }
-    const numbers = [...new Set(verse.sloka.match(/\d+/g))];
-    return numbers.map(number => '<a class="text-link" href="https://lalita.study/shloka/' +
-      number.padStart(3, '0') + '" target="_blank" rel="noopener noreferrer">Śloka ' + number + ' on Lalita Study ' + icon('external') + '</a>').join('');
   }
 
   function clipFor(verse) {
@@ -389,9 +376,7 @@
   }
 
   function player(verse, practice) {
-    if (!clipFor(verse)) return practice
-      ? '<button type="button" class="button button-outline source-trigger" data-action="audio-sources" data-focus="audio-sources">' +
-        icon('chant') + 'Online recordings</button>' : '';
+    if (!clipFor(verse)) return '';
     const speedOptions = SPEEDS.map(speed => '<option value="' + speed + '"' +
       (speed === state.speed ? ' selected' : '') + '>' + speed + '×</option>').join('');
     return '<div class="recitation-player' + (practice ? '' : ' chant-player') + '" aria-label="Recitation player">' +
@@ -408,6 +393,10 @@
   function updatePlayback() {
     const button = document.querySelector('[data-action="play-clip"]');
     const playing = currentClip && !audio.paused;
+    const openingPlaying = playing && currentClip.key === 'opening';
+    if (openingPlaying) displayOpening(audio.currentTime);
+    $('openingPlay').innerHTML = icon(openingPlaying ? 'pause' : 'play');
+    $('openingPlay').setAttribute('aria-label', (openingPlaying ? 'Pause' : 'Play') + ' opening recitation');
     const previewPlaying = playing && currentClip.key === 'onboarding';
     $('onboardingPlay').innerHTML = icon(previewPlaying ? 'pause' : 'play');
     $('onboardingPlay').setAttribute('aria-label', previewPlaying ? 'Pause preview' : 'Play the opening line');
@@ -420,6 +409,7 @@
 
   function stopRecitation() {
     if (currentClip) {
+      if (currentClip.key === 'opening') saveOpening();
       currentClip = null;
       audio.pause();
     }
@@ -427,10 +417,44 @@
     updatePlayback();
   }
 
+  const openingSeek = $('openingSeek');
+  function saveOpening() {
+    state.openingTime = openingSeek.valueAsNumber >= Number(openingSeek.max) - .1 ? 0 : openingSeek.valueAsNumber;
+    persist();
+  }
+  openingSeek.addEventListener('change', saveOpening);
+  audio.addEventListener('pause', () => {
+    if (currentClip?.key === 'opening') saveOpening();
+  });
+
+  function displayOpening(seconds) {
+    openingSeek.value = seconds;
+    $('openingTime').textContent = listeningTimeLabel(seconds);
+    openingSeek.setAttribute('aria-valuetext', listeningTimeLabel(seconds));
+    const id = Object.keys(CUES).find(key => seconds < CUES[key].at(-1)) || 'S5';
+    const verse = verseById.get(id);
+    if (!verse) return;
+    const line = Number(seconds >= CUES[id][1]);
+    $('openingLabel').textContent = passageTitle(verse) + ' of 5 · Offline';
+    $('openingLine').hidden = false;
+    const key = id + '-' + line + '-' + state.script;
+    if ($('openingLine').dataset.line !== key) {
+      $('openingLine').dataset.line = key;
+      $('openingLine').innerHTML = indic(verse.scripts[state.script].split('\n')[line]);
+    }
+  }
+  openingSeek.addEventListener('input', () => {
+    if (currentClip?.key === 'opening') audio.currentTime = openingSeek.valueAsNumber;
+    displayOpening(openingSeek.valueAsNumber);
+  });
+  audio.addEventListener('timeupdate', () => {
+    if (currentClip?.key === 'opening') displayOpening(audio.currentTime);
+  });
+
   function syncPlayback() {
     if (!currentClip || audio.paused || audio.seeking) return;
     if (audio.currentTime >= currentClip.end) {
-      if (loop && currentClip.key !== 'onboarding') audio.currentTime = currentClip.start;
+      if (loop && !['opening', 'onboarding'].includes(currentClip.key)) audio.currentTime = currentClip.start;
       else stopRecitation();
       return;
     }
@@ -475,7 +499,7 @@
 
   function renderPracticeControls(verse, lineCount) {
     const prompt = {
-      listen: 'Listen to the selected line.',
+      listen: clipFor(verse) ? 'Listen to the selected line.' : 'Read the selected line aloud.',
       repeat: 'Say the line at your own pace.',
       recall: 'Say the line from memory, then reveal it to check.',
     }[practicePhase];
@@ -501,12 +525,11 @@
     if (currentClip && currentClip.key !== 'onboarding' && currentClip.key !== clipFor(verse)?.key) stopRecitation();
     const sequence = practice && savedOnly ? verses.filter(item => state.bookmarks.includes(item.id)) : verses;
     const index = sequence.indexOf(verse);
-    $('readerTitle').textContent = { chant: 'Chant', practice: 'Practice a verse', learn: 'Study a verse' }[mode];
+    $('readerTitle').textContent = { chant: 'Chant', practice: 'Practice', learn: 'Names' }[mode];
     $('readerKicker').textContent = { chant: 'The stotram', practice: 'Listen · Repeat · Recall', learn: 'The thousand names' }[mode];
-    $('verseRecordingLinks').innerHTML = continuousChant() ? '' : listenLink(verse);
     const phases = practice ? '<div class="practice-phases" role="group" aria-label="Practice step">' +
       PHASES.map(([key, label]) => '<button type="button" data-phase="' + key + '" data-focus="phase-' + key +
-        '" aria-pressed="' + (key === practicePhase) + '">' + label + '</button>').join('') + '</div>' : '';
+        '" aria-pressed="' + (key === practicePhase) + '">' + (key === 'listen' && !clipFor(verse) ? 'Read' : label) + '</button>').join('') + '</div>' : '';
     $('versePanel').classList.toggle('continuous-panel', Boolean(continuousChant()));
     if (continuousChant()) {
       $('versePanel').innerHTML = verses.map(passage => '<section class="continuous-passage" id="chant-' +
@@ -545,8 +568,7 @@
       : learn
         ? '<section class="aside-card"><div class="aside-title">' + icon('repeat') + '<h2>Practice this verse</h2></div>' +
           '<a class="text-link" href="#practice/' + escape(verse.id) + '">Open in Practice ' + icon('arrow') + '</a></section>' +
-          '<section class="aside-card"><div class="aside-title">' + icon('chant') + '<h2>Hear the verse</h2></div>' +
-          '<button type="button" class="button button-outline source-trigger" data-action="audio-sources">Online recordings</button></section>'
+          '<a class="text-link" href="#lalita">Opening recitation</a>'
         : '<section class="aside-card"><div class="aside-title">' + icon('book') + '<h2>This passage</h2></div>' +
           '<p>' + (continuousChant() ? 'Your place is saved as you scroll.' : 'Your place is saved as you turn each passage.') +
           '</p><div class="aside-links">' + (continuousChant() ? '' : '<a class="text-link" href="#learn/' +
@@ -587,335 +609,11 @@
     dialog.showModal();
   }
 
-  function activeListeningVideoId() {
-    return ASHRAM_RECORDINGS[state.listeningTrack].id;
-  }
-
-  function listeningCues() {
-    return state.listeningTimings[activeListeningVideoId()] || [];
-  }
-
-  function timingCuesAreValid(cues) {
-    return Array.isArray(cues) && cues.length > 0 && cues.length <= MAX_TIMING_CUES &&
-      cues.every((cue, index) => Array.isArray(cue) && cue.length === 2 &&
-        Number.isFinite(cue[0]) && cue[0] >= 0 && cue[0] <= 86400 &&
-        (index === 0 || cue[0] > cues[index - 1][0]) &&
-        (cue[1] === null || verseById.has(cue[1]))) &&
-      cues.some(cue => cue[1] !== null);
-  }
-
-  function refreshListeningFollowControls() {
-    const cues = listeningCues();
-    listenFollow.disabled = !cues.slice(0, -1).some(cue => cue[1] !== null);
-    listenFollow.checked = !listenFollow.disabled && state.listenFollow;
-    $('timingExport').disabled = !cues.length;
-    if (listenFollow.disabled) {
-      $('listenFollowStatus').textContent = 'Add a timing file or mark verses below.';
-    } else if (!state.listenFollow) {
-      $('listenFollowStatus').textContent = 'Manual verse navigation.';
-    } else {
-      $('listenFollowStatus').textContent = 'Waiting for a timed verse.';
-    }
-  }
-
-  function followListeningVerse(time) {
-    if (listenFollow.disabled || !state.listenFollow) return;
-    const cues = listeningCues();
-    const current = cues.findLastIndex(cue => cue[0] <= time);
-    const id = current >= 0 && current < cues.length - 1 ? cues[current][1] : null;
-    const status = $('listenFollowStatus');
-    const message = id ? 'Following the recording.' : 'Waiting for a timed verse.';
-    if (status.textContent !== message) status.textContent = message;
-    if (!id || id === verses[fullRecitationIndex].id) return;
-    fullRecitationIndex = verses.indexOf(verseById.get(id));
-    renderFullRecitationVerse();
-  }
-
-  async function importListeningTimings(file) {
-    if (!file) return;
-    const videoId = activeListeningVideoId();
-    if (file.size > MAX_TIMING_BYTES) {
-      timingStatus.textContent = 'Choose a timing file under 128 KB.';
-      return;
-    }
-    try {
-      const timing = JSON.parse(await file.text());
-      if (activeListeningVideoId() !== videoId || !fullRecitation.open) return;
-      if (timing?.videoId !== videoId) {
-        timingStatus.textContent = 'This timing file is for a different YouTube recording.';
-        return;
-      }
-      if (!timingCuesAreValid(timing.cues)) {
-        timingStatus.textContent = 'Use increasing timestamps and verse IDs from this app.';
-        return;
-      }
-      state.listeningTimings[videoId] = timing.cues;
-      state.listenFollow = true;
-      persist();
-      refreshListeningFollowControls();
-      refreshListeningProgress();
-      timingStatus.textContent = 'Timing file loaded for this recording.';
-    } catch {
-      timingStatus.textContent = 'Could not read this JSON timing file.';
-    }
-  }
-
-  function exportListeningTimings() {
-    const videoId = activeListeningVideoId();
-    const json = JSON.stringify({ videoId, cues: listeningCues() }, null, 2);
-    const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
-    const download = document.createElement('a');
-    download.href = url;
-    download.download = videoId + '-verse-timings.json';
-    download.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
-  function markListeningTiming(endOfSection) {
-    if (!youtubeReady || listeningSeek.disabled) return;
-    const time = Math.round(youtubePlayer.getCurrentTime() * 10) / 10;
-    const verse = verses[fullRecitationIndex];
-    const previous = listeningCues();
-    if (!Number.isFinite(time) || time < 0 || previous.some(cue => cue[0] === time && cue[1] !== verse.id)) {
-      timingStatus.textContent = 'Seek or play to a different time before marking the next cue.';
-      return;
-    }
-    if (endOfSection && (!previous.length || time <= previous.at(-1)[0])) {
-      timingStatus.textContent = 'Mark the section end after its last verse start.';
-      return;
-    }
-    const cues = endOfSection ? previous.slice() : previous.filter(cue => cue[1] !== verse.id);
-    cues.push([time, endOfSection ? null : verse.id]);
-    cues.sort((a, b) => a[0] - b[0]);
-    if (!timingCuesAreValid(cues)) {
-      timingStatus.textContent = 'This marker could not be added. Check the timestamp and cue count.';
-      return;
-    }
-    state.listeningTimings[activeListeningVideoId()] = cues;
-    state.listenFollow = false;
-    persist();
-    refreshListeningFollowControls();
-    timingStatus.textContent = (endOfSection ? 'Section end' : passageTitle(verse)) + ' marked at ' + listeningTimeLabel(time) + '.';
-    if (!endOfSection && fullRecitationIndex < verses.length - 1) {
-      fullRecitationIndex += 1;
-      renderFullRecitationVerse();
-    }
-  }
-
-  function renderFullRecitationVerse() {
-    const verse = verses[fullRecitationIndex];
-    $('fullRecitationVerseTitle').textContent = passageTitle(verse);
-    $('timingVerse').textContent = 'Selected verse · ' + passageTitle(verse);
-    const lines = verse.scripts[state.script].split('\n');
-    const iast = verse.scripts.iast.split('\n');
-    const companion = state.dualScript && state.script !== 'iast';
-    $('fullRecitationText').innerHTML = lines.map((line, index) => '<p class="verse-line">' +
-      indic(line) + (companion ? indic(iast[index], 'iast', 'span', 'companion') : '') + '</p>').join('');
-    fullRecitation.querySelector('[data-recitation-step="-1"]').disabled = fullRecitationIndex === 0;
-    fullRecitation.querySelector('[data-recitation-step="1"]').disabled = fullRecitationIndex >= verses.length - 1;
-  }
-
-  function loadYouTubeApi() {
-    if (window.YT?.Player) return Promise.resolve();
-    if (!youtubeApi) {
-      youtubeApi = new Promise((resolve, reject) => {
-        window.onYouTubeIframeAPIReady = resolve;
-        const script = document.createElement('script');
-        script.src = 'https://www.youtube.com/iframe_api';
-        script.onerror = () => {
-          script.remove();
-          youtubeApi = null;
-          reject(new Error('YouTube controls unavailable'));
-        };
-        document.head.append(script);
-      });
-    }
-    return youtubeApi;
-  }
-
   function listeningTimeLabel(seconds) {
     const total = Math.max(0, Math.floor(seconds) || 0);
     const hours = Math.floor(total / 3600);
     const minutes = hours ? String(Math.floor(total / 60) % 60).padStart(2, '0') : Math.floor(total / 60);
     return (hours ? hours + ':' : '') + minutes + ':' + String(total % 60).padStart(2, '0');
-  }
-
-  function saveListeningTime(time, force = false) {
-    if (!Number.isFinite(time) || time < 0) return;
-    const seconds = Math.floor(time);
-    if (seconds === state.listeningTime || (!force && Math.abs(seconds - state.listeningTime) < 5)) return;
-    state.listeningTime = seconds;
-    persist();
-  }
-
-  function refreshListeningProgress() {
-    if (!youtubeReady || listeningScrub) return;
-    const duration = youtubePlayer.getDuration();
-    const time = youtubePlayer.getCurrentTime();
-    if (!(duration > 0) || !Number.isFinite(time)) return;
-    $('listeningProgress').hidden = false;
-    listeningSeek.disabled = false;
-    listeningSeek.max = Math.ceil(duration);
-    listeningSeek.value = time;
-    listeningSeek.setAttribute('aria-valuetext', listeningTimeLabel(time));
-    $('listeningElapsed').textContent = listeningTimeLabel(time);
-    $('listeningDuration').textContent = listeningTimeLabel(duration);
-    $('timingMarkVerse').disabled = false;
-    $('timingMarkEnd').disabled = false;
-    if ([1, 2].includes(youtubePlayer.getPlayerState())) followListeningVerse(time);
-    if (youtubePlayer.getPlayerState() === 1) saveListeningTime(time);
-  }
-
-  function updateListeningPlay() {
-    const playing = youtubeReady && [1, 3].includes(youtubePlayer.getPlayerState());
-    listeningPlay.disabled = !youtubeReady;
-    listeningPlay.innerHTML = icon(playing ? 'pause' : 'play');
-    listeningPlay.setAttribute('aria-label', playing ? 'Pause recording' : 'Play recording');
-  }
-
-  function renderListeningRecording() {
-    const track = ASHRAM_RECORDINGS[state.listeningTrack];
-    listeningTrack.value = String(state.listeningTrack);
-    refreshListeningFollowControls();
-    $('listeningSource').href = 'https://www.youtube.com/watch?v=' + track.id;
-    fullRecitation.dataset.light = state.listeningLight;
-    const night = state.listeningLight === 'night';
-    $('listeningLight').innerHTML = icon(night ? 'moon' : 'sun');
-    $('listeningLight').setAttribute('aria-pressed', String(night));
-    fullRecitation.querySelector('[data-recording-step="-1"]').disabled = state.listeningTrack === 0;
-    fullRecitation.querySelector('[data-recording-step="1"]').disabled = state.listeningTrack === ASHRAM_RECORDINGS.length - 1;
-  }
-
-  function clearFullRecitationPlayer() {
-    const player = youtubePlayer;
-    if (youtubeReady && [1, 2, 3].includes(player.getPlayerState())) saveListeningTime(player.getCurrentTime(), true);
-    youtubeReady = false;
-    youtubeRateApplied = false;
-    youtubePlayer = null;
-    listeningScrub = false;
-    clearInterval(listeningClock);
-    player?.destroy();
-    $('fullRecitationPlayer').replaceChildren();
-    $('youtubeSpeedControl').hidden = true;
-    $('listeningProgress').hidden = true;
-    listeningSeek.disabled = true;
-    $('timingMarkVerse').disabled = true;
-    $('timingMarkEnd').disabled = true;
-    updateListeningPlay();
-  }
-
-  function updateYouTubeSpeed(event) {
-    if (youtubePlayer !== event.target || !youtubeReady) return;
-    const rates = event.target.getAvailablePlaybackRates();
-    $('youtubeSpeedControl').hidden = rates.length < 2;
-    if (rates.length < 2) return;
-    if (!youtubeRateApplied) {
-      youtubeRateApplied = true;
-      if (rates.includes(state.youtubeRate)) event.target.setPlaybackRate(state.youtubeRate);
-    }
-    youtubeSpeed.replaceChildren(...rates.map(rate => new Option(rate + '×', rate)));
-    youtubeSpeed.value = String(event.target.getPlaybackRate());
-  }
-
-  function onListeningPlayerReady(event) {
-    if (youtubePlayer !== event.target) return;
-    youtubeReady = true;
-    updateListeningPlay();
-    updateYouTubeSpeed(event);
-    refreshListeningProgress();
-    clearInterval(listeningClock);
-    listeningClock = setInterval(refreshListeningProgress, 375);
-  }
-
-  function onListeningStateChange(event) {
-    if (youtubePlayer !== event.target || !youtubeReady) return;
-    updateListeningPlay();
-    updateYouTubeSpeed(event);
-    refreshListeningProgress();
-    if (event.data === 0) {
-      saveListeningTime(0, true);
-      refreshListeningFollowControls();
-    }
-    if (event.data === 2) saveListeningTime(event.target.getCurrentTime(), true);
-  }
-
-  function showFullRecitationStatus(message) {
-    clearFullRecitationPlayer();
-    $('fullRecitationMessage').textContent = message;
-    $('fullRecitationStatus').hidden = false;
-  }
-
-  function loadFullRecitation() {
-    if (!navigator.onLine) {
-      showFullRecitationStatus('Connect to the internet to play the YouTube recitation.');
-      return;
-    }
-    clearFullRecitationPlayer();
-    const frame = document.createElement('iframe');
-    const track = ASHRAM_RECORDINGS[state.listeningTrack];
-    frame.title = track.label + ' · Bhaskara Prakasha Ashram on YouTube';
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.allow = 'autoplay; encrypted-media; fullscreen';
-    frame.allowFullscreen = true;
-    const url = new URL('https://www.youtube-nocookie.com/embed/' + track.id);
-    url.searchParams.set('playsinline', '1');
-    if (state.listeningTime) url.searchParams.set('start', String(Math.floor(state.listeningTime)));
-    url.searchParams.set('enablejsapi', '1');
-    url.searchParams.set('origin', location.origin);
-    frame.src = url.href;
-    $('fullRecitationStatus').hidden = true;
-    $('fullRecitationPlayer').append(frame);
-    loadYouTubeApi().then(() => {
-      if (!frame.isConnected || !fullRecitation.open) return;
-      youtubePlayer = new window.YT.Player(frame, {
-        events: {
-          onReady: onListeningPlayerReady,
-          onStateChange: onListeningStateChange,
-          onPlaybackRateChange(event) {
-            if (!youtubeReady || event.target !== youtubePlayer) return;
-            state.youtubeRate = event.data;
-            updateYouTubeSpeed(event);
-            persist();
-          },
-        },
-      });
-    }).catch(() => {
-      // The YouTube player retains its native controls if the optional API fails to load.
-    });
-  }
-
-  function openFullRecitation(trigger) {
-    if (!verses.length || document.querySelector('dialog[open]')) return;
-    stopRecitation();
-    if (!listeningTrack.options.length) {
-      listeningTrack.replaceChildren(...ASHRAM_RECORDINGS.map((track, index) => new Option(track.label, index)));
-    }
-    fullRecitationIndex = verses.indexOf(currentVerse());
-    renderListeningRecording();
-    renderFullRecitationVerse();
-    timingStatus.textContent = '';
-    fullRecitation.querySelector('.full-recitation-reading').scrollTop = 0;
-    openDialog('fullRecitationDialog', trigger);
-    loadFullRecitation();
-  }
-
-  function chooseListeningRecording(index) {
-    const track = ASHRAM_RECORDINGS[index];
-    if (!track || index === state.listeningTrack) return;
-    clearFullRecitationPlayer();
-    state.listeningTrack = index;
-    state.listeningTime = 0;
-    timingStatus.textContent = '';
-    if (track.firstSloka) {
-      const first = verses.findIndex(verse => verse.category === 'namas' && Number.parseInt(verse.sloka, 10) === track.firstSloka);
-      if (first >= 0) fullRecitationIndex = first;
-    } else {
-      fullRecitationIndex = verses.indexOf(currentVerse());
-    }
-    persist();
-    renderListeningRecording();
-    renderFullRecitationVerse();
-    loadFullRecitation();
   }
 
   function refreshOnboarding() {
@@ -949,6 +647,7 @@
   }
 
   function startOnboarding(trigger) {
+    devi.pause();
     stopRecitation();
     onboarding.querySelector('[name="onboarding-script"][value="' + state.script + '"]').checked = true;
     onboarding.querySelector('[name="onboarding-path"][value="practice"]').checked = true;
@@ -1009,9 +708,6 @@
       }
       verses = items;
       verseById = new Map(verses.map(verse => [verse.id, verse]));
-      for (const [videoId, cues] of Object.entries(state.listeningTimings)) {
-        if (!timingCuesAreValid(cues)) delete state.listeningTimings[videoId];
-      }
       for (const mode of READER_MODES) {
         if (!verseById.has(state[mode + 'Id'])) state[mode + 'Id'] = mode === 'chant' ? 'D1' : 'S1';
       }
@@ -1041,22 +737,6 @@
       handleOnboarding(button.dataset.onboarding, button);
       return;
     }
-    if (button.dataset.recordingStep) {
-      chooseListeningRecording(state.listeningTrack + Number(button.dataset.recordingStep));
-      if (button.disabled) listeningTrack.focus({ preventScroll: true });
-      return;
-    }
-    if (button.dataset.recitationStep) {
-      if (listenFollow.checked) {
-        state.listenFollow = false;
-        persist();
-        refreshListeningFollowControls();
-      }
-      fullRecitationIndex += Number(button.dataset.recitationStep);
-      renderFullRecitationVerse();
-      if (button.disabled) $('fullRecitationVerseTitle').focus({ preventScroll: true });
-      return;
-    }
     if (meaning) openMeaning(meaning, button);
     if (dialog) openDialog(dialog, button);
     if (close !== undefined) button.closest('dialog').close();
@@ -1077,6 +757,8 @@
       }
     }
     if (button.dataset.format) {
+      state.continuous = button.dataset.format === 'continuous';
+      persist();
       const targetHash = '#chant' + (button.dataset.format === 'continuous' ? '/text/' : '/') + state.chantId;
       if (targetHash !== location.hash) location.hash = targetHash;
     }
@@ -1097,25 +779,11 @@
       if (action === 'next-line') $('versePanel').querySelector('.selected-line')?.focus({ preventScroll: true });
     }
     if (action === 'play-clip') playRecitation(clipFor(currentVerse()), 'recitationError');
-    if (action === 'open-full-recitation') openFullRecitation(button);
-    if (action === 'load-full-recitation') loadFullRecitation();
-    if (action === 'mark-timing-verse') markListeningTiming(false);
-    if (action === 'mark-timing-end') markListeningTiming(true);
-    if (action === 'export-timings') exportListeningTimings();
-    if (action === 'listening-light') {
-      state.listeningLight = state.listeningLight === 'night' ? 'day' : 'night';
-      renderListeningRecording();
-      persist();
-    }
-    if (action === 'listening-play' && youtubeReady) {
-      if ([1, 3].includes(youtubePlayer.getPlayerState())) youtubePlayer.pauseVideo();
-      else youtubePlayer.playVideo();
-    }
-    if (action === 'audio-sources') {
-      const sources = $('readerAudioSources');
-      sources.open = true;
-      sources.querySelector('summary').focus({ preventScroll: true });
-      sources.scrollIntoView({ block: 'start' });
+    if (action === 'opening') {
+      devi.pause();
+      const position = openingSeek.valueAsNumber;
+      const end = Number(openingSeek.max);
+      playRecitation({ key: 'opening', start: position >= end - .1 ? 0 : position, end }, 'openingError', 1);
     }
     if (action === 'loop-clip') {
       loop = !loop;
@@ -1149,33 +817,6 @@
       refreshOnboarding();
       return;
     }
-    if (event.target === listenFollow) {
-      state.listenFollow = listenFollow.checked;
-      persist();
-      refreshListeningFollowControls();
-      refreshListeningProgress();
-      return;
-    }
-    if (event.target.id === 'timingImport') {
-      importListeningTimings(event.target.files[0]);
-      event.target.value = '';
-      return;
-    }
-    if (event.target === listeningTrack) {
-      chooseListeningRecording(Number(listeningTrack.value));
-      return;
-    }
-    if (event.target === listeningSeek) {
-      listeningScrub = false;
-      if (youtubeReady) youtubePlayer.seekTo(Number(listeningSeek.value), true);
-      return;
-    }
-    if (event.target === youtubeSpeed && youtubeReady) {
-      const rate = Number(youtubeSpeed.value);
-      youtubeSpeed.value = String(youtubePlayer.getPlaybackRate());
-      youtubePlayer.setPlaybackRate(rate);
-      return;
-    }
     if (event.target.id === 'recitationSpeed') {
       audio.playbackRate = state.speed = Number(event.target.value);
       persist();
@@ -1192,11 +833,11 @@
     applySettings();
     persist();
     renderPage();
-    if (fullRecitation.open) renderFullRecitationVerse();
-    else if (continuousChant()) $('chant-' + state.chantId)?.scrollIntoView();
+    if (continuousChant()) $('chant-' + state.chantId)?.scrollIntoView();
   });
 
   document.addEventListener('keydown', event => {
+    if (route.page === 'durga') return;
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
       openDialog('indexDialog');
@@ -1222,18 +863,8 @@
       }
     });
     dialog.addEventListener('close', () => {
-      if (dialog === fullRecitation) {
-        clearFullRecitationPlayer();
-        $('fullRecitationText').replaceChildren();
-        const verse = verses[fullRecitationIndex];
-        if (dialog.returnValue !== 'route-change' && route.page === 'chant' && verse.id !== state.chantId) {
-          selectVerse('chant', verse.id);
-          if (continuousChant()) $('chant-' + verse.id)?.scrollIntoView();
-        }
-      }
       if (dialog === onboarding) {
         if (currentClip?.key === 'onboarding') stopRecitation();
-        state.onboardingSeen = true;
         persist();
       }
       if (!['jump', 'start', 'onboarding', 'route-change'].includes(dialog.returnValue)) dialogTrigger?.focus();
@@ -1248,18 +879,11 @@
   audio.addEventListener('pause', updatePlayback);
   audio.addEventListener('timeupdate', syncPlayback);
   audio.addEventListener('ended', () => {
-    if (loop && currentClip && currentClip.key !== 'onboarding') {
+    if (loop && currentClip && !['opening', 'onboarding'].includes(currentClip.key)) {
       audio.currentTime = currentClip.start;
       audio.play().catch(stopRecitation);
     } else stopRecitation();
   });
-  listeningSeek.addEventListener('input', () => {
-    listeningScrub = true;
-    const time = listeningTimeLabel(Number(listeningSeek.value));
-    $('listeningElapsed').textContent = time;
-    listeningSeek.setAttribute('aria-valuetext', time);
-  });
-  listeningSeek.addEventListener('blur', () => { listeningScrub = false; });
   $('learnSearch').addEventListener('input', renderLibrary);
   $('jumpSearch').addEventListener('input', renderJump);
   $('retryLoad').addEventListener('click', loadDataset);
@@ -1268,19 +892,17 @@
     $('mainContent').focus();
   });
   window.addEventListener('hashchange', () => {
-    if (fullRecitation.open) fullRecitation.close('route-change');
+    if ($('meaningDialog').open) $('meaningDialog').close('route-change');
     navigate(true);
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && fullRecitation.open && $('fullRecitationPlayer').childElementCount) {
-      showFullRecitationStatus('Tap to reopen the YouTube player.');
-    }
+    if (document.hidden && currentClip?.key === 'opening') saveOpening();
   });
   window.addEventListener('scroll', () => {
-    if (!continuousChant() || fullRecitation.open) return;
+    if (!continuousChant()) return;
     window.clearTimeout(scrollTimer);
     scrollTimer = window.setTimeout(() => {
-      if (!continuousChant() || fullRecitation.open) return;
+      if (!continuousChant()) return;
       const marker = document.querySelector('.site-header').getBoundingClientRect().bottom + 85;
       const lastVisible = [...document.querySelectorAll('.continuous-passage')].findLast(
         section => section.getBoundingClientRect().top <= marker
@@ -1293,15 +915,39 @@
     }, 150);
   }, { passive: true });
 
+  const devi = createDeviReader({ icon, indic, escape, stopRecitation });
   loadSettings();
   applySettings();
   navigate();
   loadDataset();
-  if (!state.onboardingSeen && ['', '#home'].includes(location.hash) &&
-      (native || matchMedia('(max-width: 740px)').matches)) {
-    startOnboarding(document.querySelector('.brand'));
-  }
+
   if ('serviceWorker' in navigator && !native) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    $('installArea').hidden = false;
+    const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    $('installHelp').hidden = standalone || !(/iPhone|iPad/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+    window.addEventListener('beforeinstallprompt', event => {
+      event.preventDefault();
+      $('installApp').hidden = false;
+      $('installApp').onclick = async () => {
+        $('installApp').hidden = true;
+        await event.prompt();
+      };
+    });
+    window.addEventListener('appinstalled', () => { $('installApp').hidden = true; });
+    window.addEventListener('load', async () => {
+      try {
+        const registration = await navigator.serviceWorker.register('./sw.js');
+        registration.installing?.addEventListener('statechange', event => {
+          if (event.target.state === 'redundant' && !registration.active) {
+            $('offlineStatus').textContent = 'Offline setup failed. Check storage and reload.';
+          }
+        });
+        await navigator.serviceWorker.ready;
+        $('offlineStatus').textContent = 'Texts and bundled recitations are available offline.';
+      } catch {
+        $('offlineStatus').textContent = 'Offline storage is unavailable in this browser.';
+      }
+    });
   }
 })();
