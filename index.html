@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="sandstone">
+<html lang="en" data-theme="sandhya">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f5eedf">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a1020">
   <meta name="description" content="Chant Lalitā Sahasranāmam, Durgā Saptaśatī and Saptaślokī in four scripts with offline Śruti audio.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Devī Pārāyaṇa">
@@ -13,13 +13,14 @@
   <link rel="icon" href="./icon-32.png?v=3" type="image/png" sizes="32x32">
   <link rel="icon" href="./icon.svg?v=3" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3" sizes="180x180">
-  <link rel="stylesheet" href="./design.css?v=16">
-  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./design.css?v=17">
   <link rel="stylesheet" href="./listen.css">
   <script src="./recitation-cues.js" defer></script>
+  <script src="./scene.js" defer></script>
+  <script src="./recordings.js" defer></script>
   <script src="./listen.js" defer></script>
   <script src="./devi.js" defer></script>
-  <script src="./reader.js?v=16" defer></script>
+  <script src="./reader.js?v=17" defer></script>
 </head>
 <body>
   <a class="skip-link" id="skipLink" href="#mainContent">Skip to content</a>
@@ -42,10 +43,12 @@
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 17 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9" r="1.5"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M5 19.500h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
   </svg>
   <header class="site-header">
-    <div class="header-inner shell">
+    <div class="header-inner">
       <a href="#home" class="brand">
         <img class="brand-mark" src="./icon.svg?v=3" width="32" height="32" alt="">
         <span>Devī Pārāyaṇa</span>
@@ -63,28 +66,31 @@
     </div>
   </header>
 
-  <div class="storage-banner shell" id="storageBanner" hidden>Reading settings and saved verses are available for this session only.</div>
+  <div class="storage-banner" id="storageBanner" hidden>Reading settings and saved verses are available for this session only.</div>
   <div class="sr-only" id="srAnnouncer" role="status" aria-live="polite"></div>
-  <main class="shell" id="mainContent" tabindex="-1">
-    <section id="home" class="shrine" aria-labelledby="welcomeTitle">
-      <div class="hero">
-        <img class="painting" src="./lalita.webp" alt="Lalitā seated on a lotus beneath a crescent moon, flanked by parrots">
-        <div class="hero-text"><p class="invocation script-dev" lang="sa">श्रीमात्रे नमः</p><h1 id="welcomeTitle">Devī Pārāyaṇa</h1></div>
+  <main id="mainContent" tabindex="-1">
+    <section id="home" aria-labelledby="welcomeTitle">
+      <div class="sky" data-scene="lalita">
+        <h1 class="sr-only" id="welcomeTitle">Devī Pārāyaṇa</h1>
+        <p class="invocation script-dev" lang="sa">श्रीमात्रे नमः</p>
+        <img class="painting" src="./lalita.webp" alt="Lalitā seated on a lotus beneath a crescent moon, flanked by parrots" width="1200" height="800">
       </div>
-      <a class="now continue" id="continue" href="#listen/lalita/D1"><img id="continueArt" src="./art/s-lalita-sripura.jpg" alt="" width="56" height="56"><span class="now-text"><small id="continueKicker">Begin</small><b id="continueTitle">Dhyānam</b></span><span class="now-play"><svg class="icon"><use href="#i-play"></use></svg></span></a>
-      <h2 class="section-label">Recite</h2>
-      <div class="cards">
-        <a class="card" href="#listen/lalita"><img src="./art/s-lalita.jpg" alt="" width="72" height="72"><span><b>Lalitā Sahasranāmam</b><small>Dhyānam and 182 ślokas</small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
-        <a class="card" href="#durga"><img src="./art/s-durga.jpg" alt="" width="72" height="72"><span><b>Durgā Saptaśatī</b><small><span id="durgaDetail">13 chapters · 700 mantras</span></small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
-        <a class="card" href="#listen/durga/0"><img src="./art/s-durga-stuti.jpg" alt="" width="72" height="72"><span><b>Saptaślokī Durgā</b><small>Seven verses</small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
+      <div class="ground">
+        <a class="continue" id="continue" href="#listen/lalita/D1"><span><small id="continueKicker">Begin</small><b id="continueTitle">Dhyānam 1</b></span><svg class="icon"><use href="#i-play"></use></svg></a>
+        <h2>Recite</h2>
+        <div class="works">
+          <a class="work" href="#listen/lalita"><img src="./art/s-lalita.jpg" alt="" width="64" height="64"><span><b>Lalitā Sahasranāmam</b><small id="lalitaDetail">Dhyānam and 182 ślokas</small></span><span data-ribbon="lalita"></span></a>
+          <a class="work" href="#durga"><img src="./art/s-durga.jpg" alt="" width="64" height="64"><span><b>Durgā Saptaśatī</b><small id="durgaDetail">13 chapters, 700 mantras</small></span><span data-ribbon="durga"></span></a>
+          <a class="work" href="#listen/durga/0"><img src="./art/s-durga-stuti.jpg" alt="" width="64" height="64"><span><b>Saptaślokī Durgā</b><small id="saptaDetail">Seven verses</small></span><span data-ribbon="sapta"></span></a>
+        </div>
       </div>
     </section>
 
-    <section id="durga" hidden aria-label="Durgā recitations"></section>
+    <section id="durga" hidden aria-label="Durgā Saptaśatī"></section>
     <section id="library" aria-labelledby="learnTitle" hidden>
       <div class="page-title">
-        <div><p class="eyebrow">The stotram</p><h1 id="learnTitle">The thousand names</h1></div>
-        <a class="button button-outline" href="#guide">Pronunciation &amp; sources <svg class="icon"><use href="#i-arrow"></use></svg></a>
+        <h1 id="learnTitle">The thousand names</h1>
+        <a class="text-link" href="#guide">Pronunciation and sources <svg class="icon"><use href="#i-arrow"></use></svg></a>
       </div>
       <div class="library-search">
         <label class="search-field"><svg class="icon"><use href="#i-search"></use></svg><span class="sr-only">Search verses and names</span><input id="learnSearch" type="search" placeholder="Search by name, meaning or number"></label>
@@ -99,7 +105,7 @@
     </section>
 
     <section id="guide" aria-labelledby="guideTitle" hidden>
-      <div class="page-title"><div><p class="eyebrow">Learning resources</p><h1 id="guideTitle">Pronunciation &amp; sources</h1></div></div>
+      <div class="page-title"><h1 id="guideTitle">Pronunciation and sources</h1></div>
       <div class="guide-grid">
         <article class="aside-card">
           <h2>Listen before joining in</h2>
@@ -127,13 +133,6 @@
     <div class="aside-card load-status" id="loadStatus" role="status" hidden><p id="loadMessage"></p><button type="button" class="button button-outline" id="retryLoad" hidden>Try again</button></div>
   </main>
 
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <a href="#home" class="footer-brand"><svg class="icon"><use href="#i-lotus"></use></svg> Devī Pārāyaṇa</a>
-      <a href="#guide">Pronunciation &amp; sources</a>
-    </div>
-  </footer>
-
   <div id="stage" role="region" aria-label="Recitation" hidden></div>
   <dialog id="meaningDialog" aria-labelledby="meaningTitle">
     <div class="dialog-heading">
@@ -154,7 +153,8 @@
       <label>Text size <input data-setting="fontScale" type="range" min="0.85" max="1.35" step="0.05"></label>
       <label>Show IAST alongside the main script <input data-setting="dualScript" type="checkbox"></label>
       <label>Show word breaks in Names <input data-setting="sandhi" type="checkbox"></label>
-      <label>Appearance <select data-setting="theme"><option value="sandstone">Light</option><option value="sandhya">Dark</option></select></label>
+      <label>Show a card when a new part begins <input data-setting="partCards" type="checkbox"></label>
+      <label>Appearance <select data-setting="theme"><option value="sandhya">Night</option><option value="sandstone">Paper</option></select></label>
       <div class="offline-info" id="installArea" hidden>
         <p id="offlineStatus" role="status">Preparing offline reading…</p>
         <button id="installApp" type="button" class="button button-outline" hidden>Install Devī Pārāyaṇa</button>

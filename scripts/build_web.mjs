@@ -21,7 +21,9 @@ for (const [i, rows] of chapters.entries()) {
       cues.some((t,j) => !Number.isFinite(t) || (j && t <= cues[j-1]))) {
     throw Error('Invalid recitation or text mismatch in chapter ' + i);
   }
-  tracks[i] = { cues };
+  // The version and size let the app keep a recording offline and notice when it is replaced.
+  const recording = fs.readFileSync(path.join(rootDir, 'audio', 'devi-' + i + '.mp3'));
+  tracks[i] = { cues, v: createHash('sha256').update(recording).digest('hex').slice(0, 10), bytes: recording.length };
 }
 if (!tracks[0]) throw Error('Missing Saptaślokī');
 fs.writeFileSync(path.join(rootDir,'data/tracks.json'), JSON.stringify(tracks));
@@ -29,13 +31,12 @@ fs.writeFileSync(path.join(rootDir,'data/tracks.json'), JSON.stringify(tracks));
 const paintings = fs.readdirSync(path.join(rootDir, 'art')).filter(name => /\.(webp|jpg)$/.test(name)).map(name => 'art/' + name);
 
 const RUNTIME_FILES = [
-  'listen.js', 'listen.css', ...paintings,
+  'scene.js', 'recordings.js', 'listen.js', 'listen.css', ...paintings,
   'devi.js', 'data/devi.json', 'data/tracks.json', 'durga.webp', 'lalita.webp',
   ...Object.keys(tracks).map(i => 'audio/devi-' + i + '.mp3'),
   'index.html',
   ...fs.readdirSync(path.join(rootDir, 'fonts')).map(name => 'fonts/' + name),
   'design.css',
-  'theme.css',
   'reader.js',
   'recitation-cues.js',
   'audio/opening-sruti.mp3',
@@ -72,8 +73,6 @@ const hash = createHash('sha256');
 for (const file of RUNTIME_FILES) hash.update(fs.readFileSync(path.join(wwwDir,file)));
 fs.writeFileSync(sw, fs.readFileSync(sw,'utf8')
   .replace('v14-dev', hash.digest('hex').slice(0,16))
-  .replace('/* paintings */', paintings.map(file => "'./" + file + "',").join('\n  '))
-  .replace('/* additional chapters */', Object.keys(tracks).filter(i => i !== '0')
-    .map(i => "'./audio/devi-" + i + ".mp3',").join('\n  ')));
+  .replace('/* paintings */', paintings.map(file => "'./" + file + "',").join('\n  ')));
 fs.copyFileSync(path.join(rootDir,'_headers'),path.join(wwwDir,'_headers'));
 console.log(`Built www/ with ${RUNTIME_FILES.length} verified runtime files.`);

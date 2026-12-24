@@ -1,0 +1,93 @@
+# Design language
+
+Shared with Sandhyavandanam. The values come from its `ui-redesign` branch at 5e44c6d (`tokens.css`, `polish.css`, `figure.css`, `motion.css`, `core/figure.ts`, `RitualFigure.tsx`, `PartCard.tsx`). Anything that belongs only to this app is in the last section.
+
+## Colour
+
+Amber is the only accent. One filled amber action per screen is the lit thing.
+
+| Role | Night | Paper |
+|---|---|---|
+| Page | `#0E0C0A` | `#F5EEDF` |
+| Card | `#17140F` | `#FDFAF0` |
+| Text | `#EFE6D3` | `#1B1712` |
+| Second text | `#B5A68B` | `#6B5F51` |
+| Hairline | `rgba(255,226,178,.13)` | `rgba(107,83,45,.24)` |
+| Accent for text and icons | `#F2A93B` | `#8A4A0C` |
+| Filled action | `#F9BE5E` to `#EE9F2D`, text `#1A1206` | same |
+
+Skies, top to horizon:
+
+| Hour | Sky | Hills | Water | Glow |
+|---|---|---|---|---|
+| Dawn | `#0D1631 #46404E #D9824A #F6B765` | `#5A3A3C` | `#1D3B63` | `#FFC765` |
+| Day | `#2F6580 #7FA6AA #E6CF9F` | `#5D7A62` | `#2A628A` | `#FFF1C4` |
+| Dusk | `#0B1229 #2C2C44 #B04F30 #EE9250` | `#33262F` | `#182F52` | `#FF9A4D` |
+| Night | `#0A1020 #1B2440` | `#141A2E` | `#15294A` | `#FFC765` |
+
+Drawn things: outline `#2A1410`, brass `#E0AB54`, clay lamp `#B9673A`, flame `#FFD77C`, stone `#3A2A22`, cloth `#F4E7CC`, red `#B8452C`, skin `#D98A4E` and `#C27640` for the far arm, hair `#1C1210`, thread `#FFFAF0`.
+
+## Type
+
+- A reading serif carries scripture, titles and place names. The platform face carries controls, labels and numbers.
+- Sentence case everywhere. No letter-spaced capitals.
+- Nothing the reader needs is smaller than 12px.
+
+## Figures
+
+- Flat colour with a dark outline of about 2.5px. Limbs are thick strokes with an outline stroke beneath.
+- Draw a gesture only when the edition's own instructions describe it. If the words leave it open, draw nothing.
+- A gesture plays two or three times, then rests on the pose that shows it best. It is still from the start in japa and with reduced motion.
+
+### The sacred thread
+
+- It sits on the figure's own **left shoulder** and ends at the **right hip**, under the right arm.
+- The side-view figure faces the viewer's right, so its right side is nearest. The thread starts at the front of the neck (134, 190) and comes down and back to the near hip (101, 262).
+- For a figure facing the viewer, its left shoulder is on the viewer's right.
+- **Never mirror** a drawing, painting or photograph that shows a person. Mirroring moves the thread to the wrong shoulder.
+- Check every new picture at full size before using it.
+
+## Scenes
+
+- One place: a river with low hills, a stone step and a clay lamp. The sky follows the hour.
+- Waves are small open curls, `#B9D0E0` at 32%.
+- No star or wave may touch words. A dot over a letter reads as a diacritic. Mask the stars around text, or give the text its own ground.
+
+**The ribbon** shows how something is divided, to scale, with a thin mark at where you are. It never shows what is done.
+
+**The card between parts** appears only when moving forward into a new part. It moves on by itself after nine seconds and can be turned off.
+
+## Motion
+
+| Use | Value |
+|---|---|
+| Press | 140ms, scale .975 |
+| Page settles | 240ms, 8px up |
+| Card fades in | 320ms, its words 420ms after 80ms |
+| Selected tab | 280ms |
+| Flame | 1.7s back and forth |
+| Lamp glow | 3s back and forth |
+| Stars, three layers | 5s, 7.5s and 11s |
+
+Standard easing is `cubic-bezier(.2,0,0,1)`. Ambient layers change only transform and opacity. Reduced motion removes all of it. Nothing moves in response to what was or was not recited.
+
+## Wording
+
+- Say what a thing does: "Keep", "Begin", "You are at śloka 12".
+- No streaks, scores, badges, praise or urgency.
+- Say plainly what is missing: "No recording yet. Read at your own pace."
+- An error says what happened and what to do next.
+
+## Layout
+
+Tab bar under 700px, a rail of 88px from 700px, a labelled sidebar of 232px from 1000px. Cards have a 22px radius, sheets 28px. Touch targets are at least 44px, and 48px for main controls. TV keeps margins of 27px and 48px and a 4px amber focus ring.
+
+## Only in this app
+
+- **Type.** Tiro Devanagari Sanskrit, Tamil and Telugu for scripture, and Tiro's Latin for titles and IAST.
+- **Paintings.** The Pattachitra-inspired paintings are the subject, hung above the river. Everything drawn around them is quieter than they are. They cross-fade and never drift, tilt or crop a face.
+- **Thread check, 24 December 2026.** None of the ten paintings shows a sacred thread, so none shows it wrongly. Suratha, Samādhi, Viṣṇu and the gods are drawn without one. Whether they should have one is a question for the practitioner review. If a painting is redrawn, the rule above applies.
+- **No gesture figures.** The texts here do not describe gestures, so there are none. The Varalakṣmī pūjā will need them.
+- **Ribbons** (`scene.js`). Lalitā is the four Dhyānam verses and then the passages that open each hundred names. Saptaśatī is 13 chapters by mantra count, tinted by carita. Saptaślokī is seven verses.
+- **Recitation.** The river stays at night whatever the hour. In Hide text the stars are still. A part card never interrupts a playing recitation.
+- **Hour.** Dawn 5:00 to 8:00, day to 17:00, dusk to 19:30, then night, by the device clock. It is scenery, not a calculated sandhyā.

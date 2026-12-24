@@ -2,12 +2,15 @@ const CACHE_PREFIX = 'lalitha-sahasranamam-';
 const CACHE_VERSION = 'v14-dev';
 const SHELL_CACHE = `${CACHE_PREFIX}${CACHE_VERSION}-shell`;
 const DATA_CACHE = `${CACHE_PREFIX}${CACHE_VERSION}-data`;
+// Chapter recordings the reader chose to keep. recordings.js writes it. It survives app updates.
+const RECORDINGS_CACHE = 'devi-recordings-1';
 const ACTIVE_CACHES = new Set([SHELL_CACHE, DATA_CACHE]);
 
 const SHELL_ASSETS = [
   './',
   './design.css',
-  './theme.css',
+  './scene.js',
+  './recordings.js',
   './fonts/tiro-devanagari-sanskrit-devanagari-400-normal.woff2',
   './fonts/tiro-devanagari-sanskrit-latin-400-italic.woff2',
   './fonts/tiro-devanagari-sanskrit-latin-400-normal.woff2',
@@ -21,7 +24,6 @@ const SHELL_ASSETS = [
   './listen.css',
   /* paintings */
   './audio/devi-0.mp3',
-  /* additional chapters */
   './reader.js',
   './recitation-cues.js',
   './audio/opening-sruti.mp3',
@@ -42,8 +44,8 @@ function offlineHtmlResponse() {
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offline — Devī Pārāyaṇa</title></head>
-<body style="font-family:system-ui,sans-serif;background:#FAF6F0;color:#231815;padding:2rem;max-width:34rem;margin:0 auto;">
-  <h1 style="color:#B83B2B;">Offline</h1>
+<body style="font-family:system-ui,sans-serif;background:#0E0C0A;color:#EFE6D3;padding:2rem;max-width:34rem;margin:0 auto;">
+  <h1 style="color:#F2A93B;font-weight:400;">Offline</h1>
   <p>The app shell is not yet cached in this browser. Reconnect once to finish offline setup.</p>
 </body>
 </html>`;
@@ -131,6 +133,13 @@ async function serveAudioRange(request, cached) {
   });
 }
 
+/* Chapters 1 to 13 are streamed unless they were kept, and are never stored on their own. */
+async function handleRecording(request) {
+  const cached = await (await caches.open(RECORDINGS_CACHE)).match(request.url);
+  if (cached) return request.headers.has('range') ? serveAudioRange(request, cached) : cached;
+  try { return await fetch(request); } catch { return new Response('', { status: 503, statusText: 'Offline' }); }
+}
+
 async function handleStaticAsset(request) {
   const cache = await caches.open(SHELL_CACHE);
   const cached = await cache.match(request, { ignoreSearch: true });
@@ -175,6 +184,11 @@ self.addEventListener('fetch', (event) => {
   const isSameOrigin = url.origin === self.location.origin;
   if (isSameOrigin && /\/data\/[^/]+\.json$/.test(url.pathname)) {
     event.respondWith(handleData(request));
+    return;
+  }
+
+  if (isSameOrigin && /\/audio\/devi-[1-9]\d?\.mp3$/.test(url.pathname)) {
+    event.respondWith(handleRecording(request));
     return;
   }
 

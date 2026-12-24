@@ -9,7 +9,7 @@ npm run build:web
 python3 -m http.server 8000 --directory www
 ```
 
-Open `http://localhost:8000`. After the service worker finishes installing, the text and practice tools are available offline.
+Open `http://localhost:8000`. After the service worker finishes installing, all texts, the opening of Lalitā and Saptaślokī are available offline. Durgā chapter recordings stream until you keep them from the Durgā page (`recordings.js`). Kept recordings survive app updates, and a copy is dropped when its recording is replaced.
 
 ## Publish on Cloudflare
 
@@ -25,7 +25,9 @@ Run `npm run build:web` and then `../sandhyavandanam/node_modules/.bin/wrangler 
 
 ## Daily use
 
-There is one reading and listening screen (`listen.js`, `listen.css`) for Lalitā, each Durgā chapter and Saptaślokī. Home continues the last passage, the Durgā menu lists chapters and saved mantras, and Names searches the 1,000 names. The Aa menu has script, companion IAST, scale, dark mode and offline status.
+The look follows [the design language](docs/DESIGN-LANGUAGE.md). Read it before changing a screen or adding a picture.
+
+There is one reading and listening screen (`listen.js`, `listen.css`) for Lalitā, each Durgā chapter and Saptaślokī. Home continues the last passage, the Durgā menu lists chapters and saved mantras, and Names searches the 1,000 names. The ribbons on Home and the Durgā page show each text to scale with a mark at your place. A card opens each new chapter when you read on into it. The Aa menu has script, companion IAST, scale, the part cards, Night or Paper, and offline status.
 
 Toggles on the screen: **Picture**, **Meaning**, **All text** (one continuous scroll), **Hide text** (recite from memory, tap to reveal) and **Save**. Repeat cycles off, passage and, where line timings exist, line. Passages without a recording are read one at a time. Older `#chant`, `#practice` and `#learn` links open this screen.
 

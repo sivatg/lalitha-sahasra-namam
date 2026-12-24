@@ -5,7 +5,7 @@
   const STORAGE_KEY = 'ls_state_v1';
   const LANG = { dev: 'sa', iast: 'sa-Latn', tam: 'ta', tel: 'te' };
   const native = window.Capacitor?.isNativePlatform?.();
-  const defaults = { script: 'dev', theme: 'sandstone', fontScale: 1, sandhi: true, dualScript: false };
+  const defaults = { script: 'dev', theme: 'sandhya', fontScale: 1, sandhi: true, dualScript: false, partCards: true };
   const state = { ...defaults, bookmarks: [], chantId: 'D1', hasChanted: false };
   let verses = [];
   let verseById = new Map();
@@ -22,10 +22,10 @@
       const script = previous.script || localStorage.getItem('ls_script');
       const theme = previous.theme || localStorage.getItem('ls_theme');
       if (Object.hasOwn(LANG, script)) state.script = script;
-      if (theme === 'sandhya') state.theme = theme;
+      if (['sandhya', 'sandstone'].includes(theme)) state.theme = theme;
       const fontScale = Number(previous.fontScale);
       if (fontScale >= 0.85 && fontScale <= 1.35) state.fontScale = fontScale;
-      for (const key of ['sandhi', 'dualScript', 'hasChanted']) {
+      for (const key of ['sandhi', 'dualScript', 'hasChanted', 'partCards']) {
         if (typeof previous[key] === 'boolean') state[key] = previous[key];
       }
       if (Array.isArray(previous.bookmarks)) {
@@ -50,17 +50,23 @@
   function applySettings() {
     document.documentElement.dataset.theme = state.theme;
     document.documentElement.style.setProperty('--reading-scale', state.fontScale);
-    const dark = state.theme === 'sandhya';
-    const color = dark ? '#0a0a0a' : '#f5eedf';
-    document.querySelector('meta[name="theme-color"]').content = color;
-    const statusBar = window.Capacitor?.Plugins?.StatusBar;
-    statusBar?.setBackgroundColor({ color }).catch(() => {});
-    statusBar?.setStyle({ style: dark ? 'DARK' : 'LIGHT' }).catch(() => {});
+    paintStatusBar();
     for (const input of document.querySelectorAll('[data-setting]')) {
       const value = state[input.dataset.setting];
       if (input.type === 'checkbox') input.checked = value;
       else input.value = value;
     }
+  }
+
+  /* The bar above the page takes the colour of what is under it: the sky, or the paper. */
+  function paintStatusBar() {
+    const sky = route.page === 'listen' ? Scene.SKY.night : ['home', 'durga'].includes(route.page) && Scene.SKY[Scene.hour()];
+    const dark = Boolean(sky) || state.theme === 'sandhya';
+    const color = sky || (dark ? '#0e0c0a' : '#f5eedf');
+    document.querySelector('meta[name="theme-color"]').content = color;
+    const statusBar = window.Capacitor?.Plugins?.StatusBar;
+    statusBar?.setBackgroundColor({ color }).catch(() => {});
+    statusBar?.setStyle({ style: dark ? 'DARK' : 'LIGHT' }).catch(() => {});
   }
 
   function icon(name, className = 'icon') {
@@ -120,10 +126,24 @@
     $('continue').href = href;
     $('continueKicker').textContent = listened || verse ? 'Continue' : 'Begin';
     $('continueTitle').textContent = listened ? listened.label : verse ? passageTitle(verse) : 'Dhyānam';
-    $('continueArt').src = './art/s-' + (href.includes('durga') ? 'durga' : 'lalita') + '.jpg';
+    // The ribbons show each text to scale, with a mark at the place you last stopped.
+    const lalitaAt = verses.indexOf(verse);
+    const chapter = devi.last(), mantra = chapter && stage.place('durga/' + chapter);
+    const sapta = stage.place('durga/0');
+    const places = {
+      lalita: verse && lalitaAt >= 0 ? Scene.position('lalita', { index: lalitaAt }) : null,
+      durga: mantra ? Scene.position('durga', { chapter, passage: Number(mantra) }) : null,
+      sapta: sapta ? Scene.position('sapta', { index: Number(sapta) - 1 }) : null,
+    };
+    for (const slot of document.querySelectorAll('[data-ribbon]')) slot.innerHTML = Scene.ribbon(slot.dataset.ribbon, places[slot.dataset.ribbon]);
+    $('lalitaDetail').textContent = places.lalita === null ? 'Dhyānam and 182 ślokas' : 'You are at ' + passageTitle(verse);
+    $('durgaDetail').textContent = places.durga === null ? '13 chapters, 700 mantras' : 'You are at chapter ' + chapter + ', mantra ' + mantra;
+    $('saptaDetail').textContent = places.sapta === null ? 'Seven verses' : 'You are at verse ' + sapta;
   }
 
   function renderPage() {
+    document.body.dataset.page = route.page;
+    paintStatusBar();
     const requiresData = route.page === 'library';
     for (const page of ['home', 'durga', 'library', 'guide']) {
       $(page).hidden = route.page !== page || (requiresData && !verses.length);
@@ -369,6 +389,12 @@
       },
     },
   });
+  const sky = document.querySelector('[data-scene="lalita"]');
+  sky.insertAdjacentHTML('afterbegin', Scene.stars + Scene.river());
+  sky.insertAdjacentHTML('beforeend', Scene.ghat(34, 332));
+  const setHour = () => { for (const item of document.querySelectorAll('.sky')) item.dataset.hour = Scene.hour(); };
+  setHour();
+  document.addEventListener('visibilitychange', setHour);
   loadSettings();
   applySettings();
   navigate();
@@ -397,7 +423,7 @@
           }
         });
         await navigator.serviceWorker.ready;
-        $('offlineStatus').textContent = 'Texts and bundled recitations are available offline.';
+        $('offlineStatus').textContent = 'All texts, the opening of Lalitā and Saptaślokī are on this device. You can keep Durgā chapter recordings from the Durgā page.';
       } catch {
         $('offlineStatus').textContent = 'Offline storage is unavailable in this browser.';
       }
