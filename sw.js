@@ -67,13 +67,21 @@ function offlineJsonResponse() {
   );
 }
 
+/** Downloads the app and its texts. With onlyMissing, it fetches just the files that are no longer saved. */
+async function fillCaches(onlyMissing = false) {
+  await Promise.all([[SHELL_CACHE, SHELL_ASSETS], [DATA_CACHE, DATA_ASSETS]].map(async ([name, assets]) => {
+    const cache = await caches.open(name);
+    const wanted = [];
+    for (const asset of assets) if (!onlyMissing || !(await cache.match(asset))) wanted.push(asset);
+    await cache.addAll(wanted.map(asset => new Request(asset, { cache: 'reload' })));
+  }));
+}
+
+let refilling = null;
+const refill = () => refilling ||= fillCaches(true).catch(() => {}).finally(() => { refilling = null; });
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    Promise.all([
-      caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS.map(asset => new Request(asset, { cache: 'reload' })))),
-      caches.open(DATA_CACHE).then((cache) => cache.addAll(DATA_ASSETS.map(asset => new Request(asset, { cache: 'reload' }))))
-    ]).then(() => self.skipWaiting())
-  );
+  event.waitUntil(fillCaches().then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -96,10 +104,18 @@ self.addEventListener('message', (event) => {
   }
 });
 
-async function handleNavigation(request) {
+/* A browser can clear the saved copy and leave this worker running. The page then comes from the network,
+   and the saved copy is rebuilt. "Offline" is shown only when the network fails too. */
+async function handleNavigation(event) {
+  const { request } = event;
   const cache = await caches.open(SHELL_CACHE);
   const cached = (await cache.match(request, { ignoreSearch: true })) || (await cache.match('./'));
-  return cached || offlineHtmlResponse();
+  if (cached) return cached;
+  try {
+    const response = await fetch(request);
+    event.waitUntil(refill());
+    return response;
+  } catch { return offlineHtmlResponse(); }
 }
 
 async function handleData(request) {
@@ -177,7 +193,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (request.mode === 'navigate') {
-    event.respondWith(handleNavigation(request));
+    event.respondWith(handleNavigation(event));
     return;
   }
 
