@@ -45,7 +45,7 @@ window.Ambience = (() => {
   }
 
   // Material touch: the surface answers from the point that was touched.
-  const SURFACES = '.button, .continue, .work, .sitting, .keep, .index-row, .icon-button, .primary-nav a, .filter-group button, .stage-buttons button, .stage-toggles button, .stage-top button';
+  const SURFACES = '.button, .continue, .work, .doors-card, .sitting, .keep, .index-row, .icon-button, .primary-nav a, .filter-group button, .stage-buttons button, .stage-toggles button, .stage-top button';
   document.addEventListener('pointerdown', event => {
     const surface = event.target.closest?.(SURFACES);
     if (!surface || event.button || surface.disabled || calm()) return;

@@ -4,8 +4,8 @@ window.Welcome = (() => {
   'use strict';
 
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const STEPS = ['door', 'script', 'days', 'begin'];
-  let dialog = null, step = 0, timers = [], hooks = null, opening = false;
+  const FIRST = ['door', 'script', 'days', 'begin'], VISIT = ['door', 'inside'];
+  let STEPS = FIRST, dialog = null, step = 0, timers = [], hooks = null, opening = false;
 
   // Teak leaves: carved squares, each with a lotus boss in brass.
   const leaf = side => '<div class="door-leaf door-' + side + '"><svg width="100%" height="100%" aria-hidden="true"><defs>' +
@@ -20,13 +20,13 @@ window.Welcome = (() => {
       [[0, 0], [112, 0], [0, 112], [112, 112]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="6" fill="url(#boss-' + side + ')" stroke="#2a1410"/>').join('') +
     '</pattern></defs><rect width="100%" height="100%" fill="url(#panel-' + side + ')"/></svg><i class="door-ring"></i></div>';
 
-  const BELL = '<svg class="door-bell-art" viewBox="-70 -210 140 340" aria-hidden="true"><defs>' +
-    '<linearGradient id="bell-brass" x1="0" x2="1"><stop stop-color="#6e4513"/><stop offset=".22" stop-color="#d79b43"/><stop offset=".38" stop-color="#ffe6ac"/><stop offset=".6" stop-color="#cf9139"/><stop offset="1" stop-color="#5d380e"/></linearGradient></defs>' +
+  const bell = name => ('<svg class="door-bell-art" viewBox="-70 -210 140 340" aria-hidden="true"><defs>' +
+    '<linearGradient id="NAME" x1="0" x2="1"><stop stop-color="#6e4513"/><stop offset=".22" stop-color="#d79b43"/><stop offset=".38" stop-color="#ffe6ac"/><stop offset=".6" stop-color="#cf9139"/><stop offset="1" stop-color="#5d380e"/></linearGradient></defs>' +
     Array.from({ length: 9 }, (_, i) => '<ellipse cx="0" cy="' + (-200 + i * 21) + '" rx="' + (i % 2 ? 2.6 : 6) + '" ry="12" fill="none" stroke="#b98236" stroke-width="3.4"/>').join('') +
     '<path d="M-5 78L5 78L6 98Q12 104 9 112Q0 121 -9 112Q-12 104 -6 98Z" fill="#8d5b1d" stroke="#2a1410" stroke-width="2"/>' +
-    '<g fill="url(#bell-brass)" stroke="#2a1410" stroke-width="2.5" stroke-linejoin="round"><path d="M-11 -24Q-12 -38 0 -40Q12 -38 11 -24Z"/><path d="M-22 -10Q-20 -25 0 -26Q20 -25 22 -10Z"/>' +
+    '<g fill="url(#NAME)" stroke="#2a1410" stroke-width="2.5" stroke-linejoin="round"><path d="M-11 -24Q-12 -38 0 -40Q12 -38 11 -24Z"/><path d="M-22 -10Q-20 -25 0 -26Q20 -25 22 -10Z"/>' +
     '<path d="M-30 -8Q0 -16 30 -8C38 18 37 44 57 74Q61 82 55 86Q0 100 -55 86Q-61 82 -57 74C-37 44 -38 18 -30 -8Z"/></g>' +
-    '<g fill="none" stroke="#6e4513" stroke-width="2.2" opacity=".75"><path d="M-32 5Q0 -3 32 5M-34 13Q0 5 34 13M-46 57Q0 69 46 57M-51 66Q0 79 51 66"/></g></svg>';
+    '<g fill="none" stroke="#6e4513" stroke-width="2.2" opacity=".75"><path d="M-32 5Q0 -3 32 5M-34 13Q0 5 34 13M-46 57Q0 69 46 57M-51 66Q0 79 51 66"/></g></svg>').replaceAll('NAME', name);
 
   const SCRIPTS = () => hooks.scripts.map(([id, name, note]) =>
     '<button type="button" role="radio" class="script-choice" data-pick="' + id + '" aria-checked="' + (hooks.script() === id) + '">' + hooks.sample(id) + '<span><b>' + name + '</b><small>' + note + '</small></span></button>').join('');
@@ -45,6 +45,9 @@ window.Welcome = (() => {
           : kind === 'web' ? '<a class="button button-primary" data-go="calendar" data-reminder="calendar" target="_blank" rel="noopener" href="' + Practice.calendarLink() + '">Add to my calendar</a><button type="button" class="button button-outline" data-go="next">Continue without it</button>'
             : '<button type="button" class="button button-primary" data-go="next">Continue</button>') + '<p class="welcome-problem" role="alert"></p>';
     },
+    // Coming back only to ring the bell and see the doors open: no questions.
+    inside: () => '<h2>The doors are open</h2>' + (hooks.shrine() ? '<a class="button button-primary" href="#listen/lalita" data-enter-shrine data-go="leave">Enter the shrine</a>' : '') +
+      '<button type="button" class="button button-outline" data-go="close">Close the doors and ring again</button><button type="button" class="button button-outline" data-go="leave">Back to Home</button>',
     begin: () => '<h2>Where shall we begin?</h2><div class="works">' + [
       ['#listen/lalita', 's-lalita', 'Lalitā Sahasranāmam', hooks.shrine() ? 'In the shrine, a lamp for each name' : 'The thousand names', hooks.shrine()],
       ['#listen/durga/0', 's-durga-stuti', 'Saptaślokī Durgā', 'Seven verses, about a minute'],
@@ -62,7 +65,7 @@ window.Welcome = (() => {
     dialog.querySelector('.welcome-panel').innerHTML = '<div class="welcome-in">' + panels[name]() + '</div>';
     dialog.querySelector('.welcome-panel').scrollTop = 0;
     dialog.querySelector('[data-go="back"]').hidden = step < 2;
-    dialog.querySelector('.welcome-steps').innerHTML = step ? STEPS.slice(1).map((_, i) => '<i' + (i < step ? ' class="on"' : '') + '></i>').join('') : '';
+    dialog.querySelector('.welcome-steps').innerHTML = step && STEPS === FIRST ? STEPS.slice(1).map((_, i) => '<i' + (i < step ? ' class="on"' : '') + '></i>').join('') : '';
     if (focus) (dialog.querySelector('.welcome-panel [aria-checked="true"], .welcome-panel .button-primary') || dialog.querySelector('.welcome-panel a'))?.focus({ preventScroll: true });
   }
 
@@ -74,6 +77,14 @@ window.Welcome = (() => {
     dialog.classList.add('rung');
     later(() => dialog.classList.add('parted'), calm() ? 0 : 800);
     later(() => { step = 1; opening = false; paint(); }, calm() ? 500 : 3300);
+  }
+
+  /** The doors swing shut and the bell comes back down, ready to be rung. */
+  function close() {
+    Bell.strike();
+    dialog.classList.remove('rung', 'parted');
+    step = 0;
+    paint();
   }
 
   function leave() {
@@ -92,9 +103,11 @@ window.Welcome = (() => {
     return true;
   }
 
-  function open(given, again = false) {
+  /** again: opened from settings. visit: opened from Home, for the doors alone. */
+  function open(given, { again = false, visit = false } = {}) {
     if (dialog) return;
     hooks = given;
+    STEPS = visit ? VISIT : FIRST;
     step = 0;
     dialog = document.createElement('dialog');
     dialog.id = 'welcome';
@@ -104,9 +117,9 @@ window.Welcome = (() => {
         '<p class="invocation" data-opening="lalita"></p><img class="painting" src="./lalita.webp" alt="Lalitā seated on a lotus beneath a crescent moon, flanked by parrots" width="1200" height="800">' +
         Scene.ghat(34, 114, 252, 332) + '</div>' +
       '<div class="doors" aria-hidden="true">' + leaf('left') + leaf('right') + '<i class="door-light"></i></div>' +
-      '<button type="button" class="door-bell" data-go="ring" tabindex="-1" aria-hidden="true">' + BELL + '<i></i><i></i><i></i></button>' +
+      '<button type="button" class="door-bell" data-go="ring" tabindex="-1" aria-hidden="true">' + bell('door-brass') + '<i></i><i></i><i></i></button>' +
       '<header><button type="button" class="icon-button" data-go="back" aria-label="Back" hidden><svg class="icon"><use href="#i-back"></use></svg></button><span class="welcome-steps" aria-hidden="true"></span>' +
-      '<button type="button" class="welcome-skip" data-go="leave">' + (again ? 'Close' : 'Skip') + '</button></header><div class="welcome-panel"></div>';
+      '<button type="button" class="welcome-skip" data-go="leave">' + (again || visit ? 'Close' : 'Skip') + '</button></header><div class="welcome-panel"></div>';
     document.body.append(dialog);
     dialog.addEventListener('cancel', event => { event.preventDefault(); back(); });
     dialog.addEventListener('click', async event => {
@@ -120,6 +133,7 @@ window.Welcome = (() => {
       }
       if (go === 'ring') ring();
       if (go === 'back') back();
+      if (go === 'close') close();
       if (go === 'next') { Bell.strike(); step++; paint(); }
       if (go === 'calendar') later(() => { if (STEPS[step] === 'days') { step++; paint(); } }, 900);
       if (go === 'remind') {
@@ -141,5 +155,5 @@ window.Welcome = (() => {
     paint();
   }
 
-  return { open, back, isOpen: () => Boolean(dialog) };
+  return { bell: bell('home-brass'), open, back, isOpen: () => Boolean(dialog) };
 })();

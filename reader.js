@@ -406,7 +406,8 @@
       return;
     }
     if (button.id === 'openPractice') { $('settingsDialog').close('jump'); $('todayOpen').click(); return; }
-    if (button.id === 'openWelcome') { $('settingsDialog').close('jump'); welcome(true); return; }
+    if (button.id === 'openWelcome') { $('settingsDialog').close('jump'); welcome({ again: true }); return; }
+    if (button.id === 'openDoors') { welcome({ visit: true }); return; }
     const { dialog, close, jump, meaning, nameStep, filter: selectedFilter } = button.dataset;
     if (nameStep) fillMeaning(openName + Number(nameStep));
     if (meaning) openMeaning(meaning, button);
@@ -480,11 +481,11 @@
     Ambience.transition(route, parseRoute(), () => navigate(true));
   });
 
-  function welcome(again = false) {
+  function welcome(how) {
     Welcome.open({
       scripts: SCRIPTS, script: () => state.script, setScript, sample: id => indic(SCRIPT_SAMPLE[id], id), paintOpenings,
       shrine: ShrineView.available, left() { Practice.render(); stage.focusFirst(); },
-    }, again);
+    }, how);
   }
 
   const devi = createDeviReader({ icon, escape, fold, paintOpenings });
@@ -501,6 +502,7 @@
       },
     },
   });
+  $('doorsBell').innerHTML = Welcome.bell;
   document.getElementById('shrineCard').hidden = !ShrineView.available();
   const sky = document.querySelector('[data-scene="lalita"]');
   sky.insertAdjacentHTML('afterbegin', Scene.stars + Scene.moon() + Scene.river());

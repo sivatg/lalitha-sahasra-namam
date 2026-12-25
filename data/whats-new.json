@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-25-doors",
+  "date": "2026-12-25",
+  "title": "Open the temple doors again",
+  "items": [
+   "The temple doors are now on Home. Tap “Open the temple doors” and ring the bell as often as you like.",
+   "When the doors open, you can go straight into the shrine. Thank you to the young tester who asked for this."
+  ]
+ },
+ {
   "id": "2026-12-25-push",
   "date": "2026-12-25",
   "title": "Reminders on your phone",

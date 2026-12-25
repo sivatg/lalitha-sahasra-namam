@@ -43,6 +43,14 @@ dialog:not(.welcome) .script-choice[aria-checked="true"] { background: var(--acc
 .month-note { min-height: 3em; margin: 8px 2px; color: var(--muted); font-size: .92rem; }
 .reminder-note { margin: 10px 0 0; color: var(--muted); font-size: .88rem; } #reminderArea .button { width: 100%; margin-top: 6px; }
 
+/* ---------- The way back to the doors, on Home ---------- */
+.doors-card { position: relative; display: flex; align-items: center; gap: 16px; width: 100%; min-height: 84px; margin-top: 12px; padding: 12px 18px 12px 14px; overflow: hidden; border: 0; border-radius: 24px; text-align: left; color: var(--cream);
+  background: repeating-linear-gradient(90deg, transparent 0 54px, rgba(20,9,3,.75) 54px 56px), linear-gradient(90deg, #40230f, #633b22 45%, #40230f); box-shadow: inset 0 0 0 2px #2a1509, inset 0 0 30px rgba(0,0,0,.45), var(--lift); }
+.doors-card b { display: block; font: 400 1.3rem/1.25 var(--display-font); } .doors-card small { color: #e2d3b4; font-size: .88rem; }
+.doors-card > span:last-child { padding: 4px 10px; margin-left: -6px; border-radius: 12px; background: rgba(40,20,9,.82); }
+.doors-bell { align-self: stretch; flex: none; width: 62px; position: relative; transform-origin: 50% 0; } .doors-bell .door-bell-art { position: absolute; left: 0; bottom: 0; width: 62px; filter: drop-shadow(0 5px 5px rgba(0,0,0,.5)); }
+.tv .doors-card { min-height: 70px; scroll-margin-block: 60px; }
+
 /* ---------- What's new ---------- */
 .news-banner { gap: 4px; } .news-banner span { flex: 1; }
 .news-list section { padding: 14px 0; border-top: 1px solid var(--line); }
@@ -107,6 +115,7 @@ dialog.welcome { position: fixed; inset: 0; width: 100%; height: 100dvh; max-wid
   .door-leaf { transition: transform 2.4s cubic-bezier(.5,.02,.2,1); }
   .parted .door-left { transform: rotateY(-104deg); } .parted .door-right { transform: rotateY(104deg); }
   .door-light { animation: breathe 3s ease-in-out infinite alternate; transition: opacity 1.4s; } .parted .door-light { animation: none; opacity: 0; }
+  .doors-bell { animation: hang 2.6s ease-in-out infinite alternate; } .doors-card:active .doors-bell { animation: swing 1.4s ease-out both; }
   .door-bell { animation: hang 4s ease-in-out infinite alternate; }
   .rung .door-bell { animation: swing 3s ease-out both; }
   .rung .door-bell > i { animation: ringout 1.8s ease-out both; } .rung .door-bell > i:nth-of-type(2) { animation-delay: .95s; } .rung .door-bell > i:nth-of-type(3) { animation-delay: 1.9s; }
