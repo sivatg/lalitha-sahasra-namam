@@ -1,5 +1,6 @@
-"""Adds an entry to data/whats-new.json for the recordings that are new since the last commit. Used by publish_recordings.sh."""
-import json, re, subprocess
+"""Adds an entry to data/whats-new.json for the recordings that are new since the last commit. Used by publish_recordings.sh.
+NOTE="..." in the environment adds a line of its own, for a repair the numbers cannot show."""
+import json, os, re, subprocess
 from datetime import datetime
 from pathlib import Path
 
@@ -25,6 +26,9 @@ if chapters:
     names = ' and '.join(filter(None, [', '.join(map(str, chapters[:-1])), str(chapters[-1])]))
     items.insert(0, f'Durgā chapter{"s" if chapters[1:] else ""} {names} can now be heard in full.')
     title = title if title.startswith('All') else f'Durgā chapter{"s" if chapters[1:] else ""} {names} to hear'
+if os.environ.get('NOTE'):
+    items.append(os.environ['NOTE'])
+    title = title or 'Clearer recordings'
 if items:
     file = root / 'data/whats-new.json'
     today = datetime.now()
