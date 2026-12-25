@@ -75,5 +75,5 @@ If the aim is instead to match what one family already does, start from that fam
 
 - The Vaachaspathi PDF listed in the backlog, and the manuscripts at the French Institute of Pondicherry.
 - The Rangapriya article on this vrata (its page now returns "not found").
-- A Kannada edition; none with a named compiler was found.
+- A Kannada edition with a named compiler. A book called *Vrataratnam* has since been read; see [customs and features](varalakshmi-traditions-and-features.md).
 - The Kanchi maṭha procedure that a blog links to.
