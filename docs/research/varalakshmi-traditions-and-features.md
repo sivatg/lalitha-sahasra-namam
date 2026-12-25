@@ -31,7 +31,7 @@ The welcoming song is Telugu, and Tamil homes sing it too. So the app must not l
 
 *Vrataratnam*, [scanned English version](https://meerasubbarao.wordpress.com/wp-content/uploads/2023/08/shree-varalakshmi-vrata-vrataratnam-pooja-book.pdf), 11 pages, read in full. The blog that shares it is a Mādhva household's, so ask a Smārta purohita whether it fits.
 
-It gives a verse for each offering, fifteen limb names, 108 names, nine knot names, the tying verse and the gift verse. This makes it the first named Kannada source here. Its tying verse, *badhnāmi dakṣiṇe haste*, says "nine-thread", and is the verse already marked in the Telugu and Pradosham guides. It asks for twelve *apūpa* as the gift, close to the twelve of the Telugu guide. It has no saṅkalpa, story or farewell. Year, publisher and rights are unknown, so it is for comparison only.
+It gives a verse for each offering, fifteen limb names, 108 names, nine knot names, the tying verse and the gift verse. This makes it the first named Kannada source here. Its tying verse, *badhnāmi dakṣiṇe haste*, says "nine-thread". It has not been compared with the thread verse in the Telugu and Pradosham guides. It asks for twelve *apūpa* as the gift; the Telugu guide asks for twelve *pūrṇālu*. It has no saṅkalpa, story or farewell. Year, publisher and rights are unknown, so it is for comparison only.
 
 ## Where people get stuck
 
