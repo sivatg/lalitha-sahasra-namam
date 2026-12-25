@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="./shrine.css">
   <link rel="stylesheet" href="./welcome.css">
   <link rel="stylesheet" href="./finish.css">
+  <link rel="stylesheet" href="./tour.css">
   <script src="./recitation-cues.js" defer></script>
   <script src="./scene.js" defer></script>
   <script src="./ambience.js" defer></script>
@@ -25,6 +26,7 @@
   <script src="./bell.js" defer></script>
   <script src="./practice.js" defer></script>
   <script src="./updates.js" defer></script>
+  <script src="./tour.js" defer></script>
   <script src="./welcome.js" defer></script>
   <script src="./finish.js" defer></script>
   <script src="./recordings.js" defer></script>
@@ -107,6 +109,7 @@
           <a class="work" data-work="sapta" href="#listen/durga/0"><img src="./art/s-durga-stuti.jpg" alt="" width="64" height="64"><span><b>Saptaślokī Durgā</b><small id="saptaDetail"></small></span></a>
           <a class="work" data-work="durga" href="#durga"><img src="./art/s-durga.jpg" alt="" width="64" height="64"><span><b>Durgā Saptaśatī</b><small id="durgaDetail"></small></span></a>
         </div>
+        <button type="button" class="tour-link" data-open-tour><svg class="icon"><use href="#i-lotus"></use></svg><b>What you can do here</b><small id="tourCount"></small></button>
       </div>
     </section>
 
@@ -179,6 +182,15 @@
     <div class="dialog-heading"><h2>What’s new</h2><button type="button" class="icon-button" data-close aria-label="Close what’s new"><svg class="icon"><use href="#i-close"></use></svg></button></div>
     <div id="newsList" class="news-list"></div>
   </dialog>
+  <dialog id="tourDialog" aria-labelledby="tourName">
+    <div class="dialog-heading"><h2 id="tourName">What you can do here</h2><button type="button" class="icon-button" data-close aria-label="Close the guide"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+    <p class="tour-intro">Choose anything to try it in its place. Your chanting stays where you left it.</p>
+    <button type="button" class="button button-primary" id="tourWalk">Show me around, in six steps</button>
+    <div class="tour-list" id="tourList"></div>
+  </dialog>
+  <dialog id="remoteDialog" aria-label="Using the remote">
+    <h2>Using the remote</h2><div class="remote-box"></div><button type="button" class="button button-outline" data-close>Close</button>
+  </dialog>
   <dialog id="wayDialog" aria-label="Go to a śloka"></dialog>
   <dialog id="paceDialog" aria-labelledby="paceName">
     <div class="dialog-heading"><h2 id="paceName">Pace</h2><button type="button" class="icon-button" data-close aria-label="Close pace"><svg class="icon"><use href="#i-close"></use></svg></button></div>
@@ -220,6 +232,7 @@
       <label>Tanpura pitch, for reading <select data-setting="pitch"><option value="C">C, 1 kaṭṭai</option><option value="D">D, 2 kaṭṭai</option><option value="E">E, 3 kaṭṭai</option><option value="F">F, 4 kaṭṭai</option><option value="G">G, 5 kaṭṭai</option><option value="A">A, 6 kaṭṭai</option></select></label>
       <label>Appearance <select data-setting="theme"><option value="sandhya">Night</option><option value="sandstone">Paper</option></select></label>
       <label>Daily reminder and your days <button type="button" class="button button-outline" id="openPractice">Open</button></label>
+      <label>What you can do here <button type="button" class="button button-outline" data-open-tour>Open</button></label>
       <label>What’s new <button type="button" class="button button-outline" id="openNews">Open</button></label>
       <label>The welcome <button type="button" class="button button-outline" id="openWelcome">See it again</button></label>
       <div class="offline-info" id="installArea" hidden>

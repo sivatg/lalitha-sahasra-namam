@@ -273,6 +273,7 @@
     let open = false, opened = null, token = 0, hideTimer = 0, artTimer = 0, artIndex = 0, artList = [];
     let repeat = 0, direction = 1, lastRoute = null, hidden = false, listKey = '', rate = saved.rate > 0 ? paceNear(saved.rate) : 1;
     let card = null, cardTimer = 0, entering = 0, carryOn = false, voiceless = false;
+    let touring = false; // the guide is showing the controls: nothing is saved, counted or hidden
     let wakeLock = null, enteredFromApp = false, lastSave = 0, sleepTimer = 0;
 
     async function loadDurga() {
@@ -428,7 +429,7 @@
     });
     Recordings.onChange(i => { if (i === 'lalita' && open && deck?.work === 'lalita') status(); });
 
-    const inShrine = () => Boolean(saved.shrine) && ShrineView.available();
+    const inShrine = () => !touring && Boolean(saved.shrine) && ShrineView.available();
     const gated = () => stage.classList.contains('gated');
 
     /** Puts the screen in the shrine or takes it out, as chosen. */
@@ -846,7 +847,7 @@
     }
 
     function remember(force = false) {
-      if (!deck || (!force && Date.now() - lastSave < 5000)) return;
+      if (!deck || touring || (!force && Date.now() - lastSave < 5000)) return;
       lastSave = Date.now();
       saved.places[deck.key] = { passage: deck.passages[index].id, seconds: audioSlot() >= 0 ? position : 0 };
       saved.last = {
@@ -908,7 +909,7 @@
     /* A quiet card between two parts. It shows only when moving forward, never over a recitation, and goes on by itself. */
     function showCard({ kicker, title, note, button }) {
       closeCard();
-      if (!getSettings().partCards) return;
+      if (!getSettings().partCards || touring) return;
       card = document.createElement('section');
       card.className = 'part-card night';
       card.setAttribute('aria-label', kicker + '. ' + title);
@@ -977,12 +978,13 @@
     let counted = 0, turnedAt = 0;
     setInterval(() => {
       const now = Date.now(), reciting = open && deck && (playing || (!document.hidden && (Tanpura.isOn() || now - turnedAt < 45000)));
-      if (reciting && counted) Practice.note(deck.key, Math.min(90, (now - counted) / 1000));
+      if (reciting && counted && !touring) Practice.note(deck.key, Math.min(90, (now - counted) / 1000));
       counted = reciting ? now : 0;
     }, 5000);
 
     /* At the end of a chapter the recitation goes on into the next one, when that has a recording. */
     function finished() {
+      if (touring) return;
       const lit = Practice.done() ? ' Today’s lamp is lit.' : '';
       if (deck.audio.first + deck.audio.cues.length - 1 < deck.passages.length) { status('End of the recording. The text continues.' + lit);
         // Those who chant the whole of it read on into the Uttara Bhāga, with the tanpura.
@@ -1040,10 +1042,11 @@
       stage.classList.remove('quiet');
       clearTimeout(hideTimer);
       hideTimer = setTimeout(() => {
-        if (!open || !playing || document.querySelector('dialog[open]')) return;
+        if (!open || !playing || touring || document.querySelector('dialog[open]')) return;
         const held = stage.querySelector('.stage-chrome :focus-visible');
         if (held && !isTv()) return;
         stage.classList.add('quiet');
+        Tour.tip('quiet', isTv() ? 'Up shows the controls. Left and right change the verse. OK pauses.' : 'Tap the screen to bring the controls back');
         if (isTv()) document.activeElement?.blur();
       }, isTv() ? 5000 : 4000);
     }
@@ -1412,6 +1415,7 @@
         if (target >= 0 && target !== index) { update(); go(target); return; }
       }
       update();
+      sound();
       dress();
       focusFirst();
       const chapter = deck.chapter;
@@ -1429,7 +1433,7 @@
     /* Asked once, by a reader who is about to begin: straight to the names, or with the two outer parts. */
     const bhagaDialog = document.getElementById('bhagaDialog');
     function ask() {
-      if (!open || deck?.work !== 'lalita' || getSettings().bhagasAsked || !getBhagas().length || playing) return;
+      if (!open || touring || deck?.work !== 'lalita' || getSettings().bhagasAsked || !getBhagas().length || playing) return;
       if (index > deck.passages.findIndex(passage => passage.id === 'S1') || document.querySelector('dialog[open]')) return;
       bhagaDialog.showModal();
       bhagaDialog.querySelector('button').focus();
@@ -1448,7 +1452,7 @@
       opened = true;
       if (!open) return;
       remember(true);
-      open = false;
+      open = touring = false;
       lastRoute = null;
       token++;
       deck = null;
@@ -1474,7 +1478,23 @@
     // On the recitation screen a new version waits, unless the app is in the background with nothing sounding.
     const busy = () => playing || Tanpura.isOn() || (open && !document.hidden);
 
-    return { show, hide, ask, busy, last: () => saved.last, place: key => saved.places[key]?.passage, focusFirst };
+    /** The guide begins or ends. leaving: the stage is about to close, and closing it must save nothing either. */
+    function tour(on, leaving = false) {
+      if (!on && playing) backend.pause();
+      if (on === touring || (!on && leaving && open)) return;
+      if (!on && deck) go(Math.max(0, deck.passages.findIndex(passage => passage.id === deck.start())));
+      touring = on;
+      if (!open || !deck) return;
+      closeCard();
+      sound();
+      dress();
+      renderControls();
+      wake();
+    }
+    // Play and the pace are shown where there is a recording. The reader's own place comes back at the end.
+    const sound = () => { if (touring && deck.audio && audioSlot() < 0) go(deck.audio.first); };
+
+    return { tour, show, hide, ask, busy, last: () => saved.last, place: key => saved.places[key]?.passage, focusFirst };
   };
 
   /* Android system Back and the TV remote's Back button. Returns false to leave the app. */
@@ -1482,6 +1502,7 @@
     const dialog = document.querySelector('dialog[open]');
     if (dialog?.id === 'welcome') return Welcome.back();
     if (dialog) { dialog.close(); return true; }
+    if (Tour.isOpen()) { Tour.end(); return true; }
     if (isTv() && !document.body.classList.contains('stage-open') && scrollY > innerHeight) {
       // Far down a long list, Back first returns to the top.
       window.scrollTo(0, 0);

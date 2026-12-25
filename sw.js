@@ -13,7 +13,7 @@ const SHELL_ASSETS = [
   './ambience.js',
   './tanpura.js',
   './tanpura.mp3',
-  './bell.js', './practice.js', './updates.js', './welcome.js', './finish.js', './welcome.css', './finish.css',
+  './bell.js', './practice.js', './updates.js', './welcome.js', './tour.js', './tour.css', './finish.js', './welcome.css', './finish.css',
   './recordings.js',
   './fonts/tiro-devanagari-sanskrit-devanagari-400-normal.woff2',
   './fonts/tiro-devanagari-sanskrit-latin-400-italic.woff2',

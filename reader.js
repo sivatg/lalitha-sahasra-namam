@@ -492,7 +492,7 @@
   function welcome(how) {
     Welcome.open({
       scripts: SCRIPTS, script: () => state.script, setScript, sample: id => indic(SCRIPT_SAMPLE[id], id), paintOpenings,
-      shrine: ShrineView.available, left() { Practice.render(); stage.focusFirst(); stage.ask(); },
+      shrine: ShrineView.available, tour: Tour.walk, left() { Practice.render(); stage.focusFirst(); stage.ask(); },
     }, how);
   }
 
@@ -511,6 +511,7 @@
       },
     },
   });
+  Tour.start({ stage });
   $('doorsBell').innerHTML = Welcome.bell;
   if (!ShrineView.available()) $('doorsTitle').textContent = 'Open the temple doors';
   const sky = document.querySelector('[data-scene="lalita"]');

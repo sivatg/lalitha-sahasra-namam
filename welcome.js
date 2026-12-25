@@ -4,7 +4,7 @@ window.Welcome = (() => {
   'use strict';
 
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const FIRST = ['door', 'script', 'days', 'begin'], VISIT = ['door', 'inside'];
+  const FIRST = ['door', 'script', 'days', 'begin'], ON_TV = ['door', 'remote', 'script', 'days', 'begin'], VISIT = ['door', 'inside'];
   let behind = false; // the shrine itself waits behind the doors
   let STEPS = FIRST, dialog = null, step = 0, timers = [], hooks = null, opening = false;
 
@@ -35,6 +35,7 @@ window.Welcome = (() => {
   const panels = {
     door: () => (STEPS === VISIT ? '' : '<h2>Devī Pārāyaṇa</h2><p>Lalitā Sahasranāmam and Durgā Saptaśatī, to hear, read and chant.</p>') +
       '<button type="button" class="button button-primary" data-go="ring">Ring the bell to enter</button>',
+    remote: () => '<h2>Your remote</h2><div class="remote-box">' + Tour.remoteHtml() + '</div><button type="button" class="button button-outline" data-go="next">Skip this</button>',
     script: () => '<h2>Which script do you read?</h2><p>You can change it on any screen.</p>' +
       '<div class="script-choices" role="radiogroup" aria-label="Script">' + SCRIPTS() + '</div><button type="button" class="button button-primary" data-go="next">Continue</button>',
     days() {
@@ -54,7 +55,7 @@ window.Welcome = (() => {
       ['#listen/durga/0', 's-durga-stuti', 'Saptaślokī Durgā', 'Seven verses, about a minute'],
       ['#durga', 's-durga', 'Durgā Saptaśatī', 'Thirteen chapters, a part at a time'],
     ].map(([href, art, name, note, shrine]) => '<a class="work" href="' + href + '" data-go="leave"' + (shrine ? ' data-enter-shrine' : '') + '><img src="./art/' + art + '.jpg" alt="" width="64" height="64"><span><b>' + name + '</b><small>' + note + '</small></span></a>').join('') +
-      '</div><button type="button" class="button button-outline" data-go="leave">Look around first</button>',
+      '</div><button type="button" class="button button-outline" data-go="tour">Show me around first</button>',
   };
 
   const later = (what, after) => timers.push(setTimeout(what, after));
@@ -66,7 +67,16 @@ window.Welcome = (() => {
     dialog.querySelector('.welcome-panel').innerHTML = '<div class="welcome-in">' + panels[name]() + '</div>';
     dialog.querySelector('.welcome-panel').scrollTop = 0;
     dialog.querySelector('[data-go="back"]').hidden = step < 2;
-    dialog.querySelector('.welcome-steps').innerHTML = step && STEPS === FIRST ? STEPS.slice(1).map((_, i) => '<i' + (i < step ? ' class="on"' : '') + '></i>').join('') : '';
+    dialog.querySelector('.welcome-steps').innerHTML = step && STEPS !== VISIT ? STEPS.slice(1).map((_, i) => '<i' + (i < step ? ' class="on"' : '') + '></i>').join('') : '';
+    if (name === 'remote') {
+      Tour.remote(dialog.querySelector('.remote-box'), () => {
+        const on = dialog.querySelector('.welcome-panel [data-go="next"]');
+        on.className = 'button button-primary';
+        on.textContent = 'Continue';
+        on.focus();
+      });
+      return;
+    }
     if (focus) (dialog.querySelector('.welcome-panel [aria-checked="true"], .welcome-panel .button-primary') || dialog.querySelector('.welcome-panel a'))?.focus({ preventScroll: true });
   }
 
@@ -77,7 +87,7 @@ window.Welcome = (() => {
     navigator.vibrate?.([18, 900, 14, 900, 10]);
     dialog.classList.add('rung');
     later(() => dialog.classList.add('parted'), calm() ? 0 : 800);
-    later(() => { opening = false; if (behind) { leave(true); return; } step = 1; paint(); }, calm() ? 500 : 3300);
+    later(() => { opening = false; if (behind) { leave(true); return; } if (STEPS === FIRST && document.documentElement.classList.contains('tv')) STEPS = ON_TV; step = 1; paint(); }, calm() ? 500 : 3300);
   }
 
   /** The doors swing shut and the bell comes back down, ready to be rung. */
@@ -151,6 +161,7 @@ window.Welcome = (() => {
         paint();
       }
       if (go === 'leave') leave();
+      if (go === 'tour') { leave(); hooks.tour(); }
     });
     // The calendar file carries the time, so the link follows the choice.
     dialog.addEventListener('change', () => setTimeout(() => dialog?.querySelector('[data-go="calendar"]')?.setAttribute('href', Practice.calendarLink())));
