@@ -375,16 +375,16 @@
     function meaningHtml(passage) {
       if (deck.work === 'durga') {
         const { english } = passage;
+        const ref = passage.ref?.split('.');
+        const source = ref ? '<p class="' + (english ? 'credit' : 'stage-unavailable') + '"><a class="text-link" href="#listen/durga/' + ref[0] + '/' + parseInt(ref[1], 10) +
+          '">Saptaśatī ' + escape(passage.ref) + '</a></p>' : '';
         if (english) {
           const [first, last] = english.n.split('-');
           return (last && english.n !== passage.n ? '<p class="credit">Mantras ' + first + '–' + last + ' together</p>' : '') +
             '<p class="english">' + escape(english.text) + '</p>' + (english.note ? '<p class="credit">' + escape(english.note) + '</p>' : '') +
-            '<p class="credit">Translation: F. Eden Pargiter, 1904</p>';
+            '<p class="credit">Translation: F. Eden Pargiter, 1904</p>' + source;
         }
-        const ref = passage.ref?.split('.');
-        return '<p class="stage-unavailable">No English translation for this passage yet.</p>' + (ref
-          ? '<p class="stage-unavailable"><a class="text-link" href="#listen/durga/' + ref[0] + '/' + parseInt(ref[1], 10) +
-            '">Saptaśatī ' + escape(passage.ref) + '</a></p>' : '');
+        return '<p class="stage-unavailable">No English translation for this passage yet.</p>' + source;
       }
       const script = getSettings().script;
       const credit = '<p class="credit">Translation: R. Ananthakrishna Sastry, 1925</p>';

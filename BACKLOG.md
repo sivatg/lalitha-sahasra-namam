@@ -20,7 +20,7 @@ Status: first version built (see "Daily use" in the README). Still open:
 
 - Done 24 December 2026: every Lalitā meaning is now Sastry’s 1925 wording, credited on screen. 950 of the 1,000 headings were found in the scan and compared. The other 50 could not be located in its machine-read text, so each was read on the page image. 48 matched and two were corrected: 3 (“lion-throne”) and 271 (“Īśvarī. Ruler”).
 - Dhyānam verses 2–4 need English from a named translator.
-- All 13 Durgā chapters show F. Eden Pargiter’s 1904 English (24 December 2026). A Sanskrit reader still needs to check the matching: start from `docs/review/durga-english.html`. Saptaślokī has no English yet. Newer translations (Jagadīśvarānanda, Coburn) need the publisher’s permission.
+- All 13 Durgā chapters show F. Eden Pargiter’s 1904 English (24 December 2026). A Sanskrit reader still needs to check the matching: start from `docs/review/durga-english.html`. The seven Saptaślokī verses take theirs from the same chapters. Newer translations (Jagadīśvarānanda, Coburn) need the publisher’s permission.
 - Confirm Sastry’s copyright position outside the United States. The 1925 book is old enough to be public domain there. India counts 60 years from the translator’s death, and the date was not found.
 - Physical-device audio session on a phone and on iOS Safari, including lock screen, calls and headphones. TalkBack and VoiceOver pass.
 - Practitioner review of the paintings, including whether Suratha, Samādhi, Viṣṇu and the gods should wear the sacred thread. None does now. If one is added it goes on the left shoulder (see `docs/DESIGN-LANGUAGE.md`).
