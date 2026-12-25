@@ -147,10 +147,12 @@
   }
 
   function nativeBackend(emit) {
-    plugin.addListener('state', emit);
+    // A report of the last recording must not be read as a place in the one being loaded.
+    let loading = 0;
+    plugin.addListener('state', state => { if (!loading) emit(state); });
     const call = (name, args) => plugin[name](args).catch(() => emit({ playing: false, position: 0, error: true }));
     return {
-      load: track => call('load', track),
+      load(track) { loading++; return plugin.load(track).then(() => loading--, () => { loading--; emit({ playing: false, position: 0, error: true }); }); },
       describe() {},
       play: () => call('play'),
       pause: () => call('pause'),
@@ -294,21 +296,29 @@
       // The Pūrva Bhāga goes before the Dhyānam and the Uttara Bhāga after the names, for those who chant them.
       const outer = getSettings().bhagas ? getBhagas() : [], before = outer.filter(verse => verse.category === 'purva');
       const all = [...before, ...verses, ...outer.filter(verse => verse.category === 'uttara')];
-      const first = all.findIndex(verse => verse.id === ids[0]);
+      const complete = ids.length === verses.length, sung = window.bhagaCues || {};
+      // Up to three recordings, chanted as one: the Pūrva Bhāga, the Dhyānam with the names, and the Uttara Bhāga.
+      const part = (key, ids, cues, sa, covers) => ids.length && ids.every(id => cues[id]) ? {
+        key, sa, src: Recordings.path(key), streamed: Recordings.available, covers, credit: 'Study recording, synthesized with Vāgdhenu',
+        first: all.findIndex(verse => verse.id === ids[0]), cues: [...ids.map(id => cues[id][0]), cues[ids.at(-1)].at(-1)],
+        lines: [...ids.flatMap(id => cues[id].slice(0, -1)), cues[ids.at(-1)].at(-1)],
+      } : null;
+      const of = category => outer.filter(verse => verse.category === category).map(verse => verse.id);
+      const names = part('lalita', ids, cues, window.lalitaSa, complete ? before.length ? 'the Dhyānam and the names' : 'the whole hymn'
+        : 'Ślokas 1–' + passageTitle(verses.find(verse => verse.id === ids.at(-1)) || verses[0]).match(/\d+(?!.*\d)/)[0]);
+      const parts = [part('purva', of('purva'), sung.purva || {}, window.bhagaSa, 'the Pūrva Bhāga'), names,
+        part('uttara', of('uttara'), sung.uttara || {}, window.bhagaSa, 'the Uttara Bhāga')].filter(Boolean);
+      const timed = Object.assign({}, cues, sung.purva, sung.uttara);
       return {
         whole: Boolean(outer.length), work: 'lalita', key: 'lalita', album: 'Śrī Lalitā Sahasranāmam', heading: 'Śrī Lalitā Sahasranāmam',
         passages: all.map(verse => ({
           id: verse.id, title: passageTitle(verse), scripts: verse.scripts, verse,
-          lines: cues[verse.id]?.length === verse.scripts.dev.split('\n').length + 1 ? cues[verse.id] : undefined,
+          lines: timed[verse.id]?.length === verse.scripts.dev.split('\n').length + 1 ? timed[verse.id] : undefined,
         })),
         start: () => saved.places.lalita?.passage || lalita.place() || all[0].id,
         isSaved: i => lalita.isSaved(all[i].id),
         toggleSave: i => lalita.toggleSave(all[i].id),
-        audio: ids.length ? {
-          sa: window.lalitaSa, src: Recordings.path('lalita'), streamed: Recordings.available, first, cues: [...ids.map(id => cues[id][0]), cues[ids.at(-1)].at(-1)],
-          covers: ids.length === verses.length ? before.length ? 'the Dhyānam and the names' : 'the whole hymn' : 'Ślokas 1–' + passageTitle(all[first + ids.length - 1]).match(/\d+(?!.*\d)/)[0], credit: 'Study recording, synthesized with Vāgdhenu',
-          lines: [...ids.flatMap(id => cues[id].slice(0, -1)), cues[ids.at(-1)].at(-1)],
-        } : null,
+        parts, audio: names || null,
         art: passage => {
           const early = /^S(\d+)$/.exec(passage.id);
           return early && Number(early[1]) <= 20
@@ -351,6 +361,9 @@
         thumb: 'art/thumb-durga.jpg',
       };
     }
+
+    /** The recording that holds a passage. deck.audio is always the one that holds the reader's place, where there is one. */
+    const partOf = i => (deck.parts || [deck.audio]).find(part => part && i >= part.first && i < part.first + part.cues.length - 1);
 
     const audioSlot = (i = index) => {
       const slot = deck?.audio ? i - deck.audio.first : -1;
@@ -427,7 +440,7 @@
         status('The shrine cannot be shown on this device.');
       },
     });
-    Recordings.onChange(i => { if (i === 'lalita' && open && deck?.work === 'lalita') status(); });
+    Recordings.onChange(i => { if (typeof i === 'string' && open && deck?.work === 'lalita') status(); });
 
     const inShrine = () => !touring && Boolean(saved.shrine) && ShrineView.available();
     const gated = () => stage.classList.contains('gated');
@@ -655,7 +668,7 @@
     }
 
     /** Where a passage begins in its recording, as the clock under the scrubber shows it. Empty where there is no recording. */
-    const when = i => audioSlot(i) >= 0 ? clock(deck.audio.cues[audioSlot(i)]) : '';
+    const when = i => { const part = partOf(i); return part ? clock(part.cues[i - part.first]) : ''; };
 
     // Without a recording for this passage, the lit action is to read on.
     const main = () => $(stage.classList.contains('unvoiced') ? 'onward' : 'play');
@@ -667,13 +680,13 @@
     /** Every passage has its share of the arch, as long as it takes to chant. Those without a recording count as the usual length. */
     function layWay() {
       if (deck.work !== 'lalita') { way = null; return; }
-      const cues = deck.audio?.cues || [], first = deck.audio?.first ?? 0, usual = cues.length > 1 ? (cues.at(-1) - cues[0]) / (cues.length - 1) : 1;
+      const cues = deck.audio?.cues || [], usual = cues.length > 1 ? (cues.at(-1) - cues[0]) / (cues.length - 1) : 1;
       const at = [0];
-      deck.passages.forEach((_, i) => at.push(at[i] + (cues[i - first + 1] - cues[i - first] || usual)));
+      deck.passages.forEach((_, i) => { const part = partOf(i), n = i - part?.first; at.push(at[i] + (part ? part.cues[n + 1] - part.cues[n] : usual)); });
       const total = at.at(-1), names = deck.passages.findIndex(passage => passage.id === 'S1');
       const hundreds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(h => deck.passages.findIndex(({ verse }) => verse.namas?.some(nama => nama.n === h * 100 + 1)));
       const dhyanam = deck.passages.findIndex(({ verse }) => verse.category === 'dhyanam'), after = deck.passages.findIndex(({ verse }) => verse.category === 'uttara');
-      way = { at: at.map(x => x / total), total, names, dhyanam, after, hundreds, whole: cues.length === deck.passages.length + 1 };
+      way = { at: at.map(x => x / total), total, names, dhyanam, after, hundreds, whole: deck.passages.every((_, i) => partOf(i)) };
     }
 
     /** What a passage is called: its number among the ślokas, or its place in the Dhyānam. */
@@ -745,8 +758,9 @@
     }
 
     function renderPaces() {
+      const length = (deck.parts || [deck.audio]).reduce((sum, part) => sum + part.cues.at(-1), 0);
       document.getElementById('paces').innerHTML = PACES.map(([value, name]) => '<button type="button" role="radio" data-pace="' + value +
-        '" aria-checked="' + (value === rate) + '"><b>' + name + '</b><small>' + lasts(deck.audio.cues.at(-1) / value) + '</small></button>').join('');
+        '" aria-checked="' + (value === rate) + '"><b>' + name + '</b><small>' + lasts(length / value) + '</small></button>').join('');
     }
     document.getElementById('paces').addEventListener('click', event => {
       const button = event.target.closest('[data-pace]');
@@ -832,6 +846,20 @@
       }
     }
 
+    // Every part of the recitation is kept, one after the other.
+    let keeping = null;
+    async function keepAll() {
+      const mine = keeping = { key: '' };
+      let problem = '';
+      for (const { key } of deck.parts) {
+        mine.key = key;
+        problem = await Recordings.keep(key);
+        if (problem || keeping !== mine) break;
+      }
+      if (keeping === mine) keeping = null;
+      if (open && deck?.work === 'lalita') status(problem || undefined);
+    }
+
     function status(message) {
       const bare = message === undefined && audioSlot() < 0;
       $('status').innerHTML = '<span' + (bare ? ' class="bare"' : '') + '>' + escape(message ?? (bare ? 'No recording here yet. Read at your own pace.' : deck.audio.credit)) + '</span>';
@@ -840,9 +868,11 @@
       }
       // The chapters are kept from the Durgā page. Lalitā is kept from here.
       if (message === undefined && !bare && deck.work === 'lalita' && Recordings.available && window.lalitaRecording) {
-        const done = Recordings.progress('lalita');
-        $('status').insertAdjacentHTML('beforeend', Recordings.isKept('lalita') ? '<span>. Kept on this device</span>'
-          : ' <button type="button" data-stage="keep">' + (done !== null ? 'Saving, ' + Math.round(done * 100) + '%. Stop' : 'Keep offline, ' + Recordings.size('lalita')) + '</button>');
+        const keys = deck.parts.map(part => part.key), left = keys.filter(key => !Recordings.isKept(key));
+        const total = keys.reduce((sum, key) => sum + Recordings.bytes(key), 0);
+        const done = keeping ? keys.reduce((sum, key) => sum + Recordings.bytes(key) * (Recordings.isKept(key) ? 1 : Recordings.progress(key) ?? 0), 0) / total : null;
+        $('status').insertAdjacentHTML('beforeend', !left.length ? '<span>. Kept on this device</span>'
+          : ' <button type="button" data-stage="keep">' + (done !== null ? 'Saving, ' + Math.round(done * 100) + '%. Stop' : 'Keep offline, ' + (left.reduce((sum, key) => sum + Recordings.bytes(key), 0) / 1e6).toFixed(1) + ' MB') + '</button>');
       }
     }
 
@@ -878,7 +908,7 @@
       cycleArt();
     }
 
-    function go(next, { fromAudio = false } = {}) {
+    function go(next, { fromAudio = false, carry = false } = {}) {
       // Past the last mantra of a chapter, carry on into the next one.
       if (next === deck.passages.length && deck.next && !fromAudio) {
         entering = deck.chapter + 1;
@@ -888,20 +918,25 @@
       }
       if (!deck.passages[next] || next === index) return;
       direction = next > index ? 1 : -1;
-      const names = !fromAudio && !playing && next === index + 1 && deck.work === 'lalita' && deck.passages[next].id === 'S1';
-      const after = !fromAudio && !playing && next === index + 1 && deck.passages[next].id === 'U1';
+      const names = !fromAudio && !carry && !playing && next === index + 1 && deck.work === 'lalita' && deck.passages[next].id === 'S1';
+      const after = !fromAudio && !carry && !playing && next === index + 1 && deck.passages[next].id === 'U1';
       index = next;
+      const part = partOf(index), swap = Boolean(part) && part !== deck.audio, resume = swap && (carry || playing);
+      if (swap) deck.audio = part;
       stage.classList.remove('revealed');
       const slot = audioSlot();
       if (!fromAudio) {
         turnedAt = Date.now();
-        if (slot >= 0) { position = deck.audio.cues[slot]; backend.seek(position); }
+        if (slot >= 0) position = deck.audio.cues[slot];
+        if (swap) { playing = false; backend.load(track(position)); backend.repeat(repeat > 0); }
+        else if (slot >= 0) backend.seek(position);
         else if (playing) backend.pause();
         $('announce').textContent = deck.passages[index].title;
       }
       update({ animate: true });
       status();
       remember(true);
+      if (resume) play();
       if (after) showCard({ kicker: 'Part 4 of 4', title: 'Uttara Bhāga', note: 'The fruits of chanting the names', button: 'Begin' });
       if (names) showCard({ kicker: deck.whole ? 'Part 3 of 4' : 'Part 2 of 2', title: 'The thousand names', note: '182 ślokas', button: 'Begin' });
     }
@@ -949,7 +984,7 @@
 
     function onState(state) {
       if (!open || !deck?.audio) return;
-      if (state.error) { playing = false; Tanpura.accompany(); renderControls(); status(deck.audio.streamed && !Recordings.isKept(deck.chapter ?? 'lalita')
+      if (state.error) { playing = false; Tanpura.accompany(); renderControls(); status(deck.audio.streamed && !Recordings.isKept(deck.audio.key ?? deck.chapter)
         ? 'This recording is not on this device. Connect to play it, or read at your own pace.' : 'The recording could not play.'); return; }
       const changed = playing !== state.playing;
       playing = state.playing;
@@ -986,6 +1021,8 @@
     function finished() {
       if (touring) return;
       const lit = Practice.done() ? ' Today’s lamp is lit.' : '';
+      const onward = deck.audio.first + deck.audio.cues.length - 1;
+      if (partOf(onward)) { go(onward, { carry: true }); return; } // the next part has a recording of its own
       if (deck.audio.first + deck.audio.cues.length - 1 < deck.passages.length) { status('End of the recording. The text continues.' + lit);
         // Those who chant the whole of it read on into the Uttara Bhāga, with the tanpura.
         if (deck.whole && deck.passages[index + 1]?.verse.category === 'uttara') {
@@ -1081,7 +1118,7 @@
         scene: shrineOpen ? { farewell: shrine.farewell, front: shrine.front, where: shrine.where, swing: shrine.swing, offer: shrine.offer } : null,
         quiet: () => Tanpura.stop(),
         home() { restart(); location.hash = 'home'; },
-        again() { restart(); if (deck?.whole) return; Tanpura.stop(); if (deck?.audio) play(); },
+        again() { restart(); if (!deck?.audio || audioSlot() < 0) return; Tanpura.stop(); play(); },
         left() {
           stage.classList.remove('closing');
           if (!open) { focusFirst(); return; }
@@ -1133,8 +1170,8 @@
       if (action === 'flowers') { shrine.offer(); $('announce').textContent = 'Flowers offered'; }
       if (action === 'above') shrine.raise();
       if (action === 'keep') {
-        if (Recordings.progress('lalita') !== null) Recordings.cancel('lalita');
-        else Recordings.keep('lalita').then(problem => { if (problem && open && deck?.work === 'lalita') status(problem); });
+        if (keeping) { const { key } = keeping; keeping = null; Recordings.cancel(key); }
+        else keepAll();
       }
       // A tap on the grabber steps through the sheet heights, for those who do not drag.
       if (action === 'size' && !dragged) {
@@ -1389,6 +1426,7 @@
         deck = route.work === 'lalita' ? lalitaDeck() : durgaDeck(route.chapter);
         const wanted = ends || route.passage || deck.start();
         index = Math.max(0, deck.passages.findIndex(passage => passage.id.toUpperCase() === wanted.toUpperCase()));
+        deck.audio = partOf(index) || deck.audio;
         playing = false;
         listKey = '';
         hidden = false;

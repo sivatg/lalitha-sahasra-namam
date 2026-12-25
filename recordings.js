@@ -11,9 +11,10 @@ window.Recordings = (() => {
   let kept = new Set(), tracks = {};
 
   /** The version in the address changes with the recording, so a new render is never mixed with an old copy. */
-  // i is a chapter number, or 'lalita'. The build adds window.lalitaRecording to recitation-cues.js.
-  const about = i => i === 'lalita' ? window.lalitaRecording : tracks[i];
-  const path = i => 'audio/' + (i === 'lalita' ? i : 'devi-' + i) + '.mp3' + (native || i === 0 || !about(i)?.v ? '' : '?v=' + about(i).v);
+  // i is a chapter number, or 'lalita', 'purva' or 'uttara'. The build adds window.lalitaRecording and window.bhagaRecordings to their timings.
+  const NAMED = ['lalita', 'purva', 'uttara'];
+  const about = i => i === 'lalita' ? window.lalitaRecording : NAMED.includes(i) ? window.bhagaRecordings?.[i] : tracks[i];
+  const path = i => 'audio/' + (NAMED.includes(i) ? i : 'devi-' + i) + '.mp3' + (native || i === 0 || !about(i)?.v ? '' : '?v=' + about(i).v);
   const url = i => new URL('./' + path(i), location.href.split('#')[0]).href;
   const tell = i => listeners.forEach(listener => listener(i));
 
@@ -24,10 +25,10 @@ window.Recordings = (() => {
     try {
       const cache = await caches.open(CACHE);
       const wanted = new Map(Object.keys(tracks).filter(i => i !== '0').map(i => [url(Number(i)), Number(i)]));
-      if (window.lalitaRecording) wanted.set(url('lalita'), 'lalita');
+      for (const i of NAMED) if (about(i)) wanted.set(url(i), i);
       const found = new Set();
       for (const { url: stored } of await cache.keys()) {
-        if (!list && !stored.includes('/lalita.mp3')) continue; // the chapters are not known yet
+        if (!list && !/\/(lalita|purva|uttara)\.mp3/.test(stored)) continue; // the chapters are not known yet
         if (wanted.has(stored)) found.add(wanted.get(stored));
         else await cache.delete(stored);
       }
@@ -83,6 +84,7 @@ window.Recordings = (() => {
     cancel: i => jobs.get(i)?.abort.abort(),
     isKept: i => kept.has(i),
     progress: i => jobs.get(i)?.done ?? null,
+    bytes: i => about(i)?.bytes || 0,
     size: i => (about(i).bytes / 1e6).toFixed(1) + ' MB',
     onChange: listener => listeners.add(listener),
   };

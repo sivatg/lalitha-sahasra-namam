@@ -37,6 +37,15 @@ for (const [i, rows] of chapters.entries()) {
 if (!tracks[0]) throw Error('Missing Saptaślokī');
 fs.writeFileSync(path.join(rootDir,'data/tracks.json'), JSON.stringify(tracks));
 
+// Every verse of the Pūrva and Uttara Bhāga is timed, one after the other.
+const timed = {};
+new Function('window', fs.readFileSync(path.join(rootDir, 'bhaga-cues.js'), 'utf8'))(timed);
+for (const name of ['purva', 'uttara']) {
+  const rows = JSON.parse(fs.readFileSync(path.join(rootDir, 'data/bhaga.json'))).filter(row => row.category === name), cues = timed.bhagaCues[name];
+  if (rows.map(row => row.id).join() !== Object.keys(cues).join() || rows.some((row, i) => cues[row.id][0] !== (i ? cues[rows[i - 1].id].at(-1) : 0) ||
+      cues[row.id].length !== row.scripts.dev.split('\n').length + 1 || cues[row.id].some((t, j, all) => j && t <= all[j - 1]))) throw Error('bhaga-cues.js does not fit the text of ' + name);
+}
+
 const paintings = fs.readdirSync(path.join(rootDir, 'art')).filter(name => /\.(webp|jpg)$/.test(name)).map(name => 'art/' + name);
 
 const news = JSON.parse(fs.readFileSync(path.join(rootDir, 'data/whats-new.json')));
@@ -52,8 +61,8 @@ const RUNTIME_FILES = [
   ...fs.readdirSync(path.join(rootDir, 'fonts')).map(name => 'fonts/' + name),
   'design.css',
   'reader.js',
-  'recitation-cues.js',
-  'audio/lalita.mp3',
+  'recitation-cues.js', 'bhaga-cues.js',
+  'audio/lalita.mp3', 'audio/purva.mp3', 'audio/uttara.mp3',
   'manifest.json',
   'sw.js',
   'icon.svg',
@@ -82,9 +91,12 @@ for (const relPath of RUNTIME_FILES) {
   fs.copyFileSync(src, dest);
 }
 // The same version and size for Lalitā, beside its timings.
-const lalita = fs.readFileSync(path.join(rootDir, 'audio/lalita.mp3'));
-fs.appendFileSync(path.join(wwwDir, 'recitation-cues.js'), 'window.lalitaRecording = Object.freeze(' +
-  JSON.stringify({ v: createHash('sha256').update(lalita).digest('hex').slice(0, 10), bytes: lalita.length }) + ');\n');
+const about = name => {
+  const recording = fs.readFileSync(path.join(rootDir, 'audio', name + '.mp3'));
+  return { v: createHash('sha256').update(recording).digest('hex').slice(0, 10), bytes: recording.length };
+};
+fs.appendFileSync(path.join(wwwDir, 'recitation-cues.js'), 'window.lalitaRecording = Object.freeze(' + JSON.stringify(about('lalita')) + ');\n');
+fs.appendFileSync(path.join(wwwDir, 'bhaga-cues.js'), 'window.bhagaRecordings = Object.freeze(' + JSON.stringify({ purva: about('purva'), uttara: about('uttara') }) + ');\n');
 
 const sw = path.join(wwwDir, 'sw.js');
 const hash = createHash('sha256');
