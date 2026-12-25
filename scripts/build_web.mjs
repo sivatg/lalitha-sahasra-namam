@@ -35,9 +35,13 @@ fs.writeFileSync(path.join(rootDir,'data/tracks.json'), JSON.stringify(tracks));
 
 const paintings = fs.readdirSync(path.join(rootDir, 'art')).filter(name => /\.(webp|jpg)$/.test(name)).map(name => 'art/' + name);
 
+const news = JSON.parse(fs.readFileSync(path.join(rootDir, 'data/whats-new.json')));
+if (!news.length || new Set(news.map(entry => entry.id)).size !== news.length ||
+    news.some(entry => !entry.title || !/^\d{4}-\d\d-\d\d$/.test(entry.date) || !entry.items?.length)) throw Error('data/whats-new.json: each entry needs its own id, a date, a title and items');
+
 const RUNTIME_FILES = [
   'shrine.js', 'shrine-view.js', 'shrine.css', 'shrine/lalita.webp', 'shrine/durga.webp', 'shrine/card.webp', 'data/voice-light.json',
-  'scene.js', 'ambience.js', 'tanpura.js', 'recordings.js', 'listen.js', 'listen.css', ...paintings,
+  'scene.js', 'ambience.js', 'tanpura.js', 'bell.js', 'practice.js', 'updates.js', 'data/whats-new.json', 'welcome.js', 'welcome.css', 'recordings.js', 'listen.js', 'listen.css', ...paintings,
   'devi.js', 'data/devi.json', 'data/devi-en.json', 'data/tracks.json', 'durga.webp', 'lalita.webp',
   ...Object.keys(tracks).map(i => 'audio/devi-' + i + '.mp3'),
   'index.html',

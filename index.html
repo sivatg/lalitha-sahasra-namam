@@ -16,10 +16,15 @@
   <link rel="stylesheet" href="./design.css?v=17">
   <link rel="stylesheet" href="./listen.css">
   <link rel="stylesheet" href="./shrine.css">
+  <link rel="stylesheet" href="./welcome.css">
   <script src="./recitation-cues.js" defer></script>
   <script src="./scene.js" defer></script>
   <script src="./ambience.js" defer></script>
   <script src="./tanpura.js" defer></script>
+  <script src="./bell.js" defer></script>
+  <script src="./practice.js" defer></script>
+  <script src="./updates.js" defer></script>
+  <script src="./welcome.js" defer></script>
   <script src="./recordings.js" defer></script>
   <script src="./shrine-view.js" defer></script>
   <script src="./listen.js" defer></script>
@@ -69,6 +74,7 @@
         <a href="#learn" data-nav="learn"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>Names</a>
       </nav>
       <div class="header-actions">
+        <button type="button" class="script-button" data-dialog="scriptDialog"><span class="sr-only">Script: </span><span data-script-name></span></button>
         <button type="button" class="icon-button" id="searchButton" data-dialog="indexDialog" aria-label="Find a passage" title="Find a passage (Ctrl/⌘ K)"><svg class="icon"><use href="#i-search"></use></svg></button>
         <button type="button" class="icon-button type-button" data-dialog="settingsDialog" aria-label="Reading settings" title="Reading settings">Aa</button>
       </div>
@@ -76,7 +82,8 @@
   </header>
 
   <div class="storage-banner" id="storageBanner" hidden>Reading settings and saved verses are available for this session only.</div>
-  <div class="update-banner" id="updateBanner" role="status" hidden><span>A new version is ready.</span><button type="button" class="button" id="reload">Reload</button></div>
+  <div class="update-banner news-banner" id="newsBanner" role="status" hidden><span id="newsText"></span><button type="button" class="button" id="newsOpen">What’s new</button><button type="button" class="icon-button" id="newsClose" aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+  <div class="update-banner due-banner" id="dueBanner" role="alert" hidden><span id="dueText"></span><button type="button" class="button button-outline" id="dueLater">Later</button><button type="button" class="button" id="dueBegin">Begin</button></div>
   <div class="sr-only" id="srAnnouncer" role="status" aria-live="polite"></div>
   <main id="mainContent" tabindex="-1">
     <section id="home" aria-labelledby="welcomeTitle">
@@ -87,6 +94,10 @@
       </div>
       <div class="ground">
         <a class="continue" id="continue" href="#listen/lalita/D1"><span><small id="continueKicker">Begin</small><b id="continueTitle">Dhyānam 1</b></span><svg class="icon"><use href="#i-play"></use></svg></a>
+        <section class="today" aria-label="Your days of chanting">
+          <button type="button" class="today-open" id="todayOpen" data-dialog="practiceDialog"><span class="week" id="todayLamps" aria-hidden="true"></span><span class="today-row"><span><b id="todayTitle">Not chanted yet</b><small id="todayNote">See your days</small></span></span></button>
+          <button type="button" class="button" id="todayMark">I chanted today</button>
+        </section>
         <a class="shrine-card" id="shrineCard" href="#listen/lalita" data-enter-shrine hidden><img src="./shrine/card.webp" alt="" width="900" height="420"><span><b>Enter the shrine</b><small>A lamp for each of the thousand names</small></span></a>
         <h2>In one sitting</h2>
         <div class="works">
@@ -165,17 +176,39 @@
     <label class="search-field"><svg class="icon"><use href="#i-search"></use></svg><span class="sr-only">Find a śloka, name, chapter or mantra</span><input type="search" id="jumpSearch" placeholder="Mahisha, 4.12, śloka 12 or #1000" autocomplete="off" autofocus></label>
     <div class="jump-list" id="jumpList"></div>
   </dialog>
+  <dialog id="newsDialog" aria-label="What’s new">
+    <div class="dialog-heading"><h2>What’s new</h2><button type="button" class="icon-button" data-close aria-label="Close what’s new"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+    <div id="newsList" class="news-list"></div>
+  </dialog>
+  <dialog id="scriptDialog" aria-label="Script">
+    <div class="dialog-heading"><h2>Which script do you read?</h2><button type="button" class="icon-button" data-close aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+    <div class="script-choices" role="radiogroup" aria-label="Script" data-script-choices></div>
+    <div class="settings"><label>Show English letters below as well <input data-setting="dualScript" type="checkbox" role="switch"></label></div>
+  </dialog>
+  <dialog id="practiceDialog" aria-label="Your days">
+    <div class="dialog-heading"><h2>Your days</h2><button type="button" class="icon-button" data-close aria-label="Close your days"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+    <div class="month-bar"><button type="button" class="icon-button" data-month="-1" aria-label="Earlier month"><svg class="icon"><use href="#i-back"></use></svg></button><b id="monthName" aria-live="polite"></b><button type="button" class="icon-button" id="monthNext" data-month="1" aria-label="Later month"><svg class="icon"><use href="#i-arrow"></use></svg></button></div>
+    <div class="month" id="monthDays"></div>
+    <p class="month-note" id="monthNote" role="status"></p>
+    <p class="reminder-note">A day is lit after three minutes of recitation or at the end of a text. Tap any day to change it. This record stays on this device.</p>
+    <h2 class="reminder-title">Daily reminder</h2>
+    <div class="settings" id="reminderArea"></div>
+  </dialog>
   <dialog id="settingsDialog" aria-label="Reading settings">
     <div class="dialog-heading"><h2>Reading settings</h2><button type="button" class="icon-button" data-close aria-label="Close reading settings"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+    <div class="script-choices" role="radiogroup" aria-label="Script" data-script-choices></div>
     <p class="sample" id="sample" aria-hidden="true"></p>
     <div class="settings">
-      <label>Reading script<select data-setting="script"><option value="tam">Tamil</option><option value="dev">Devanagari</option><option value="iast">IAST (Roman)</option><option value="tel">Telugu</option></select></label>
       <label>Text size <input data-setting="fontScale" type="range" min="0.85" max="1.35" step="0.05"></label>
-      <label>Show IAST alongside the main script <input data-setting="dualScript" type="checkbox" role="switch"></label>
+      <label>Show English letters below as well <input data-setting="dualScript" type="checkbox" role="switch"></label>
       <label>Show word breaks in Names <input data-setting="sandhi" type="checkbox" role="switch"></label>
       <label>Show a card when a new part begins <input data-setting="partCards" type="checkbox" role="switch"></label>
+      <label>Ring temple bells <input data-setting="bells" type="checkbox" role="switch"></label>
       <label>Tanpura pitch <select data-setting="pitch"><option value="C">C, 1 kaṭṭai</option><option value="D">D, 2 kaṭṭai</option><option value="E">E, 3 kaṭṭai</option><option value="F">F, 4 kaṭṭai</option><option value="G">G, 5 kaṭṭai</option><option value="A">A, 6 kaṭṭai</option></select></label>
       <label>Appearance <select data-setting="theme"><option value="sandhya">Night</option><option value="sandstone">Paper</option></select></label>
+      <label>Daily reminder and your days <button type="button" class="button button-outline" id="openPractice">Open</button></label>
+      <label>What’s new <button type="button" class="button button-outline" id="openNews">Open</button></label>
+      <label>The welcome <button type="button" class="button button-outline" id="openWelcome">See it again</button></label>
       <div class="offline-info" id="installArea" hidden>
         <p id="offlineStatus" role="status">Preparing offline reading…</p>
         <button id="installApp" type="button" class="button button-outline" hidden>Install Devī Pārāyaṇa</button>

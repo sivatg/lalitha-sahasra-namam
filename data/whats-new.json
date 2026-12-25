@@ -1,0 +1,43 @@
+[
+ {
+  "id": "2026-12-25-days",
+  "date": "2026-12-25",
+  "title": "A lamp for each day",
+  "items": [
+   "A lamp is lit for each day you chant. If you chant from memory or a book, tap “I chanted today”.",
+   "Set a daily reminder. It starts at 6:00 PM, and you can pick any time. In the web app, it is added to your calendar.",
+   "Changing the script is now one tap. Look for the button that says தமிழ், at the top of every screen.",
+   "A new welcome: ring the temple bell and the doors open. To see it, tap Aa, then “See it again”.",
+   "The app now updates by itself, and never in the middle of a recitation."
+  ]
+ },
+ {
+  "id": "2026-12-25-chapter-4",
+  "date": "2026-12-25",
+  "title": "More to hear",
+  "items": [
+   "Durgā chapters 2, 3 and 4 can now be heard in full.",
+   "Lalitā can now be heard from Śloka 1 to 16. More ślokas are on the way.",
+   "Recordings no longer fill your phone. Tap “Keep offline” to save one."
+  ]
+ },
+ {
+  "id": "2026-12-25-shrine",
+  "date": "2026-12-25",
+  "title": "The shrine",
+  "items": [
+   "Enter a temple at night, where each of the thousand names lights a lamp.",
+   "Tamil is now the first script for new readers. A script you chose before stays as it was.",
+   "Each śloka shows its time in the recording, and long verses fit the screen."
+  ]
+ },
+ {
+  "id": "2026-12-24-english",
+  "date": "2026-12-24",
+  "title": "Meanings you can trust",
+  "items": [
+   "Every Lalitā name has R. Ananthakrishna Sastry’s meaning, checked against the 1925 book.",
+   "All 13 Durgā chapters and Saptaślokī show F. Eden Pargiter’s English of 1904."
+  ]
+ }
+]

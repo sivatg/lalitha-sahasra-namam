@@ -12,6 +12,7 @@ const SHELL_ASSETS = [
   './scene.js',
   './ambience.js',
   './tanpura.js',
+  './bell.js', './practice.js', './updates.js', './welcome.js', './welcome.css',
   './recordings.js',
   './fonts/tiro-devanagari-sanskrit-devanagari-400-normal.woff2',
   './fonts/tiro-devanagari-sanskrit-latin-400-italic.woff2',
@@ -39,7 +40,7 @@ const SHELL_ASSETS = [
 ];
 
 const DATA_ASSETS = [
-  './data/devi.json', './data/devi-en.json', './data/tracks.json', './data/verses.json', './data/voice-light.json'
+  './data/devi.json', './data/devi-en.json', './data/tracks.json', './data/verses.json', './data/voice-light.json', './data/whats-new.json'
 ];
 
 function offlineHtmlResponse() {
@@ -193,6 +194,8 @@ self.addEventListener('fetch', (event) => {
   if (url.protocol !== 'http:' && url.protocol !== 'https:') {
     return;
   }
+
+  if (url.pathname.startsWith('/reminder/')) return; // the calendar file, made by worker.js
 
   if (request.mode === 'navigate') {
     event.respondWith(handleNavigation(event));

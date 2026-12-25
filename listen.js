@@ -9,6 +9,7 @@
     root.classList.add('tv');
     // Reaching a search field must not open the on-screen keyboard, which would take over the arrow keys.
     for (const field of document.querySelectorAll('input[type="search"]')) field.readOnly = true;
+    window.Practice?.render();
   };
   if (new URLSearchParams(location.search).has('tv')) markTv();
   plugin?.device().then(info => {
@@ -356,7 +357,8 @@
           '<div class="stage-frame" data-el="frame"></div>' +
           '<button type="button" class="stage-caption" data-stage="art" data-el="caption" aria-label="Show the next painting"></button></div>' +
         '<header class="stage-top stage-chrome"><button type="button" data-stage="back" aria-label="Back">' + icon('back') + '</button>' +
-          '<button type="button" data-dialog="settingsDialog" aria-label="Script and text size">Aa</button></header>' +
+          '<span class="stage-side"><button type="button" class="script-button" data-dialog="scriptDialog"><span class="sr-only">Script: </span><span data-script-name></span></button>' +
+          '<button type="button" data-dialog="settingsDialog" aria-label="Text size and settings">Aa</button></span></header>' +
         '<div class="stage-main">' +
           '<button type="button" class="stage-grab" data-stage="size" data-el="grab" aria-label="Resize the text sheet"></button>' +
           '<div class="stage-title stage-chrome"><h1 data-el="heading"></h1>' +
@@ -748,6 +750,7 @@
       stage.classList.remove('revealed');
       const slot = audioSlot();
       if (!fromAudio) {
+        turnedAt = Date.now();
         if (slot >= 0) { position = deck.audio.cues[slot]; backend.seek(position); }
         else if (playing) backend.pause();
         $('announce').textContent = deck.passages[index].title;
@@ -813,11 +816,20 @@
       if (state.ended) finished();
     }
 
+    /* The log of days counts time with the voice or the tanpura, and silent reading while the pages are being turned. */
+    let counted = 0, turnedAt = 0;
+    setInterval(() => {
+      const now = Date.now(), reciting = open && deck && (playing || (!document.hidden && (Tanpura.isOn() || now - turnedAt < 45000)));
+      if (reciting && counted) Practice.note(deck.key, Math.min(90, (now - counted) / 1000));
+      counted = reciting ? now : 0;
+    }, 5000);
+
     /* At the end of a chapter the recitation goes on into the next one, when that has a recording. */
     function finished() {
-      if (deck.audio.first + deck.audio.cues.length - 1 < deck.passages.length) { status('End of the recording. The text continues.'); return; }
-      if (!deck.next) { status('Recitation complete.'); return; }
-      if (!durga.tracks[deck.chapter + 1]) { status('End of the chapter. The next one has no recording yet.'); return; }
+      const lit = Practice.done() ? ' Today’s lamp is lit.' : '';
+      if (deck.audio.first + deck.audio.cues.length - 1 < deck.passages.length) { status('End of the recording. The text continues.' + lit); return; }
+      if (!deck.next) { status('Recitation complete.' + lit); Bell.ring(); return; }
+      if (!durga.tracks[deck.chapter + 1]) { status('End of the chapter. The next one has no recording yet.' + lit); Bell.ring(); return; }
       carryOn = true;
       go(deck.passages.length);
     }
@@ -1234,12 +1246,16 @@
       plugin?.immersive({ on: false }).catch(() => {});
     }
 
-    return { show, hide, last: () => saved.last, place: key => saved.places[key]?.passage, focusFirst };
+    // On the recitation screen a new version waits, unless the app is in the background with nothing sounding.
+    const busy = () => playing || Tanpura.isOn() || (open && !document.hidden);
+
+    return { show, hide, busy, last: () => saved.last, place: key => saved.places[key]?.passage, focusFirst };
   };
 
   /* Android system Back and the TV remote's Back button. Returns false to leave the app. */
   window.appBack = () => {
     const dialog = document.querySelector('dialog[open]');
+    if (dialog?.id === 'welcome') return Welcome.back();
     if (dialog) { dialog.close(); return true; }
     if (isTv() && !document.body.classList.contains('stage-open') && scrollY > innerHeight) {
       // Far down a long list, Back first returns to the top.

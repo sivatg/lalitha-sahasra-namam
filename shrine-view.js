@@ -29,32 +29,6 @@ window.ShrineView = (() => {
     return out;
   });
 
-  /* A small brass hand bell made by the device. Its main tone is an octave of the recordings' Sa, so it sits with the tanpura.
-     The partials come from Sandhyavandanam's bell. */
-  let context;
-  const TONES = [[.5, .25, 1.6], [1, 1, 2.2], [1.183, .45, 1.5], [1.506, .35, 1.1], [2, .5, 1.2], [2.67, .3, .7], [4.1, .18, .35]];
-  function chime(strokes = [0, .26, .52, .78, 1.04]) {
-    const Context = window.AudioContext || window.webkitAudioContext;
-    if (!Context) return;
-    try {
-      context ||= new Context();
-      context.resume();
-      const out = context.createGain(), from = context.currentTime + .02;
-      out.gain.value = .05;
-      out.connect(context.destination);
-      strokes.forEach((at, n) => TONES.forEach(([times, loud, fade]) => {
-        const t = from + at, tone = context.createOscillator(), level = context.createGain();
-        tone.frequency.value = 171 * 8 * times * (n % 2 ? 1.001 : 1);
-        level.gain.setValueAtTime(0, t);
-        level.gain.linearRampToValueAtTime(loud * (n % 2 ? .8 : 1), t + .004);
-        level.gain.exponentialRampToValueAtTime(.0001, t + fade);
-        tone.connect(level).connect(out);
-        tone.start(t);
-        tone.stop(t + fade + .05);
-      }));
-    } catch {}
-  }
-
   /** ask() gives { deck, index, position, playing, rate, slot, sounding } as they are now. */
   function create({ stage, icon, tv, ask, name, turned, fail }) {
     let scene = null, work = null, host = null, wanted = false, kindled = false, since = 0, at = -1, stamp = 0, heard = 0, shown = '', above = false, volume = {}, turn = 0, resting = 0, ended = false;
@@ -152,7 +126,7 @@ window.ShrineView = (() => {
       /** The first lamp. The room comes up out of the dark and the lamps are lit as far as the place in the text. */
       kindle() { kindled = true; since = performance.now(); scene?.kindle(false); },
       forget() { kindled = false; },
-      ring() { chime(); scene?.ring(); },
+      ring() { Bell.ring(true); scene?.ring(); },
       offer() { scene?.offer(5); },
       raise,
       state: () => scene?.state(),

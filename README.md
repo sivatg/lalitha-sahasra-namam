@@ -46,6 +46,16 @@ The paintings change every 45 seconds and are matched to the text or chapter in 
 
 On a phone, swipe the text to change passage, and drag the handle above it to give the painting or the text more room.
 
+## Days, reminder and welcome
+
+- `practice.js` keeps the log of days in the browser or app only. A day is lit after three minutes of recitation, at the end of a text, or by hand.
+- The reminder starts at 6:00 PM on the device's clock. The phone app rings a notification (`ReminderReceiver.java`), within a few minutes of the time, and skips a day already chanted. A web app cannot ring while closed, so it offers a daily calendar event, made by `worker.js`. While the web or TV app is open, it rings a bell itself.
+- `welcome.js` is the first visit. `bell.js` makes the bells. `scripts/render_bell.py` makes the notification sound.
+
+## Publishing
+
+Every release has an entry in `data/whats-new.json`, written for readers. Commit, then run `./scripts/release.sh`. It checks, builds, pushes and deploys, and stops if there is no new entry. `./scripts/publish_recordings.sh` writes its own entry. Open web apps load the new version by themselves (`updates.js`), but never during a recitation.
+
 ## Durgā text and recitation
 
 The thirteen chapters in `scripts/source/saptashati.txt` use the [recitation edition from Baba Rampuri](https://rampuri.com/durga-saptashati-text/), based on [Sanskrit Wikisource contributors, Mārkaṇḍeya Purāṇa 81–93](https://sa.wikisource.org/wiki/मार्कण्डेयपुराणम्) and the 1894 Nirṇaya Sāgar edition. Text, script adaptations and synthesized Durgā recitations are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The recitation omits the bracketed optional half at 1.101 and rejoins typeset line breaks. Chapter 5 gives ranges for repeated salutations. There are 656 passages and 700 numbered mantras. The seven core verses are supplied without the prefatory dialogue or viniyoga.

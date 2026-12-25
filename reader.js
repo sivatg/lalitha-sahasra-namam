@@ -9,9 +9,13 @@
     lalita: { dev: 'श्रीमात्रे नमः', iast: 'śrīmātre namaḥ', tam: 'ஸ்ரீமாத்ரே நமஃ', tel: 'శ్రీమాత్రే నమః' },
     durga: { dev: 'या देवी सर्वभूतेषु', iast: 'yā devī sarvabhūteṣu', tam: 'யா தே³வீ ஸர்வபூ⁴தேஷு', tel: 'యా దేవీ సర్వభూతేషు' },
   };
+  // How each choice is named: in its own letters on the button, and in words people use.
+  const SCRIPTS = [['tam', 'Tamil', 'தமிழ்'], ['dev', 'Devanagari', 'Sanskrit and Hindi letters'], ['tel', 'Telugu', 'తెలుగు'], ['iast', 'English letters', 'With marks for the sounds (IAST)']];
+  const SCRIPT_NAME = { tam: 'தமிழ்', dev: 'देवनागरी', tel: 'తెలుగు', iast: 'English' };
+  const SCRIPT_SAMPLE = { dev: 'श्रीमाता', iast: 'śrīmātā', tam: 'ஸ்ரீமாதா', tel: 'శ్రీమాతా' };
   const native = window.Capacitor?.isNativePlatform?.();
   // Most readers of this app read Tamil. A script chosen in the Aa menu is kept.
-  const defaults = { script: 'tam', theme: 'sandhya', fontScale: 1, sandhi: true, dualScript: false, partCards: true, pitch: 'F' };
+  const defaults = { script: 'tam', theme: 'sandhya', fontScale: 1, sandhi: true, dualScript: false, partCards: true, bells: true, pitch: 'F' };
   const state = { ...defaults, bookmarks: [], chantId: 'D1', hasChanted: false };
   let verses = [];
   let verseById = new Map();
@@ -32,7 +36,7 @@
       if (Object.hasOwn(Tanpura.PITCHES, previous.pitch)) state.pitch = previous.pitch;
       const fontScale = Number(previous.fontScale);
       if (fontScale >= 0.85 && fontScale <= 1.35) state.fontScale = fontScale;
-      for (const key of ['sandhi', 'dualScript', 'hasChanted', 'partCards']) {
+      for (const key of ['sandhi', 'dualScript', 'hasChanted', 'partCards', 'bells']) {
         if (typeof previous[key] === 'boolean') state[key] = previous[key];
       }
       if (Array.isArray(previous.bookmarks)) {
@@ -59,7 +63,25 @@
     for (const slot of document.querySelectorAll('[data-opening]')) slot.innerHTML = indic(OPENING[slot.dataset.opening][state.script]);
   }
 
+  function setScript(script) {
+    state.script = script;
+    applySettings();
+    persist();
+    renderPage();
+  }
+
+  function paintScripts() {
+    for (const slot of document.querySelectorAll('[data-script-name]')) slot.innerHTML = indic(SCRIPT_NAME[state.script]);
+    for (const group of document.querySelectorAll('[data-script-choices]')) {
+      group.innerHTML ||= SCRIPTS.map(([id, name, note]) => '<button type="button" role="radio" class="script-choice" data-script="' + id + '">' +
+        indic(SCRIPT_SAMPLE[id], id) + '<span><b>' + name + '</b><small>' + note + '</small></span></button>').join('');
+      for (const choice of group.children) choice.setAttribute('aria-checked', choice.dataset.script === state.script);
+    }
+  }
+
   function applySettings() {
+    paintScripts();
+    Bell.allow(state.bells);
     paintOpenings();
     document.documentElement.dataset.theme = state.theme;
     document.documentElement.style.setProperty('--reading-scale', state.fontScale);
@@ -333,6 +355,7 @@
       devi.load().then(() => { if (dialog.open) renderJump(); }).catch(() => {});
     }
     dialog.showModal();
+    if (id === 'scriptDialog') dialog.querySelector('[aria-checked="true"]').focus();
   }
 
   async function loadDataset() {
@@ -375,6 +398,15 @@
       }
       return;
     }
+    if (button.dataset.script) {
+      setScript(button.dataset.script);
+      Bell.strike();
+      // Chosen: go back to the text, which has already changed behind.
+      if (button.closest('#scriptDialog')) setTimeout(() => $('scriptDialog').close(), 260);
+      return;
+    }
+    if (button.id === 'openPractice') { $('settingsDialog').close('jump'); $('todayOpen').click(); return; }
+    if (button.id === 'openWelcome') { $('settingsDialog').close('jump'); welcome(true); return; }
     const { dialog, close, jump, meaning, nameStep, filter: selectedFilter } = button.dataset;
     if (nameStep) fillMeaning(openName + Number(nameStep));
     if (meaning) openMeaning(meaning, button);
@@ -448,6 +480,13 @@
     Ambience.transition(route, parseRoute(), () => navigate(true));
   });
 
+  function welcome(again = false) {
+    Welcome.open({
+      scripts: SCRIPTS, script: () => state.script, setScript, sample: id => indic(SCRIPT_SAMPLE[id], id), paintOpenings,
+      shrine: ShrineView.available, left() { Practice.render(); stage.focusFirst(); },
+    }, again);
+  }
+
   const devi = createDeviReader({ icon, escape, fold, paintOpenings });
   const stage = window.createListenStage({
     icon, indic, escape, passageTitle, devi,
@@ -469,16 +508,18 @@
   const setHour = () => { for (const item of document.querySelectorAll('.sky')) item.dataset.hour = Scene.hour(); };
   setHour();
   document.addEventListener('visibilitychange', setHour);
+  const hadState = Boolean(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('devi-listen-1') || Practice.welcomed());
   loadSettings();
   applySettings();
   navigate();
   loadDataset();
+  Practice.start();
+  // A link straight to a passage is never held up by the welcome.
+  const newcomer = !hadState;
+  if (route.page === 'home' && !Practice.welcomed()) welcome();
+  Updates.start(stage.busy, !newcomer);
 
   if ('serviceWorker' in navigator && !native) {
-    // The page keeps running the old version until it is loaded again.
-    const updating = Boolean(navigator.serviceWorker.controller);
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (updating) $('updateBanner').hidden = false; });
-    $('reload').addEventListener('click', () => location.reload());
     $('installArea').hidden = false;
     const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     $('installHelp').hidden = standalone || !(/iPhone|iPad/.test(navigator.userAgent) ||
