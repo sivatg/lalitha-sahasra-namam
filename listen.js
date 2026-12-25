@@ -179,7 +179,9 @@
   const FOCUSABLE = 'a[href], button:not(:disabled), select, input:not([type="hidden"]), summary';
 
   function focusScope() {
-    return document.querySelector('dialog[open]') || (document.body.classList.contains('stage-open')
+    const due = document.getElementById('dueBanner');
+    // The reminder holds the remote until it is answered: it floats over the page, where the arrows could not find it again.
+    return document.querySelector('dialog[open]') || (isTv() && !due.hidden && !document.body.classList.contains('stage-open') ? due : null) || (document.body.classList.contains('stage-open')
       ? document.getElementById('stage') : document.body);
   }
 
@@ -193,7 +195,7 @@
     if (!isTv()) return;
     const scope = focusScope();
     if (scope.contains(document.activeElement) && document.activeElement !== scope &&
-        document.activeElement.matches(FOCUSABLE)) return;
+        document.activeElement.matches(FOCUSABLE) && document.activeElement.getClientRects().length) return;
     const items = candidates();
     (items.find(el => el.matches('[data-stage="kindle"]')) || items.find(el => el.matches('[data-stage="play"], .stage-onward, .continue, .sitting, #libraryList .index-row')) ||
       items.find(el => el.closest('main')) || items.find(el => el.matches('[aria-current]')) || items[0])?.focus({ preventScroll: true });
@@ -1592,6 +1594,7 @@
     if (dialog?.id === 'welcome') return Welcome.back();
     if (dialog) { dialog.close(); return true; }
     if (Tour.isOpen()) { Tour.end(); return true; }
+    if (focusScope().id === 'dueBanner') { document.getElementById('dueLater').click(); return true; }
     if (isTv() && !document.body.classList.contains('stage-open') && scrollY > innerHeight) {
       // Far down a long list, Back first returns to the top.
       window.scrollTo(0, 0);

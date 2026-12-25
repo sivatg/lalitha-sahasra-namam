@@ -157,7 +157,7 @@ window.Practice = (() => {
   /* While the app is open, a bell and a card at the chosen time. The phone app has its own notification. */
   function watch() {
     if (document.hidden || kind() === 'app' || reminder.push || reminder.on === false || chanted(iso()) || saved.told === iso() ||
-        document.body.classList.contains('stage-open') || document.querySelector('dialog[open]')) return;
+        document.body.classList.contains('stage-open') || window.Tour?.isOpen() || document.querySelector('dialog[open]')) return;
     const now = new Date(), [h, m] = reminder.time.split(':').map(Number);
     const late = now.getHours() * 60 + now.getMinutes() - h * 60 - m;
     if (late < 0 || late > 30) return;

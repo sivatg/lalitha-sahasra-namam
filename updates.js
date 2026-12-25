@@ -41,6 +41,8 @@ window.Updates = (() => {
     seen();
     $('newsDialog').showModal();
     $('newsDialog').scrollTop = 0;
+    // The card it was opened from is gone, so the remote needs a new place.
+    $('newsDialog').addEventListener('close', () => setTimeout(() => window.focusTv?.()), { once: true });
   }
 
   async function start(isBusy, returning) {
@@ -51,6 +53,8 @@ window.Updates = (() => {
     // Someone new has nothing to catch up on.
     if (!returning) { seen(); return; }
     if (read() === entries[0].id) return;
+    // The remote moves from row to row and cannot reach a card that floats, so on TV this is the first row of Home.
+    if (document.documentElement.classList.contains('tv')) document.querySelector('#home .ground').prepend($('newsBanner'));
     $('newsText').textContent = 'Updated: ' + entries[0].title;
     $('newsBanner').hidden = false;
   }

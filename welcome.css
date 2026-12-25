@@ -81,6 +81,7 @@ dialog:not(.welcome) .script-choice[aria-checked="true"] { background: var(--acc
 
 /* ---------- What's new ---------- */
 .news-banner { gap: 4px; } .news-banner span { flex: 1; }
+.tv #home .news-banner { position: static; width: auto; max-width: none; padding: 2px 4px 2px 16px; border-radius: 22px; box-shadow: var(--lift); }
 .news-list section { padding: 14px 0; border-top: 1px solid var(--line); }
 .news-list h3 { margin: 0; font: 400 1.3rem/1.3 var(--display-font); } .news-list small { color: var(--muted); }
 .news-list em { margin-left: 6px; padding: 2px 9px; border-radius: 10px; background: var(--accent-wash); color: var(--accent); font: 600 .78rem/1.4 var(--body-font); vertical-align: middle; }

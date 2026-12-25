@@ -1,5 +1,14 @@
 [
  {
+  "id": "2026-12-25-tv-cards",
+  "date": "2026-12-25",
+  "title": "Cards the remote can reach",
+  "items": [
+   "On TV, the What’s new card is now the first row on Home. Press Up to reach it, then OK to read it, or Right and OK to close it.",
+   "On TV, the daily reminder waits for your answer. Choose Later or Begin, or press Back for Later."
+  ]
+ },
+ {
   "id": "2026-12-25-gentle-start",
   "date": "2026-12-25",
   "title": "A gentler start",
