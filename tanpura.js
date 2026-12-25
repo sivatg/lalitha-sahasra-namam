@@ -20,12 +20,12 @@ window.Tanpura = (() => {
     try {
       context ||= new Context();
       context.resume();
-      const mine = playing = { sa, beside, source: null, gain: null };
+      const mine = playing = { sa, beside, source: null, gain: null, heard: null };
       loop ||= fetch('./tanpura.mp3').then(response => {
         if (!response.ok) throw Error(response.status);
         return response.arrayBuffer();
       }).then(bytes => context.decodeAudioData(bytes));
-      loop.then(buffer => {
+      mine.heard = loop.then(buffer => {
         if (playing !== mine) return;
         const source = mine.source = context.createBufferSource(), gain = mine.gain = context.createGain();
         source.buffer = buffer;
@@ -70,5 +70,7 @@ window.Tanpura = (() => {
     source.stop(now + .75);
   }
 
-  return { available: Boolean(Context), PITCHES, start, stop, accompany, setVolume, isSilent: () => !volume, isOn: () => Boolean(playing && !playing.beside) };
+  return { available: Boolean(Context), PITCHES, start, stop, accompany, setVolume, isSilent: () => !volume,
+    /** Settles once the tanpura asked for last has begun to sound, or could not. */
+    heard: () => playing?.heard || Promise.resolve(), isOn: () => Boolean(playing && !playing.beside) };
 })();

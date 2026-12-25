@@ -120,6 +120,8 @@
         });
       },
       pause() { audio.pause(); },
+      // Safari lets a page start sound later only if a tap has already started it once.
+      prime() { audio.play().catch(() => {}); audio.pause(); },
       seek(seconds) {
         if (audio.readyState) audio.currentTime = seconds;
         else pending = seconds;
@@ -269,14 +271,54 @@
     const $ = name => stage.querySelector('[data-el="' + name + '"]');
     const behind = () => [document.querySelector('.site-header'), document.getElementById('mainContent'),
       document.querySelector('.site-footer'), document.getElementById('skipLink')];
-    const backend = (plugin ? nativeBackend : webBackend)(onState);
+    const player = (plugin ? nativeBackend : webBackend)(onState);
+    // The voice never comes in cold: the tanpura is heard first, and the voice enters over it.
+    const backend = { ...player, play: arrive,
+      pause() { settle(); player.pause(); },
+      load(track) { settle(); begun = false; player.load(track); },
+      stop() { settle(); player.stop(); } };
     const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     let durga = null, loading = null, deck = null, index = 0, playing = false, position = 0;
     let open = false, opened = null, token = 0, hideTimer = 0, artTimer = 0, artIndex = 0, artList = [];
     let repeat = 0, direction = 1, lastRoute = null, hidden = false, listKey = '', rate = saved.rate > 0 ? paceNear(saved.rate) : 1;
     let card = null, cardTimer = 0, entering = 0, carryOn = false, voiceless = false;
+    let arriving = null, begun = false; // the tanpura is sounding and the voice is about to enter; this recording has been started
     let touring = false; // the guide is showing the controls: nothing is saved, counted or hidden
     let wakeLock = null, enteredFromApp = false, lastSave = 0, sleepTimer = 0;
+
+    const underway = () => playing || Boolean(arriving);
+
+    function arrive() {
+      if (arriving) return;
+      const first = !begun, silent = Tanpura.isSilent() || !deck.audio.sa;
+      const lead = silent ? (first ? 1200 : 0) : first ? 2500 : 900;
+      begun = true;
+      // With the screen off a browser may not let the voice start later.
+      if (document.hidden || !lead) { player.play(); return; }
+      const mine = arriving = { timer: 0, entered: false, enter() { // over once the player says the voice is sounding
+        if (mine.entered) return;
+        mine.entered = true;
+        clearTimeout(mine.timer);
+        player.play();
+      } };
+      player.prime?.();
+      Tanpura.accompany(deck.audio.sa);
+      awake(true);
+      renderControls();
+      // The first time, the tanpura may still be loading. The voice does not wait long for it.
+      Promise.race([Tanpura.heard(), new Promise(done => setTimeout(done, 1500))]).then(() => {
+        if (arriving === mine && !mine.entered) mine.timer = setTimeout(mine.enter, lead);
+      });
+    }
+
+    /** Gives up the wait, and the tanpura fades. */
+    function settle() {
+      if (!arriving) return;
+      clearTimeout(arriving.timer);
+      arriving = null;
+      Tanpura.accompany();
+      if (open && deck) { awake(playing); renderControls(); }
+    }
 
     async function loadDurga() {
       loading ||= Promise.all(['data/devi.json', 'data/tracks.json', 'data/devi-en.json'].map(async url => {
@@ -421,7 +463,7 @@
     /* ---------- the shrine: the same recitation, seen before Her in the temple tank ---------- */
     const shrine = ShrineView.create({
       stage, icon, tv: isTv(),
-      ask: () => ({ deck, index, position, playing, rate, slot: audioSlot(), sounding: Tanpura.isOn() }),
+      ask: () => ({ deck, index, position, playing, rate, slot: audioSlot(), sounding: Tanpura.isOn() || Boolean(arriving) }),
       name(nama) {
         const box = $('named');
         if (!box || !deck) return;
@@ -472,7 +514,7 @@
       dress();
       main().focus({ preventScroll: true });
       // A recording starts by itself. Where there is none, the bell is rung and the tanpura begins.
-      if (listen) { if (!playing) play(); }
+      if (listen) { if (!underway()) play(); }
       else {
         shrine.ring();
         if (!Tanpura.isOn() && Tanpura.start(getSettings().pitch)) awake(true);
@@ -754,6 +796,13 @@
           '<button type="button" data-step="1" aria-label="Next śloka"' + (aim === deck.passages.length - 1 ? ' disabled' : '') + '>' + icon('arrow') + '</button></div>' +
         '<div class="way-do"><button type="button" class="button button-outline" data-close>Stay here</button><button type="button" class="button button-primary" data-way-go>Go there</button></div>' +
         (getBhagas().length ? '<button type="button" class="way-whole" role="switch" data-whole aria-checked="' + deck.whole + '">With Pūrva and Uttara Bhāga<i></i></button>' : '');
+      // A long word is made a little smaller rather than broken in the middle.
+      const line = dialog.querySelector('.way-at .script');
+      line.style.overflowWrap = 'normal';
+      for (let size = 1.1; line.scrollWidth > line.clientWidth + 1; size -= .05) {
+        if (size < .8) { line.style.overflowWrap = ''; break; }
+        line.style.fontSize = size + 'rem';
+      }
       (dialog.querySelector(focus) || dialog.querySelector('[data-way-go]')).focus({ preventScroll: true });
     }
 
@@ -812,13 +861,13 @@
       }
       $('onward').firstElementChild.textContent = !last ? 'Next' : deck.next ? 'Chapter ' + (deck.chapter + 1) : 'Finish';
       $('next').setAttribute('aria-label', last && !deck.next ? 'Finish' : 'Next passage');
-      $('play').innerHTML = icon(playing ? 'pause' : 'play');
+      $('play').innerHTML = icon(underway() ? 'pause' : 'play');
       $('play').disabled = !track;
-      $('play').setAttribute('aria-label', playing ? 'Pause' : slot >= 0 || !track ? 'Play' : 'Play ' + track.covers);
+      $('play').setAttribute('aria-label', underway() ? 'Pause' : slot >= 0 || !track ? 'Play' : 'Play ' + track.covers);
       $('previous').disabled = index === 0;
       $('tanpura').hidden = !Tanpura.available;
       $('tanpura').setAttribute('aria-pressed', String(Tanpura.isOn()));
-      stage.classList.toggle('reciting', playing || Tanpura.isOn());
+      stage.classList.toggle('reciting', underway() || Tanpura.isOn());
       $('repeat').disabled = slot < 0;
       $('repeat').setAttribute('aria-pressed', String(repeat > 0));
       $('repeat').setAttribute('aria-label', ['Repeat off', 'Repeating this passage', 'Repeating this line'][repeat]);
@@ -918,10 +967,10 @@
       }
       if (!deck.passages[next] || next === index) return;
       direction = next > index ? 1 : -1;
-      const names = !fromAudio && !carry && !playing && next === index + 1 && deck.work === 'lalita' && deck.passages[next].id === 'S1';
-      const after = !fromAudio && !carry && !playing && next === index + 1 && deck.passages[next].id === 'U1';
+      const names = !fromAudio && !carry && !underway() && next === index + 1 && deck.work === 'lalita' && deck.passages[next].id === 'S1';
+      const after = !fromAudio && !carry && !underway() && next === index + 1 && deck.passages[next].id === 'U1';
       index = next;
-      const part = partOf(index), swap = Boolean(part) && part !== deck.audio, resume = swap && (carry || playing);
+      const part = partOf(index), swap = Boolean(part) && part !== deck.audio, resume = swap && (carry || underway());
       if (swap) deck.audio = part;
       stage.classList.remove('revealed');
       const slot = audioSlot();
@@ -930,7 +979,7 @@
         if (slot >= 0) position = deck.audio.cues[slot];
         if (swap) { playing = false; backend.load(track(position)); backend.repeat(repeat > 0); }
         else if (slot >= 0) backend.seek(position);
-        else if (playing) backend.pause();
+        else if (underway()) backend.pause();
         $('announce').textContent = deck.passages[index].title;
       }
       update({ animate: true });
@@ -984,11 +1033,12 @@
 
     function onState(state) {
       if (!open || !deck?.audio) return;
-      if (state.error) { playing = false; Tanpura.accompany(); renderControls(); status(deck.audio.streamed && !Recordings.isKept(deck.audio.key ?? deck.chapter)
+      if (state.error) { playing = false; settle(); Tanpura.accompany(); renderControls(); status(deck.audio.streamed && !Recordings.isKept(deck.audio.key ?? deck.chapter)
         ? 'This recording is not on this device. Connect to play it, or read at your own pace.' : 'The recording could not play.'); return; }
       const changed = playing !== state.playing;
       playing = state.playing;
-      Tanpura.accompany(playing && deck.audio.sa);
+      if (playing) arriving = null;
+      Tanpura.accompany(underway() && deck.audio.sa);
       const slot = audioSlot();
       if (playing) {
         position = state.position;
@@ -1040,7 +1090,7 @@
 
     function play() {
       if (!deck.audio) return;
-      if (playing) { backend.pause(); return; }
+      if (underway()) { backend.pause(); return; }
       Tanpura.stop();
       const end = deck.audio.cues.at(-1);
       if (audioSlot() < 0 || position >= end - .1) {
@@ -1104,7 +1154,7 @@
     const finishes = () => index === deck.passages.length - 1 && !deck.next;
     function closeRecitation() {
       if (Finish.isOpen() || document.querySelector('dialog[open]')) return;
-      if (playing) backend.pause();
+      if (underway()) backend.pause();
       const shrineOpen = inShrine() && shrine.kindled;
       stage.classList.add('closing');
       if (!document.hidden && !Tanpura.isOn()) Tanpura.start(getSettings().pitch);
@@ -1151,7 +1201,7 @@
       if (deck && repeat === 2 && line && deck.passages[index].lines && (!picked || Number(picked.dataset.pick) === index)) {
         position = deck.passages[index].lines[Number(line.dataset.line)];
         backend.seek(position);
-        if (!playing) backend.play();
+        if (!underway()) backend.play();
         return;
       }
       if (deck && picked) { go(Number(picked.dataset.pick)); return; }
@@ -1380,6 +1430,7 @@
     });
 
     document.addEventListener('visibilitychange', () => {
+      if (document.hidden && arriving) arriving.enter();
       if (!open) return;
       if (document.hidden) { remember(true); return; }
       backend.sync();
@@ -1422,7 +1473,7 @@
         remember(true);
         // With the outer parts put in or left out, the reader stays at the same verse, or at the nearest one still there.
         const here = other && deck.passages[index], ends = !here ? '' : here.verse.category === 'uttara' ? getVerses().at(-1).id : here.verse.category === 'purva' ? getVerses()[0].id : here.id;
-        if (other && playing) backend.pause();
+        if (other && underway()) backend.pause();
         deck = route.work === 'lalita' ? lalitaDeck() : durgaDeck(route.chapter);
         const wanted = ends || route.passage || deck.start();
         index = Math.max(0, deck.passages.findIndex(passage => passage.id.toUpperCase() === wanted.toUpperCase()));
@@ -1471,7 +1522,7 @@
     /* Asked once, by a reader who is about to begin: straight to the names, or with the two outer parts. */
     const bhagaDialog = document.getElementById('bhagaDialog');
     function ask() {
-      if (!open || touring || deck?.work !== 'lalita' || getSettings().bhagasAsked || !getBhagas().length || playing) return;
+      if (!open || touring || deck?.work !== 'lalita' || getSettings().bhagasAsked || !getBhagas().length || underway()) return;
       if (index > deck.passages.findIndex(passage => passage.id === 'S1') || document.querySelector('dialog[open]')) return;
       bhagaDialog.showModal();
       bhagaDialog.querySelector('button').focus();
@@ -1514,11 +1565,11 @@
     }
 
     // On the recitation screen a new version waits, unless the app is in the background with nothing sounding.
-    const busy = () => playing || Tanpura.isOn() || (open && !document.hidden);
+    const busy = () => underway() || Tanpura.isOn() || (open && !document.hidden);
 
     /** The guide begins or ends. leaving: the stage is about to close, and closing it must save nothing either. */
     function tour(on, leaving = false) {
-      if (!on && playing) backend.pause();
+      if (!on && underway()) backend.pause();
       if (on === touring || (!on && leaving && open)) return;
       if (!on && deck) go(Math.max(0, deck.passages.findIndex(passage => passage.id === deck.start())));
       touring = on;
