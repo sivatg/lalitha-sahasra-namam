@@ -1,19 +1,17 @@
 # Remaining work
 
-
 ## P1 · Days, reminder, welcome and updates
 
 - Done 25 December 2026: log of days, 6 PM reminder, temple-door welcome with bells, one-tap script button, What's new, automatic refresh.
 - Try the calendar reminder and the bells on a real iPhone and Android phone. The Android notification has only been tested on an emulator.
 - Done 25 December 2026: web push for the PWA. Received in Chrome on a Mac. Try it on an iPhone (from the Home Screen) and an Android phone.
 
-## P0 · Durgā Saptaśatī audio (offline batch, start now)
+## P0 · Durgā Saptaśatī audio (paused)
 
-- Run `~/vagdhenu/.venv/bin/python -u scripts/render_devi.py` in the background. Rendering is local Python and uses no AI tokens, so it does not compete with development work. It resumes from verified dry FLAC passages in `Archive/dry/devi/` and existing chapter masters.
-- Render full audio for Saptaśatī chapters 4–13. Published: chapter 1 on 24 December 2026 (104 passages, 13 min 26 s); chapters 2 (69 passages, 11 min 25 s) and 3 (44 passages, 7 min) on 25 December 2026. No recitation teacher has reviewed them.
-- Top priority: the whole Lalitā recitation, Dhyānam to the last couplet (187 pieces, about 34 minutes). `scripts/render_lalita.py` started on 25 December 2026 and can be stopped and resumed. `--ready` makes a recording of the ślokas finished so far, and `--use` puts it in the app. The engine has no model for the metres of Dhyānam 2 and 4, so listen to those two with care.
-- Recordings are published as they finish, without a listening step (decided 25 December 2026). New Durgā chapters are on hold from chapter 5 while testers use Lalitā and Saptaślokī: raise `scripts/durga-up-to.txt` to release them. `scripts/publish_recordings.sh` does it. Lalitā now streams, with “Keep offline” beside the credit. The whole recording will be about 24 MB, close to Cloudflare’s 25 MiB limit for one file: check its size before the last release.
-- Tune chapter audio with the same Vāgdhenu tanpura underlay, retain dry versions, and check each rendered passage and chapter mix before publishing.
+- Published: chapters 1–4 and Saptaślokī. Chapters 5–13 are paused (decided 25 December 2026) while testers use Lalitā and Saptaślokī. To go on, run `./scripts/render_chapters.sh 5 6`, then raise `scripts/durga-up-to.txt` and run `./scripts/publish_recordings.sh`. Finished passages in `Archive/dry/devi/` are reused.
+- Done 25 December 2026: the whole Lalitā recitation, with the Pūrva Bhāga and Uttara Bhāga. No recitation teacher has reviewed any recording. Listen with care to Dhyānam 2 and 4, whose metres the engine has no model for, and to Durgā 1.48 and 2.20, where the final “k” is soft.
+- Recordings are published as they finish, without a listening step (decided 25 December 2026). `audio/lalita.mp3` is 22.9 MB, close to Cloudflare’s 25 MiB limit for one file.
+- Keep the dry passages, and check each rendered passage and chapter mix before publishing.
 - Done 24 December 2026: chapter recordings are no longer precached. They stream, and each one can be kept on the device from the Durgā page. Chapter 1 alone is 9.7 MB. “Keep all recordings” appears once two chapters exist.
 - Run `npm run build:web`, sync Android, deploy the Cloudflare PWA, and verify chapter playback and verse following after each completed chapter.
 - Ask a Sanskrit recitation teacher to review pronunciation, sandhi and pacing before presenting the generated chant as an authoritative recitation.

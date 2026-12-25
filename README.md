@@ -68,17 +68,17 @@ The thirteen chapters in `scripts/source/saptashati.txt` use the [recitation edi
 
 Run `~/vagdhenu/.venv/bin/python scripts/line_cues.py` after a render to light each line as it is sung.
 
-Run `python3 scripts/build_devi.py` to regenerate all four scripts and verify every number and the seven source matches. Run `~/vagdhenu/.venv/bin/python scripts/render_devi.py` to render all chapters or append chapter numbers (0 for Saptaślokī). For a long unattended run, use `./scripts/render_chapters.sh` (chapters 2–13, or the numbers you give). It waits for other recording jobs, keeps the Mac awake and can be stopped and resumed. Completed dry passages stay under `Archive/dry/` for resumption. The renderer uses [Vāgdhenu](https://prathosh.in/vagdhenu/) MLX with sandhi and a 0.08 tanpura. Audio timings derive from the segment lengths. The web build checks each completed chapter against the text digest and cue count. These study renditions have not received teacher review.
+Run `python3 scripts/build_devi.py` to regenerate all four scripts and verify every number and the seven source matches. Run `~/vagdhenu/.venv/bin/python scripts/render_devi.py` to render all chapters or append chapter numbers (0 for Saptaślokī). For a long unattended run, use `./scripts/render_chapters.sh` (chapters 2–13, or the numbers you give). It waits for other recording jobs, keeps the Mac awake and can be stopped and resumed. Completed dry passages stay under `Archive/dry/` for resumption. The renderer uses [Vāgdhenu](https://prathosh.in/vagdhenu/) MLX with sandhi, as the voice alone. Audio timings derive from the segment lengths. The web build checks each completed chapter against the text digest and cue count. These study renditions have not received teacher review.
 
 The two main paintings draw on [Lalitā’s Dhyānam](https://sanskritdocuments.org/doc_devii/lalitacomplete.html) and Durgā’s lion in the Devī Māhātmya. Tiro font license files ship alongside the fonts.
 
 ## Lalitā recitation
 
-`audio/lalita.mp3` starts at Śloka 1 and grows as rendering goes on. It is synthesized with [Vāgdhenu](https://prathosh.in/vagdhenu/) MLX as the voice alone; the app plays the tanpura beside it (`tanpura.js`), at the recording's Sa and the volume chosen in Aa. It is a study rendition and no teacher has reviewed it.
+`audio/lalita.mp3` holds the whole text, from the Dhyānam to the concluding couplet, in about 32 minutes. It is synthesized with [Vāgdhenu](https://prathosh.in/vagdhenu/) MLX as the voice alone; the app plays the tanpura beside it (`tanpura.js`), at the recording's Sa and the volume chosen in Aa. It is a study rendition and no teacher has reviewed it.
 
-Run `~/vagdhenu/.venv/bin/python -u scripts/render_lalita.py` to render the whole text. It reuses the dry passages in `Archive/dry/lalita/`, so it can be stopped and run again. The result goes to `Archive/review/` with its line timings, and `--use` moves both into the app. `--check` shows how many pieces are ready, and `--ready` makes a recording of those. `./scripts/publish_recordings.sh` does all of this for Lalitā and every finished chapter, then commits, pushes and deploys.
+Run `~/vagdhenu/.venv/bin/python -u scripts/render_lalita.py` to render the whole text. It reuses the dry passages in `Archive/dry/lalita/`, so it can be stopped and run again. The result goes to `Archive/review/` with its line timings, and `--use` moves both into the app. `--check` shows how many pieces are ready, and `--ready` makes a recording of those. `./scripts/publish_recordings.sh` does all of this for Lalitā and the Durgā chapters up to the number in `scripts/durga-up-to.txt`, then commits, pushes and deploys.
 
-It replaced an excerpt of Ram Karan Sharma’s 2009 recitation in December 2026. `Archive/dry/opening-verses.mp3` keeps that excerpt, which is under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) and is not part of the web or Android builds. Source: [Lalitā Sahasranāma, Part 2](https://mywhatever.com/home/sanskrit/ram-karan-sharma-archive/rks-original-mywhatever-collection/lalita-sahasranama/), MyWhatever.com, 01:17.72–02:31.91.
+`audio/purva.mp3` and `audio/uttara.mp3` are sung by `scripts/render_bhaga.py` and put together, with `bhaga-cues.js`, by `scripts/assemble_bhaga.py`.
 
 ## Android
 
