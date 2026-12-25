@@ -40,7 +40,7 @@ const SHELL_ASSETS = [
 ];
 
 const DATA_ASSETS = [
-  './data/devi.json', './data/devi-en.json', './data/tracks.json', './data/verses.json', './data/voice-light.json', './data/whats-new.json'
+  './data/bhaga.json', './data/devi.json', './data/devi-en.json', './data/tracks.json', './data/verses.json', './data/voice-light.json', './data/whats-new.json'
 ];
 
 function offlineHtmlResponse() {

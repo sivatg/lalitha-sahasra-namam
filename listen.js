@@ -257,7 +257,7 @@
 
   /* ---------- stage ---------- */
 
-  window.createListenStage = ({ paintOpenings, icon, indic, escape, getVerses, getSettings, passageTitle, lalita, devi }) => {
+  window.createListenStage = ({ paintOpenings, icon, indic, escape, getVerses, getBhagas, chooseBhagas, getSettings, passageTitle, lalita, devi }) => {
     const stage = document.getElementById('stage');
     const $ = name => stage.querySelector('[data-el="' + name + '"]');
     const behind = () => [document.querySelector('.site-header'), document.getElementById('mainContent'),
@@ -285,19 +285,22 @@
       const verses = getVerses();
       const cues = window.lalitaRecitationCues || {};
       const ids = Object.keys(cues);
-      const first = verses.findIndex(verse => verse.id === ids[0]);
+      // The Pūrva Bhāga goes before the Dhyānam and the Uttara Bhāga after the names, for those who chant them.
+      const outer = getSettings().bhagas ? getBhagas() : [], before = outer.filter(verse => verse.category === 'purva');
+      const all = [...before, ...verses, ...outer.filter(verse => verse.category === 'uttara')];
+      const first = all.findIndex(verse => verse.id === ids[0]);
       return {
-        work: 'lalita', key: 'lalita', album: 'Śrī Lalitā Sahasranāmam', heading: 'Śrī Lalitā Sahasranāmam',
-        passages: verses.map(verse => ({
+        whole: Boolean(outer.length), work: 'lalita', key: 'lalita', album: 'Śrī Lalitā Sahasranāmam', heading: 'Śrī Lalitā Sahasranāmam',
+        passages: all.map(verse => ({
           id: verse.id, title: passageTitle(verse), scripts: verse.scripts, verse,
           lines: cues[verse.id]?.length === verse.scripts.dev.split('\n').length + 1 ? cues[verse.id] : undefined,
         })),
-        start: () => saved.places.lalita?.passage || lalita.place() || verses[0].id,
-        isSaved: i => lalita.isSaved(verses[i].id),
-        toggleSave: i => lalita.toggleSave(verses[i].id),
+        start: () => saved.places.lalita?.passage || lalita.place() || all[0].id,
+        isSaved: i => lalita.isSaved(all[i].id),
+        toggleSave: i => lalita.toggleSave(all[i].id),
         audio: ids.length ? {
           src: Recordings.path('lalita'), streamed: Recordings.available, first, cues: [...ids.map(id => cues[id][0]), cues[ids.at(-1)].at(-1)],
-          covers: ids.length === verses.length ? 'the whole hymn' : 'Ślokas 1–' + passageTitle(verses[first + ids.length - 1]).match(/\d+(?!.*\d)/)[0], credit: 'Study recording, synthesized with Vāgdhenu',
+          covers: ids.length === verses.length ? before.length ? 'the Dhyānam and the names' : 'the whole hymn' : 'Ślokas 1–' + passageTitle(all[first + ids.length - 1]).match(/\d+(?!.*\d)/)[0], credit: 'Study recording, synthesized with Vāgdhenu',
           lines: [...ids.flatMap(id => cues[id].slice(0, -1)), cues[ids.at(-1)].at(-1)],
         } : null,
         art: passage => {
@@ -442,7 +445,7 @@
     }
 
     /** Before the recorded verses, the lamp leads to the voice. Further on, it keeps the reader's place. */
-    const opensAtVoice = () => Boolean(deck.audio) && audioSlot() < 0 && index < deck.audio.first;
+    const opensAtVoice = () => Boolean(deck.audio) && audioSlot() < 0 && index < deck.audio.first && deck.passages[index].verse?.category !== 'purva';
 
     function kindle(other = false) {
       const listen = audioSlot() >= 0 || (deck.audio && opensAtVoice() !== other);
@@ -511,6 +514,9 @@
       }
       const script = getSettings().script;
       const credit = '<p class="credit">Translation: R. Ananthakrishna Sastry, 1925</p>';
+      const { english: outer } = passage.verse;
+      if (outer) return (outer.n !== passage.verse.sloka ? '<p class="credit">Verses ' + outer.n + ' together</p>' : '') +
+        '<p class="english">' + escape(outer.text) + '</p>' + credit;
       if (passage.verse.category === 'dhyanam') return passage.verse.meaning ? '<p>' + escape(passage.verse.meaning) + '</p>' + credit
         : '<p class="stage-unavailable">Sastry’s book does not translate this verse, so there is no English for it here.</p>';
       return '<div class="stage-names">' + passage.verse.namas.map(name =>
@@ -660,17 +666,22 @@
       deck.passages.forEach((_, i) => at.push(at[i] + (cues[i - first + 1] - cues[i - first] || usual)));
       const total = at.at(-1), names = deck.passages.findIndex(passage => passage.id === 'S1');
       const hundreds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(h => deck.passages.findIndex(({ verse }) => verse.namas?.some(nama => nama.n === h * 100 + 1)));
-      way = { at: at.map(x => x / total), total, names, hundreds, whole: cues.length === deck.passages.length + 1 };
+      const dhyanam = deck.passages.findIndex(({ verse }) => verse.category === 'dhyanam'), after = deck.passages.findIndex(({ verse }) => verse.category === 'uttara');
+      way = { at: at.map(x => x / total), total, names, dhyanam, after, hundreds, whole: cues.length === deck.passages.length + 1 };
     }
 
     /** What a passage is called: its number among the ślokas, or its place in the Dhyānam. */
     function called(i) {
       const { title, verse } = deck.passages[i];
-      if (verse.category === 'dhyanam') return ['Dhyānam', title.match(/\d+/)[0] + ' of ' + way.names];
+      if (verse.category === 'dhyanam') return ['Dhyānam', title.match(/\d+/)[0] + ' of ' + (way.names - way.dhyanam)];
+      if (verse.english) return [title, verse.category === 'purva' ? 'of 50' : 'of 87'];
       return [title, /\d/.test(title) ? 'of 182' : ''];
     }
 
     function namesIn(i) {
+      const { category } = deck.passages[i].verse;
+      if (category === 'purva') return 'How the names came to be';
+      if (category === 'uttara') return 'The fruits of chanting';
       const numbers = (deck.passages[i].verse.namas || []).map(nama => nama.n).filter(Boolean);
       return !numbers.length ? 'Contemplation' : numbers.length === 1 ? 'Name ' + numbers[0] : 'Names ' + numbers[0] + ' to ' + numbers.at(-1);
     }
@@ -714,15 +725,16 @@
     /** The sheet that chooses another place. Nothing moves until "Go there". */
     function renderAim(focus) {
       const dialog = document.getElementById('wayDialog'), passage = deck.passages[aim], [name, of] = called(aim), script = getSettings().script;
-      const group = aim < way.names ? -1 : way.hundreds.findLastIndex(i => i <= aim);
-      const chip = (label, i, on) => '<button type="button" data-aim="' + i + '" aria-pressed="' + on + '">' + label + '</button>';
-      dialog.innerHTML = '<p class="way-k" id="wayNames">Go to names</p><div class="way-chips" role="group" aria-labelledby="wayNames">' + chip('Dhyānam', 0, group < 0) +
-        way.hundreds.map((i, h) => chip((h * 100 + 1) + '–' + (h + 1) * 100, i, group === h)).join('') + '</div>' +
+      const group = aim < way.names || (way.after >= 0 && aim >= way.after) ? -1 : way.hundreds.findLastIndex(i => i <= aim);
+      const chip = (label, i, on) => '<button type="button" data-aim="' + i + '"' + (/\d/.test(label) ? '' : ' class="way-part"') + ' aria-pressed="' + on + '">' + label + '</button>';
+      dialog.innerHTML = '<p class="way-k" id="wayNames">Go to</p><div class="way-chips" role="group" aria-labelledby="wayNames">' + (deck.whole ? chip('Pūrva Bhāga', 0, aim < way.dhyanam) : '') + chip('Dhyānam', way.dhyanam, aim >= way.dhyanam && aim < way.names) +
+        way.hundreds.map((i, h) => chip((h * 100 + 1) + '–' + (h + 1) * 100, i, group === h)).join('') + (deck.whole ? chip('Phalaśruti', way.after, aim >= way.after) : '') + '</div>' +
         '<div class="way-at"><button type="button" data-step="-1" aria-label="Śloka before"' + (aim ? '' : ' disabled') + '>' + icon('back') + '</button>' +
           '<p aria-live="polite"><b>' + escape(name) + ' ' + of + '</b>' + indic(passage.scripts[script].split('\n')[0], script) +
           '<small>' + escape([namesIn(aim), when(aim) ? 'at ' + when(aim) : 'no recording yet'].join(' · ')) + '</small></p>' +
           '<button type="button" data-step="1" aria-label="Next śloka"' + (aim === deck.passages.length - 1 ? ' disabled' : '') + '>' + icon('arrow') + '</button></div>' +
-        '<div class="way-do"><button type="button" class="button button-outline" data-close>Stay here</button><button type="button" class="button button-primary" data-way-go>Go there</button></div>';
+        '<div class="way-do"><button type="button" class="button button-outline" data-close>Stay here</button><button type="button" class="button button-primary" data-way-go>Go there</button></div>' +
+        (getBhagas().length ? '<button type="button" class="way-whole" role="switch" data-whole aria-checked="' + deck.whole + '">With Pūrva and Uttara Bhāga<i></i></button>' : '');
       (dialog.querySelector(focus) || dialog.querySelector('[data-way-go]')).focus({ preventScroll: true });
     }
 
@@ -731,6 +743,7 @@
       if (!button || !way) return;
       if (button.dataset.aim) { aim = Number(button.dataset.aim); renderAim('[data-aim="' + aim + '"]'); }
       if (button.dataset.step) { aim += Number(button.dataset.step); renderAim('[data-step="' + button.dataset.step + '"]:not(:disabled)'); }
+      if ('whole' in button.dataset) { chooseBhagas(!deck.whole); aim = index; renderAim('[data-whole]'); }
       if ('wayGo' in button.dataset) {
         const from = index;
         event.currentTarget.close();
@@ -855,6 +868,7 @@
       if (!deck.passages[next] || next === index) return;
       direction = next > index ? 1 : -1;
       const names = !fromAudio && !playing && next === index + 1 && deck.work === 'lalita' && deck.passages[next].id === 'S1';
+      const after = !fromAudio && !playing && next === index + 1 && deck.passages[next].id === 'U1';
       index = next;
       stage.classList.remove('revealed');
       const slot = audioSlot();
@@ -867,7 +881,8 @@
       update({ animate: true });
       status();
       remember(true);
-      if (names) showCard({ kicker: 'Part 2 of 2', title: 'The thousand names', note: '182 ślokas', button: 'Begin' });
+      if (after) showCard({ kicker: 'Part 4 of 4', title: 'Uttara Bhāga', note: 'The fruits of chanting the names', button: 'Begin' });
+      if (names) showCard({ kicker: deck.whole ? 'Part 3 of 4' : 'Part 2 of 2', title: 'The thousand names', note: '182 ślokas', button: 'Begin' });
     }
 
     /* A quiet card between two parts. It shows only when moving forward, never over a recitation, and goes on by itself. */
@@ -948,7 +963,15 @@
     /* At the end of a chapter the recitation goes on into the next one, when that has a recording. */
     function finished() {
       const lit = Practice.done() ? ' Today’s lamp is lit.' : '';
-      if (deck.audio.first + deck.audio.cues.length - 1 < deck.passages.length) { status('End of the recording. The text continues.' + lit); return; }
+      if (deck.audio.first + deck.audio.cues.length - 1 < deck.passages.length) { status('End of the recording. The text continues.' + lit);
+        // Those who chant the whole of it read on into the Uttara Bhāga, with the tanpura.
+        if (deck.whole && deck.passages[index + 1]?.verse.category === 'uttara') {
+          go(index + 1);
+          if (!document.hidden && !Tanpura.isOn() && Tanpura.start(getSettings().pitch)) awake(true);
+          renderControls();
+        }
+        return;
+      }
       if (!deck.next) { status('Recitation complete.' + lit); closeRecitation(); return; }
       if (!durga.tracks[deck.chapter + 1]) { status('End of the chapter. The next one has no recording yet.' + lit); Bell.ring(); return; }
       carryOn = true;
@@ -1026,7 +1049,7 @@
       if (!document.hidden && !Tanpura.isOn()) Tanpura.start(getSettings().pitch);
       awake(true);
       // The next recitation starts from the beginning again.
-      const restart = () => { if (deck) { go(deck.audio ? deck.audio.first : 0); remember(true); } };
+      const restart = () => { if (deck) { go(deck.audio && !deck.whole ? deck.audio.first : 0); remember(true); } };
       Finish.open({
         key: deck.key, tv: isTv(), escape, indic, paintOpenings, script: () => getSettings().script,
         title: deck.work === 'lalita' ? 'The thousand names are complete' : deck.chapter ? 'Durgā Saptaśatī is complete' : 'Saptaślokī is complete',
@@ -1034,7 +1057,7 @@
         scene: shrineOpen ? { farewell: shrine.farewell, front: shrine.front, where: shrine.where, swing: shrine.swing, offer: shrine.offer } : null,
         quiet: () => Tanpura.stop(),
         home() { restart(); location.hash = 'home'; },
-        again() { restart(); Tanpura.stop(); if (deck?.audio) play(); },
+        again() { restart(); if (deck?.whole) return; Tanpura.stop(); if (deck?.audio) play(); },
         left() {
           stage.classList.remove('closing');
           if (!open) { focusFirst(); return; }
@@ -1331,11 +1354,17 @@
       if (moved) closeCard();
       lastRoute = route;
       const nextKey = route.work === 'lalita' ? 'lalita' : 'durga/' + route.chapter;
+      // A saved verse of the Pūrva or Uttara Bhāga brings the two parts with it.
+      if (moved && /^[PU]/i.test(route.passage || '') && nextKey === 'lalita' && !getSettings().bhagas && getBhagas().length) { chooseBhagas(true); return; }
       const place = saved.places[nextKey];
-      if (deck?.key !== nextKey) {
+      const other = deck?.key === 'lalita' && nextKey === 'lalita' && deck.whole !== Boolean(getSettings().bhagas && getBhagas().length);
+      if (deck?.key !== nextKey || other) {
         remember(true);
+        // With the outer parts put in or left out, the reader stays at the same verse, or at the nearest one still there.
+        const here = other && deck.passages[index], ends = !here ? '' : here.verse.category === 'uttara' ? getVerses().at(-1).id : here.verse.category === 'purva' ? getVerses()[0].id : here.id;
+        if (other && playing) backend.pause();
         deck = route.work === 'lalita' ? lalitaDeck() : durgaDeck(route.chapter);
-        const wanted = route.passage || deck.start();
+        const wanted = ends || route.passage || deck.start();
         index = Math.max(0, deck.passages.findIndex(passage => passage.id.toUpperCase() === wanted.toUpperCase()));
         playing = false;
         listKey = '';
@@ -1372,9 +1401,28 @@
         kicker: 'Chapter ' + chapter + ' of 13', title: CHAPTERS[chapter],
         note: (CARITA[chapter] ? CARITA[chapter] + '\n' : '') + Scene.MANTRAS[chapter - 1] + ' mantras', button: 'Begin',
       });
+      ask();
       entering = 0;
       if (carryOn && !card) { carryOn = false; play(); }
     }
+
+    /* Asked once, by a reader who is about to begin: straight to the names, or with the two outer parts. */
+    const bhagaDialog = document.getElementById('bhagaDialog');
+    function ask() {
+      if (!open || deck?.work !== 'lalita' || getSettings().bhagasAsked || !getBhagas().length || playing) return;
+      if (index > deck.passages.findIndex(passage => passage.id === 'S1') || document.querySelector('dialog[open]')) return;
+      bhagaDialog.showModal();
+      bhagaDialog.querySelector('button').focus();
+    }
+    bhagaDialog.addEventListener('click', event => {
+      const choice = event.target.closest('[data-bhagas]');
+      if (!choice) return;
+      chooseBhagas(choice.dataset.bhagas === 'true');
+      if (deck?.whole) { go(0); dress(); }
+      bhagaDialog.close();
+    });
+    // Put away without a choice: straight to the names, as before.
+    bhagaDialog.addEventListener('close', () => { if (!getSettings().bhagasAsked) chooseBhagas(false); focusFirst(); });
 
     function hide() {
       opened = true;
@@ -1406,7 +1454,7 @@
     // On the recitation screen a new version waits, unless the app is in the background with nothing sounding.
     const busy = () => playing || Tanpura.isOn() || (open && !document.hidden);
 
-    return { show, hide, busy, last: () => saved.last, place: key => saved.places[key]?.passage, focusFirst };
+    return { show, hide, ask, busy, last: () => saved.last, place: key => saved.places[key]?.passage, focusFirst };
   };
 
   /* Android system Back and the TV remote's Back button. Returns false to leave the app. */

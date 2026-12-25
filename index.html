@@ -95,7 +95,7 @@
         <img class="painting" src="./lalita.webp" alt="Lalitā seated on a lotus beneath a crescent moon, flanked by parrots" width="1200" height="800">
       </div>
       <div class="ground">
-        <a class="continue" id="continue" href="#listen/lalita/D1"><span><small id="continueKicker">Begin</small><b id="continueTitle">Lalitā Sahasranāmam</b><small id="continueNote">Dhyānam 1</small></span><svg class="icon"><use href="#i-play"></use></svg></a>
+        <a class="continue" id="continue" href="#listen/lalita"><span><small id="continueKicker">Begin</small><b id="continueTitle">Lalitā Sahasranāmam</b><small id="continueNote">Dhyānam 1</small></span><svg class="icon"><use href="#i-play"></use></svg></a>
         <section class="today" aria-label="Your days of chanting">
           <button type="button" class="today-open" id="todayOpen" data-dialog="practiceDialog"><span class="week" id="todayLamps" aria-hidden="true"></span><span class="today-row"><span><b id="todayTitle">Not chanted yet</b><small id="todayNote">See your days</small></span></span></button>
           <button type="button" class="button" id="todayMark">I chanted today</button>
@@ -180,6 +180,12 @@
     <div id="newsList" class="news-list"></div>
   </dialog>
   <dialog id="wayDialog" aria-label="Go to a śloka"></dialog>
+  <dialog id="bhagaDialog" aria-labelledby="bhagaTitle">
+    <h2 id="bhagaTitle">How will you chant Lalitā?</h2>
+    <button type="button" data-bhagas="false"><b>Straight to the names</b><span>The Dhyānam, then the thousand names</span></button>
+    <button type="button" data-bhagas="true"><b>With Pūrva and Uttara Bhāga</b><span>How the names came to be, before them, and the fruits of chanting, after. To read, with no recording yet.</span></button>
+    <p>You can change this from the arch, or in Aa.</p>
+  </dialog>
   <dialog id="scriptDialog" aria-label="Script">
     <div class="dialog-heading"><h2>Which script do you read?</h2><button type="button" class="icon-button" data-close aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button></div>
     <div class="script-choices" role="radiogroup" aria-label="Script" data-script-choices></div>
@@ -203,6 +209,7 @@
       <label>Show English letters below as well <input data-setting="dualScript" type="checkbox" role="switch"></label>
       <label>Show word breaks in Names <input data-setting="sandhi" type="checkbox" role="switch"></label>
       <label>Show a card when a new part begins <input data-setting="partCards" type="checkbox" role="switch"></label>
+      <label>Chant Lalitā with Pūrva and Uttara Bhāga <input data-setting="bhagas" type="checkbox" role="switch"></label>
       <label>Ring temple bells <input data-setting="bells" type="checkbox" role="switch"></label>
       <label>Tanpura pitch <select data-setting="pitch"><option value="C">C, 1 kaṭṭai</option><option value="D">D, 2 kaṭṭai</option><option value="E">E, 3 kaṭṭai</option><option value="F">F, 4 kaṭṭai</option><option value="G">G, 5 kaṭṭai</option><option value="A">A, 6 kaṭṭai</option></select></label>
       <label>Appearance <select data-setting="theme"><option value="sandhya">Night</option><option value="sandstone">Paper</option></select></label>

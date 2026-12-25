@@ -45,7 +45,7 @@ if (!news.length || new Set(news.map(entry => entry.id)).size !== news.length ||
 const RUNTIME_FILES = [
   'shrine.js', 'shrine-view.js', 'shrine.css', 'shrine/lalita.webp', 'shrine/durga.webp', 'shrine/card.webp', 'data/voice-light.json',
   'scene.js', 'ambience.js', 'tanpura.js', 'bell.js', 'practice.js', 'updates.js', 'data/whats-new.json', 'welcome.js', 'welcome.css', 'finish.js', 'finish.css', 'recordings.js', 'listen.js', 'listen.css', ...paintings,
-  'devi.js', 'data/devi.json', 'data/devi-en.json', 'data/tracks.json', 'durga.webp', 'lalita.webp',
+  'devi.js', 'data/bhaga.json', 'data/devi.json', 'data/devi-en.json', 'data/tracks.json', 'durga.webp', 'lalita.webp',
   ...Object.keys(tracks).map(i => 'audio/devi-' + i + '.mp3'),
   'index.html',
   ...fs.readdirSync(path.join(rootDir, 'fonts')).map(name => 'fonts/' + name),

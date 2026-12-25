@@ -1,0 +1,669 @@
+# Pūrva Bhāga (P) and Uttara Bhāga (U) of the Lalitā Sahasranāma, for scripts/build_bhaga.py.
+# Sanskrit and how the editions were compared: docs/research/purva-uttara-bhaga.md
+# Each entry: part, verse | verses the English covers | page in Sastry 1925; the Sanskrit lines; the English.
+
+P 1 | 1 | p. 7
+अगस्त्य उवाच ।
+अश्वानन महाबुद्धे सर्वशास्त्रविशारद ।
+कथितं ललितादेव्याश्चरितं परमाद्भुतम् ॥
+O horse-faced one, of great wisdom, well versed in all the Śāstras, you have related (to me) the most wonderful history of Devī Lalitā.
+
+P 2 | 2 | p. 8
+पूर्वं प्रादुर्भवो मातुस्ततः पट्टाभिषेचनम् ।
+भण्डासुरवधश्चैव विस्तरेण त्वयोदितः ॥
+You related to me in detail, first the birth of the Mother, then Her coronation and Her slaying of Bhaṇḍāsura.
+
+P 3 | 3 | p. 8
+वर्णितं श्रीपुरं चापि महाविभवविस्तरम् ।
+श्रीमत्पञ्चदशाक्षर्या महिमा वर्णितस्तथा ॥
+The Śrīpura (Śrīcakra) has been minutely described to us in all its glory; as also the greatness of the fifteen-syllabled Mantra (Pañcadaśī).
+
+P 4 | 4 | p. 9
+षोढान्यासादयो न्यासा न्यासखण्डे समीरिताः ।
+अन्तर्यागक्रमश्चैव बहिर्यागक्रमस्तथा ॥
+In the Nyāsakhaṇḍa, the Nyāsas such as Ṣoḍhanyāsa have been described; the method of Antaryāga (inner sacrifice), as also that of Bahiryāga (external sacrifice).
+
+P 5 | 5 | p. 10
+महायागक्रमश्चैव पूजाखण्डे प्रकीर्तितः ।
+पुरश्चरणखण्डे तु जपलक्षणमीरितम् ॥
+And Mahāyāga (great sacrifice) has been described in the Pūjākhaṇḍa; in the chapter on Purascharana you have told us the rules of Japa.
+
+P 6 | 6–7 | p. 11
+होमखण्डे त्वया प्रोक्तो होमद्रव्यविधिक्रमः ।
+चक्रराजस्य विद्यायाः श्रीदेव्या देशिकात्मनोः ॥
+In the Homakhaṇḍa you have told us the things to be used in the Homa and the method of performing it; the fundamental identity between Cakrarāja, Vidyā (fifteen-syllabled Mantra), Śrīdevī, Guru and pupil, has been imparted to us in the Rahasyakhaṇḍa. In the chapter on prayers (Stotra-khaṇḍa) various sets of prayers have been given.
+
+P 7 | 6–7 | p. 11
+रहस्यखण्डे तादात्म्यं परस्परमुदीरितम् ।
+स्तोत्रखण्डे बहुविधाः स्तुतयः परिकीर्तिताः ॥
+In the Homakhaṇḍa you have told us the things to be used in the Homa and the method of performing it; the fundamental identity between Cakrarāja, Vidyā (fifteen-syllabled Mantra), Śrīdevī, Guru and pupil, has been imparted to us in the Rahasyakhaṇḍa. In the chapter on prayers (Stotra-khaṇḍa) various sets of prayers have been given.
+
+P 8 | 8 | p. 11
+मन्त्रिणीदण्डिनीदेव्योः प्रोक्ते नामसहस्रके ।
+न तु श्रीललितादेव्याः प्रोक्तं नामसहस्रकम् ॥
+The thousand names of the goddesses Mantriṇī and Daṇḍinī have been told me, but those of Devī Lalitā, have not been told me.
+
+P 9 | 9 | p. 12
+तत्र मे संशयो जातो हयग्रीव दयानिधे ।
+किंवा त्वया विस्मृतं तज्ज्ञात्वा वा समुपेक्षितम् ॥
+O Hayagrīva, thou ocean of mercy, on this point doubt has arisen in me; have you forgotten it or knowingly neglected it?
+
+P 10 | 10 | p. 12
+मम वा योग्यता नास्ति श्रोतुं नामसहस्रकम् ।
+किमर्थं भवता नोक्तं तत्र मे कारणं वद ॥
+Or, is it because that I am unworthy to hear the thousand names? Tell me the reason why you have omitted this.
+
+P 11 | 11 | p. 12
+सूत उवाच ।
+इति पृष्टो हयग्रीवो मुनिना कुम्भजन्मना ।
+प्रहृष्टो वचनं प्राह तापसं कुम्भसंभवम् ॥
+Thus questioned by the holy, pot-born one, (Kumbhasambhava), Hayagrīva greatly delighted, addressed the ascetic Kumbhasambhava thus:
+
+P 12 | 12 | p. 14
+हयग्रीव उवाच ।
+लोपामुद्रापतेऽगस्त्य सावधानमनाः शृणु ।
+नाम्नां सहस्रं यन्नोक्तं कारणं तद्वदामि ते ॥
+Hayagrīva said: Oh Agastya, husband of Lopāmudrā, listen with concentrated mind. I shall tell you why I did not instruct you in the thousand names.
+
+P 13 | 13 | p. 14
+रहस्यमिति मत्वाहं नोक्तवांस्ते न चान्यथा ।
+पुनश्च पृच्छसे भक्त्या तस्मात्तत्ते वदाम्यहम् ॥
+I did not tell you (that) because I thought it was a secret, and for no other (reason); as you have now asked me with devotion I shall impart to you that.
+
+P 14 | 14 | p. 14
+ब्रूयाच्छिष्याय भक्ताय रहस्यमपि देशिकः ।
+भवता न प्रदेयं स्यादभक्ताय कदाचन ॥
+The Teacher may impart even a secret to a student who is possessed of devotion; but it shall never be taught by you to one who has no Bhakti (devotion);
+
+P 15 | 15 | p. 15
+न शठाय न दुष्टाय नाविश्वासाय कर्हिचित् ।
+श्रीमातृभक्तियुक्ताय श्रीविद्याराजवेदिने ॥
+Never to a rogue, to a wicked man; nor at any time to one who is devoid of faith. But to one who is thoroughly devoted to the Divine Mother, to one who understands the Royal Science;
+
+P 16 | 16–17 | p. 15
+उपासकाय शुद्धाय देयं नामसहस्रकम् ।
+यानि नामसहस्राणि सद्यःसिद्धिप्रदानि वै ॥
+To a worshipper (Upāsaka) who is pure you may impart the thousand names. The Goddess Lalitā has many thousands of ever powerful names in the Tantras; but this set of thousand, O Sage, is the first and the best. Śrīvidyā is the first of all the Mantras, and in it the Kādi is the first and the best.
+
+P 17 | 16–17 | p. 15
+तन्त्रेषु ललितादेव्यास्तेषु मुख्यमिदं मुने ।
+श्रीविद्यैव तु मन्त्राणां तत्र कादिर्यथापरा ॥
+To a worshipper (Upāsaka) who is pure you may impart the thousand names. The Goddess Lalitā has many thousands of ever powerful names in the Tantras; but this set of thousand, O Sage, is the first and the best. Śrīvidyā is the first of all the Mantras, and in it the Kādi is the first and the best.
+
+P 18 | 18 | p. 19
+पुराणां श्रीपुरमिव शक्तीनां ललिता यथा ।
+श्रीविद्योपासकानां च यथा देवो वरः शिवः ॥
+Just as Śrīpura among cities is the best, so is Lalitā among the Śaktis, and the supreme Śiva among the devotees of Śrīvidyā;
+
+P 19 | 19–20 | p. 19
+तथा नामसहस्रेषु वरमेतत्प्रकीर्तितम् ।
+यथास्य पठनाद्देवी प्रीयते ललिताम्बिका ॥
+So among the various thousands, this is the most excellent. Devī Lalitamba is not so much pleased with the recitation of any other set of thousand names as with this. Therefore to gain the Divine Mother’s favour, one should repeat this continually.
+
+P 20 | 19–20 | p. 19
+अन्यनामसहस्रस्य पाठान्न प्रीयते तथा ।
+श्रीमातुः प्रीतये तस्मादनिशं कीर्तयेदिदम् ॥
+So among the various thousands, this is the most excellent. Devī Lalitamba is not so much pleased with the recitation of any other set of thousand names as with this. Therefore to gain the Divine Mother’s favour, one should repeat this continually.
+
+P 21 | 21 | p. 20
+बिल्वपत्रैश्चक्रराजे योऽर्चयेल्ललिताम्बिकाम् ।
+पद्मैर्वा तुलसीपत्रैरेभिर्नामसहस्रकैः ॥
+With him who worships Mother Lalitā, placing her in the Cakrarāja (Śrīcakra) offering bilva leaves, lotuses, or tulasis reciting the thousand names.
+
+P 22 | 22 | p. 20
+सद्यः प्रसादं कुरुते तत्र सिंहासनेश्वरी ।
+चक्राधिराजमभ्यर्च्य जप्त्वा पञ्चदशाक्षरीम् ॥
+With him the ruler on the lion-throne (Simhāsana) at once becomes pleased. When he has worshipped the Cakrarāja, he should recite the fifteen-syllabled Mantra.
+
+P 23 | 23 | p. 20
+जपान्ते कीर्तयेन्नित्यमिदं नामसहस्रकम् ।
+जपपूजाद्यशक्तोऽपि पठेन्नामसहस्रकम् ॥
+And at the end of the Japa repeat these thousand names. If he is unable to perform the Japa, Pūjā, etc., he should read these thousand names.
+
+P 24 | 24 | p. 20
+साङ्गार्चने साङ्गजपे यत्फलं तदवाप्नुयात् ।
+उपासने स्तुतीरन्याः पठेदभ्युदयो हि सः ॥
+He will thus obtain as much merit as if he performed the worship and the Japa in detail. In worshipping Her he may repeat other hymns (Stotras) also; for they confer merit on him.
+
+P 25 | 25 | p. 20
+इदं नामसहस्रं तु कीर्तयेन्नित्यकर्मवत् ।
+चक्रराजार्चनं देव्या जपो नाम्नां च कीर्तनम् ॥
+He should repeat these thousand names as a daily duty; the worship of the Śrīcakra, the Japa, and the recitation of the thousand names of Devī
+
+P 26 | 26 | p. 20
+भक्तस्य कृत्यमेतावदन्यदभ्युदयं विदुः ।
+भक्तस्यावश्यकमिदं नामसाहस्रकीर्तनम् ॥
+Should be performed strictly by a devotee; the rest is said to be (performed) for (the sake of) prosperity; but the repetition of the thousand names is imperative to a devotee (Bhakta).
+
+P 27 | 27 | p. 20
+तत्र हेतुं प्रवक्ष्यामि शृणु त्वं कुम्भसम्भव ।
+पुरा श्रीललितादेवी भक्तानां हितकाम्यया ॥
+I will tell you the reason of it, listen, O pot-born one. Once Devī Lalitā, intending to do good to her devotees
+
+P 28 | 28 | p. 21
+वाग्देवीर्वशिनीमुख्याः समाहूयेदमब्रवीत् ।
+वाग्देवतावशिन्याद्याः शृणुध्वं वचनं मम ॥
+Called the goddesses headed by Vāsinī, the goddess of speech, and others, and addressed them thus. Devī said: O, ye goddesses Vagdevi, Vāsinī and others mark my words.
+
+P 29 | 29 | p. 21
+भवत्यो मत्प्रसादेन प्रोल्लसद्वाग्विभूतयः ।
+मद्भक्तानां वाग्विभूतिप्रदाने विनियोजिताः ॥
+Your splendid power of speech is derived from my grace; you were deputed (by me) to confer the power of speech on my devotees.
+
+P 30 | 30 | p. 21
+मच्चक्रस्य रहस्यज्ञा मम नामपरायणाः ।
+मम स्तोत्रविधानाय तस्मादाज्ञापयामि वः ॥
+You know the secret of my Cakra, and you are wholly devoted to my names; so I command you to compose hymns to me.
+
+P 31 | 31 | p. 22
+कुरुध्वमङ्कितं स्तोत्रं मम नामसहस्रकैः ।
+येन भक्तैः स्तुताया मे सद्यः प्रीतिः परा भवेत् ॥
+Compose a prayer adorned with my thousand names, so that, thus praised by the devotees, I may at once become extremely delighted.
+
+P 32 | 32 | p. 22
+हयग्रीव उवाच ।
+इत्याज्ञप्ता वचोदेव्यः श्रीदेव्या ललिताम्बया ।
+रहस्यैर्नामभिर्दिव्यैश्चक्रुः स्तोत्रमनुत्तमम् ॥
+Thus ordered by the words of the Divine Mother, Lalitā, the goddesses composed this excellent prayer of the secret names of Devī.
+
+P 33 | 33 | p. 22
+रहस्यनामसाहस्रमिति तद्विश्रुतं परम् ।
+ततः कदाचित्सदसि स्थित्वा सिंहासनेऽम्बिका ॥
+Hence it is well known as the thousand secret (Rahasya Nama Sahasra). Once upon a time, the Mother sitting on her lion-throne
+
+P 34 | 34 | p. 23
+स्वसेवावसरं प्रादात्सर्वेषां कुम्भसम्भव ।
+सेवार्थमागतास्तत्र ब्रह्माणीब्रह्मकोटयः ॥
+Gave audience to all, O, pot-born one; and to worship her there came crores of Brahmas with Brāhmaṇīs (their consorts).
+
+P 35 | 35 | p. 23
+लक्ष्मीनारायणानां च कोटयः समुपागताः ।
+गौरीकोटिसमेतानां रुद्राणामपि कोटयः ॥
+Also there came crores of Nārāyanas with Lakshmis, crores of Rudras with crores of Gauris.
+
+P 36 | 36 | p. 23
+मन्त्रिणीदण्डिनीमुख्याः सेवार्थं याः समागताः ।
+शक्तयो विविधाकारास्तासां संख्या न विद्यते ॥
+The different Śaktis such as Mantriṇī, and Daṇḍinī, who came to do her reverence, were innumerable.
+
+P 37 | 37 | p. 23
+दिव्यौघा मानवौघाश्च सिद्धौघाश्च समागताः ।
+तत्र श्रीललितादेवी सर्वेषां दर्शनं ददौ ॥
+There were also a multitude of Devas, a multitude of men, and a multitude of Siddhas; and Devī Lalitā allowed herself to be seen by them all.
+
+P 38 | 38 | p. 24
+तेषु दृष्ट्वोपविष्टेषु स्वे स्वे स्थाने यथाक्रमम् ।
+तत्र श्रीललितादेवीकटाक्षाक्षेपनोदिताः ॥
+When these had worshipped her, they took their respective seats; then, directed by the glance of Śrīdevī
+
+P 39 | 39 | p. 25
+उत्थाय वशिनीमुख्या बद्धाञ्जलिपुटास्तदा ।
+अस्तुवन्नामसाहस्रैः स्वकृतैर्ललिताम्बिकाम् ॥
+Vāsinī, and others, rising (from their seats), with folded hands, praised the Mother, Lalitā, singing the thousand names composed by themselves.
+
+P 40 | 40 | p. 25
+श्रुत्वा स्तवं प्रसन्नाभूल्ललिता परमेश्वरी ।
+सर्वे ते विस्मयं जग्मुर्ये तत्र सदसि स्थिताः ॥
+The great ruler, Lalitā, became glad on hearing this hymn (Stava); and all those that were assembled there were amazed.
+
+P 41 | 41 | p. 25
+ततः प्रोवाच ललिता सदस्यान्देवतागणान् ।
+ममाज्ञयैव वाग्देव्यश्चक्रुः स्तोत्रमनुत्तमम् ॥
+Then Lalitā addressed the assembly of the Gods and said: The goddesses of speech composed this incomparable hymn at my command.
+
+P 42 | 42 | p. 25
+अङ्कितं नामभिर्दिव्यैर्मम प्रीतिविधायकैः ।
+तत्पठध्वं सदा यूयं स्तोत्रं मत्प्रीतिवृद्धये ॥
+It is adorned (marked) with many of my divine names, which are pleasing to me. Therefore recite always this prayer and thus increase my gladness.
+
+P 43 | 43 | p. 25
+प्रवर्तयध्वं भक्तेषु मम नामसहस्रकम् ।
+इदं नामसहस्रं मे यो भक्तः पठते सकृत् ॥
+Declare these thousand names to my devotees. These thousand names of mine, if a devotee recites even once
+
+P 44 | 44 | p. 25
+मम प्रियतमो ज्ञेयस्तस्मै कामान्ददाम्यहम् ।
+श्रीचक्रे मां समभ्यर्च्य जप्त्वा पञ्चदशाक्षरीम् ॥
+He should be known as most dear to me, and I grant him all that he desires. Having worshipped me in the Śrīcakra, and having recited the Panchadasāksharī
+
+P 45 | 45 | p. 26
+पश्चान्नामसहस्रं मे कीर्तयेन्मम तुष्टये ।
+मामर्चयतु वा मा वा विद्यां जपतु वा न वा ॥
+One should repeat these thousand names to please me. Whether he worships me (in Śrīcakra), or not, whether he performs the Japa, (of Pañcadaśī) or not.
+
+P 46 | 46 | p. 26
+कीर्तयेन्नामसाहस्रमिदं मत्प्रीतये सदा ।
+मत्प्रीत्या सकलान्कामांल्लभते नात्र संशयः ॥
+If he but always recites these thousand names to please me, without doubt he will obtain all his desires by my grace.
+
+P 47 | 47 | p. 26
+तस्मान्नामसहस्रं मे कीर्तयध्वं सदादरात् ।
+हयग्रीव उवाच ।
+इति श्रीललितेशानी शास्ति देवान्सहानुगान् ॥
+Therefore always recite these my thousand names with reverence. Hayagrīva said: Thus the Ruler, Lalitā, commands the Devas and their followers.
+
+P 48 | 48 | p. 26
+तदाज्ञया तदारभ्य ब्रह्मविष्णुमहेश्वराः ।
+शक्तयो मन्त्रिणीमुख्या इदं नामसहस्रकम् ॥
+From that time, at her command, Brahmā, Viṣṇu, Mahesvara, and the Śaktis, viz., Mantriṇī and others
+
+P 49 | 49 | p. 26
+पठन्ति भक्त्या सततं ललितापरितुष्टये ।
+तस्मादवश्यं भक्तेन कीर्तनीयमिदं मुने ॥
+Ever recite with devotion these thousand names to gain the grace of Lalitā. Therefore, O Sage, the devotees must indeed recite this.
+
+P 50 | 50 | p. 26
+आवश्यकत्वे हेतुस्ते मया प्रोक्तो मुनीश्वर ।
+इदानीं नामसाहस्रं वक्ष्यामि श्रद्धया शृणु ॥
+O Lord of Sages, I have already told you why this recitation is necessary; listen, then, with devotion, while I repeat the thousand names.
+
+U 1 | 1 | p. 356
+इत्येतन्नामसाहस्रं कथितं ते घटोद्भव ।
+रहस्यानां रहस्यं च ललिताप्रीतिदायकम् ॥
+Thus, O pot-born one, the thousand names declared to you, the secret of secrets which pleases Lalita.
+
+U 2 | 2 | p. 356
+अनेन सदृशं स्तोत्रं न भूतं न भविष्यति ।
+सर्वरोगप्रशमनं सर्वसम्पत्प्रवर्धनम् ॥
+There has been no Stotra equal (in merit) to this, nor is there ever to be one (such). This (stotra) causes all diseases to subside and confers all prosperity.
+
+U 3 | 3 | p. 356
+सर्वापमृत्युशमनं कालमृत्युनिवारणम् ।
+सर्वज्वरार्तिशमनं दीर्घायुष्यप्रदायकम् ॥
+It averts untimely death, avoids timely death, removes the pain caused by fever, and confers longevity.
+
+U 4 | 4 | p. 356
+पुत्रप्रदमपुत्राणां पुरुषार्थप्रदायकम् ।
+इदं विशेषाच्छ्रीदेव्याः स्तोत्रं प्रीतिविधायकम् ॥
+It blesses the issueless with sons and confers (all) the Purushärthas. This Stotra especially is highly pleasing to Sri Devi.
+
+U 5 | 5–6 | p. 357
+जपेन्नित्यं प्रयत्नेन ललितोपास्तितत्परः ।
+प्रातः स्नात्वा विधानेन सन्ध्याकर्म समाप्य च ॥
+The devotee of Lalita should always with effort repeat this. After the morning bath he should perform the Sandhya ceremony regularly, go into the Pūjā room and there worship Srichakra. Then he should repeat the (Panchadasi or Shodasi) Vidya a thousand times, or three hundred, or one hundred times (the least).
+
+U 6 | 5–6 | p. 357
+पूजागृहं ततो गत्वा चक्रराजं समर्चयेत् ।
+विद्यां जपेत्सहस्रं वा त्रिशतं शतमेव वा ॥
+The devotee of Lalita should always with effort repeat this. After the morning bath he should perform the Sandhya ceremony regularly, go into the Pūjā room and there worship Srichakra. Then he should repeat the (Panchadasi or Shodasi) Vidya a thousand times, or three hundred, or one hundred times (the least).
+
+U 7 | 7 | p. 357
+रहस्यनामसाहस्रमिदं पश्चात्पठेन्नरः ।
+जन्ममध्ये सकृच्चापि य एवं पठते सुधीः ॥
+Then again he should repeat this Secret Sahasranāma. The wise one who repeats it at least once in his life time (attains the following results).
+
+U 8 | 8 | p. 357
+तस्य पुण्यफलं वक्ष्ये शृणु त्वं कुम्भसम्भव ।
+गङ्गादिसर्वतीर्थेषु यः स्नायात्कोटिजन्मसु ॥
+Listen thou, O Pot-born one! I will declare to thee the results of such a virtue (of repeating these names). Bathing in the Ganges and all other holy waters numberless times.
+
+U 9 | 9–10 | p. 357
+कोटिलिङ्गप्रतिष्ठां तु यः कुर्यादविमुक्तके ।
+कुरुक्षेत्रे तु यो दद्यात्कोटिवारं रविग्रहे ॥
+Instituting crores of Lingas in the Avimukta (Kshetra); giving away (in charity) crores of candies of gold to learned Dvijas during the solar eclipse: performing innumerable horse sacrifices on the banks of the Ganges.
+
+U 10 | 9–10 | p. 357
+कोटिं सौवर्णभाराणां श्रोत्रियेषु द्विजन्मसु ।
+यः कोटिं हयमेधानामाहरेद्गाङ्गरोधसि ॥
+Instituting crores of Lingas in the Avimukta (Kshetra); giving away (in charity) crores of candies of gold to learned Dvijas during the solar eclipse: performing innumerable horse sacrifices on the banks of the Ganges.
+
+U 11 | 11 | p. 358
+आचरेत्कूपकोटीर्यो निर्जले मरुभूतले ।
+दुर्भिक्षे यः प्रतिदिनं कोटिब्राह्मणभोजनम् ॥
+Digging a number of wells in arid tracts; feeding Brahmanas by crores in times of dearth and famine daily.
+
+U 12–13 | 12–13 | p. 358
+श्रद्धया परया कुर्यात्सहस्रपरिवत्सरान् ।
+तत्पुण्यं कोटिगुणितं लभेत्पुण्यमनुत्तमम् ।
+रहस्यनामसाहस्रे नाम्नोऽप्येकस्य कीर्तनात् ॥
+All these being done with supreme faith regularly for a thousand years, the resulting Punya multiplied times without number (by itself) equals, The supreme Punya which results from a repetition of a single name of the secret Sahasranama.
+
+U 13–14 | 13–14 | p. 358
+रहस्यनामसाहस्रे नामैकमपि यः पठेत् ।
+तस्य पापानि नश्यन्ति महान्त्यपि न संशयः ॥
+The accumulated sins of him who repeats at least a single name of this secret Sahasranama are all destroyed. There is no doubt in this.
+
+U 14–15 | 14–15 | p. 358
+नित्यकर्माननुष्ठानान्निषिद्धकरणादपि ।
+यत्पापं जायते पुंसां तत्सर्वं नश्यति द्रुतम् ॥
+All sins of omission of prescribed daily duties and commission of prohibited actions, are surely destroyed.
+
+U 15–16 | 15–16 | p. 358
+बहुनात्र किमुक्तेन शृणु त्वं कलशीसुत ।
+अत्रैकनाम्नो या शक्तिः पातकानां निवर्तने ।
+तन्निवर्त्यमघं कर्तुं नालं लोकाश्चतुर्दश ॥
+Why describe in so many words? Listen, O Pot-born one: No person in all the fourteen worlds is capable of committing a sin which cannot be removed by a single name in this Sahasranama which is the antidote of all sins.
+
+U 17 | 17 | p. 359
+यस्त्यक्त्वा नामसाहस्रं पापहानिमभीप्सति ।
+स हि शीतनिवृत्त्यर्थं हिमशैलं निषेवते ॥
+He who desires to cleanse himself of all sins by any other means than this Sahasranama is like one who, to get rid of cold, goes to the Himalaya Mountains.
+
+U 18 | 18 | p. 359
+भक्तो यः कीर्तयन्नित्यमिदं नामसहस्रकम् ।
+तस्मै श्रीललितादेवी प्रीताभीष्टं प्रयच्छति ॥
+If the devotee repeats this Sahasranama daily, Lalita is pleased and confers on him the desired objects.
+
+U 19 | 19 | p. 359
+अकीर्तयन्निदं स्तोत्रं कथं भक्तो भविष्यति ।
+नित्यं संकीर्तनाशक्तः कीर्तयेत्पुण्यवासरे ॥
+How can one who does not repeat this hymn be called a devotee? If he is unable to repeat it daily, let him do so on auspicious days at least.
+
+U 20 | 20 | p. 359
+संक्रान्तौ विषुवे चैव स्वजन्मत्रितयेऽयने ।
+नवम्यां वा चतुर्दश्यां सितायां शुक्रवासरे ॥
+On Sankranti day, during the summer and winter solstices, on the three birth-days, in the Ayanas, on Navami (9th) or the 14th day of the bright fortnight, and on Fridays.
+
+U 21 | 21 | p. 360
+कीर्तयेन्नामसाहस्रं पौर्णमास्यां विशेषतः ।
+पौर्णमास्यां चन्द्रबिम्बे ध्यात्वा श्रीललिताम्बिकाम् ॥
+This Sahasranama should be repeated especially on the Paurnamasya (the full-moon) day, meditating on mother Lalita as seated in the disc of the moon.
+
+U 22–23 | 22–23 | p. 360
+पञ्चोपचारैः संपूज्य पठेन्नामसहस्रकम् ।
+सर्वे रोगाः प्रणश्यन्ति दीर्घमायुश्च विन्दति ।
+अयमायुष्करो नाम प्रयोगः कल्पनोदितः ॥
+And worshipping her with five kinds of Upachāras one should repeat this Sahasranama. Such a person gets all his diseases destroyed and obtains a long lease of life. This process is called the Ayushkara (tending to increase the length of life) Prayoga and is mentioned in the Kalpas.
+
+U 23–24 | 23–24 | p. 361
+ज्वरार्तं शिरसि स्पृष्ट्वा पठेन्नामसहस्रकम् ।
+तत्क्षणात्प्रशमं याति शिरस्तोदो ज्वरोऽपि च ॥
+By touching with the palm the head of a feverish person, reciting this Sahasranama, fever and headache are got rid of immediately.
+
+U 24–25 | 24–25 | p. 363
+सर्वव्याधिनिवृत्त्यर्थं स्पृष्ट्वा भस्म जपेदिदम् ।
+तद्भस्मधारणादेव नश्यन्ति व्याधयः क्षणात् ॥
+By the external application of ashes mesmerised with this Sahasranama for healing purposes, all diseases are immediately cured.
+
+U 25–26 | 25–26 | p. 363
+जलं संमन्त्र्य कुम्भस्थं नामसाहस्रतो मुने ।
+अभिषिञ्चेद्ग्रहग्रस्तान्ग्रहा नश्यन्ति तत्क्षणात् ॥
+O Muni! Mesmerise a potful of water with this Sahasranama and pour it on the head of a person who is possessed, and the Graha (elemental) will at once leave that person.
+
+U 26–27 | 26–27 | p. 363
+सुधासागरमध्यस्थां ध्यात्वा श्रीललिताम्बिकाम् ।
+यः पठेन्नामसाहस्रं विषं तस्य विनश्यति ॥
+By meditating on mother Lalita as seated in the midst of the nectar-ocean, and repeating this Sahasranama, poison (if taken in) can be digested (and assimilated).
+
+U 27–28 | 27–28 | p. 364
+वन्ध्यानां पुत्रलाभाय नामसाहस्रमन्त्रितम् ।
+नवनीतं प्रदद्यात्तु पुत्रलाभो भवेद्ध्रुवम् ॥
+By taking butter mesmerised with this Sahasranama barren woman will surely beget children.
+
+U 28–29 | 28–29 | p. 364
+देव्याः पाशेन सम्बद्धामाकृष्टामङ्कुशेन च ।
+ध्यात्वाभीष्टां स्त्रियं रात्रौ जपेन्नामसहस्रकम् ।
+आयाति स्वसमीपं सा यद्यप्यन्तःपुरं गता ॥
+At night meditating on Devi, as binding the desired woman, by the noose and drawing by the elephant-hook, if one recites the Sahasranama, she comes to his side, even if confined in a harem.
+
+U 30 | 30 | p. 364
+राजाकर्षणकामश्चेद्राजावसथदिङ्मुखः ।
+त्रिरात्रं यः पठेदेतच्छ्रीदेवीध्यानतत्परः ॥
+To conquer a king, one should turn to the side in which he (the king) lives and repeat this Sahasranāma for three nights, fully devoted to the worship of Devi;
+
+U 31–32 | 31–32 | p. 364
+स राजा पारवश्येन तुरङ्गं वा मतङ्गजम् ।
+आरुह्य याति निकटं दासवत्प्रणिपत्य च ।
+तस्मै राज्यं च कोशं च दद्यादेव वशंगतः ॥
+And the king losing his independent spirit, rides a horse or an elephant to go to him (the devotee) to whom he prostrates like a servant. The king being thus controlled, offers him his kingdom and treasury.
+
+U 32–33 | 32–33 | p. 365
+रहस्यनामसाहस्रं यः कीर्तयति नित्यशः ।
+तन्मुखालोकमात्रेण मुह्येल्लोकत्रयं मुने ॥
+By a mere gaze at the face of him who repeats daily this secret Sahasranama, the three worlds get bewildered.
+
+U 33–34 | 33–34 | p. 365
+यस्त्विदं नामसाहस्रं सकृत्पठति भक्तिमान् ।
+तस्य ये शत्रवस्तेषां निहन्ता शरभेश्वरः ॥
+The enemies of him, who repeat this Sahasranama with devotion once (at least), are killed by Sarabhesvara.
+
+U 34–35 | 34–35 | p. 365
+यो वाभिचारं कुरुते नामसाहस्रपाठके ।
+निर्वर्त्य तत्क्रियां हन्यात्तं वै प्रत्यङ्गिरा स्वयम् ॥
+Any Black (magical) part practised against the repeater of this Sahasranama (is ineffectual, but) is made by Pratyangiras to rebound upon the performer of the act and kill him (instead).
+
+U 35–36 | 35–36 | p. 365
+ये क्रूरदृष्ट्या वीक्षन्ते नामसाहस्रपाठकम् ।
+तानन्धान्कुरुते क्षिप्रं स्वयं मार्ताण्डभैरवः ॥
+Him, that looks upon the repeater of this Sahasranama, with a cruel eye, soon does Martânda-Bhairava make blind.
+
+U 36–37 | 36–37 | p. 366
+धनं यो हरते चोरैर्नामसाहस्रजापिनः ।
+यत्र कुत्र स्थितं वापि क्षेत्रपालो निहन्ति तम् ॥
+The robber, who dispossesses the repeater of this Sahasranama of his property, is, wherever he conceals himself killed by Kshetrapala.
+
+U 37–38 | 37–38 | p. 366
+विद्यासु कुरुते वादं यो विद्वान्नामजापिना ।
+तस्य वाक्स्तम्भनं सद्यः करोति नकुलीश्वरी ॥
+The learned man, who dares discuss or argue about the Vidyas with him, who devotes himself to the chanting of this Sahasranama, is at once made dumb (held spell-bound) by Nakules’vari.
+
+U 38–39 | 38–39 | p. 366
+यो राजा कुरुते वैरं नामसाहस्रजापिनः ।
+चतुरङ्गबलं तस्य दण्डिनी संहरेत्स्वयम् ॥
+When a king makes war with the devotee of this Sahasranama, Dandini herself destroys all his army.
+
+U 39–40 | 39–40 | p. 367
+यः पठेन्नामसाहस्रं षण्मासं भक्तिसंयुतः ।
+लक्ष्मीश्चाञ्चल्यरहिता सदा तिष्ठति तद्गृहे ॥
+If one chants this with devotion continuously for six months, the goddess of wealth will reside permanently in his house.
+
+U 40–41 | 40–41 | p. 367
+मासमेकं प्रतिदिनं त्रिवारं यः पठेन्नरः ।
+भारती तस्य जिह्वाग्रे रङ्गे नृत्यति नित्यशः ॥
+If one reads this Sahasranama once a month (at least), or daily (if he can), or (still better) thrice a day (if possible), the goddess of Speech will keep dancing forever on (the tip of) his tongue.
+
+U 41–42 | 41–42 | p. 367
+यस्त्वेकवारं पठति पक्षमेकमतन्द्रितः ।
+मुह्यन्ति कामवशगा मृगाक्ष्यस्तस्य वीक्षणात् ॥
+By reading this Sahasranama without laziness for a fortnight, women can be fascinated by a mere glance.
+
+U 42–43 | 42–43 | p. 367
+यः पठेन्नामसाहस्रं जन्ममध्ये सकृन्नरः ।
+तद्दृष्टिगोचराः सर्वे मुच्यन्ते सर्वकिल्बिषैः ॥
+Persons accidentally coming in contact with him who has read this even once in his life-time, are freed from sins.
+
+U 43–44 | 43–44 | p. 367
+यो वेत्ति नामसाहस्रं तस्मै देयं द्विजन्मने ।
+अन्नं वस्त्रं धनं धान्यं नान्येभ्यस्तु कदाचन ॥
+To the twice-born man who knows this Sahasranama should be offered food, cloth, money, and paddy, and never to any one else.
+
+U 44–45 | 44–45 | p. 367
+श्रीमन्त्रराजं यो वेत्ति श्रीचक्रं यः समर्चति ।
+यः कीर्तयति नामानि तं सत्पात्रं विदुर्बुधाः ।
+तस्मै देयं प्रयत्नेन श्रीदेवीप्रीतिमिच्छता ॥
+For, the wise recognise him to be the fit (recipient) guest who knows the Panchadasĩ, who worships the Srichakra and who chants this Sahasranāma. Hence to him and to him alone one should with effort offer presents, if he wants to please Devi.
+
+U 46–47 | 46–47 | p. 367
+न कीर्तयति नामानि मन्त्रराजं न वेत्ति यः ।
+पशुतुल्यः स विज्ञेयस्तस्मै दत्तं निरर्थकम् ।
+परीक्ष्य विद्याविदुषस्तेभ्यो दद्याद्विचक्षणः ॥
+He who does not repeat the Sahasranama, nor knows the Panchadasi, is like unto a beast, and presents made to him are useless. Hence the learned should test the knowledge (of the recipient) and offer him any presents.
+
+U 47–48 | 47–48 | p. 368
+श्रीमन्त्रराजसदृशो यथा मन्त्रो न विद्यते ।
+देवता ललितातुल्या यथा नास्ति घटोद्भव ।
+रहस्यनामसाहस्रतुल्या नास्ति तथा स्तुतिः ॥
+Just as there is no Mantra to match with the Srividya, no deity to equal Lalitā, so also, O Pot-born one, there is no Sahasranama equal to this hymn.
+
+U 49 | 49 | p. 368
+लिखित्वा पुस्तके यस्तु नामसाहस्रमुत्तमम् ।
+समर्चयेत्सदा भक्त्या तस्य तुष्यति सुन्दरी ॥
+With him who writes out this supreme Sahasranama in a book and worships it with devotion, Sundari will be pleased.
+
+U 50–51 | 50–51 | p. 368
+बहुनात्र किमुक्तेन शृणु त्वं कुम्भसम्भव ।
+नानेन सदृशं स्तोत्रं सर्वतन्त्रेषु विद्यते ।
+तस्मादुपासको नित्यं कीर्तयेदिदमादरात् ॥
+Why so many words? Listen thou, O Pot-born one; in all the Tantras there is no hymn to be found which is equal to this. Therefore should the devotee repeat this with much devotion.
+
+U 51–52 | 51–55 | p. 368
+एभिर्नामसहस्रैस्तु श्रीचक्रं योऽर्चयेत्सकृत् ।
+पद्मैर्वा तुलसीपुष्पैः कह्लारैर्वा कदम्बकैः ॥
+The good results accruing from the worship of the Srichakra done once with the lotus, Thulasi flower, Kalhāra, Kadambaka, Champaka and Jātî flowers, with Mallika, Karavīraka, Utpala, Bilvapatra, Kunda, Kesara, Patala and other fragrant flowers such as Ketaki and Madhavi, accompanied with the chanting of these names—the results of such a worship are indescribable even by Mahesvara. It is only Lalita that can realise (the greatness of) the results of worshipping Her (Sri) Chakra. How can Brahma and other gods who have limited knowledge know it?
+
+U 52–53 | 51–55 | p. 368
+चम्पकैर्जातिकुसुमैर्मल्लिकाकरवीरकैः ।
+उत्पलैर्बिल्वपत्रैर्वा कुन्दकेसरपाटलैः ॥
+The good results accruing from the worship of the Srichakra done once with the lotus, Thulasi flower, Kalhāra, Kadambaka, Champaka and Jātî flowers, with Mallika, Karavīraka, Utpala, Bilvapatra, Kunda, Kesara, Patala and other fragrant flowers such as Ketaki and Madhavi, accompanied with the chanting of these names—the results of such a worship are indescribable even by Mahesvara. It is only Lalita that can realise (the greatness of) the results of worshipping Her (Sri) Chakra. How can Brahma and other gods who have limited knowledge know it?
+
+U 53–54 | 51–55 | p. 368
+अन्यैः सुगन्धिकुसुमैः केतकीमाधवीमुखैः ।
+तस्य पुण्यफलं वक्तुं न शक्नोति महेश्वरः ॥
+The good results accruing from the worship of the Srichakra done once with the lotus, Thulasi flower, Kalhāra, Kadambaka, Champaka and Jātî flowers, with Mallika, Karavīraka, Utpala, Bilvapatra, Kunda, Kesara, Patala and other fragrant flowers such as Ketaki and Madhavi, accompanied with the chanting of these names—the results of such a worship are indescribable even by Mahesvara. It is only Lalita that can realise (the greatness of) the results of worshipping Her (Sri) Chakra. How can Brahma and other gods who have limited knowledge know it?
+
+U 54–55 | 51–55 | p. 368
+सा वेत्ति ललितादेवी स्वचक्रार्चनजं फलम् ।
+अन्ये कथं विजानीयुर्ब्रह्माद्याः स्वल्पमेधसः ॥
+The good results accruing from the worship of the Srichakra done once with the lotus, Thulasi flower, Kalhāra, Kadambaka, Champaka and Jātî flowers, with Mallika, Karavīraka, Utpala, Bilvapatra, Kunda, Kesara, Patala and other fragrant flowers such as Ketaki and Madhavi, accompanied with the chanting of these names—the results of such a worship are indescribable even by Mahesvara. It is only Lalita that can realise (the greatness of) the results of worshipping Her (Sri) Chakra. How can Brahma and other gods who have limited knowledge know it?
+
+U 55–56 | 55–57 | p. 370
+प्रतिमासं पौर्णमास्यामेभिर्नामसहस्रकैः ।
+रात्रौ यश्चक्रराजस्थामर्चयेत्परदेवताम् ॥
+He who worships the Supreme Devata in the Srichakra with these names on the night of the full-moon day in every month, himself becomes (one with) Lalitā and Lalita with him. There is no difference between them both (Lalita and the devotee), and to draw any distinction between them is to sin.
+
+U 56–57 | 55–57 | p. 370
+स एव ललितारूपस्तद्रूपा ललिता स्वयम् ।
+न तयोर्विद्यते भेदो भेदकृत्पापकृद्भवेत् ॥
+He who worships the Supreme Devata in the Srichakra with these names on the night of the full-moon day in every month, himself becomes (one with) Lalitā and Lalita with him. There is no difference between them both (Lalita and the devotee), and to draw any distinction between them is to sin.
+
+U 57–58 | 57–58 | p. 370
+महानवम्यां यो भक्तः श्रीदेवीं चक्रमध्यगाम् ।
+अर्चयेन्नामसाहस्रैस्तस्य मुक्तिः करे स्थिता ॥
+If a devotee worships Sri Devi on the Mahanavami day with these thousand names locating her in the Srichakra, his salvation is in his hand.
+
+U 58–59 | 58–61 | p. 372
+यस्तु नामसहस्रेण शुक्रवारे समर्चयेत् ।
+चक्रराजे महादेवीं तस्य पुण्यफलं शृणु ॥
+Listen thou the result of worshipping the great Devi with this Sahasranama in the Srichakra on Fridays. All one’s desires in this world are fulfilled, he is attended with all prosperity and is blessed with sons and grandsons. And after enjoying all the desired objects he is sure to attain at the end the state of Lalitā-Sayujya, which is hard to reach and which is also coveted by Siva and others.
+
+U 59–60 | 58–61 | p. 372
+सर्वान्कामानवाप्येह सर्वसौभाग्यसंयुतः ।
+पुत्रपौत्रादिसंयुक्तो भुक्त्वा भोगान्यथेप्सितान् ॥
+Listen thou the result of worshipping the great Devi with this Sahasranama in the Srichakra on Fridays. All one’s desires in this world are fulfilled, he is attended with all prosperity and is blessed with sons and grandsons. And after enjoying all the desired objects he is sure to attain at the end the state of Lalitā-Sayujya, which is hard to reach and which is also coveted by Siva and others.
+
+U 60–61 | 58–61 | p. 372
+अन्ते श्रीललितादेव्याः सायुज्यमतिदुर्लभम् ।
+प्रार्थनीयं शिवाद्यैश्च प्राप्नोत्येव न संशयः ॥
+Listen thou the result of worshipping the great Devi with this Sahasranama in the Srichakra on Fridays. All one’s desires in this world are fulfilled, he is attended with all prosperity and is blessed with sons and grandsons. And after enjoying all the desired objects he is sure to attain at the end the state of Lalitā-Sayujya, which is hard to reach and which is also coveted by Siva and others.
+
+U 61–62 | 61–62 | p. 372
+यः सहस्रं ब्राह्मणानामेभिर्नामसहस्रकैः ।
+समर्च्य भोजयेद्भक्त्या पायसापूपषड्रसैः ।
+तस्मै प्रीणाति ललिता स्वसाम्राज्यं प्रयच्छति ॥
+With him, who with devotion entertains, repeating this Sahasranama, a thousand Brahmanas with food consisting of Payasa, Apupa and six kinds of Rasas, Lalita is pleased and gives him salvation (Samrajya).
+
+U 63–64 | 63–64 | p. 375
+न तस्य दुर्लभं वस्तु त्रिषु लोकेषु विद्यते ।
+निष्कामः कीर्तयेद्यस्तु नामसाहस्रमुत्तमम् ।
+ब्रह्मज्ञानमवाप्नोति येन मुच्येत बन्धनात् ॥
+If a person chants this supreme hymn without hoping for any (specific and selfish) result, there is nothing in all the three worlds which is unattainable by him. He gains Brahma-Jnana by which he will be freed (from all misery).
+
+U 64–65 | 64–65 | p. 376
+धनार्थी धनमाप्नोति यशोऽर्थी प्राप्नुयाद्यशः ।
+विद्यार्थी चाप्नुयाद्विद्यां नामसाहस्रकीर्तनात् ॥
+He that longs for wealth will get wealth; he that courts fame will get fame. He that is anxious of learning (knowledge) becomes learned by chanting this Sahasranama.
+
+U 65–66 | 65–68 | p. 376
+नानेन सदृशं स्तोत्रं भोगमोक्षप्रदं मुने ।
+कीर्तनीयमिदं तस्माद्भोगमोक्षार्थिभिर्नरैः ॥
+O Muni, there is no other hymn equal to this in merit which confers both worldly attainments and salvation at the same time. This should therefore be repeated by persons desiring both worldly enjoyment and salvation: also by those who are in (any of) the four Asramas. To make up for the imperfect performance of Dharma in this Kali age which is noted for the prevalence of sin and delinquency on the part of people to do their duty, there is no protective except the repetition of this Sahasranama.
+
+U 66–67 | 65–68 | p. 376
+चतुराश्रमनिष्ठैश्च कीर्तनीयमिदं सदा ।
+स्वधर्मसमनुष्ठानवैकल्यपरिपूर्तये ॥
+O Muni, there is no other hymn equal to this in merit which confers both worldly attainments and salvation at the same time. This should therefore be repeated by persons desiring both worldly enjoyment and salvation: also by those who are in (any of) the four Asramas. To make up for the imperfect performance of Dharma in this Kali age which is noted for the prevalence of sin and delinquency on the part of people to do their duty, there is no protective except the repetition of this Sahasranama.
+
+U 67–68 | 65–68 | p. 376
+कलौ पापैकबहुले धर्मानुष्ठानवर्जिते ।
+नामसंकीर्तनं मुक्त्वा नृणां नान्यत्परायणम् ॥
+O Muni, there is no other hymn equal to this in merit which confers both worldly attainments and salvation at the same time. This should therefore be repeated by persons desiring both worldly enjoyment and salvation: also by those who are in (any of) the four Asramas. To make up for the imperfect performance of Dharma in this Kali age which is noted for the prevalence of sin and delinquency on the part of people to do their duty, there is no protective except the repetition of this Sahasranama.
+
+U 68–69 | 68–69 | p. 377
+लौकिकाद्वचनान्मुख्यं विष्णुनामानुकीर्तनम् ।
+विष्णुनामसहस्राच्च शिवनामैकमुत्तमम् ।
+शिवनामसहस्राच्च देव्या नामैकमुत्तमम् ॥
+The repetition of Vishnu’s names is preferable to ordinary talk. To a thousand names of Vishnu a single name of Siva is preferred. To a thousand names of Siva one single name of Devi is preferred.
+
+U 70 | 70 | p. 377
+देवीनामसहस्राणि कोटिशः सन्ति कुम्भज ।
+तेषु मुख्यं दशविधं नामसाहस्रमुच्यते ॥
+There are crores of sets of thousand names to Devi, O Pot-born one. Of these, ten sets of thousands are the best.
+
+U 71 | 71 | p. 377
+रहस्यनामसाहस्रमिदं शस्तं दशस्वपि ।
+तस्मात्सङ्कीर्तयेन्नित्यं कलिदोषनिवृत्तये ॥
+And of those ten sets of names (each of thousand), this holy one is the best. Therefore it should be repeated daily to ward off the sins of the Kali age.
+
+U 72 | 72 | p. 377
+मुख्यं श्रीमातृनामेति न जानन्ति विमोहिताः ।
+विष्णुनामपराः केचिच्छिवनामपराः परे ॥
+The ignorant do not recognise this hymn of Devi as the best. Some devote themselves to the names of Vishnu and others to those of Siva.
+
+U 73–74 | 73–74 | p. 377
+न कश्चिदपि लोकेषु ललितानामतत्परः ।
+येनान्यदेवतानाम कीर्तितं जन्मकोटिषु ।
+तस्यैव भवति श्रद्धा श्रीदेवीनामकीर्तने ॥
+Rarely one in this world is devoted to the names of Lalita. It is by repeating the names of other deities in crores of births, that faith is generated to repeat the names of Sri Devi.
+
+U 74–75 | 74–75 | p. 377
+चरमे जन्मनि यथा श्रीविद्योपासको भवेत् ।
+नामसाहस्रपाठश्च तथा चरमजन्मनि ॥
+Just as it is in the last of all his births that a person devotes himself to Srividyā, so it is that the repetition of this Sahasranama is taken to by him whose (present) birth is the last (or who is to have no more births).
+
+U 75–76 | 75–76 | p. 378
+यथैव विरला लोके श्रीविद्याचारवेदिनः ।
+तथैव विरलो गुह्यनामसाहस्रपाठकः ॥
+As there are only a few who know the method of Srichakra worship, even so there are only a few who chant this Sahasranama.
+
+U 76–77 | 76–77 | p. 378
+मन्त्रराजजपश्चैव चक्रराजार्चनं तथा ।
+रहस्यनामपाठश्च नाल्पस्य तपसः फलम् ॥
+The practice of Srividya, the worship of Srichakra and the repetition of this holy Sahasranama are not attainable by a slight penance.
+
+U 77–78 | 77–78 | p. 378
+अपठन्नामसाहस्रं प्रीणयेद्यो महेश्वरीम् ।
+स चक्षुषा विना रूपं पश्येदेव विमूढधीः ॥
+He that wishes to please the great Isvari without chanting this Sahasranama, is like one, who is confounded and wants to see objects without eyes.
+
+U 78–79 | 78–79 | p. 378
+रहस्यनामसाहस्रं त्यक्त्वा यः सिद्धिकामुकः ।
+स भोजनं विना नूनं क्षुन्निवृत्तिमभीप्सति ॥
+He who aims at attaining Siddhis except by means of this Sahasranama is indeed like one who tries to satisfy hunger without taking food.
+
+U 79–80 | 79–80 | p. 378
+यो भक्तो ललितादेव्याः स नित्यं कीर्तयेदिदम् ।
+नान्यथा प्रीयते देवी कल्पकोटिशतैरपि ।
+तस्माद्रहस्यनामानि श्रीमातुः प्रयतः पठेत् ॥
+The devotee of Lalita should always repeat this; and in no other way can Devi be pleased, even for crores of years to come. Therefore should one chant this secret Sahasranama of the holy mother with devotion.
+
+U 81 | 81 | p. 378
+इति ते कथितं स्तोत्रं रहस्यं कुम्भसम्भव ।
+नाविद्यावेदिने ब्रूयान्नाभक्ताय कदाचन ॥
+Thus, O Pot-born one, is this secret hymn declared to you. You should not impart this to one who is not initiated into the Srividya nor to one who is not a devotee.
+
+U 82 | 82 | p. 378
+यथैव गोप्या श्रीविद्या तथा गोप्यमिदं मुने ।
+पशुतुल्येषु न ब्रूयाज्जनेषु स्तोत्रमुत्तमम् ॥
+Just as Srividya is to be kept secret, so also, O Muni, this (Sahasranama) should be kept concealed from the eyes of the uninitiated. This holy hymn ought not to be promulgated among those whose nature resembles that of beasts.
+
+U 83 | 83 | p. 378
+यो ददाति विमूढात्मा श्रीविद्यारहिताय तु ।
+तस्मै कुप्यन्ति योगिन्यः सोऽनर्थः सुमहान्स्मृतः ॥
+If a person so loses his wits as to impart this to one who is not initiated into Srividya, the Yoginis curse him and it is a (source of) great loss to him.
+
+U 84 | 84 | p. 378
+रहस्यनामसाहस्रं तस्मात्संगोपयेदिदम् ।
+स्वतन्त्रेण मया नोक्तं तवापि कलशोद्भव ॥
+Therefore should this Sahasranama be kept concealed. Even to thee, O Pot-born one, I did not declare it of my own accord.
+
+U 85–86 | 85–86 | p. 379
+ललिताप्रेरणादेव मयोक्तं स्तोत्रमुत्तमम् ।
+कीर्तनीयमिदं भक्त्या कुम्भयोने निरन्तरम् ।
+तेन तुष्टा महादेवी तवाभीष्टं प्रदास्यति ॥
+It is by the command of Lalita that this holy hymn is declared to thee. Therefore, O Pot-born one, do thou chant this always with devotion. Thus pleased, the great Devi will grant thee all desired objects.
+
+U 86–87 | 86–87 | p. 379
+सूत उवाच ।
+इत्युक्त्वा श्रीहयग्रीवो ध्यात्वा श्रीललिताम्बिकाम् ।
+आनन्दमग्नहृदयः सद्यः पुलकितोऽभवत् ॥
+Suta said: Having thus instructed Agastya, Hayagriva meditated on Mother Lalita and got himself merged into the bliss, when his hairs stood on their ends.

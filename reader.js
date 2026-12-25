@@ -15,9 +15,10 @@
   const SCRIPT_SAMPLE = { dev: 'श्रीमाता', iast: 'śrīmātā', tam: 'ஸ்ரீமாதா', tel: 'శ్రీమాతా' };
   const native = window.Capacitor?.isNativePlatform?.();
   // Most readers of this app read Tamil. A script chosen in the Aa menu is kept.
-  const defaults = { script: 'tam', theme: 'sandhya', fontScale: 1, sandhi: true, dualScript: false, partCards: true, bells: true, pitch: 'F' };
+  const defaults = { script: 'tam', theme: 'sandhya', fontScale: 1, sandhi: true, dualScript: false, partCards: true, bells: true, pitch: 'F', bhagas: false, bhagasAsked: false };
   const state = { ...defaults, bookmarks: [], chantId: 'D1', hasChanted: false };
   let verses = [];
+  let bhagas = []; // the Pūrva Bhāga and Uttara Bhāga, chanted only by those who choose them
   let verseById = new Map();
   let namaByNumber = new Map();
   let route = { page: 'home' };
@@ -36,7 +37,7 @@
       if (Object.hasOwn(Tanpura.PITCHES, previous.pitch)) state.pitch = previous.pitch;
       const fontScale = Number(previous.fontScale);
       if (fontScale >= 0.85 && fontScale <= 1.35) state.fontScale = fontScale;
-      for (const key of ['sandhi', 'dualScript', 'hasChanted', 'partCards', 'bells']) {
+      for (const key of ['sandhi', 'dualScript', 'hasChanted', 'partCards', 'bells', 'bhagas', 'bhagasAsked']) {
         if (typeof previous[key] === 'boolean') state[key] = previous[key];
       }
       if (Array.isArray(previous.bookmarks)) {
@@ -128,12 +129,14 @@
 
   function passageTitle(verse) {
     if (verse.category === 'dhyanam') return verse.sloka;
+    if (verse.english) return verse.label;
     if (verse.sloka === '182a') return 'Śloka 182';
     if (verse.sloka === '182b') return 'Concluding couplet';
     return (verse.sloka.includes('–') ? 'Ślokas ' : 'Śloka ') + verse.sloka;
   }
 
   function passageRange(verse) {
+    if (verse.english) return verse.category === 'purva' ? 'How the names came to be' : 'The fruits of chanting';
     if (!verse.namaRange) return 'Contemplation';
     const [first, last] = verse.namaRange;
     return first === last ? 'Nāma ' + first : 'Nāmas ' + first + '–' + last;
@@ -151,7 +154,7 @@
     const durga = /^(?:listen\/)?durga\/([0-9]|1[0-3])(?:\/(\d+))?$/.exec(hash);
     if (durga) return { page: 'listen', work: 'durga', chapter: Number(durga[1]), passage: durga[2] };
     // Older links (#chant, #practice, #lalita) and bookmarks keep working.
-    const lalita = /^(?:(?:listen\/)?lalita|chant(?:\/text)?|practice|learn)(?:\/([sd]\d+[ab]?))?$/i.exec(hash) ||
+    const lalita = /^(?:(?:listen\/)?lalita|chant(?:\/text)?|practice|learn)(?:\/([sdpu]\d+[ab]?))?$/i.exec(hash) ||
       /^([sd]\d+[ab]?)$/i.exec(hash);
     if (lalita) return { page: 'listen', work: 'lalita', passage: lalita[1]?.toUpperCase() };
     return { page: 'home' };
@@ -160,7 +163,7 @@
   function updateResume() {
     const listened = stage.last();
     const verse = state.hasChanted && verseById.get(state.chantId);
-    const href = listened?.hash || '#listen/lalita/' + (verse ? verse.id : 'D1');
+    const href = listened?.hash || '#listen/lalita' + (verse ? '/' + verse.id : '');
     const work = href.startsWith('#listen/durga/0') ? 'sapta' : href.startsWith('#listen/durga') ? 'durga' : 'lalita';
     $('continue').href = href;
     $('continueKicker').textContent = listened || verse ? 'Continue' : 'Begin';
@@ -262,7 +265,7 @@
 
   function renderLibrary() {
     const query = $('learnSearch').value;
-    const subset = verses.filter(verse => filter === 'all' ||
+    const subset = (filter === 'saved' ? [...verses, ...bhagas] : verses).filter(verse => filter === 'all' ||
       (filter === 'saved' ? state.bookmarks.includes(verse.id) : verse.category === filter));
     const term = fold(query.trim());
     const number = /^(?:#|n(?:ama\s*)?)?(\d+)$/i.exec(term);
@@ -360,6 +363,8 @@
     loadFailed = false;
     renderPage();
     try {
+      // Without the two outer parts the hymn is still whole, so their absence stops nothing.
+      const outer = fetch('./data/bhaga.json').then(response => response.ok ? response.json() : []).catch(() => []);
       const response = await fetch('./data/verses.json');
       if (!response.ok) throw new Error('Dataset unavailable');
       const { verses: items } = await response.json();
@@ -371,6 +376,7 @@
           if (name.n) namaByNumber.set(name.n, { name, verse });
         }
       }
+      bhagas = (await outer).map(verse => ({ ...verse, namas: [], search: fold([verse.id, verse.label, verse.english.text, ...Object.values(verse.scripts)].join(' ')) }));
       verses = items;
       verseById = new Map(verses.map(verse => [verse.id, verse]));
       if (!verseById.has(state.chantId)) state.chantId = 'D1';
@@ -429,6 +435,7 @@
     const input = event.target.closest('[data-setting]');
     if (!input) return;
     state[input.dataset.setting] = input.type === 'checkbox' ? input.checked : input.type === 'range' ? Number(input.value) : input.value;
+    if (input.dataset.setting === 'bhagas') state.bhagasAsked = true;
     applySettings();
     persist();
     if (input.dataset.setting === 'pitch' && Tanpura.isOn()) Tanpura.start(state.pitch);
@@ -482,14 +489,15 @@
   function welcome(how) {
     Welcome.open({
       scripts: SCRIPTS, script: () => state.script, setScript, sample: id => indic(SCRIPT_SAMPLE[id], id), paintOpenings,
-      shrine: ShrineView.available, left() { Practice.render(); stage.focusFirst(); },
+      shrine: ShrineView.available, left() { Practice.render(); stage.focusFirst(); stage.ask(); },
     }, how);
   }
 
   const devi = createDeviReader({ icon, escape, fold, paintOpenings });
   const stage = window.createListenStage({
     paintOpenings, icon, indic, escape, passageTitle, devi,
-    getVerses: () => verses, getSettings: () => state,
+    getVerses: () => verses, getBhagas: () => bhagas, getSettings: () => state,
+    chooseBhagas(on) { state.bhagas = on; state.bhagasAsked = true; applySettings(); persist(); renderPage(); },
     lalita: {
       place: () => (state.hasChanted ? state.chantId : null),
       remember(id) { state.chantId = id; state.hasChanted = true; persist(); },

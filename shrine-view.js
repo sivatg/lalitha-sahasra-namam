@@ -39,7 +39,8 @@ window.ShrineView = (() => {
     function span(deck, index) {
       const passage = deck.passages[index];
       if (deck.work === 'lalita') {
-        if (passage.verse.category === 'dhyanam') return { from: 0, parts: [] };
+        // Outside the names no lamp is lit. After them all thousand are burning.
+        if (passage.verse.category !== 'namas') return { from: passage.verse.category === 'uttara' ? 1000 : 0, parts: [] };
         const namas = passage.verse.namas;
         return { from: namas[0].n - 1, parts: namas.map(n => n.scripts.iast.length), namas };
       }

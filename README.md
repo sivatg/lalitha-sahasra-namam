@@ -36,6 +36,8 @@ There is one reading and listening screen (`listen.js`, `listen.css`) for Lalit�
 
 In Lalitā an arch shows the way through the thousand names, with the śloka, its names and, once the whole hymn is recorded, the minutes left. Tap it to go to another place. The arch and numbering follow Sandhyavandanam's Viṣṇu Sahasranāma.
 
+Lalitā can be chanted straight to the names, or with the Pūrva Bhāga before them and the Uttara Bhāga after. The app asks once, and the choice can be changed in the arch sheet or in Aa. Sources: [docs/research/purva-uttara-bhaga.md](docs/research/purva-uttara-bhaga.md).
+
 A text closes with `finish.js`: the ārati, a prayer for anything missed, today's lamp and the temple doors. Its order and sources are in [docs/research/finishing.md](docs/research/finishing.md).
 
 Toggles on the screen: **Shrine**, **Picture**, **Meaning**, **All text** (one continuous scroll), **Hide text** (recite from memory, tap to reveal) and **Save**. Repeat cycles off, passage and, where line timings exist, line. Passages without a recording are read one at a time, with a tanpura to chant with (`tanpura.js`, made on the device, pitch in the Aa menu). Older `#chant`, `#practice` and `#learn` links open this screen.
