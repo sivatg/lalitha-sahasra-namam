@@ -10,3 +10,4 @@ android/local.properties
 
 .wrangler/
 __pycache__/
+Archive/review/

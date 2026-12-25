@@ -60,7 +60,7 @@
     let cues = [], repeat = false, timer = 0, meta = null, pending = null;
 
     const passageAt = time => Math.max(0, Math.min(cues.length - 2, cues.findLastIndex(c => c <= time + .02)));
-    const report = (ended = false) => emit({ playing: !audio.paused && !audio.ended, position: audio.currentTime, ended });
+    const report = (ended = false) => emit({ playing: !audio.paused && !audio.ended, position: pending ?? audio.currentTime, ended }); // a slow stream has not reached its place yet
 
     // timeupdate is too coarse for looping, so schedule the jump at the passage end.
     function schedule() {
