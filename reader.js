@@ -173,14 +173,14 @@
     route = parseRoute();
     if (route.page === 'library') filter = route.filter || 'all';
     const settled = renderPage();
-    arrive(moveFocus);
+    arrive(moveFocus, settled);
     return settled;
   }
 
-  function arrive(moveFocus) {
+  function arrive(moveFocus, settled) {
     if (route.page === 'listen') return;
     // The remote needs a focused control once the new page has settled.
-    requestAnimationFrame(() => stage.focusFirst());
+    Promise.resolve(settled).catch(() => {}).then(() => requestAnimationFrame(() => stage.focusFirst()));
     if (!moveFocus) return;
     window.scrollTo(0, 0);
     if (route.name && namaByNumber.has(route.name)) openMeaning(route.name, $('mainContent'));

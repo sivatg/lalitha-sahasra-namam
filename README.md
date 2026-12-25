@@ -37,7 +37,7 @@ Toggles on the screen: **Picture**, **Meaning**, **All text** (one continuous sc
 | Platform | Playback | Input |
 |---|---|---|
 | Android | Media3 `RecitationService`: background, lock screen, audio focus, pause on headphone removal | Tap, swipe, system Back |
-| Android TV | Same APK and service, with a leanback launcher entry | Hidden controls: Center plays, Left/Right change passage, Up/Down show controls. Media keys and Back |
+| Android TV | Same APK and service, with a leanback launcher entry | Hidden controls: Center plays, Left/Right change passage, Up/Down show controls. Media keys and Back. OK on a search field opens the keyboard. Left opens the menu and Right returns to the same row. Far down a list, Back first goes to the top |
 | PWA | `<audio>` with Media Session and screen wake lock. iOS may still suspend background audio | Space, arrows, R, M, Esc |
 
 The paintings change every 45 seconds and are matched to the text or chapter in `ART` and `CHAPTER_ART` in `listen.js`. They are AI-generated study illustrations that no practitioner has reviewed yet.

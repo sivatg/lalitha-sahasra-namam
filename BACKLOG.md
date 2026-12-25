@@ -30,7 +30,7 @@ Status: first version built (see "Daily use" in the README). Still open:
 - Display the current śloka in the selected script, with optional IAST and phrase highlighting synchronized to the audio. Make script choice and text scale consistent across the player and reader.
 - Include an English meaning for each passage beside or beneath its Sanskrit text. Source meanings to a named, reputable translation or commentary, cite the edition and translator, and distinguish literal translation from explanatory notes. Do not present generated prose as an authoritative translation. Where no reviewed meaning is available, label it clearly as unavailable or unreviewed.
 - Support offline playback and reading in the installed PWA and Android app. Keeping a chapter and showing its availability is built for the PWA, and Android bundles its recordings. Still open: check recovery after an interruption on a physical device.
-- Validate the experience at phone and tablet sizes, in all four scripts, with large text, reduced motion, keyboard and screen-reader controls, offline launch, and a physical-device audio session. Have Sanskrit pronunciation and meanings reviewed by qualified readers before labeling them authoritative.
+- Checked 25 December 2026: the longest words of all four scripts at the largest text size (320 px phone and landscape phone), reduced motion, and keyboard use. Still to validate: tablet sizes, screen-reader controls, Android offline launch, and a physical-device audio session. Have Sanskrit pronunciation and meanings reviewed by qualified readers before labeling them authoritative.
 
 ## P1 · Editorial review
 
@@ -58,7 +58,7 @@ Create a complete, priest-guided Varalakṣmī Vratham experience that feels lik
 
 Depends on: the P0 recitation player, so TV reuses it.
 
-Status: ships in the same APK as the phone app. Checked on an Android 14 TV emulator at 1080p. Still open: a physical TV, 720p, D-pad passes through Names, search and settings, and whether a separate TV-only APK is still wanted.
+Status: ships in the same APK as the phone app. Checked on an Android 14 TV emulator at 1080p and 720p, with remote keys only, through Home, Durgā, Names, search, settings, the sources page and the reading screen (25 December 2026). Still open: a physical TV, and whether a separate TV-only APK is still wanted.
 
 Deliver a dedicated TV APK for recitation and study from across the room.
 

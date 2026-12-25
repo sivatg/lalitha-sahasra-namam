@@ -5,10 +5,15 @@
   const plugin = window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins?.Recitation : null;
   const root = document.documentElement;
   const isTv = () => root.classList.contains('tv');
-  if (new URLSearchParams(location.search).has('tv')) root.classList.add('tv');
+  const markTv = () => {
+    root.classList.add('tv');
+    // Reaching a search field must not open the on-screen keyboard, which would take over the arrow keys.
+    for (const field of document.querySelectorAll('input[type="search"]')) field.readOnly = true;
+  };
+  if (new URLSearchParams(location.search).has('tv')) markTv();
   plugin?.device().then(info => {
     if (!info.tv) return;
-    root.classList.add('tv');
+    markTv();
     requestAnimationFrame(() => focusFirst());
   }).catch(() => {});
 
@@ -180,8 +185,12 @@
     if (scope.contains(document.activeElement) && document.activeElement !== scope &&
         document.activeElement.matches(FOCUSABLE)) return;
     const items = candidates();
-    (items.find(el => el.matches('[data-stage="play"], .stage-onward, .continue, .sitting')) || items[0])?.focus();
+    (items.find(el => el.matches('[data-stage="play"], .stage-onward, .continue, .sitting, #libraryList .index-row')) ||
+      items.find(el => el.closest('main')) || items.find(el => el.matches('[aria-current]')) || items[0])?.focus({ preventScroll: true });
   }
+
+  const inMenu = el => Boolean(el.closest('.site-header'));
+  let leftFrom = null;
 
   function moveFocus(key) {
     const items = candidates();
@@ -192,9 +201,35 @@
     const sign = key === 'ArrowLeft' || key === 'ArrowUp' ? -1 : 1;
     const centre = rect => [rect.left + rect.width / 2, rect.top + rect.height / 2];
     const [x, y] = centre(from);
+    const scope = focusScope();
+    let choices = items.filter(item => item !== current);
+    if (scope === document.body) {
+      // The menu and the page are separate columns. Up and Down stay inside one, Left and Right cross over.
+      const menu = inMenu(current);
+      const same = choices.filter(item => inMenu(item) === menu);
+      if (!horizontal) choices = same;
+      else if (menu) choices = choices.filter(item => !inMenu(item));
+      else if (sign < 0) {
+        const beside = same.filter(item => {
+          const rect = item.getBoundingClientRect();
+          return rect.right <= from.left + 4 && rect.top < from.bottom && rect.bottom > from.top;
+        });
+        if (beside.length) choices = beside;
+        else {
+          leftFrom = current;
+          const here = choices.find(item => inMenu(item) && item.matches('[aria-current]'));
+          choices = here ? [here] : choices.filter(inMenu);
+        }
+      } else choices = same;
+      if (horizontal && menu && sign > 0 && items.includes(leftFrom)) {
+        // Return to the row the menu was opened from.
+        leftFrom.focus({ preventScroll: true });
+        leftFrom.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        return;
+      }
+    }
     let best = null, bestScore = Infinity;
-    for (const item of items) {
-      if (item === current) continue;
+    for (const item of choices) {
       const [ix, iy] = centre(item.getBoundingClientRect());
       const along = (horizontal ? ix - x : iy - y) * sign;
       if (along < 4) continue;
@@ -202,10 +237,19 @@
       const score = along + across * (horizontal ? 4 : 2);
       if (score < bestScore) { best = item; bestScore = score; }
     }
+    const scroller = scope.matches('dialog') ? scope : scope === document.body && !inMenu(current) ? document.scrollingElement : null;
+    if (!horizontal && scroller) {
+      // Text between two controls is read by scrolling before the focus moves on.
+      const target = best?.getBoundingClientRect();
+      const gap = !target ? Infinity : sign > 0 ? target.top - innerHeight : -target.bottom;
+      const before = scroller.scrollTop;
+      if (gap > innerHeight * .2) scroller.scrollBy(0, sign * innerHeight * .4);
+      if (scroller.scrollTop !== before) return;
+    }
     if (best) {
       best.focus({ preventScroll: true });
       best.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    } else if (!horizontal) window.scrollBy(0, sign * innerHeight * .4);
+    }
   }
 
   window.focusTv = () => focusFirst();
@@ -842,6 +886,27 @@
     stage.addEventListener('pointermove', event => { if (event.pointerType === 'mouse' && open) wake(); });
     stage.addEventListener('focusin', () => { if (!isTv()) wake(); });
 
+    // On TV, OK on a search field opens the keyboard. OK on the keyboard goes to the first result.
+    document.addEventListener('keydown', event => {
+      const field = event.target;
+      if (!isTv() || event.key !== 'Enter' || !field.matches?.('input[type="search"]')) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (field.readOnly) {
+        field.readOnly = false; // Android then opens its keyboard.
+        return;
+      }
+      // Leaving the field can still refresh the results, so the first one is focused after that.
+      field.readOnly = true;
+      setTimeout(() => (field.closest('dialog') || document.querySelector('main')).querySelector('.index-row')?.focus(), 120);
+    }, true);
+    document.addEventListener('focusout', event => {
+      const field = event.target;
+      if (isTv() && field.matches('input[type="search"]')) setTimeout(() => {
+        if (document.activeElement !== field) field.readOnly = true;
+      });
+    });
+
     document.addEventListener('keydown', event => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
       const arrow = event.key.startsWith('Arrow');
@@ -1001,6 +1066,13 @@
   window.appBack = () => {
     const dialog = document.querySelector('dialog[open]');
     if (dialog) { dialog.close(); return true; }
+    if (isTv() && !document.body.classList.contains('stage-open') && scrollY > innerHeight) {
+      // Far down a long list, Back first returns to the top.
+      window.scrollTo(0, 0);
+      document.activeElement.blur();
+      focusFirst();
+      return true;
+    }
     if (!location.hash || location.hash === '#home') return false;
     if (document.body.classList.contains('stage-open')) {
       document.querySelector('[data-stage="back"]')?.click();
