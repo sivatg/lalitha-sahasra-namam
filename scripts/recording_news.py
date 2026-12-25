@@ -8,6 +8,7 @@ committed = lambda path: subprocess.run(['git', 'show', 'HEAD:' + path], cwd=roo
 last = lambda text: max(map(int, re.findall(r'^  S(\d+)', text, re.M)), default=0)
 
 have = {int(p.stem[5:]) for p in (root / 'audio').glob('devi-*.mp3')}
+have = {n for n in have if n <= int((root / 'scripts/durga-up-to.txt').read_text())}
 had = {int(n) for n in re.findall(r'audio/devi-(\d+)\.mp3', subprocess.run(['git', 'ls-tree', '-r', '--name-only', 'HEAD', 'audio/'], cwd=root, capture_output=True, text=True).stdout)}
 chapters = sorted(have - had)
 rows = json.loads((root / 'data/verses.json').read_text())['verses']

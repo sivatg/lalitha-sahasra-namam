@@ -9,7 +9,10 @@ const wwwDir = path.join(rootDir, 'www');
 
 const tracks = {};
 const chapters = JSON.parse(fs.readFileSync(path.join(rootDir, 'data/devi.json')));
+// Recordings of later chapters stay out of the app until this number is raised.
+const durgaUpTo = Number(fs.readFileSync(path.join(rootDir, 'scripts/durga-up-to.txt')));
 for (const [i, rows] of chapters.entries()) {
+  if (i > durgaUpTo) continue;
   const metadata = path.join(rootDir, 'audio', 'devi-' + i + '.json');
   if (!fs.existsSync(metadata)) continue;
   const { cues, digest } = JSON.parse(fs.readFileSync(metadata));
