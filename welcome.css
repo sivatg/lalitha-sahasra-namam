@@ -51,6 +51,34 @@ dialog:not(.welcome) .script-choice[aria-checked="true"] { background: var(--acc
 .doors-bell { align-self: stretch; flex: none; width: 62px; position: relative; transform-origin: 50% 0; } .doors-bell .door-bell-art { position: absolute; left: 0; bottom: 0; width: 62px; filter: drop-shadow(0 5px 5px rgba(0,0,0,.5)); }
 .tv .doors-card { min-height: 70px; scroll-margin-block: 60px; }
 
+.onto-shrine, .onto-shrine::backdrop { background: none !important; } .onto-shrine > .sky { visibility: hidden; }
+
+/* ---------- Home: each text once, all on one screen where there is room ---------- */
+.continue small + b + small { font-size: .92rem; }
+.home-works { margin-top: 12px; } .home-works .work { padding: 10px 14px; }
+.home-works .work img { width: 52px; height: 52px; } .home-works .work { grid-template-columns: 52px minmax(0, 1fr); }
+@media (min-width: 900px), (min-width: 640px) and (max-height: 500px) {
+  #home > .ground { display: flex; flex-direction: column; justify-content: center; gap: 12px; min-height: 100dvh; max-width: 640px; padding-block: 20px; }
+  #home > .ground > * { margin: 0; flex: none; }
+}
+@media (min-width: 900px) and (max-height: 640px) {
+  #home > .ground { gap: 9px; } #home .continue { min-height: 58px; padding-block: 6px; }
+  #home .today { padding: 8px 14px 10px; } #home .today-row { margin-top: 4px; } #home .today > .button { bottom: 10px; }
+  #home .week .day { padding: 2px 0; gap: 1px; } #home .week .day-lamp { width: 24px; height: 25px; }
+  #home .doors-card { min-height: 72px; padding-block: 8px; } #home .works { gap: 8px; } #home .home-works .work { padding: 7px 12px; } #home .home-works .work img { width: 44px; height: 44px; }
+}
+
+@media (max-width: 639px) {
+  #home > .ground { padding-top: 24px; } #home > .ground > * { margin-top: 10px; } #home > .ground > :first-child { margin-top: 0; }
+  #home .today { padding-block: 10px; } #home .doors-card { min-height: 76px; }
+  #home .home-works { gap: 8px; } #home .home-works .work { padding: 8px 12px; } #home .home-works .work img { width: 44px; height: 44px; }
+}
+@media (min-width: 640px) and (max-height: 500px) {
+  #home > .ground { gap: 8px; padding-block: 10px; } #home .continue { min-height: 56px; padding-block: 5px; }
+  #home .today { padding: 6px 12px 8px; } #home .doors-card { min-height: 60px; padding-block: 6px; }
+  #home .home-works .work { padding: 5px 10px; } #home .home-works .work img { width: 36px; height: 36px; }
+}
+
 /* ---------- What's new ---------- */
 .news-banner { gap: 4px; } .news-banner span { flex: 1; }
 .news-list section { padding: 14px 0; border-top: 1px solid var(--line); }

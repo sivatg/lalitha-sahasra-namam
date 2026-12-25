@@ -161,24 +161,20 @@
     const listened = stage.last();
     const verse = state.hasChanted && verseById.get(state.chantId);
     const href = listened?.hash || '#listen/lalita/' + (verse ? verse.id : 'D1');
+    const work = href.startsWith('#listen/durga/0') ? 'sapta' : href.startsWith('#listen/durga') ? 'durga' : 'lalita';
     $('continue').href = href;
     $('continueKicker').textContent = listened || verse ? 'Continue' : 'Begin';
-    $('continueTitle').textContent = listened ? listened.label : verse ? passageTitle(verse) : 'Dhyānam';
-    // The ribbons show each text to scale, with a mark at the place you last stopped.
-    const lalitaAt = verses.indexOf(verse);
-    const chapter = devi.last(), mantra = chapter && stage.place('durga/' + chapter);
-    const sapta = stage.place('durga/0');
-    const places = {
-      lalita: verse && lalitaAt >= 0 ? Scene.position('lalita', { index: lalitaAt }) : null,
-      durga: mantra ? Scene.position('durga', { chapter, passage: Number(mantra) }) : null,
-      sapta: sapta ? Scene.position('sapta', { index: Number(sapta) - 1 }) : null,
-    };
-    for (const slot of document.querySelectorAll('[data-ribbon]')) slot.innerHTML = Scene.ribbon(slot.dataset.ribbon, places[slot.dataset.ribbon]);
+    $('continueTitle').textContent = document.querySelector('[data-work="' + work + '"] b').textContent;
+    // "Lalitā, śloka 3" is said here without the title above it. A chapter keeps its number.
+    const at = listened ? work === 'durga' ? listened.label : listened.label.replace(/^[^,]*, /, '') : verse ? passageTitle(verse) : 'Dhyānam 1';
+    $('continueNote').textContent = at[0].toUpperCase() + at.slice(1);
+    for (const row of document.querySelectorAll('[data-work]')) row.hidden = row.dataset.work === work;
+    const chapter = devi.last(), mantra = chapter && stage.place('durga/' + chapter), sapta = stage.place('durga/0');
     // The length is shown once the whole hymn has a recording.
     const sung = Object.values(window.lalitaRecitationCues || {});
-    $('lalitaDetail').textContent = places.lalita === null ? 'Dhyānam and 182 ślokas' + (sung.length && sung.length === verses.length ? ', ' + Math.round(sung.at(-1).at(-1) / 60) + ' min' : '') : 'You are at ' + passageTitle(verse);
-    $('durgaDetail').textContent = places.durga === null ? '13 chapters, 700 mantras' : 'You are at chapter ' + chapter + ', mantra ' + mantra;
-    $('saptaDetail').textContent = places.sapta === null ? 'Seven verses, about a minute' : 'You are at verse ' + sapta;
+    $('lalitaDetail').textContent = verse ? 'You are at ' + passageTitle(verse) : 'In one sitting' + (sung.length && sung.length === verses.length ? ', ' + Math.round(sung.at(-1).at(-1) / 60) + ' minutes' : '');
+    $('saptaDetail').textContent = sapta ? 'You are at verse ' + sapta : 'In one sitting, about a minute';
+    $('durgaDetail').textContent = mantra ? 'You are at chapter ' + chapter + ', mantra ' + mantra : 'Chapter by chapter, 13 in all';
   }
 
   function renderPage() {
@@ -478,7 +474,9 @@
   });
   window.addEventListener('hashchange', () => {
     if ($('meaningDialog').open) $('meaningDialog').close('route-change');
-    Ambience.transition(route, parseRoute(), () => navigate(true));
+    // Behind the temple doors the page changes unseen.
+    if (Welcome.isOpen()) navigate(true);
+    else Ambience.transition(route, parseRoute(), () => navigate(true));
   });
 
   function welcome(how) {
@@ -503,7 +501,7 @@
     },
   });
   $('doorsBell').innerHTML = Welcome.bell;
-  document.getElementById('shrineCard').hidden = !ShrineView.available();
+  if (!ShrineView.available()) $('doorsTitle').textContent = 'Open the temple doors';
   const sky = document.querySelector('[data-scene="lalita"]');
   sky.insertAdjacentHTML('afterbegin', Scene.stars + Scene.moon() + Scene.river());
   sky.insertAdjacentHTML('beforeend', Scene.ghat(34, 332));

@@ -5,6 +5,7 @@ window.Welcome = (() => {
 
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const FIRST = ['door', 'script', 'days', 'begin'], VISIT = ['door', 'inside'];
+  let behind = false; // the shrine itself waits behind the doors
   let STEPS = FIRST, dialog = null, step = 0, timers = [], hooks = null, opening = false;
 
   // Teak leaves: carved squares, each with a lotus boss in brass.
@@ -32,7 +33,7 @@ window.Welcome = (() => {
     '<button type="button" role="radio" class="script-choice" data-pick="' + id + '" aria-checked="' + (hooks.script() === id) + '">' + hooks.sample(id) + '<span><b>' + name + '</b><small>' + note + '</small></span></button>').join('');
 
   const panels = {
-    door: () => '<h2>Devī Pārāyaṇa</h2><p>Lalitā Sahasranāmam and Durgā Saptaśatī, to hear, read and chant.</p>' +
+    door: () => (STEPS === VISIT ? '' : '<h2>Devī Pārāyaṇa</h2><p>Lalitā Sahasranāmam and Durgā Saptaśatī, to hear, read and chant.</p>') +
       '<button type="button" class="button button-primary" data-go="ring">Ring the bell to enter</button>',
     script: () => '<h2>Which script do you read?</h2><p>You can change it on any screen.</p>' +
       '<div class="script-choices" role="radiogroup" aria-label="Script">' + SCRIPTS() + '</div><button type="button" class="button button-primary" data-go="next">Continue</button>',
@@ -76,7 +77,7 @@ window.Welcome = (() => {
     navigator.vibrate?.([18, 900, 14, 900, 10]);
     dialog.classList.add('rung');
     later(() => dialog.classList.add('parted'), calm() ? 0 : 800);
-    later(() => { step = 1; opening = false; paint(); }, calm() ? 500 : 3300);
+    later(() => { opening = false; if (behind) { leave(true); return; } step = 1; paint(); }, calm() ? 500 : 3300);
   }
 
   /** The doors swing shut and the bell comes back down, ready to be rung. */
@@ -87,8 +88,11 @@ window.Welcome = (() => {
     paint();
   }
 
-  function leave() {
+  /** entered: through the open doors. Otherwise the shrine waiting behind them is left as well. */
+  function leave(entered = false) {
     quiet();
+    if (behind && !entered && location.hash.startsWith('#listen')) history.back();
+    behind = false;
     opening = false;
     Practice.welcome();
     dialog?.close();
@@ -111,7 +115,7 @@ window.Welcome = (() => {
     step = 0;
     dialog = document.createElement('dialog');
     dialog.id = 'welcome';
-    dialog.className = 'welcome';
+    dialog.className = 'welcome' + (visit && hooks.shrine() ? ' onto-shrine' : '');
     dialog.setAttribute('aria-label', 'Welcome');
     dialog.innerHTML = '<div class="sky" data-hour="' + Scene.hour() + '">' + Scene.stars + Scene.moon() + Scene.river() +
         '<p class="invocation" data-opening="lalita"></p><img class="painting" src="./lalita.webp" alt="Lalitā seated on a lotus beneath a crescent moon, flanked by parrots" width="1200" height="800">' +
@@ -153,6 +157,11 @@ window.Welcome = (() => {
     dialog.showModal();
     hooks.paintOpenings();
     paint();
+    if (visit && hooks.shrine()) {
+      // Loaded while the reader looks at the bell, so the doors open onto the shrine itself.
+      behind = true;
+      later(() => { location.hash = 'listen/lalita'; }, 350);
+    }
   }
 
   return { bell: bell('home-brass'), open, back, isOpen: () => Boolean(dialog) };

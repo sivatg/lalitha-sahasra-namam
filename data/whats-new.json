@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-25-simpler-home",
+  "date": "2026-12-25",
+  "title": "A simpler Home",
+  "items": [
+   "Each text now appears once on Home, and Continue takes you back to the one you were on.",
+   "Enter the shrine: ring the bell, and the temple doors open straight onto it. Do it as often as you like.",
+   "Home needs much less scrolling."
+  ]
+ },
+ {
   "id": "2026-12-25-shrine-meaning",
   "date": "2026-12-25",
   "title": "Clearer meanings in the shrine",

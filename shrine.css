@@ -84,13 +84,6 @@
 .tv .shrine-gate { padding-left: 48px; }
 
 /* The way in, on Home. */
-.shrine-card { position: relative; display: block; margin-top: 14px; border-radius: 22px; overflow: hidden; box-shadow: var(--lift); color: #f6ecd8; }
-.shrine-card img { display: block; width: 100%; height: 168px; object-fit: cover; object-position: 100% 30%; }
-.shrine-card span { position: absolute; inset: auto 0 0; display: grid; padding: 34px 16px 12px; background: linear-gradient(transparent, rgba(4,7,16,.94) 70%); }
-.shrine-card b { font: 400 1.3rem/1.2 var(--display-font); }
-.shrine-card small { color: #d9ccb2; font-size: .86rem; }
-.tv .shrine-card img { height: 100px; object-position: 100% 26%; }
-.tv .shrine-card span { inset: 0 34% 0 0; align-content: center; padding: 0 16px; background: linear-gradient(90deg, rgba(4,7,16,.94) 55%, transparent); }
 @media (prefers-reduced-motion: no-preference) {
   .shrine-gate > * { animation: settle 700ms 300ms var(--ease) backwards; }
   .in-shrine .shrine-name span { animation: fade 500ms ease; }
