@@ -67,7 +67,7 @@ Then, in the pūjā itself:
 - Regular users see none of this unless they ask.
 - A child or a guest can follow on the TV while the performer's hands are busy.
 
-A draft of these screens, with the thread as the example step: [varalakshmi-welcome.html](../review/varalakshmi-welcome.html).
+A draft of these screens, with the thread and the dressing of the kalaśa as worked steps: [varalakshmi-welcome.html](../review/varalakshmi-welcome.html).
 
 ## Every feature found, with its place
 

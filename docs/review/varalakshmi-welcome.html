@@ -23,7 +23,9 @@ h1,h2,p,ul,ol { margin:0; } button { font:inherit; color:inherit; cursor:pointer
 
 .app { height:100%; display:grid; grid-template-rows:auto minmax(0,1fr); }
 .sky { position:relative; height:270px; overflow:hidden; background:linear-gradient(#0d1631,#46404e 48%,#d9824a 82%,#f6b765); }
-.sky.low { height:196px; }
+.sky.low { height:196px; } .sky.tall { height:300px; }
+.ticks { display:grid; } .ticks button { display:grid; grid-template-columns:30px 1fr; align-items:center; min-height:48px; padding:6px 0; border:0; border-top:1px solid var(--line); background:none; text-align:left; } .ticks i { width:20px; height:20px; border-radius:6px; box-shadow:inset 0 0 0 2px var(--muted); } .ticks [aria-checked=true] i { background:var(--accent); box-shadow:none; } .ticks [aria-checked=true] { color:var(--muted); }
+.chip[aria-pressed=true] { background:var(--accent-wash); box-shadow:inset 0 0 0 2px var(--accent); }
 .sky svg { position:absolute; inset:0; width:100%; height:100%; }
 .bar { position:absolute; z-index:2; inset:10px 10px auto; display:flex; justify-content:space-between; align-items:center; min-height:48px; color:var(--cream); }
 .bar button { min-width:48px; min-height:48px; padding:0 16px; border:0; border-radius:24px; background:rgba(12,11,10,.55); }
@@ -50,9 +52,9 @@ h2 { font:400 27px/1.18 var(--display); text-wrap:balance; } .in p { color:var(-
 .foot { position:sticky; bottom:-20px; display:grid; gap:8px; margin:4px -18px -20px; padding:12px 18px 18px; background:linear-gradient(transparent,var(--paper) 16px); }
 .pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 
-.tv .app { grid-template:1fr / 1.05fr 1fr; } .tv .sky, .tv .sky.low { height:100%; } .tv .bar { inset:27px auto auto 48px; }
+.tv .app { grid-template:1fr / 1.05fr 1fr; } .tv .sky, .tv .sky.low, .tv .sky.tall { height:100%; } .tv .bar { inset:27px auto auto 48px; }
 .tv .panel { display:grid; align-content:center; margin:0; padding:36px 56px 36px 48px; border-radius:0; overflow:hidden; }
-.tv h2 { font-size:42px; } .tv .in { gap:18px; } .tv p, .tv li, .tv .choice small, .tv .home small { font-size:22px; line-height:1.4; } .tv .choice { min-height:86px; padding:12px 24px; } .tv .choice b { font-size:28px; }
+.tv h2 { font-size:42px; } .tv .ticks { grid-template-columns:1fr 1fr; gap:0 24px; font-size:20px; line-height:1.3; } .tv .in { gap:18px; } .tv p, .tv li, .tv .choice small, .tv .home small { font-size:22px; line-height:1.4; } .tv .choice { min-height:86px; padding:12px 24px; } .tv .choice b { font-size:28px; }
 .tv .verse { font-size:29px; line-height:1.55; } .tv .verse small { font-size:19px; } .tv .hands li { grid-template-columns:40px 1fr; } .tv .hands li::before { font-size:28px; } .tv .word em { font-size:26px; }
 .tv .plan button { padding:14px 22px; font-size:21px; } .tv .plan span:last-child { display:none; } .tv .home strong { font-size:26px; } .tv .foot { position:static; margin:0; padding:0; } .tv .button { min-height:66px; border-radius:33px; font-size:22px; } .tv .lit { outline:4px solid var(--cream); outline-offset:4px; }
 .tv .only-phone, .tv .bar button { display:none; } .tv .hands { gap:6px; } .tv .hands ~ .verse { padding:9px 0; font-size:26px; line-height:1.5; } .tv .in:has(.hands) { gap:13px; } .tv .range { columns:1; } .tv .range li { padding:9px 0; } .tv .range small { font-size:19px; }
@@ -61,7 +63,8 @@ h2 { font:400 27px/1.18 var(--display); text-wrap:balance; } .in p { color:var(-
 @media (prefers-reduced-motion:no-preference) {
   .in > * { animation:settle 420ms var(--ease) backwards; } .in > :nth-child(2) { animation-delay:60ms; } .in > :nth-child(n+3) { animation-delay:120ms; }
   .new { animation:rise 700ms var(--ease) backwards; } .flame { animation:flame 1.7s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:50% 100%; }
-  @keyframes settle { from { opacity:0; transform:translateY(10px); } } @keyframes rise { from { opacity:0; transform:translateY(-26px); } } @keyframes flame { to { transform:scale(.94,1.06); } }
+  .hover { animation:hover 1.8s ease-in-out infinite alternate; }
+  @keyframes hover { to { transform:translateY(7px); } } @keyframes settle { from { opacity:0; transform:translateY(10px); } } @keyframes rise { from { opacity:0; transform:translateY(-26px); } } @keyframes flame { to { transform:scale(.94,1.06); } }
 }
 .same .in > *, .same .new { animation:none; }
 @media (max-width:700px) { body { background:var(--paper); } .table { display:block; padding:0; } .table > div > p, .tv-side { display:none; } .phone { width:100%; height:100dvh; border-radius:0; box-shadow:none; } }
@@ -103,7 +106,7 @@ const PLAN = {
   who: { alone:'You are on your own, so the app waits', family:'Your family can follow on the TV', priest:'Silent, beside your priest' },
   time: { full:'The whole pūjā', hour:'About an hour', simple:'The simple pūjā' },
 };
-const s = { at:'custom', custom:'', before:'', who:'', time:'', made:'', ties:'', why:false, edit:false };
+const s = { at:'custom', custom:'', before:'', who:'', time:'', made:'', ties:'', why:false, edit:false, d:0, have:[], adorn:null, base:'', fill:'', leaf:'', face:'', wear:'' };
 const c = () => CUSTOMS[s.custom || 'any'];
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const br = t => esc(t).replace(/\n/g, '<br>');
@@ -143,7 +146,7 @@ const SCREENS = {
     return '<h2>' + q + '</h2>' + (note ? '<p>' + note + '</p>' : '') + '<div class="choices" role="radiogroup" aria-label="' + q + '">' + list.map(([v, b, small]) => pick(key, v, '<span><b>' + b + '</b><small>' + small + '</small></span>')).join('') + '</div>';
   },
   plan: () => '<h2>Your vratam is Friday, 13 August 2027</h2><div class="plan">' + [['custom', c().name + (s.custom === 'any' ? '' : ' custom')], ['before', PLAN.before[s.before]], ['who', PLAN.who[s.who]], ['time', PLAN.time[s.time]]].map(([k, t]) => '<button type="button" data-edit="' + k + '"><b>' + t + '</b><span>Change</span></button>').join('') +
-    '</div><p>To see how a step teaches, try the ' + (s.custom === 'any' ? 'thread' : '<span style="font-family:var(--display)">' + c().word + '</span>') + '.</p><div class="foot">' + go('thread', 'Try one step', 'button lit') + go('missed', 'What if I cannot do it that Friday?', 'button only-phone') + '</div>',
+    '</div><p>Two steps are drawn so far.</p><div class="foot">' + '<button type="button" class="button lit" data-go="dress">Dress the kalaśa</button>' + go('thread', 'Tie the thread') + go('missed', 'What if I cannot do it that Friday?', 'button only-phone') + '</div>',
   thread() {
     const k = c(), first = s.before === 'first', yearly = s.before === 'yearly' && !s.help;
     const who = s.who === 'alone' ? 'Hold out your right hand. Who may tie it when you are alone is still a question for the priest.' : 'Hold out your right hand while it is tied.';
@@ -161,41 +164,127 @@ const SCREENS = {
   missed: () => '<h2>If you cannot do it that Friday</h2><p>Families do not all agree. The app shows what is said and leaves the choice to you and your elders.</p><ul class="range"><li>The next Friday<small>Tamil family guide and forum</small></li><li>Another Friday in Śrāvaṇa<small>Kannada and Telugu guides</small></li><li>A Friday in Navarātri<small>Kannada Wikipedia and Telugu guides</small></li></ul><div class="foot">' + go('plan', 'Back to your plan', 'button lit') + '</div>',
 };
 
+// ---------- Dressing the kalaśa ----------
+const WAYS = {
+  base: { leaf:'Rice on a banana leaf', plate:'Rice on a plate, over a raṅgoli', seat:'Rice on a low seat with a new cloth' },
+  fill: { water:'Water', rice:'Raw rice', dry:'Rice, dry fruits and sugar' },
+  leaf: { mango:'Mango', betel:'Mango and betel', five:'Five kinds' },
+  face: { silver:'A silver face', drawn:'Drawn in turmeric', plain:'The coconut alone' },
+  wear: { skirt:'A skirt', cloth:'A blouse cloth', sari:'A sari' },
+};
+const USUAL = { ta:{ base:'leaf', fill:'rice', leaf:'mango', face:'silver', wear:'skirt' }, te:{ base:'seat', fill:'water', leaf:'five', face:'silver', wear:'cloth' }, kn:{ base:'plate', fill:'water', leaf:'betel', face:'silver', wear:'sari' }, any:{ base:'plate', fill:'water', leaf:'mango', face:'drawn', wear:'cloth' } };
+const ADORN = { flowers:'Flowers', necklace:'Necklace', bangles:'Bangles' };
+const way = k => s[k] || USUAL[s.custom || 'any'][k];
+const GATHER = () => ['A silver, brass or copper pot', 'Raw rice', 'A coconut with its tuft', 'Leaves for the mouth of the pot', 'Turmeric, kumkum and sandal paste', 'A coin, betel leaves and nuts', { ta:'A banana leaf and a lemon', te:'A low seat and a new cloth for it', kn:'A plate for the rice', any:'A plate for the rice' }[s.custom || 'any'], { ta:'A small skirt or blouse piece', te:'A new blouse cloth', kn:'A sari or new blouse cloth', any:'A new cloth' }[s.custom || 'any'], 'Flowers, and jewels if you use them'];
+const DRESS = [
+  { t:'Set these beside you', short:'Everything within reach' },
+  { t:'Make her seat', short:'Rice, spread for the pot to sit in', key:'base', ask:'What does she sit on?',
+    say:() => ['Choose a clean, still place where nobody needs to pass.', { leaf:'Lay the banana leaf and heap raw rice on it.', plate:'Draw a lotus, set the plate on it and spread raw rice.', seat:'Cover the seat with new cloth and heap raw rice on it.' }[way('base')], 'Make a small hollow in the rice, so the pot stands firm.'],
+    why:'The Vratarāja of 1897 lays rice on a lotus design, in the east or north-east of the house. Telugu guides also say north-east. One Tamil guide has her face east.' },
+  { t:'Fill the pot', short:'Filled, with a coin, turmeric and betel', key:'fill', ask:'What goes in yours?',
+    say:() => ['Dot the pot with sandal paste and kumkum.', { water:'Pour in clean water, below the neck.', rice:'Fill it with raw rice, below the neck.', dry:'Fill it with rice, dry fruits and rock sugar, below the neck.' }[way('fill')], 'Add a coin, turmeric, and betel leaf and nut' + (s.custom === 'ta' ? ', and a lemon.' : '.')],
+    why:'The Vratarāja fills it with water, then fruit, then gold, then leaves. Homes in all three languages also use rice.' },
+  { t:'Place the leaves', short:'Leaves around the mouth, tips up', key:'leaf', ask:'Which leaves?',
+    say:() => ['Wash the leaves and wipe them dry.', { mango:'Stand five mango leaves around the mouth, tips up.', betel:'Stand mango and betel leaves around the mouth, tips up.', five:'Stand the five kinds around the mouth, tips up.' }[way('leaf')], 'Leave the middle open for the coconut.'],
+    why:'The Vratarāja asks for leaves in the pot. One Telugu guide names five kinds: banyan, mango, peepal, juvvi and uttareni, and says five mango leaves will also do.' },
+  { t:'Set the coconut', short:'Turmeric on the coconut, tuft up, and her face', key:'face', ask:'How do you show her face?',
+    say:() => ['Rub the coconut with turmeric. One home does it on Thursday, so it can dry.', 'Set it on the leaves, tuft up. It should rest without rocking.', { silver:'Fix the silver face to the front.', drawn:'Draw the face in turmeric and kumkum.', plain:'Mark it with kumkum.' }[way('face')]],
+    why:'The coconut and the face are household custom. The Vratarāja sets a gold image on the pot and names neither. One Telugu guide says the silver face is usual but not required.' },
+  { t:'Dress her', short:'Cloth, tied at the neck of the pot', key:'wear', ask:'What does she wear?',
+    say:() => ({ skirt:['Gather the skirt around the pot, just under the rim.', 'Tie it with thread and spread the folds evenly.', 'Let the border fall to the rice.'], cloth:['Fold the new cloth into a triangle.', 'Drape it over the back of the coconut, like the end of a sari.', 'Bring the ends forward and tuck them at the neck of the pot.'], sari:['Fold the sari to the height of the pot, and pleat one half.', 'Tie the pleats under the rim and open them like a fan.', 'Take the other end around the back and over one shoulder.'] })[way('wear')],
+    why:'The Vratarāja covers the pot with cloth and says no more. The skirt, the draped cloth and the full sari come from homes, not from the book.' },
+  { t:'Flowers and jewels', short:'Flowers, then jewels', many:true, ask:'What do you put on her?',
+    say:() => ['Put on the jewels first and the flowers last.', 'Keep both hands free and one hand under the coconut.', 'Leave room for the lamps, well away from the cloth.'],
+    why:'All of this is the family’s own. Leave out anything you do not have.' },
+];
+const O2 = ' stroke="#2a1410" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
+let drawn = -1;
+/** Everything set in place so far, in this home's way. */
+function goddess(tv, at) {
+  const g = (n, d) => at >= n ? '<g' + (n === at && n > drawn ? ' class="new"' : '') + '>' + d + '</g>' : '';
+  const base = { leaf:'<path d="M84 238Q195 204 306 238Q195 264 84 238Z" fill="#5d7a3a"' + O2 + '/><path d="M94 237H296" stroke="#87a052" stroke-width="2"/>',
+    plate:Array.from({ length:8 }, (_, i) => '<path transform="translate(195 243) scale(1 .28) rotate(' + (i * 45 + 22) + ')" d="M0 0C-34 -40 -28 -92 0 -118C28 -92 34 -40 0 0Z" fill="none" stroke="#f4e7cc" stroke-width="4"/>').join('') + '<ellipse cx="195" cy="239" rx="86" ry="13" fill="#e0ab54"' + O2 + '/><ellipse cx="195" cy="236" rx="74" ry="9" fill="#b98236"/>',
+    seat:'<path d="M104 252v14M286 252v14" stroke="#2a1410" stroke-width="13"/><path d="M104 252v12M286 252v12" stroke="#7a4a28" stroke-width="8"/><rect x="88" y="238" width="214" height="16" rx="4" fill="#7a4a28"' + O2 + '/><path d="M100 238L112 226H278L290 238V247H100Z" fill="#b8452c"' + O2 + '/><path d="M101 244H289" stroke="#e0ab54" stroke-width="2.5"/>' }[way('base')] +
+    '<path d="M126 236Q158 210 195 210T264 236Q195 250 126 236Z" fill="#f4e7cc"' + O2 + '/>';
+  const leaf = (r, tone, wide = 13) => '<path transform="translate(195 150) rotate(' + r + ')" d="M0 0C-' + wide + ' -16 -' + (wide - 2) + ' -42 0 -58C' + (wide - 2) + ' -42 ' + wide + ' -16 0 0Z" fill="' + tone + '"' + O2 + '/><path transform="translate(195 150) rotate(' + r + ')" d="M0 -8V-46" stroke="#2f4a1f" stroke-width="1.6"/>';
+  const green = { mango:Array(5).fill('#5d8638'), betel:['#3f6b34', '#7ca24a', '#5d8638', '#7ca24a', '#3f6b34'], five:['#4a7440', '#86a34e', '#5d8638', '#a0a84f', '#3f6350'] }[way('leaf')];
+  const leaves = [[-72, 0], [72, 4], [-42, 1], [42, 3], [0, 2]].map(([r, i]) => leaf(r, green[i], way('leaf') === 'betel' && i % 2 ? 19 : way('leaf') === 'five' ? 11 + i * 2 : 13)).join('');
+  const pot = '<path d="M170 146H220L215 160C246 168 252 206 222 228H168C138 206 144 168 175 160Z" fill="#e0ab54"' + O2 + '/><path d="M151 194Q195 208 239 194" fill="none" stroke="#b8452c" stroke-width="5"/><path d="M160 180Q157 192 163 206" fill="none" stroke="#f8dfa6" stroke-width="4" stroke-linecap="round"/><circle cx="195" cy="181" r="5" fill="#b8452c"/><circle cx="178" cy="179" r="2.6" fill="#f4e7cc"/><circle cx="212" cy="179" r="2.6" fill="#f4e7cc"/>';
+  const rim = '<path d="M166 147H224" stroke="#2a1410" stroke-width="9.5" stroke-linecap="round"/><path d="M167 147H223" stroke="#f3cf86" stroke-width="5" stroke-linecap="round"/>';
+  const inside = way('fill') === 'water' ? '<ellipse cx="195" cy="143" rx="25" ry="5" fill="#7fb3c8"' + O2 + '/>' : '<path d="M170 145Q195 120 220 145Z" fill="#f4e7cc"' + O2 + '/>' + (way('fill') === 'dry' ? '<circle cx="186" cy="137" r="4" fill="#8a4a2a"/><circle cx="199" cy="133" r="4" fill="#c98a4a"/><circle cx="208" cy="140" r="4" fill="#6b2f2a"/>' : '');
+  const drops = '<g class="hover"><circle cx="150" cy="98" r="11" fill="#e0ab54"' + O2 + '/><circle cx="150" cy="98" r="6" fill="none" stroke="#8d5b1d" stroke-width="1.6"/><path d="M174 78q12 -12 22 -4t18 -4q6 8 -6 14t-20 5t-14 -11Z" fill="#d99a2b"' + O2 + '/><path d="M236 112C218 104 220 84 238 74C254 86 254 106 236 112Z" fill="#4f7a34"' + O2 + '/>' + (s.custom === 'ta' ? '<ellipse cx="194" cy="108" rx="13" ry="10" fill="#f0d24a"' + O2 + '/>' : '<circle cx="194" cy="107" r="8" fill="#9a5b33"' + O2 + '/>') + '</g>';
+  const f = way('face'), skin = f === 'silver' ? '#dcdde2' : '#e6b23e';
+  const nut = '<path d="M195 74C186 85 186 90 187 98H203C204 90 204 85 195 74Z" fill="#8a5a30"' + O2 + '/><ellipse cx="195" cy="121" rx="27" ry="30" fill="#e6b23e"' + O2 + '/>';
+  const eye = x => '<path d="M' + (x - 8) + ' 119Q' + x + ' 111 ' + (x + 8) + ' 119Q' + x + ' 125 ' + (x - 8) + ' 119Z" fill="#fffaf0" stroke="#2a1410" stroke-width="1.6"/><circle cx="' + x + '" cy="118.6" r="3.2" fill="#1c1210"/><path d="M' + (x - 9) + ' 111Q' + x + ' 104 ' + (x + 9) + ' 110" fill="none" stroke="#2a1410" stroke-width="2"/>';
+  const face = f === 'plain' ? '<path d="M195 104v16" stroke="#b8452c" stroke-width="6" stroke-linecap="round"/>' :
+    (f === 'silver' ? '<path d="M170 101L174 80L184 91L195 71L206 91L216 80L220 101Q195 90 170 101Z" fill="#dcdde2"' + O2 + '/><circle cx="195" cy="87" r="4" fill="#b8452c"/><path d="M195 93C217 93 222 108 220 122C218 139 206 150 195 150C184 150 172 139 170 122C168 108 173 93 195 93Z" fill="' + skin + '"' + O2 + '/>' : '') +
+    eye(184) + eye(206) + '<path d="M195 118v10q-4 3 -1 5h4" fill="none" stroke="#2a1410" stroke-width="1.6"/><path d="M187 138Q195 134 203 138Q195 146 187 138Z" fill="#b8452c"/><circle cx="195" cy="104.5" r="3.6" fill="#b8452c"/><circle cx="200.500" cy="131" r="2.4" fill="#f2b42e" stroke="#2a1410"/>';
+  const w = way('wear'), silk = { ta:'#a3322c', te:'#2f6b4f', kn:'#7a2f63', any:'#a3322c' }[s.custom || 'any'], fold = Array.from({ length:7 }, (_, i) => '<path d="M' + (174 + i * 7) + ' 164Q' + (155 + i * 13.3) + ' 192 ' + (135 + i * 20) + ' 234" fill="none" stroke="#2a1410" stroke-width="1.4" opacity=".5"/>').join('');
+  const skirt = '<path d="M171 160H219C247 170 262 212 270 236Q195 252 120 236C128 212 143 170 171 160Z" fill="' + silk + '"' + O2 + '/>' + fold + '<path d="M122 231Q195 247 268 231" fill="none" stroke="#f0c25a" stroke-width="6"/><path d="M171 162H219" stroke="#f0c25a" stroke-width="6" stroke-linecap="round"/>';
+  const veil = '<path d="M195 82C158 82 150 116 148 146C144 170 136 184 130 196Q152 200 170 168Q176 156 170 146L220 146Q214 156 220 168Q238 200 260 196C254 184 246 170 242 146C240 116 232 82 195 82Z" fill="' + silk + '"' + O2 + '/><path d="M136 194C144 178 153 158 155 138C158 110 168 91 195 90C222 91 232 110 235 138C237 158 246 178 254 194" fill="none" stroke="#f0c25a" stroke-width="3.500"/>';
+  const pallu = '<path d="M172 160C190 178 214 190 240 196L262 226Q240 234 226 214C204 204 180 186 166 168Z" fill="' + silk + '"' + O2 + '/><path d="M170 163C190 182 214 194 238 199" fill="none" stroke="#f0c25a" stroke-width="4"/>';
+  const has = k => !s.adorn || s.adorn.includes(k);
+  const ring = (n, r, c, y, dx, dy) => Array.from({ length:n }, (_, i) => { const a = Math.PI * i / (n - 1); return '<circle cx="' + (195 - Math.cos(a) * dx).toFixed(1) + '" cy="' + (y + Math.sin(a) * dy).toFixed(1) + '" r="' + r + '" fill="' + (Array.isArray(c) ? c[i % c.length] : c) + '" stroke="#2a1410" stroke-width="1.2"/>'; }).join('');
+  const adorn = (has('necklace') ? ring(13, 3, '#f2b42e', 154, 22, 14) + '<path d="M195 172l-6 7l6 8l6 -8Z" fill="#b8452c" stroke="#2a1410" stroke-width="1.6"/>' : '') + (has('bangles') ? [156, 234].map(x => [0, 6, 12].map((d, i) => '<ellipse cx="' + x + '" cy="' + (176 + d) + '" rx="11" ry="4" fill="none" stroke="' + ['#4f8a4a', '#b8452c', '#4f8a4a'][i] + '" stroke-width="3.500"/>').join('')).join('') : '') + (has('flowers') ? ring(25, 5.500, ['#fffaf0', '#fffaf0', '#f0932b'], 150, 40, 66) + ring(9, 4.500, ['#fffaf0', '#f0932b'], 92, 24, -10) : '');
+  const lamps = [104, 286].map(x => '<path class="flame" d="M' + x + ' 214C' + (x - 8) + ' 226 ' + (x - 6) + ' 236 ' + x + ' 237C' + (x + 6) + ' 236 ' + (x + 8) + ' 226 ' + x + ' 214Z"/><path d="M' + (x - 18) + ' 237H' + (x + 18) + 'Q' + (x + 13) + ' 253 ' + x + ' 253T' + (x - 18) + ' 237Z" fill="#b9673a"' + O2 + '/>').join('');
+  return '<svg viewBox="80 ' + (tv ? 20 : 26) + ' 230 ' + 250 + '" preserveAspectRatio="xMidYMax meet" role="img" aria-label="The kalaśa so far: ' + ['nothing yet', 'the rice', 'the pot', 'the leaves', 'the coconut', 'the cloth', 'flowers and jewels', 'she is ready'][at] + '">' +
+    '<path d="M-400 232H800V400H-400Z" fill="#3a2a22"/>' + g(1, base) + (at === 2 ? g(2, pot + inside + rim + drops) : '') + g(3, leaves) + (at > 2 ? pot + rim : '') +
+    (w === 'cloth' ? g(5, veil) : '') + (w === 'cloth' ? '' : g(5, skirt + (w === 'sari' ? pallu : ''))) + g(4, nut + face) + g(6, adorn) + g(7, lamps) + '</svg>';
+}
+const HOME = d => { const opts = d.many ? ADORN : WAYS[d.key], on = v => d.many ? (s.adorn || Object.keys(ADORN)).includes(v) : way(d.key) === v;
+  return '<div class="home only-phone"><strong>In your home</strong><small>' + d.ask + '</small><div class="chips" role="' + (d.many ? 'group' : 'radiogroup') + '" aria-label="' + d.ask + '">' + Object.entries(opts).map(([v, t]) => '<button type="button" class="chip" ' + (d.many ? 'aria-pressed="' + on(v) + '" data-tog="' + v + '"' : 'role="radio" aria-checked="' + on(v) + '" data-set="' + d.key + '" data-v="' + v + '"') + '>' + t + '</button>').join('') + '</div><small>' + (d.many || s[d.key] ? 'Kept for next year.' : 'We began with what is usual in ' + (s.custom === 'any' || !s.custom ? 'many' : c().name) + ' homes.') + '</small></div>'; };
+const LINES = () => [WAYS.base[way('base')], 'Filled with ' + WAYS.fill[way('fill')].toLowerCase(), WAYS.leaf[way('leaf')] + (way('leaf') === 'five' ? ' of leaves' : ' leaves'), WAYS.face[way('face')], WAYS.wear[way('wear')], (s.adorn || Object.keys(ADORN)).map(k => ADORN[k]).join(', ') || 'No flowers or jewels'];
+SCREENS.dress = () => {
+  const i = s.d, d = DRESS[i], next = '<button type="button" class="button lit" data-do="next">' + (i === 0 ? 'I have these' : i === DRESS.length - 1 ? 'She is ready' : 'Done, next') + '</button>';
+  if (s.before === 'yearly' && !s.help) return '<h2>Dress the kalaśa</h2><p>Your home’s way, from last year.</p><ol class="hands">' + LINES().map(t => '<li><span>' + t + '</span></li>').join('') + '</ol><div class="foot"><button type="button" class="button lit" data-do="ready">She is ready</button><button type="button" class="button only-phone" data-do="help">Take me through it</button></div>';
+  if (!i) return '<h2>' + d.t + '</h2>' + (s.time === 'simple' ? '<p>For a simple pūjā, some guides accept a picture of Lakṣmī instead. One says the kalaśa is needed.</p>' : '<p>Tick what you have. Use what is at home.</p>') + '<div class="ticks">' + GATHER().map((t, k) => '<button type="button" role="checkbox" aria-checked="' + s.have.includes(k) + '" data-have="' + k + '"><i></i><span>' + t + '</span></button>').join('') + '</div><div class="foot">' + next + '</div>';
+  const why = s.why ? '<p class="why only-phone">' + d.why + '</p>' : '';
+  const body = s.before === 'few' ? '<p class="say">' + d.short + '.</p>' : '<ol class="hands">' + d.say().map(t => '<li><span>' + t + '</span></li>').join('') + '</ol>';
+  return '<h2>' + d.t + '</h2>' + body + why + HOME(d) + (s.who === 'family' && i === 5 ? '<p>Two pairs of hands help here: one holds the coconut, one ties.</p>' : '') + '<div class="foot">' + next + '<div class="pair only-phone"><button type="button" class="button" data-do="why">' + (s.why ? 'Hide why' : 'Why?') + '</button><button type="button" class="button" data-do="hear">' + (s.hear ? 'Voice not made yet' : 'Hear it') + '</button></div></div>';
+};
+SCREENS.ready = () => '<h2>She is ready</h2><p>' + (s.before === 'yearly' ? 'One screen, with your own choices.' : 'Next year this is one screen, with your home’s way already filled in.') + '</p><ul class="range only-phone">' + LINES().map(t => '<li>' + t + '</li>').join('') + '</ul><div class="foot">' + go('thread', 'Tie the thread', 'button lit') + '<button type="button" class="button only-phone" data-do="' + (s.before === 'yearly' ? 'firsttime' : 'nextyear') + '">' + (s.before === 'yearly' ? 'See it as a first-timer' : 'See it next year') + '</button>' + go('plan', 'Back to your plan', 'button only-phone') + '</div>';
+
 function paint(still) {
-  const asking = ASK.findIndex(a => a[0] === s.at), step = asking >= 0 ? 'ask' : s.at, onThread = ['thread', 'done'].includes(s.at);
+  const asking = ASK.findIndex(a => a[0] === s.at), step = asking >= 0 ? 'ask' : s.at, dressing = ['dress', 'ready'].includes(s.at), stage = s.at === 'ready' ? 7 : s.before === 'yearly' && !s.help ? 6 : s.d, onThread = ['thread', 'done'].includes(s.at);
   const have = kalasha()[1];
-  const html = tv => '<div class="app' + (still ? ' same' : '') + '"><div class="sky' + (onThread || s.at === 'missed' ? ' low' : '') + '">' + (onThread ? thread(tv) : kalasha(tv)[0]) + '<div class="bar">' + (s.at === 'custom' && !s.edit ? '<span></span>' : '<button type="button" data-do="back" aria-label="Back">‹</button>') +
-    (asking >= 0 && !s.edit ? '<span role="img" aria-label="Question ' + (asking + 1) + ' of 4">' + ASK.map((_, i) => '<i' + (i <= asking ? ' class="on"' : '') + '></i>').join('') + '</span>' : '<span></span>') + '<span style="min-width:48px"></span></div></div><div class="panel"><div class="in">' + SCREENS[step]() + '</div></div></div>';
+  const html = tv => '<div class="app' + (still ? ' same' : '') + '"><div class="sky' + (onThread || s.at === 'missed' ? ' low' : dressing ? ' tall' : '') + '">' + (dressing ? goddess(tv, stage) : onThread ? thread(tv) : kalasha(tv)[0]) + '<div class="bar">' + (s.at === 'custom' && !s.edit ? '<span></span>' : '<button type="button" data-do="back" aria-label="Back">‹</button>') +
+    (asking >= 0 && !s.edit ? '<span role="img" aria-label="Question ' + (asking + 1) + ' of 4">' + ASK.map((_, i) => '<i' + (i <= asking ? ' class="on"' : '') + '></i>').join('') + '</span>' : s.at === 'dress' && stage === s.d ? '<span role="img" aria-label="Step ' + (s.d + 1) + ' of 7">' + DRESS.map((_, i) => '<i' + (i <= s.d ? ' class="on"' : '') + '></i>').join('') + '</span>' : '<span></span>') + '<span style="min-width:48px"></span></div></div><div class="panel"><div class="in">' + SCREENS[step]() + '</div></div></div>';
   const phone = document.getElementById('phone'), top = still ? phone.querySelector('.panel')?.scrollTop || 0 : 0, was = still && document.activeElement?.dataset;
   phone.innerHTML = html(); document.getElementById('tv').innerHTML = html(true);
   phone.querySelector('.panel').scrollTop = top;
-  if (was) [...phone.querySelectorAll('button')].find(b => b.dataset.set === was.set && b.dataset.v === was.v && b.dataset.do === was.do)?.focus({ preventScroll:true });
+  if (was) [...phone.querySelectorAll('button')].find(b => b.dataset.set === was.set && b.dataset.v === was.v && b.dataset.do === was.do && b.dataset.tog === was.tog && b.dataset.have === was.have)?.focus({ preventScroll:true });
   else phone.querySelector('h2').setAttribute('tabindex', '-1'), phone.dataset.started && phone.querySelector('h2').focus({ preventScroll:true });
-  phone.dataset.started = '1'; had = have;
+  phone.dataset.started = '1'; had = have; drawn = dressing ? stage : -1;
 }
 const ORDER = ['custom', 'before', 'who', 'time', 'plan'];
 let moving = 0;
 document.getElementById('phone').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || moving) return; const d = b.dataset;
   if (d.set) {
-    if (d.set === 'custom' && s.custom !== d.v) s.made = '';
+    if (d.set === 'custom' && s.custom !== d.v) Object.assign(s, { made:'', have:[], base:'', fill:'', leaf:'', face:'', wear:'' });
     s[d.set] = d.v;
     if (s.custom === 'any' && d.set === 'made' && CUSTOMS[d.v]) { s.custom = d.v; s.made = ''; }
     paint(true);
     if (ORDER.includes(d.set)) moving = setTimeout(() => { moving = 0; s.at = s.edit ? 'plan' : ORDER[ORDER.indexOf(d.set) + 1]; s.edit = false; paint(); }, window.quick ? 0 : 650);
   } else if (d.edit) { s.at = d.edit; s.edit = true; paint(); }
   else if (d.go) {
-    s.why = s.help = s.hear = false;
+    s.why = s.help = s.hear = false; if (d.go === 'dress') s.d = 0;
     if (d.go === 'first' || d.go === 'yearly') { s.before = d.go; s.at = 'thread'; }
-    else if (d.go === 'restart') { Object.assign(s, { at:'custom', custom:'', before:'', who:'', time:'', made:'', ties:'', edit:false }); had = 0; }
+    else if (d.go === 'restart') { Object.assign(s, { at:'custom', custom:'', before:'', who:'', time:'', made:'', ties:'', edit:false, have:[], adorn:null, base:'', fill:'', leaf:'', face:'', wear:'' }); had = 0; }
     else s.at = d.go;
     paint();
-  } else if (d.do === 'why') { s.why = !s.why; paint(true); }
+  } else if (d.tog) { s.adorn = s.adorn || Object.keys(ADORN); s.adorn = s.adorn.includes(d.tog) ? s.adorn.filter(x => x !== d.tog) : Object.keys(ADORN).filter(x => x === d.tog || s.adorn.includes(x)); paint(true); }
+  else if (d.have) { const k = Number(d.have); s.have = s.have.includes(k) ? s.have.filter(x => x !== k) : [...s.have, k]; paint(true); }
+  else if (d.do === 'next' || d.do === 'ready') { s.why = s.hear = false; if (d.do === 'ready' || s.d === DRESS.length - 1) s.at = 'ready'; else s.d++; paint(); }
+  else if (d.do === 'nextyear' || d.do === 'firsttime') { s.before = d.do === 'nextyear' ? 'yearly' : 'first'; s.help = false; s.d = 0; s.at = 'dress'; paint(); }
+  else if (d.do === 'why') { s.why = !s.why; paint(true); }
+  else if (d.do === 'hear') { s.hear = true; paint(true); }
+  else if (d.do === 'hear') { s.hear = true; paint(true); }
   else if (d.do === 'hear') { s.hear = true; paint(true); }
   else if (d.do === 'hear') { s.hear = true; paint(true); }
   else if (d.do === 'hear') { s.hear = true; paint(true); }
   else if (d.do === 'help') { s.help = true; paint(); }
-  else if (d.do === 'back') { s.why = false; if (s.edit || ['thread', 'missed'].includes(s.at)) { s.at = 'plan'; s.edit = false; } else if (s.at === 'done') s.at = 'thread'; else s.at = ORDER[ORDER.indexOf(s.at) - 1]; paint(); }
+  else if (d.do === 'back') { s.why = false; if (s.at === 'ready') { s.at = 'dress'; s.d = s.before === 'yearly' ? 0 : DRESS.length - 1; } else if (s.at === 'dress' && s.d && (s.before !== 'yearly' || s.help)) s.d--; else if (s.at === 'dress') { s.at = 'plan'; s.help = false; } else if (s.edit || ['thread', 'missed'].includes(s.at)) { s.at = 'plan'; s.edit = false; } else if (s.at === 'done') s.at = 'thread'; else s.at = ORDER[ORDER.indexOf(s.at) - 1]; paint(); }
 });
 paint();
 </script>
