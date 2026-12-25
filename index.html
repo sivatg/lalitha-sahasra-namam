@@ -82,17 +82,20 @@
     <section id="home" aria-labelledby="welcomeTitle">
       <div class="sky" data-scene="lalita">
         <h1 class="sr-only" id="welcomeTitle">Devī Pārāyaṇa</h1>
-        <p class="invocation script-dev" lang="sa">श्रीमात्रे नमः</p>
+        <p class="invocation" data-opening="lalita"><span class="script script-tam" lang="ta">ஸ்ரீமாத்ரே நமஃ</span></p>
         <img class="painting" src="./lalita.webp" alt="Lalitā seated on a lotus beneath a crescent moon, flanked by parrots" width="1200" height="800">
       </div>
       <div class="ground">
         <a class="continue" id="continue" href="#listen/lalita/D1"><span><small id="continueKicker">Begin</small><b id="continueTitle">Dhyānam 1</b></span><svg class="icon"><use href="#i-play"></use></svg></a>
         <a class="shrine-card" id="shrineCard" href="#listen/lalita" data-enter-shrine hidden><img src="./shrine/card.webp" alt="" width="900" height="420"><span><b>Enter the shrine</b><small>A lamp for each of the thousand names</small></span></a>
-        <h2>Recite</h2>
+        <h2>In one sitting</h2>
         <div class="works">
           <a class="work" href="#listen/lalita"><img src="./art/s-lalita.jpg" alt="" width="64" height="64"><span><b>Lalitā Sahasranāmam</b><small id="lalitaDetail">Dhyānam and 182 ślokas</small></span><span data-ribbon="lalita"></span></a>
-          <a class="work" href="#durga"><img src="./art/s-durga.jpg" alt="" width="64" height="64"><span><b>Durgā Saptaśatī</b><small id="durgaDetail">13 chapters, 700 mantras</small></span><span data-ribbon="durga"></span></a>
           <a class="work" href="#listen/durga/0"><img src="./art/s-durga-stuti.jpg" alt="" width="64" height="64"><span><b>Saptaślokī Durgā</b><small id="saptaDetail">Seven verses</small></span><span data-ribbon="sapta"></span></a>
+        </div>
+        <h2>Chapter by chapter</h2>
+        <div class="works">
+          <a class="work" href="#durga"><img src="./art/s-durga.jpg" alt="" width="64" height="64"><span><b>Durgā Saptaśatī</b><small id="durgaDetail">13 chapters, 700 mantras</small></span><span data-ribbon="durga"></span></a>
         </div>
       </div>
     </section>
@@ -166,7 +169,7 @@
     <div class="dialog-heading"><h2>Reading settings</h2><button type="button" class="icon-button" data-close aria-label="Close reading settings"><svg class="icon"><use href="#i-close"></use></svg></button></div>
     <p class="sample" id="sample" aria-hidden="true"></p>
     <div class="settings">
-      <label>Reading script<select data-setting="script"><option value="dev">Devanagari</option><option value="iast">IAST (Roman)</option><option value="tam">Tamil</option><option value="tel">Telugu</option></select></label>
+      <label>Reading script<select data-setting="script"><option value="tam">Tamil</option><option value="dev">Devanagari</option><option value="iast">IAST (Roman)</option><option value="tel">Telugu</option></select></label>
       <label>Text size <input data-setting="fontScale" type="range" min="0.85" max="1.35" step="0.05"></label>
       <label>Show IAST alongside the main script <input data-setting="dualScript" type="checkbox" role="switch"></label>
       <label>Show word breaks in Names <input data-setting="sandhi" type="checkbox" role="switch"></label>

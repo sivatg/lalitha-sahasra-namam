@@ -283,19 +283,20 @@
     function lalitaDeck() {
       const verses = getVerses();
       const cues = window.lalitaRecitationCues || {};
-      const first = verses.findIndex(verse => verse.id === 'S1');
       const ids = Object.keys(cues);
+      const first = verses.findIndex(verse => verse.id === ids[0]);
       return {
         work: 'lalita', key: 'lalita', album: 'Śrī Lalitā Sahasranāmam', heading: 'Śrī Lalitā Sahasranāmam',
         passages: verses.map(verse => ({
-          id: verse.id, title: passageTitle(verse), scripts: verse.scripts, verse, lines: cues[verse.id],
+          id: verse.id, title: passageTitle(verse), scripts: verse.scripts, verse,
+          lines: cues[verse.id]?.length === verse.scripts.dev.split('\n').length + 1 ? cues[verse.id] : undefined,
         })),
         start: () => saved.places.lalita?.passage || lalita.place() || verses[0].id,
         isSaved: i => lalita.isSaved(verses[i].id),
         toggleSave: i => lalita.toggleSave(verses[i].id),
         audio: ids.length ? {
           src: 'audio/lalita.mp3', first, cues: [...ids.map(id => cues[id][0]), cues[ids.at(-1)].at(-1)],
-          covers: 'Ślokas 1–' + ids.at(-1).slice(1), credit: 'Study recording, synthesized with Vāgdhenu',
+          covers: ids.length === verses.length ? 'the whole hymn' : 'Ślokas 1–' + ids.at(-1).slice(1), credit: 'Study recording, synthesized with Vāgdhenu',
           lines: [...ids.flatMap(id => cues[id].slice(0, -1)), cues[ids.at(-1)].at(-1)],
         } : null,
         art: passage => {
@@ -383,7 +384,8 @@
         '<div class="shrine-acts stage-chrome" role="group" aria-label="In the shrine">' + [['bell', 'Ring the bell'], ['flowers', 'Offer flowers'], ['above', 'See from above']].map(([name, label]) =>
           '<button type="button" data-stage="' + name + '" data-el="' + name + '" aria-label="' + label + '" title="' + label + '">' + icon(name) + '</button>').join('') + '</div>' +
         '<section class="shrine-gate" data-el="gate" aria-label="Before you begin" hidden><h2 data-el="gateTitle"></h2><p data-el="gatePlace"></p>' +
-          '<button type="button" class="button button-primary" data-stage="kindle">' + icon('lamp') + 'Light the lamp</button></section>' +
+          '<button type="button" class="button button-primary" data-stage="kindle">' + icon('lamp') + 'Light the lamp</button>' +
+          '<button type="button" class="gate-other" data-stage="kindle-other" data-el="gateOther"></button></section>' +
         '<p class="sr-only" aria-live="polite" data-el="announce"></p>';
       $('shrineToggle').hidden = !ShrineView.available();
       $('seek').tabIndex = isTv() ? -1 : 0;
@@ -396,9 +398,10 @@
       ask: () => ({ deck, index, position, playing, rate, slot: audioSlot(), sounding: Tanpura.isOn() }),
       name(nama) {
         const box = $('named');
-        if (!box) return;
-        box.hidden = !nama;
-        if (nama) box.innerHTML = indic(nama.scripts[getSettings().script]) + '<span>' + escape(nama.gloss) + '</span><small>Sastry, 1925</small>';
+        if (!box || !deck) return;
+        // Its room is kept for the whole verse, so the text does not move when the first name lights.
+        box.hidden = !deck.passages[index]?.verse?.namas?.length;
+        box.innerHTML = !nama ? '' : indic(divide(nama.scripts[getSettings().script], getSettings().script)) + '<span>' + escape(nama.gloss) + '</span><small>Sastry, 1925</small>';
       },
       turned: on => $('above')?.setAttribute('aria-pressed', String(on)),
       fail() {
@@ -422,17 +425,25 @@
       stage.querySelector('.stage-main').inert = stage.querySelector('.shrine-acts').inert = gate;
       if (!on) { shrine.close(); return; }
       $('gateTitle').textContent = deck.heading;
-      $('gatePlace').textContent = deck.passages[index].title;
+      const here = deck.passages[index].title, voiced = audioSlot() >= 0, listen = opensAtVoice();
+      $('gatePlace').textContent = voiced ? here + ', with the recitation' : listen ? 'The recitation of ' + deck.audio.covers
+        : here + '. No recording here yet, so the tanpura plays.';
+      $('gateOther').hidden = voiced || !deck.audio;
+      if (deck.audio) $('gateOther').textContent = listen ? 'Read from ' + here + ' with the tanpura' : 'Listen to ' + deck.audio.covers;
       shrine.open(deck);
       if (gate) $('gate').querySelector('button').focus({ preventScroll: true });
     }
 
-    function kindle() {
+    /** Before the recorded verses, the lamp leads to the voice. Further on, it keeps the reader's place. */
+    const opensAtVoice = () => Boolean(deck.audio) && audioSlot() < 0 && index < deck.audio.first;
+
+    function kindle(other = false) {
+      const listen = audioSlot() >= 0 || (deck.audio && opensAtVoice() !== other);
       shrine.kindle();
       dress();
       main().focus({ preventScroll: true });
       // A recording starts by itself. Where there is none, the bell is rung and the tanpura begins.
-      if (audioSlot() >= 0) { if (!playing) play(); }
+      if (listen) { if (!playing) play(); }
       else {
         shrine.ring();
         if (!Tanpura.isOn() && Tanpura.start(getSettings().pitch)) awake(true);
@@ -500,11 +511,64 @@
         '<span>' + escape(name.gloss) + '</span></button>').join('') + '</div>' + credit;
     }
 
+    /** Marks where a long word may be divided: between whole syllables, two or more from either end, never inside a conjunct.
+        The marks are soft hyphens. They do nothing until a word is too long for the screen (see fit). */
+    const letters = window.Intl?.Segmenter ? new Intl.Segmenter('und', { granularity: 'grapheme' }) : null;
+    const JOINED = /[\u094D\u0BCD\u0C4D][\u00B2\u00B3\u00B9\u2070-\u2079]*$/;
+    function divide(line, script) {
+      if (!letters) return line;
+      return line.split(' ').map(word => {
+        const parts = [];
+        if (script === 'iast') parts.push(...word.split(/(?<=[aiuāīūṛṝḷeo])(?=[^aiuāīūṛṝḷeoṃḥ\s][aiuāīūṛṝḷeo])/));
+        else for (const { segment } of letters.segment(word)) {
+          const last = parts.length - 1;
+          if (last >= 0 && (JOINED.test(parts[last]) || JOINED.test(segment) || /^[\u00B2\u00B3\u00B9\u2070-\u2079]/.test(segment))) parts[last] += segment;
+          else parts.push(segment);
+        }
+        return parts.length < 4 ? word : parts.map((part, i) => part + (i > 0 && i < parts.length - 2 ? '\u00AD' : '')).join('');
+      }).join(' ');
+    }
+
+    /** Sets each verse as large as its room allows. First it is made smaller until its longest word fits on a line.
+        Only when that would be too small to read is the word divided. A single verse is also kept within the height. */
+    function fit() {
+      if (!open || !deck || !$('verse')) return;
+      const verse = $('verse'), reading = $('reading'), items = saved.all ? [...verse.querySelectorAll('.stage-item')] : [verse];
+      for (const item of [verse, ...items]) { item.style.removeProperty('--fit'); item.classList.remove('divided'); }
+      const room = (items[0].querySelector('.stage-line')?.clientWidth || 0) - 2;
+      if (room < 60) return;
+      const size = parseFloat(getComputedStyle(items[0]).fontSize), least = Math.min(1, (isTv() ? 18 : 17) / size);
+      verse.classList.add('measuring');
+      const widths = items.map(item => Math.max(...[...item.querySelectorAll('.stage-line > .script')].map(line => line.getBoundingClientRect().width)));
+      verse.classList.remove('measuring');
+      items.forEach((item, i) => {
+        const scale = Math.min(1, room / widths[i]);
+        if (scale >= Math.max(least, .72)) { if (scale < 1) item.style.setProperty('--fit', scale.toFixed(3)); }
+        else { item.classList.add('divided'); item.style.setProperty('--fit', Math.max(least, .86).toFixed(3)); }
+      });
+      if (saved.all) return;
+      const height = (reading.clientHeight - 22) * (saved.meaning ? .62 : 1);
+      let scale = parseFloat(verse.style.getPropertyValue('--fit')) || 1;
+      const floor = Math.min(least, 15.5 / size); // only the few four-line verses need this
+      while (verse.offsetHeight > height && scale > floor) {
+        scale = Math.max(floor, scale - .04);
+        verse.style.setProperty('--fit', scale.toFixed(3));
+      }
+    }
+    let fitting = 0, roomBefore = '';
+    const refit = () => { cancelAnimationFrame(fitting); fitting = requestAnimationFrame(fit); };
+    const roomWatch = window.ResizeObserver && new ResizeObserver(([entry]) => {
+      const now = Math.round(entry.contentRect.width) + 'x' + Math.round(entry.contentRect.height);
+      if (now !== roomBefore) { roomBefore = now; refit(); }
+    });
+    new MutationObserver(refit).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] }); // the text size setting
+    document.fonts?.addEventListener?.('loadingdone', refit);
+
     function verseHtml(passage) {
       const { script, dualScript } = getSettings();
       const companion = dualScript && script !== 'iast' ? passage.scripts.iast.split('\n') : null;
       return passage.scripts[script].split('\n').map((line, i) => '<span class="stage-line" data-line="' + i + '">' +
-        indic(line) + (companion?.[i] ? indic(companion[i], 'iast', 'span', 'companion') : '') + '</span>').join('');
+        indic(divide(line, script)) + (companion?.[i] ? indic(companion[i], 'iast', 'span', 'companion') : '') + '</span>').join('');
     }
 
     function renderText(animate) {
@@ -522,21 +586,30 @@
         listKey = key;
         verse.innerHTML = saved.all ? deck.passages.map((item, i) =>
           '<button type="button" class="stage-item" data-pick="' + i + '" aria-label="' + escape(item.title) + '">' +
-          '<small>' + escape(item.title) + '</small>' + verseHtml(item) + '</button>').join('') : verseHtml(passage);
+          '<small>' + escape(item.title) + (when(i) && '<time>' + when(i) + '</time>') + '</small>' + verseHtml(item) + '</button>').join('') : verseHtml(passage);
       }
       meaning.innerHTML = meaningHtml(passage);
       meaning.hidden = !saved.meaning;
+      if (rebuilt && !saved.all) fit();
       if (saved.all) {
         verse.querySelector('.selected')?.classList.remove('selected');
         const item = verse.children[index];
         item.classList.add('selected');
         item.after(meaning);
-        item.scrollIntoView({ block: rebuilt ? 'start' : 'nearest' });
+        if (rebuilt) fit();
+        item.scrollIntoView({ block: rebuilt || item.offsetHeight > reading.clientHeight - 20 ? 'start' : 'nearest' });
       } else if (rebuilt) reading.scrollTop = 0;
       if (animate && !saved.all && !calm()) {
         verse.animate([{ opacity: 0, transform: 'translateX(' + direction * 56 + 'px)' }, { opacity: 1, transform: 'none' }],
           { duration: 420, easing: 'cubic-bezier(.2,0,0,1)' });
       }
+    }
+
+    /** Brings the line now being sung into view when the text is taller than its room. */
+    function follow(line) {
+      const reading = $('reading'), box = reading.getBoundingClientRect(), at = line.getBoundingClientRect();
+      if (at.top >= box.top + 10 && at.bottom <= box.bottom - 14) return;
+      reading.scrollBy({ top: at.top - box.top - Math.max(14, (box.height - at.height) / 2), behavior: calm() ? 'auto' : 'smooth' });
     }
 
     function highlight() {
@@ -548,6 +621,7 @@
       const verse = saved.all ? $('verse').querySelector('.selected') : $('verse');
       for (const line of verse.querySelectorAll('.stage-line')) {
         const on = Number(line.dataset.line) === current;
+        if (on && !line.classList.contains('current')) follow(line);
         line.classList.toggle('current', on);
         // The last half second or so of a line is its closing pause.
         if (on) line.style.setProperty('--sung', Math.min(100, (position - lines[current]) / (lines[current + 1] - lines[current] - .5) * 100).toFixed(1) + '%');
@@ -558,6 +632,9 @@
     function clock(seconds) {
       return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
     }
+
+    /** Where a passage begins in its recording, as the clock under the scrubber shows it. Empty where there is no recording. */
+    const when = i => audioSlot(i) >= 0 ? clock(deck.audio.cues[audioSlot(i)]) : '';
 
     // Without a recording for this passage, the lit action is to read on.
     const main = () => $(stage.classList.contains('unvoiced') ? 'onward' : 'play');
@@ -609,7 +686,8 @@
     }
 
     function status(message) {
-      $('status').textContent = message ?? (deck.audio && audioSlot() >= 0 ? deck.audio.credit : 'No recording here yet. Read at your own pace.');
+      const bare = message === undefined && audioSlot() < 0;
+      $('status').innerHTML = '<span' + (bare ? ' class="bare"' : '') + '>' + escape(message ?? (bare ? 'No recording here yet. Read at your own pace.' : deck.audio.credit)) + '</span>';
       if (message === undefined && deck.audio && audioSlot() < 0) {
         $('status').insertAdjacentHTML('beforeend', ' <button type="button" data-stage="listen">Listen to ' + escape(deck.audio.covers) + '</button>');
       }
@@ -828,7 +906,7 @@
       }
       const action = button.dataset.stage;
       if (action === 'back') leave();
-      if (action === 'kindle' && deck) { kindle(); return; }
+      if ((action === 'kindle' || action === 'kindle-other') && deck) { kindle(action === 'kindle-other'); return; }
       if (action === 'bell') shrine.ring();
       if (action === 'flowers') { shrine.offer(); $('announce').textContent = 'Flowers offered'; }
       if (action === 'above') shrine.raise();
@@ -1053,6 +1131,8 @@
         open = true;
         enteredFromApp = Boolean(opened);
         frame();
+        roomWatch?.disconnect();
+        roomWatch?.observe($('reading'));
         stage.hidden = false;
         document.body.classList.add('stage-open');
         for (const element of behind()) if (element) element.inert = true;
@@ -1084,7 +1164,7 @@
         if (repeat === 2) repeat = 1;
         artList = [];
         $('heading').textContent = deck.heading;
-        $('pick').innerHTML = deck.passages.map((passage, i) => '<option value="' + i + '">' + escape(passage.title) + '</option>').join('');
+        $('pick').innerHTML = deck.passages.map((passage, i) => '<option value="' + i + '">' + escape(passage.title) + (when(i) && ' · ' + when(i)) + '</option>').join('');
         const slot = audioSlot();
         position = 0;
         if (deck.audio) {

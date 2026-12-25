@@ -5,8 +5,13 @@
   const STORAGE_KEY = 'ls_state_v1';
   const LANG = { dev: 'sa', iast: 'sa-Latn', tam: 'ta', tel: 'te' };
   const SAMPLE = { dev: 'श्रीमाता श्रीमहाराज्ञी', iast: 'śrīmātā śrīmahārājñī', tam: 'ஸ்ரீமாதா ஸ்ரீமஹாராஜ்ஞீ', tel: 'శ్రీమాతా శ్రీమహారాజ్ఞీ' };
+  const OPENING = {
+    lalita: { dev: 'श्रीमात्रे नमः', iast: 'śrīmātre namaḥ', tam: 'ஸ்ரீமாத்ரே நமஃ', tel: 'శ్రీమాత్రే నమః' },
+    durga: { dev: 'या देवी सर्वभूतेषु', iast: 'yā devī sarvabhūteṣu', tam: 'யா தே³வீ ஸர்வபூ⁴தேஷு', tel: 'యా దేవీ సర్వభూతేషు' },
+  };
   const native = window.Capacitor?.isNativePlatform?.();
-  const defaults = { script: 'dev', theme: 'sandhya', fontScale: 1, sandhi: true, dualScript: false, partCards: true, pitch: 'F' };
+  // Most readers of this app read Tamil. A script chosen in the Aa menu is kept.
+  const defaults = { script: 'tam', theme: 'sandhya', fontScale: 1, sandhi: true, dualScript: false, partCards: true, pitch: 'F' };
   const state = { ...defaults, bookmarks: [], chantId: 'D1', hasChanted: false };
   let verses = [];
   let verseById = new Map();
@@ -49,7 +54,13 @@
     }
   }
 
+  /** The words over the painting on Home and the Durgā page, in the chosen script. */
+  function paintOpenings() {
+    for (const slot of document.querySelectorAll('[data-opening]')) slot.innerHTML = indic(OPENING[slot.dataset.opening][state.script]);
+  }
+
   function applySettings() {
+    paintOpenings();
     document.documentElement.dataset.theme = state.theme;
     document.documentElement.style.setProperty('--reading-scale', state.fontScale);
     paintStatusBar();
@@ -141,9 +152,11 @@
       sapta: sapta ? Scene.position('sapta', { index: Number(sapta) - 1 }) : null,
     };
     for (const slot of document.querySelectorAll('[data-ribbon]')) slot.innerHTML = Scene.ribbon(slot.dataset.ribbon, places[slot.dataset.ribbon]);
-    $('lalitaDetail').textContent = places.lalita === null ? 'Dhyānam and 182 ślokas' : 'You are at ' + passageTitle(verse);
+    // The length is shown once the whole hymn has a recording.
+    const sung = Object.values(window.lalitaRecitationCues || {});
+    $('lalitaDetail').textContent = places.lalita === null ? 'Dhyānam and 182 ślokas' + (sung.length && sung.length === verses.length ? ', ' + Math.round(sung.at(-1).at(-1) / 60) + ' min' : '') : 'You are at ' + passageTitle(verse);
     $('durgaDetail').textContent = places.durga === null ? '13 chapters, 700 mantras' : 'You are at chapter ' + chapter + ', mantra ' + mantra;
-    $('saptaDetail').textContent = places.sapta === null ? 'Seven verses' : 'You are at verse ' + sapta;
+    $('saptaDetail').textContent = places.sapta === null ? 'Seven verses, about a minute' : 'You are at verse ' + sapta;
   }
 
   function renderPage() {
@@ -164,6 +177,7 @@
       if (link.dataset.nav === active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
+    paintOpenings();
     updateResume();
     if (route.page === 'library' && verses.length) renderLibrary();
     return settled;
@@ -434,7 +448,7 @@
     Ambience.transition(route, parseRoute(), () => navigate(true));
   });
 
-  const devi = createDeviReader({ icon, escape, fold });
+  const devi = createDeviReader({ icon, escape, fold, paintOpenings });
   const stage = window.createListenStage({
     icon, indic, escape, passageTitle, devi,
     getVerses: () => verses, getSettings: () => state,

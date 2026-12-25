@@ -1,6 +1,6 @@
 /* Durgā chapter menu, plus the saved places and passages the recitation screen uses.
    Chapter zero is the seven-verse selection. */
-function createDeviReader({ icon, escape, fold }) {
+function createDeviReader({ icon, escape, fold, paintOpenings }) {
   const root = document.getElementById('durga');
   const names = ['Saptaślokī Durgā', 'Madhu and Kaiṭabha', 'The army of Mahiṣāsura',
     'The defeat of Mahiṣāsura', 'The gods praise Devī', 'Śumbha’s messenger',
@@ -27,7 +27,8 @@ function createDeviReader({ icon, escape, fold }) {
     const parts = [row ? 'Resume at ' + (i ? 'mantra ' : 'verse ') + row.n.replace('-', '–')
       : i ? chapters[i].at(-1).n + ' mantras' : 'Seven verses'];
     const count = tracks[i]?.cues.length - 1;
-    if (count) parts.push(count === chapters[i].length ? 'recording' : 'recording of 1\u2060–\u2060' + chapters[i][count - 1].n.split('-').at(-1));
+    const minutes = count ? Math.round(tracks[i].cues.at(-1) / 60) : 0;
+    if (count) parts.push(count === chapters[i].length ? 'recording ' + (minutes || 1) + '\u00a0min' : 'recording of 1\u2060–\u2060' + chapters[i][count - 1].n.split('-').at(-1));
     return parts.join(', ');
   }
 
@@ -124,13 +125,13 @@ function createDeviReader({ icon, escape, fold }) {
           '<span>' + escape(names[c]) + '<small>' + (c === '0' ? 'Verse ' : 'Mantra ') + escape(n) + '</small></span></a></div>';
       }).join('') + '</details>' : '';
     root.innerHTML = '<div class="sky" data-hour="' + Scene.hour() + '">' + Scene.stars + Scene.moon() + Scene.river() +
-      '<h1>Durgā Saptaśatī</h1><p class="invocation script-dev" lang="sa">या देवी सर्वभूतेषु</p>' +
+      '<h1>Durgā Saptaśatī</h1><p class="invocation" data-opening="durga"></p>' +
       '<img class="painting" src="./durga.webp" alt="Durgā seated on a lion beneath a vermilion halo" width="1200" height="800">' +
       Scene.ghat(34, 332) + '</div>' +
       '<div class="ground"><div class="whole is-big">' + Scene.ribbon('durga', mantra ? Scene.position('durga', { chapter: last, passage: Number(mantra) }) : null) +
       '<p>13 chapters in three caritas, 700 mantras, drawn to scale.</p></div>' +
       (last ? '<a class="continue" href="#listen/durga/' + last + '"><span><small>Continue at chapter ' + last + (mantra ? ', mantra ' + mantra : '') + '</small><b>' + names[last] + '</b></span>' + icon('play') + '</a>' : '') +
-      kept + '<div class="keep-all">' + keepAll() + '</div><h2 class="division">The seven verses</h2>' + names.map((_, i) => row(i)).join('') +
+      kept + '<div class="keep-all">' + keepAll() + '</div>' + names.map((_, i) => i ? row(i) : '').join('') +
       '<p class="keep-note" role="status" id="keepNote"></p></div>';
   }
 
@@ -149,6 +150,7 @@ function createDeviReader({ icon, escape, fold }) {
     }
     if (!visible) return;
     chapterList();
+    paintOpenings();
     window.focusTv?.();
   }
 

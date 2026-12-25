@@ -14,12 +14,12 @@ chapters = json.loads((root/'data/devi.json').read_text())
 archive = root/'Archive/dry'
 renderer = None
 
-def render(text, target):
+def render(text, target, meter=None):
     global renderer
     if not target.exists():
         if renderer is None:
             renderer = Renderer(str(vg/'models/mlx'))
-        meter = detect_meter_key(text) or ('anushtubh' if len(text)<90 else 'vasantatilaka')
+        meter = meter or detect_meter_key(text) or ('anushtubh' if len(text)<90 else 'vasantatilaka')
         rate, wave = renderer.render_one(text,meter,seed=60,no_sandhi=False)
         if not np.isfinite(wave).all() or np.std(wave)<.012 or len(wave)<rate*.45:
             raise ValueError(target)

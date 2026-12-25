@@ -1,46 +1,82 @@
-"""Vāgdhenu recitation of Lalitā Sahasranāmam with tanpura, from Śloka 1.
+"""Vāgdhenu recitation of the whole Lalitā Sahasranāmam with tanpura: Dhyānam, 182 ślokas and the last couplet.
 
-Run ~/vagdhenu/.venv/bin/python -u scripts/render_lalita.py [LAST_SLOKA] (5 when omitted).
-Dry passages stay in Archive/dry/lalita and are reused, so a longer run only adds new ślokas.
-Writes audio/lalita.mp3 and recitation-cues.js together, after the encoded file has been checked."""
-import json, subprocess, sys, tempfile
+  ~/vagdhenu/.venv/bin/python -u scripts/render_lalita.py            render, then write Archive/review/ to listen to
+  ~/vagdhenu/.venv/bin/python -u scripts/render_lalita.py --use      put the reviewed recording into the app
+
+Dry passages stay in Archive/dry/lalita and are reused, so it can be stopped and run again.
+Nothing in audio/ changes until --use, which moves the recording and recitation-cues.js together."""
+import hashlib, json, subprocess, sys, tempfile
 import numpy as np
 import soundfile as sf
-from render_devi import archive, mixer, render, root
-import hashlib
+from render_devi import archive, mixer, render, root, detect_meter_key
 
-last = int(sys.argv[1]) if len(sys.argv) > 1 else 5
-verses = {v['id']: v for v in json.loads((root/'data/verses.json').read_text())['verses']}
-rows = [verses[f'S{i}'] for i in range(1, last + 1)]
+review = root/'Archive/review'
+if sys.argv[1:] == ['--use']:
+    (root/'audio/lalita.mp3').write_bytes((review/'lalita.mp3').read_bytes())
+    (root/'recitation-cues.js').write_text((review/'recitation-cues.js').read_text())
+    print('The reviewed recording is now in the app. Run voice_light.py, then npm run build:web.')
+    sys.exit()
+
+rows = json.loads((root/'data/verses.json').read_text())['verses']
 dry = archive/'lalita'
 dry.mkdir(parents=True, exist_ok=True)
+review.mkdir(parents=True, exist_ok=True)
 
-def second_line(wave, rate):
-    """The engine joins the two half verses with digital silence. Its end is where the second one starts."""
+# The engine does not recognise these metres. Dhyānam 3 is Sragdharā, which it has a model for. It has none for
+# Dhyānam 2 (Mālabhāriṇī) or 4 (Pṛthvī), so they borrow the nearest and need a listener's judgement. S1 opens with Oṃ.
+METRES = {'D2': 'drutavilambita', 'D3': 'sragdhara', 'D4': 'shardulavikridita', 'S1': 'anushtubh'}
+
+def parts(row):
+    """A passage with two ślokas is sung as two, each in its own metre."""
+    lines = row['scripts']['dev'].split('\n')
+    if row['category'] == 'dhyanam' or len(lines) == 2: return ['\n'.join(lines)]
+    if len(lines) != 4: raise ValueError(row['id'])
+    return ['\n'.join(lines[:2]), '\n'.join(lines[2:])]
+
+def line_starts(wave, rate, wanted):
+    """The engine joins lines with digital silence. The end of each silence is where the next line starts."""
     edges = np.flatnonzero(np.diff(np.concatenate([[0], (np.abs(wave) < 1e-4).astype(np.int8), [0]])))
-    runs = [(end - start, start, end) for start, end in edges.reshape(-1, 2) if start > 0 and end < len(wave)]
-    length, _, end = max(runs)
-    if length < rate * .5 or not .3 < end / len(wave) < .7:
-        raise ValueError('No clear pause between the half verses')
-    return int(end)
+    gaps = [int(b) for a, b in edges.reshape(-1, 2) if a > 0 and b < len(wave) and b - a >= rate * .5]
+    return gaps if len(gaps) == wanted else None
 
-segments, cues, at = [], {}, 0
+if sys.argv[1:] == ['--check']:
+    from collections import Counter
+    print(Counter((row['category'], detect_meter_key(text)) for row in rows for text in parts(row)))
+    print('unknown metre', [r['id'] for r in rows for t in parts(r) if not detect_meter_key(t) and r['id'] not in METRES])
+    print('ready', sum((dry/f'{hashlib.sha256(t.encode()).hexdigest()[:20]}.flac').exists() for r in rows for t in parts(r)), 'of', sum(len(parts(r)) for r in rows))
+    sys.exit()
+
+# The names come first, so the longest-awaited part is ready soonest. The Dhyānam verses are sung last and placed first.
+for row in sorted(rows, key=lambda row: row['category'] == 'dhyanam'):
+    for text in parts(row):
+        target = dry/f'{hashlib.sha256(text.encode()).hexdigest()[:20]}.flac'
+        if target.exists(): continue
+        wave, rate = render(text, target, METRES.get(row['id']))
+        print(row['id'], round(len(wave) / rate, 2), flush=True)
+
+segments, cues, unclear, at = [], {}, [], 0
 for row in rows:
-    text = row['scripts']['dev']
-    if len(text.split('\n')) != 2: raise ValueError(row['id'] + ' is not two lines')
-    wave, rate = render(text, dry/f'{hashlib.sha256(text.encode()).hexdigest()[:20]}.flac')
-    half = second_line(wave, rate)
-    wave = wave * min(.94 / max(.001, np.abs(wave).max()), .135 / max(.001, np.std(wave)))
-    rest = np.zeros(int(rate * .6), np.float32)
-    cues[row['id']] = [at, at + half, at + len(wave) + len(rest)]
-    at = cues[row['id']][-1]
-    segments += [wave, rest]
-    print(row['id'], round(len(wave) / rate, 2), 'half', round(half / rate, 2), flush=True)
+    marks, clear = [at], True
+    pieces = parts(row)
+    for n, text in enumerate(pieces):
+        wave, rate = render(text, dry/f'{hashlib.sha256(text.encode()).hexdigest()[:20]}.flac')
+        starts = line_starts(wave, rate, text.count('\n'))
+        clear = clear and starts is not None
+        if n: marks.append(at)
+        marks += [at + s for s in starts or []]
+        wave = wave * min(.94 / max(.001, np.abs(wave).max()), .135 / max(.001, np.std(wave)))
+        rest = np.zeros(int(rate * (.45 if n < len(pieces) - 1 else .6)), np.float32)
+        segments += [wave, rest]
+        at += len(wave) + len(rest)
+    if not clear: unclear.append(row['id'])
+    # Without a clear break the passage keeps only its start and end, and the app does not light its lines.
+    cues[row['id']] = [*(marks if clear else marks[:1]), at]
 
 voice = np.concatenate(segments)
-sa = mixer.detect_sa(voice[:rate * 20], rate)
+names_from = cues['S1'][0]
+sa = mixer.detect_sa(voice[names_from:names_from + rate * 20], rate)
 mixed = mixer.mix(voice, mixer.synthesize_tanpura(len(voice), rate, sa), .08)
-with tempfile.TemporaryDirectory(dir=root/'audio') as tmp:
+with tempfile.TemporaryDirectory(dir=review) as tmp:
     wav, mp3 = f'{tmp}/master.wav', f'{tmp}/master.mp3'
     sf.write(wav, mixed * .91, rate, subtype='FLOAT')
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', wav, '-ar', '48000', '-b:a', '96k', mp3], check=True)
@@ -49,9 +85,9 @@ with tempfile.TemporaryDirectory(dir=root/'audio') as tmp:
     if sample != 48000 or abs(len(check) / sample - len(voice) / rate) > .001 or not 0 < peak < 1:
         raise ValueError('Encode verification failed')
     lines = ''.join(f"  {name}: [{', '.join(f'{t / rate:.2f}' for t in times)}],\n" for name, times in cues.items())
-    (root/'recitation-cues.js').write_text(
-        '// Half-verse starts and passage ends, in seconds from the start of audio/lalita.mp3.\n'
+    (review/'recitation-cues.js').write_text(
+        '// Line starts and passage ends, in seconds from the start of audio/lalita.mp3.\n'
         '// Written by scripts/render_lalita.py from the rendered segment lengths.\n'
         'window.lalitaRecitationCues = Object.freeze({\n' + lines + '});\n')
-    (root/'audio/lalita.mp3').write_bytes(open(mp3, 'rb').read())
-print(f'MASTER S1-S{last} Sa {sa:.2f} Hz, {len(voice) / rate:.2f} s, peak {peak:.3f}', flush=True)
+    (review/'lalita.mp3').write_bytes(open(mp3, 'rb').read())
+print(f'MASTER {rows[0]["id"]}-{rows[-1]["id"]} Sa {sa:.2f} Hz, {len(voice) / rate:.2f} s, peak {peak:.3f}, no clear line break: {unclear or "none"}', flush=True)

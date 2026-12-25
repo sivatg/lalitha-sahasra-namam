@@ -42,7 +42,11 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .stage-reading { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; text-align: center; padding: 6px 0 14px; scrollbar-width: none; touch-action: pan-y;
   -webkit-mask-image: linear-gradient(#0000, #000 14px, #000 calc(100% - 18px), #0000); mask-image: linear-gradient(#0000, #000 14px, #000 calc(100% - 18px), #0000); }
 .stage-reading:focus { outline: none; }
-.stage-verse { font-size: calc(clamp(1.55rem, 6.6vw, 2.3rem) * var(--reading-scale)); line-height: 1.72; margin-block: auto; will-change: transform; text-wrap: balance; }
+.stage-verse { font-size: calc(clamp(1.55rem, 6.6vw, 2.3rem) * var(--reading-scale) * var(--fit, 1)); line-height: 1.72; margin-block: auto; will-change: transform; text-wrap: balance; }
+.measuring .stage-line > .script { display: inline-block; width: min-content; overflow-wrap: normal; text-wrap: wrap; }
+.stage-verse .script { hyphens: none; }
+.divided .script { hyphens: manual; }
+.stage-item .script { font-size: calc(1em * var(--fit, 1)); }
 .stage-line { display: block; transition: opacity .35s var(--ease), color .35s var(--ease); padding-block: 6px; }
 .stage-line .companion { display: block; font-size: .6em; color: var(--muted); line-height: 1.5; margin-top: 2px; }
 .following .stage-line { opacity: .42; }
@@ -96,7 +100,7 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 #stage.quiet .stage-caption { opacity: .5; }
 
 /* All text: one scroll, with the current passage lifted. */
-.all-text .stage-verse { font-size: calc(clamp(1.2rem, 4.8vw, 1.65rem) * var(--reading-scale)); margin-block: 0; }
+.all-text .stage-verse { font-size: calc(clamp(1.2rem, 4.8vw, 1.65rem) * var(--reading-scale) * var(--fit, 1)); margin-block: 0; }
 .stage-item { display: block; width: 100%; padding: 14px 8px; border: 0; border-radius: 20px; background: none; line-height: 1.75; transition: background-color .3s var(--ease); }
 .stage-item small { display: block; font: 400 .82rem var(--body-font); color: var(--muted); }
 .stage-item.selected { background: var(--surface); box-shadow: var(--lift); }
@@ -135,7 +139,7 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
   .no-picture .stage-main { border-radius: 0; margin-inline: auto; }
 }
 @media (max-height: 500px) {
-  .stage-verse { font-size: calc(1.3rem * var(--reading-scale)); line-height: 1.6; }
+  .stage-verse { font-size: calc(1.3rem * var(--reading-scale) * var(--fit, 1)); line-height: 1.6; }
   .stage-title, .stage-status, .stage-track span { display: none; }
   .stage-verse { padding-inline: 44px; } /* clear of the Aa button */
   .stage-buttons .stage-play { width: 52px; height: 52px; }
@@ -150,7 +154,7 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 @media (max-height: 700px) and (max-aspect-ratio: 1/1) and (max-width: 839px) {
   #stage { --art: 32dvh; }
   .stage-title h1 { display: none; }
-  .stage-verse { font-size: calc(1.4rem * var(--reading-scale)); }
+  .stage-verse { font-size: calc(1.4rem * var(--reading-scale) * var(--fit, 1)); }
   .stage-buttons .stage-play { width: 60px; height: 60px; }
   .stage-toggles { margin-top: 4px; padding: 4px; }
   .stage-toggles button { min-height: 40px; justify-content: center; }
@@ -161,8 +165,9 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .tv .stage-main { padding: 16px 44px 20px 32px; }
 .tv .stage-art { padding: 27px 48px 27px 40px; }
 .tv .stage-top { left: 24px; right: 36px; }
-.tv .stage-track span { display: none; }
-.tv .stage-verse { font-size: calc(1.75rem * var(--reading-scale)); line-height: 1.45; }
+.stage-item time { margin-left: 8px; font-variant-numeric: tabular-nums; color: var(--accent); }
+.tv .stage-track span { font-size: .8rem; margin-top: -6px; }
+.tv .stage-verse { font-size: calc(1.75rem * var(--reading-scale) * var(--fit, 1)); line-height: 1.45; }
 .tv .stage-line { padding-block: 3px; }
 .tv .stage-caption { font-size: 1rem; }
 .tv .stage-buttons .stage-play { width: 60px; height: 60px; }
