@@ -1,0 +1,297 @@
+{
+ "source": "F. Eden Pargiter, The Mārkaṇḍeya Purāṇa, Calcutta: Asiatic Society, 1904, canto XCI, pp. 511–518. archive.org/details/cu31924022991974",
+ "approved": true,
+ "corrections": [
+  {
+   "copy": "there he for",
+   "now": "there be for"
+  },
+  {
+   "copy": "Thou are praised",
+   "now": "Thou art praised"
+  },
+  {
+   "copy": "thee I",
+   "now": "thee!"
+  },
+  {
+   "copy": "form of Brahmāṇī.",
+   "now": "form of Brahmāṇī,"
+  },
+  {
+   "copy": "who boldest",
+   "now": "who holdest"
+  },
+  {
+   "copy": "Māheāvarī",
+   "now": "Māheśvarī"
+  },
+  {
+   "copy": "O Aindrī,\nNārāyaṇī",
+   "now": "O Aindrī,\nO Nārāyaṇī"
+  },
+  {
+   "copy": "tḥe mighty",
+   "now": "the mighty"
+  },
+  {
+   "copy": "Dature",
+   "now": "Nature"
+  },
+  {
+   "copy": "Bahru",
+   "now": "Babhru"
+  },
+  {
+   "copy": "like,children",
+   "now": "like children"
+  },
+  {
+   "copy": "Tbou destroyst",
+   "now": "Thou destroyest"
+  },
+  {
+   "copy": "wrathful destroyed",
+   "now": "wrathful destroyest"
+  },
+  {
+   "copy": "shall faū",
+   "now": "shall fail"
+  },
+  {
+   "copy": "he to thee / he thou gracious",
+   "now": "be to thee / be thou gracious"
+  },
+  {
+   "copy": "(verse 12 absent)",
+   "now": "verse 12 supplied from Pargiter’s footnote"
+  }
+ ],
+ "groups": [
+  {
+   "n": "1",
+   "from": "The ṛṣi spoke:"
+  },
+  {
+   "n": "2",
+   "from": "When the great"
+  },
+  {
+   "n": "3",
+   "from": "“O goddess, who removest"
+  },
+  {
+   "n": "4",
+   "from": "Thou alone"
+  },
+  {
+   "n": "5",
+   "from": "Thou art Viṣṇu",
+   "note": "For prasannā, the reading in this app, Pargiter gives “well-pleased” instead of “attained”."
+  },
+  {
+   "n": "6",
+   "from": "All sciences"
+  },
+  {
+   "n": "7",
+   "from": "When as being",
+   "note": "“Bestows Svarga” follows a different reading. This app’s text has bhukti, enjoyment, in place of svarga."
+  },
+  {
+   "n": "8",
+   "from": "O thou, who abidest"
+  },
+  {
+   "n": "9",
+   "from": "Thou in the form"
+  },
+  {
+   "n": "10",
+   "from": "O thou who art beneficent"
+  },
+  {
+   "n": "11",
+   "from": "O eternal"
+  },
+  {
+   "n": "12",
+   "from": "O thou who art the Supreme Way",
+   "note": "Pargiter gives this verse in a footnote, because it was not in the Sanskrit he followed."
+  },
+  {
+   "n": "13",
+   "from": "O thou who ridest"
+  },
+  {
+   "n": "14",
+   "from": "O thou who holdest a trident"
+  },
+  {
+   "n": "15",
+   "from": "O thou who art attended"
+  },
+  {
+   "n": "16",
+   "from": "O thou who holdest as"
+  },
+  {
+   "n": "17",
+   "from": "O thou who graspest"
+  },
+  {
+   "n": "18",
+   "from": "O thou who in the"
+  },
+  {
+   "n": "19",
+   "from": "O thou who hast a diadem"
+  },
+  {
+   "n": "20",
+   "from": "O thou who with the"
+  },
+  {
+   "n": "21",
+   "from": "O thou who hast a face"
+  },
+  {
+   "n": "22",
+   "from": "O Lakṣmī"
+  },
+  {
+   "n": "23",
+   "from": "O Mental"
+  },
+  {
+   "n": "24",
+   "from": "O thou who hast the Nature"
+  },
+  {
+   "n": "25",
+   "from": "Kindly is"
+  },
+  {
+   "n": "26",
+   "from": "Formidable with"
+  },
+  {
+   "n": "27",
+   "from": "Thy bell"
+  },
+  {
+   "n": "28",
+   "from": "Besmirched"
+  },
+  {
+   "n": "29",
+   "from": "Thou destroyest"
+  },
+  {
+   "n": "30",
+   "from": "This slaughter"
+  },
+  {
+   "n": "31",
+   "from": "In the sciences"
+  },
+  {
+   "n": "32",
+   "from": "Wherever dwell"
+  },
+  {
+   "n": "33",
+   "from": "O queen of the universe, thou"
+  },
+  {
+   "n": "34",
+   "from": "O goddess, be gracious! Protect"
+  },
+  {
+   "n": "35",
+   "from": "To us who"
+  },
+  {
+   "n": "36",
+   "from": "The goddess spoke:"
+  },
+  {
+   "n": "37",
+   "from": "I am ready"
+  },
+  {
+   "n": "38",
+   "from": "The gods spoke:"
+  },
+  {
+   "n": "39",
+   "from": "O queen of all"
+  },
+  {
+   "n": "40",
+   "from": "The goddess spoke:"
+  },
+  {
+   "n": "41",
+   "from": "When the twenty"
+  },
+  {
+   "n": "42",
+   "from": "Then born"
+  },
+  {
+   "n": "43",
+   "from": "And again becoming"
+  },
+  {
+   "n": "44",
+   "from": "and when I devour"
+  },
+  {
+   "n": "45",
+   "from": "Hence the gods"
+  },
+  {
+   "n": "46",
+   "from": "And again after"
+  },
+  {
+   "n": "47",
+   "from": "Then because"
+  },
+  {
+   "n": "48",
+   "from": "Next, O ye"
+  },
+  {
+   "n": "49",
+   "from": "I shall gain"
+  },
+  {
+   "n": "50",
+   "from": "And again when",
+   "note": "The first line of this mantra, on the name Durgā Devī, is not in Pargiter’s translation."
+  },
+  {
+   "n": "51",
+   "from": "I shall destroy"
+  },
+  {
+   "n": "52",
+   "from": "hence my name",
+   "note": "For aruṇākhyaḥ, the reading in this app, Pargiter gives “When the Asura named Aruṇa shall work”."
+  },
+  {
+   "n": "53",
+   "from": "I shall take a bee"
+  },
+  {
+   "n": "54",
+   "from": "and folk shall"
+  },
+  {
+   "n": "55",
+   "from": "at each such time"
+  }
+ ]
+}

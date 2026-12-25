@@ -226,14 +226,14 @@
     let wakeLock = null, enteredFromApp = false, lastSave = 0, sleepTimer = 0;
 
     async function loadDurga() {
-      loading ||= Promise.all(['data/devi.json', 'data/tracks.json'].map(async url => {
+      loading ||= Promise.all(['data/devi.json', 'data/tracks.json', 'data/devi-en.json'].map(async url => {
         const response = await fetch('./' + url);
         if (!response.ok) throw Error(url);
         return response.json();
       })).catch(error => { loading = null; throw error; });
-      const [chapters, tracks] = await loading;
+      const [chapters, tracks, english] = await loading;
       await Recordings.open(tracks);
-      return { chapters, tracks };
+      return { chapters, tracks, english };
     }
 
     function lalitaDeck() {
@@ -269,10 +269,16 @@
       const count = cues ? cues.length - 1 : 0;
       const starts = durga.tracks[chapter]?.starts;
       const label = chapter ? 'Mantra ' : 'Verse ';
+      // One piece of English may cover several mantras, where the translator's sentence runs across them.
+      const english = number => durga.english[chapter]?.find(({ n }) => {
+        const [first, last = first] = n.split('-').map(Number);
+        return number >= first && number <= last;
+      });
       return {
         work: 'durga', chapter, key: 'durga/' + chapter, album: 'Durgā Saptaśatī',
         heading: chapter ? chapter + '. ' + CHAPTERS[chapter] : CHAPTERS[0],
         passages: rows.map((row, i) => ({ id: row.n.split('-')[0], title: label + row.n.replace('-', '–'), scripts: row.scripts, ref: row.ref,
+          english: english(parseInt(row.n, 10)), n: row.n,
           lines: starts?.[i] && row.scripts.dev.split('\n').length === starts[i].length + 1
             ? [cues[i], ...starts[i].map(start => cues[i] + start), cues[i + 1]] : undefined })),
         start: () => (rows[devi.place(chapter)] || rows[0]).n.split('-')[0],
@@ -368,8 +374,15 @@
 
     function meaningHtml(passage) {
       if (deck.work === 'durga') {
+        const { english } = passage;
+        if (english) {
+          const [first, last] = english.n.split('-');
+          return (last && english.n !== passage.n ? '<p class="credit">Mantras ' + first + '–' + last + ' together</p>' : '') +
+            '<p class="english">' + escape(english.text) + '</p>' + (english.note ? '<p class="credit">' + escape(english.note) + '</p>' : '') +
+            '<p class="credit">Translation: F. Eden Pargiter, 1904</p>';
+        }
         const ref = passage.ref?.split('.');
-        return '<p class="stage-unavailable">No reviewed English meaning for this passage yet.</p>' + (ref
+        return '<p class="stage-unavailable">No English translation for this passage yet.</p>' + (ref
           ? '<p class="stage-unavailable"><a class="text-link" href="#listen/durga/' + ref[0] + '/' + parseInt(ref[1], 10) +
             '">Saptaśatī ' + escape(passage.ref) + '</a></p>' : '');
       }

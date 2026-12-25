@@ -20,7 +20,7 @@ Status: first version built (see "Daily use" in the README). Still open:
 
 - Done 24 December 2026: every Lalitā meaning is now Sastry’s 1925 wording, credited on screen. 950 of the 1,000 headings were found in the scan and compared. The other 50 could not be located in its machine-read text and need checking by eye: 1–4, 56, 115, 135, 149, 169, 175, 257, 258, 271, 282, 286, 296, 313, 331, 332, 355–358, 369, 372, 374, 408, 419, 423, 429, 430, 506, 531, 538, 568, 597, 622, 630, 674, 712, 727, 739, 870, 896, 900, 910, 913, 914, 916, 984. (56, 115, 313, 422 and 870 were then read there by hand.)
 - Dhyānam verses 2–4 need English from a named translator.
-- Durgā has no English yet. F. Eden Pargiter’s *Mārkaṇḍeya Purāṇa* (1904), cantos 81–93, is the leading candidate. It is unnumbered prose, so each passage has to be matched to its mantras. Newer translations (Jagadīśvarānanda, Coburn) need the publisher’s permission.
+- All 13 Durgā chapters show F. Eden Pargiter’s 1904 English (24 December 2026). A Sanskrit reader still needs to check the matching: start from `docs/review/durga-english.html`. Saptaślokī has no English yet. Newer translations (Jagadīśvarānanda, Coburn) need the publisher’s permission.
 - Confirm Sastry’s copyright position outside the United States. The 1925 book is old enough to be public domain there. India counts 60 years from the translator’s death, and the date was not found.
 - Physical-device audio session on a phone and on iOS Safari, including lock screen, calls and headphones. TalkBack and VoiceOver pass.
 - Practitioner review of the paintings, including whether Suratha, Samādhi, Viṣṇu and the gods should wear the sacred thread. None does now. If one is added it goes on the left shoulder (see `docs/DESIGN-LANGUAGE.md`).

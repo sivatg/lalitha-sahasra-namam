@@ -61,6 +61,7 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .stage-meaning { margin: 18px auto; max-width: 34rem; text-align: left; border-radius: 20px; background: var(--surface); box-shadow: var(--lift); padding: 16px 18px; font-size: calc(1rem * var(--reading-scale)); font-family: var(--display-font); line-height: 1.6; }
 .stage-names { margin: 12px 0; }
 .stage-names > * { display: grid; grid-template-columns: minmax(8rem, 2fr) 3fr; gap: 12px; width: 100%; padding: 9px 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
+.stage-meaning .english { white-space: pre-line; }
 .stage-unavailable { color: var(--muted); text-align: center; }
 
 /* Player */

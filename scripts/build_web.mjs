@@ -37,7 +37,7 @@ const paintings = fs.readdirSync(path.join(rootDir, 'art')).filter(name => /\.(w
 
 const RUNTIME_FILES = [
   'scene.js', 'ambience.js', 'tanpura.js', 'recordings.js', 'listen.js', 'listen.css', ...paintings,
-  'devi.js', 'data/devi.json', 'data/tracks.json', 'durga.webp', 'lalita.webp',
+  'devi.js', 'data/devi.json', 'data/devi-en.json', 'data/tracks.json', 'durga.webp', 'lalita.webp',
   ...Object.keys(tracks).map(i => 'audio/devi-' + i + '.mp3'),
   'index.html',
   ...fs.readdirSync(path.join(rootDir, 'fonts')).map(name => 'fonts/' + name),
