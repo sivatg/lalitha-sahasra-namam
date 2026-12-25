@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="./listen.css">
   <script src="./recitation-cues.js" defer></script>
   <script src="./scene.js" defer></script>
+  <script src="./ambience.js" defer></script>
+  <script src="./tanpura.js" defer></script>
   <script src="./recordings.js" defer></script>
   <script src="./listen.js" defer></script>
   <script src="./devi.js" defer></script>
@@ -45,6 +47,7 @@
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M5 19.500h14"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
+    <symbol id="i-tanpura" viewBox="0 0 24 24"><circle cx="8" cy="16" r="5"/><path d="M11.500 12.500 19 5M10 11l7.500-7.500M17 3l4 4M19.500 1.500l3 3M8 13.500v5M5.500 16h5"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
   </svg>
   <header class="site-header">
@@ -60,13 +63,14 @@
         <a href="#learn" data-nav="learn"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>Names</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="icon-button" id="searchButton" data-dialog="indexDialog" aria-label="Find a verse or name" title="Find a verse or name (Ctrl/⌘ K)"><svg class="icon"><use href="#i-search"></use></svg></button>
+        <button type="button" class="icon-button" id="searchButton" data-dialog="indexDialog" aria-label="Find a passage" title="Find a passage (Ctrl/⌘ K)"><svg class="icon"><use href="#i-search"></use></svg></button>
         <button type="button" class="icon-button type-button" data-dialog="settingsDialog" aria-label="Reading settings" title="Reading settings">Aa</button>
       </div>
     </div>
   </header>
 
   <div class="storage-banner" id="storageBanner" hidden>Reading settings and saved verses are available for this session only.</div>
+  <div class="update-banner" id="updateBanner" role="status" hidden><span>A new version is ready.</span><button type="button" class="button" id="reload">Reload</button></div>
   <div class="sr-only" id="srAnnouncer" role="status" aria-live="polite"></div>
   <main id="mainContent" tabindex="-1">
     <section id="home" aria-labelledby="welcomeTitle">
@@ -126,7 +130,7 @@
         <article class="aside-card">
           <h2>About this reading</h2>
           <p>This companion presents the Dhyānam and the thousand names in stotram form. In nāmāvalī, each name is offered individually. Follow your own teacher or tradition for the order and context of recitation.</p>
-          <p>The reading follows the <a href="https://sanskritdocuments.org/doc_devii/lalita.html" target="_blank" rel="noopener noreferrer">Sanskrit Documents text</a>. English study glosses draw from the <a href="https://swamyuma.github.io/lalitha-sahasra-namam/" target="_blank" rel="noopener noreferrer">Swamy Uma edition</a>. The <a href="https://sanskritdocuments.org/doc_devii/lalitacomplete.html" target="_blank" rel="noopener noreferrer">longer edition</a> also includes the Nyāsa, the opening dialogue, and the Phalaśruti.</p>
+          <p>The reading follows the <a href="https://sanskritdocuments.org/doc_devii/lalita.html" target="_blank" rel="noopener noreferrer">Sanskrit Documents text</a>. The meaning of each name is R. Ananthakrishna Sastry’s, from the English translation of Bhāskararāya’s commentary, the Saubhāgyabhāskara (<a href="https://archive.org/details/pli.kerala.rare.25882" target="_blank" rel="noopener noreferrer">second edition, 1925</a>). The wording is unchanged; Sanskrit words are respelled in IAST. “Read as” marks a name Sastry divides differently. The word notes come from <a href="https://swamyuma.github.io/lalitha-sahasra-namam/" target="_blank" rel="noopener noreferrer">Uma Nagaswamy’s study edition</a>. The <a href="https://sanskritdocuments.org/doc_devii/lalitacomplete.html" target="_blank" rel="noopener noreferrer">longer edition</a> also includes the Nyāsa, the opening dialogue, and the Phalaśruti.</p>
         </article>
       </div>
     </section>
@@ -139,21 +143,27 @@
       <div><p class="eyebrow" id="meaningNumber"></p><h2 id="meaningTitle"></h2></div>
       <button type="button" class="icon-button" data-close aria-label="Close meaning" autofocus><svg class="icon"><use href="#i-close"></use></svg></button>
     </div>
-    <div id="meaningBody"></div>
+    <div id="meaningBody" aria-live="polite"></div>
+    <div class="name-nav">
+      <button type="button" class="button button-outline" data-name-step="-1"><svg class="icon"><use href="#i-back"></use></svg>Previous</button>
+      <button type="button" class="button button-outline" data-name-step="1">Next<svg class="icon"><use href="#i-arrow"></use></svg></button>
+    </div>
   </dialog>
-  <dialog id="indexDialog" aria-label="Verse index">
-    <div class="dialog-heading"><h2>Verse index</h2><button type="button" class="icon-button" data-close aria-label="Close verse index"><svg class="icon"><use href="#i-close"></use></svg></button></div>
-    <label class="search-field"><svg class="icon"><use href="#i-search"></use></svg><span class="sr-only">Find a verse or name</span><input type="search" id="jumpSearch" placeholder="Try verse 12, Śrīmātā, or #1000" autofocus></label>
+  <dialog id="indexDialog" aria-label="Find a passage">
+    <div class="dialog-heading"><h2>Find a passage</h2><button type="button" class="icon-button" data-close aria-label="Close search"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+    <label class="search-field"><svg class="icon"><use href="#i-search"></use></svg><span class="sr-only">Find a śloka, name, chapter or mantra</span><input type="search" id="jumpSearch" placeholder="Mahisha, 4.12, śloka 12 or #1000" autocomplete="off" autofocus></label>
     <div class="jump-list" id="jumpList"></div>
   </dialog>
   <dialog id="settingsDialog" aria-label="Reading settings">
     <div class="dialog-heading"><h2>Reading settings</h2><button type="button" class="icon-button" data-close aria-label="Close reading settings"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+    <p class="sample" id="sample" aria-hidden="true"></p>
     <div class="settings">
       <label>Reading script<select data-setting="script"><option value="dev">Devanagari</option><option value="iast">IAST (Roman)</option><option value="tam">Tamil</option><option value="tel">Telugu</option></select></label>
       <label>Text size <input data-setting="fontScale" type="range" min="0.85" max="1.35" step="0.05"></label>
-      <label>Show IAST alongside the main script <input data-setting="dualScript" type="checkbox"></label>
-      <label>Show word breaks in Names <input data-setting="sandhi" type="checkbox"></label>
-      <label>Show a card when a new part begins <input data-setting="partCards" type="checkbox"></label>
+      <label>Show IAST alongside the main script <input data-setting="dualScript" type="checkbox" role="switch"></label>
+      <label>Show word breaks in Names <input data-setting="sandhi" type="checkbox" role="switch"></label>
+      <label>Show a card when a new part begins <input data-setting="partCards" type="checkbox" role="switch"></label>
+      <label>Tanpura pitch <select data-setting="pitch"><option value="C">C, 1 kaṭṭai</option><option value="D">D, 2 kaṭṭai</option><option value="E">E, 3 kaṭṭai</option><option value="F">F, 4 kaṭṭai</option><option value="G">G, 5 kaṭṭai</option><option value="A">A, 6 kaṭṭai</option></select></label>
       <label>Appearance <select data-setting="theme"><option value="sandhya">Night</option><option value="sandstone">Paper</option></select></label>
       <div class="offline-info" id="installArea" hidden>
         <p id="offlineStatus" role="status">Preparing offline reading…</p>

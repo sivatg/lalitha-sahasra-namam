@@ -29,17 +29,34 @@ window.Scene = (() => {
 
   const frame = (name, inner) => '<svg class="river river-' + name + '" viewBox="0 0 390 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' + inner + '</svg>';
 
+  // A leaf cup with a flame, set afloat on the river.
+  const diya = '<span class="diya"><svg viewBox="-30 -46 60 66" width="34" height="37"><ellipse class="diya-shine" cx="0" cy="13" rx="20" ry="4"/>' +
+    '<path class="diya-cup" d="M-17 -2Q0 5 17 -2Q12 11 0 11Q-12 11 -17 -2Z"/><path class="flame" d="M-4 0Q-9 -10 0 -23Q9 -10 4 0Z"/></svg></span>';
+
+  /** The moon as it stands tonight, from the mean month. Scenery, not a pañcāṅga. */
+  function moon(date = new Date()) {
+    const month = 29.530588853;
+    const age = (((date - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % month + month) % month / month;
+    const bulge = (Math.cos(age * 2 * Math.PI) * 30).toFixed(2), waxing = age < .5;
+    // The lit half is one side of the disc; the inner edge swells or thins it.
+    const lit = 'M0 -30A30 30 0 0 ' + (waxing ? 1 : 0) + ' 0 30A' + Math.abs(bulge) + ' 30 0 0 ' + ((bulge > 0) === waxing ? 0 : 1) + ' 0 -30Z';
+    return '<svg class="moon" viewBox="-60 -60 120 120" aria-hidden="true"><circle class="moon-dark" r="30"/><path class="moon-lit" d="' + lit + '"/></svg>';
+  }
+
   /** Hills, water and lotuses: goes behind the painting. */
   const river = () => frame('back',
     '<path class="hills" d="M-1300 70V46Q-1150 26 -1000 46T-700 42T-400 50Q-300 30 -200 48T0 44Q60 24 110 44T220 40T320 48T420 38T600 46T800 40T1100 46T1400 38T1700 46V160H-1300Z"/>' +
-    '<rect class="water" x="-1300" y="66" width="3000" height="90"/><path class="waves" d="' + waves + '"/>' +
-    lotus(22, 98, .62) + lotus(368, 92, .5) + lotus(-120, 96, .7) + lotus(520, 98, .7));
+    '<rect class="water" x="-1300" y="66" width="3000" height="130"/>') +
+    '<div class="mist" aria-hidden="true"></div>' +
+    frame('waves', '<path class="waves" d="' + waves + '"/>') +
+    '<div class="diyas" aria-hidden="true">' + diya + diya + diya + '</div>' +
+    frame('lotus', lotus(22, 98, .62) + lotus(368, 92, .5) + lotus(-120, 96, .7) + lotus(520, 98, .7));
 
   /** The stone step with its lamps: goes in front. */
   const ghat = (...lamps) => {
     const name = 'lamp-glow-' + ++drawn;
     return frame('front', '<defs><radialGradient id="' + name + '"><stop stop-color="#ffc765" stop-opacity=".55"/><stop offset="1" stop-color="#ff9b3d" stop-opacity="0"/></radialGradient></defs>' +
-      '<path class="stone" d="M-1300 112H1700V170H-1300Z"/>' + lamps.map(x => lamp(x, name)).join(''));
+      '<path class="stone" d="M-1300 112H1700V240H-1300Z"/>' + lamps.map(x => lamp(x, name)).join(''));
   };
 
   // The top of each sky, for the system status bar.
@@ -73,5 +90,5 @@ window.Scene = (() => {
     }).join('') + (at === null ? '' : '<b style="left:' + (at * 100).toFixed(2) + '%"></b>') + '</span>';
   }
 
-  return { MANTRAS, SKY, stars, river, ghat, hour, ribbon, position };
+  return { MANTRAS, SKY, stars, moon, river, ghat, hour, ribbon, position };
 })();

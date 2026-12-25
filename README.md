@@ -18,7 +18,9 @@ Run `npm run build:web` and then `../sandhyavandanam/node_modules/.bin/wrangler 
 ## Text and data
 
 - The chant text follows the [Sanskrit Documents stotram](https://sanskritdocuments.org/doc_devii/lalita.html). It contains four Dhyānam verses, 182 numbered ślokas, and the concluding couplet. Paired passages in the study edition retain their existing IDs and name ranges.
-- Name-by-name study glosses and word divisions come from the [Swamy Uma study edition](https://swamyuma.github.io/lalitha-sahasra-namam/).
+- The meaning of each name is R. Ananthakrishna Sastry’s, from the English translation of Bhāskararāya’s *Saubhāgyabhāskara* ([2nd edition, 1925](https://archive.org/details/pli.kerala.rare.25882)). The text comes through [Uma Nagaswamy’s study edition](https://swamyuma.github.io/lalitha-sahasra-namam/), which cuts some headings short or puts them under the wrong name. `scripts/source/sastry-1925.json` holds the corrections, made against the scan. Keep Sastry’s wording. Only the spelling of Sanskrit words is changed.
+- The study edition’s own unsigned sentences and verse summaries are not used. Its word divisions and word notes are, with credit.
+- Sastry translates only the first Dhyānam verse. The other three have no English, and the screen says so. Never fill a gap with generated prose.
 - `npm run extract` regenerates `data/verses.json`.
 - `npm run validate` checks all 1,000 name numbers, script integrity, NFC normalization, and aligned word divisions.
 - `npm run icons` regenerates the web, home-screen, and Android launcher icons from `icon.svg`.
@@ -29,7 +31,7 @@ The look follows [the design language](docs/DESIGN-LANGUAGE.md). Read it before 
 
 There is one reading and listening screen (`listen.js`, `listen.css`) for Lalitā, each Durgā chapter and Saptaślokī. Home continues the last passage, the Durgā menu lists chapters and saved mantras, and Names searches the 1,000 names. The ribbons on Home and the Durgā page show each text to scale with a mark at your place. A card opens each new chapter when you read on into it. The Aa menu has script, companion IAST, scale, the part cards, Night or Paper, and offline status.
 
-Toggles on the screen: **Picture**, **Meaning**, **All text** (one continuous scroll), **Hide text** (recite from memory, tap to reveal) and **Save**. Repeat cycles off, passage and, where line timings exist, line. Passages without a recording are read one at a time. Older `#chant`, `#practice` and `#learn` links open this screen.
+Toggles on the screen: **Picture**, **Meaning**, **All text** (one continuous scroll), **Hide text** (recite from memory, tap to reveal) and **Save**. Repeat cycles off, passage and, where line timings exist, line. Passages without a recording are read one at a time, with a tanpura to chant with (`tanpura.js`, made on the device, pitch in the Aa menu). Older `#chant`, `#practice` and `#learn` links open this screen.
 
 | Platform | Playback | Input |
 |---|---|---|
@@ -44,6 +46,8 @@ On a phone, swipe the text to change passage, and drag the handle above it to gi
 ## Durgā text and recitation
 
 The thirteen chapters in `scripts/source/saptashati.txt` use the [recitation edition from Baba Rampuri](https://rampuri.com/durga-saptashati-text/), based on [Sanskrit Wikisource contributors, Mārkaṇḍeya Purāṇa 81–93](https://sa.wikisource.org/wiki/मार्कण्डेयपुराणम्) and the 1894 Nirṇaya Sāgar edition. Text, script adaptations and synthesized Durgā recitations are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The recitation omits the bracketed optional half at 1.101 and rejoins typeset line breaks. Chapter 5 gives ranges for repeated salutations. There are 656 passages and 700 numbered mantras. The seven core verses are supplied without the prefatory dialogue or viniyoga.
+
+Run `~/vagdhenu/.venv/bin/python scripts/line_cues.py` after a render to light each line as it is sung.
 
 Run `python3 scripts/build_devi.py` to regenerate all four scripts and verify every number and the seven source matches. Run `~/vagdhenu/.venv/bin/python scripts/render_devi.py` to render all chapters or append chapter numbers (0 for Saptaślokī). For a long unattended run, use `./scripts/render_chapters.sh` (chapters 2–13, or the numbers you give). It waits for other recording jobs, keeps the Mac awake and can be stopped and resumed. Completed dry passages stay under `Archive/dry/` for resumption. The renderer uses [Vāgdhenu](https://prathosh.in/vagdhenu/) MLX with sandhi and a 0.08 tanpura. Audio timings derive from the segment lengths. The web build checks each completed chapter against the text digest and cue count. These study renditions have not received teacher review.
 

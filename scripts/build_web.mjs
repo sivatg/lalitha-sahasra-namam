@@ -23,7 +23,12 @@ for (const [i, rows] of chapters.entries()) {
   }
   // The version and size let the app keep a recording offline and notice when it is replaced.
   const recording = fs.readFileSync(path.join(rootDir, 'audio', 'devi-' + i + '.mp3'));
-  tracks[i] = { cues, v: createHash('sha256').update(recording).digest('hex').slice(0, 10), bytes: recording.length };
+  // Where each line starts inside its passage, when scripts/line_cues.py has read this very recording.
+  const lineFile = path.join(rootDir, 'audio', 'devi-' + i + '.lines.json');
+  const lines = fs.existsSync(lineFile) && JSON.parse(fs.readFileSync(lineFile));
+  const fits = lines && lines.digest === digest && lines.starts.length === cues.length - 1 &&
+    lines.starts.every((starts, j) => starts.every(t => t > 0 && t < cues[j + 1] - cues[j]));
+  tracks[i] = { cues, ...(fits ? { starts: lines.starts } : {}), v: createHash('sha256').update(recording).digest('hex').slice(0, 10), bytes: recording.length };
 }
 if (!tracks[0]) throw Error('Missing Saptaślokī');
 fs.writeFileSync(path.join(rootDir,'data/tracks.json'), JSON.stringify(tracks));
@@ -31,7 +36,7 @@ fs.writeFileSync(path.join(rootDir,'data/tracks.json'), JSON.stringify(tracks));
 const paintings = fs.readdirSync(path.join(rootDir, 'art')).filter(name => /\.(webp|jpg)$/.test(name)).map(name => 'art/' + name);
 
 const RUNTIME_FILES = [
-  'scene.js', 'recordings.js', 'listen.js', 'listen.css', ...paintings,
+  'scene.js', 'ambience.js', 'tanpura.js', 'recordings.js', 'listen.js', 'listen.css', ...paintings,
   'devi.js', 'data/devi.json', 'data/tracks.json', 'durga.webp', 'lalita.webp',
   ...Object.keys(tracks).map(i => 'audio/devi-' + i + '.mp3'),
   'index.html',

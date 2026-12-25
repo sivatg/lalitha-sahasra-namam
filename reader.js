@@ -4,8 +4,9 @@
   const $ = (id) => document.getElementById(id);
   const STORAGE_KEY = 'ls_state_v1';
   const LANG = { dev: 'sa', iast: 'sa-Latn', tam: 'ta', tel: 'te' };
+  const SAMPLE = { dev: 'श्रीमाता श्रीमहाराज्ञी', iast: 'śrīmātā śrīmahārājñī', tam: 'ஸ்ரீமாதா ஸ்ரீமஹாராஜ்ஞீ', tel: 'శ్రీమాతా శ్రీమహారాజ్ఞీ' };
   const native = window.Capacitor?.isNativePlatform?.();
-  const defaults = { script: 'dev', theme: 'sandhya', fontScale: 1, sandhi: true, dualScript: false, partCards: true };
+  const defaults = { script: 'dev', theme: 'sandhya', fontScale: 1, sandhi: true, dualScript: false, partCards: true, pitch: 'F' };
   const state = { ...defaults, bookmarks: [], chantId: 'D1', hasChanted: false };
   let verses = [];
   let verseById = new Map();
@@ -23,6 +24,7 @@
       const theme = previous.theme || localStorage.getItem('ls_theme');
       if (Object.hasOwn(LANG, script)) state.script = script;
       if (['sandhya', 'sandstone'].includes(theme)) state.theme = theme;
+      if (Object.hasOwn(Tanpura.PITCHES, previous.pitch)) state.pitch = previous.pitch;
       const fontScale = Number(previous.fontScale);
       if (fontScale >= 0.85 && fontScale <= 1.35) state.fontScale = fontScale;
       for (const key of ['sandhi', 'dualScript', 'hasChanted', 'partCards']) {
@@ -51,6 +53,7 @@
     document.documentElement.dataset.theme = state.theme;
     document.documentElement.style.setProperty('--reading-scale', state.fontScale);
     paintStatusBar();
+    $('sample').innerHTML = indic(SAMPLE[state.script]) + (state.dualScript && state.script !== 'iast' ? indic(SAMPLE.iast, 'iast', 'span', 'companion') : '');
     for (const input of document.querySelectorAll('[data-setting]')) {
       const value = state[input.dataset.setting];
       if (input.type === 'checkbox') input.checked = value;
@@ -84,8 +87,10 @@
       escape(text).replace(/ (?=[।॥|‖])/g, '&nbsp;') + '</' + tag + '>';
   }
 
+  /* Search ignores marks and accepts everyday spellings: Mahisha, Chamunda, Shiva, Lakshmee. */
   function fold(text) {
-    return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+      .replace(/sh/g, 's').replace(/ch/g, 'c').replace(/w/g, 'v').replace(/aa/g, 'a').replace(/ee/g, 'i').replace(/oo/g, 'u');
   }
 
   function passageTitle(verse) {
@@ -151,10 +156,9 @@
     $('loadStatus').hidden = !requiresData || Boolean(verses.length);
     $('loadMessage').textContent = loadFailed ? 'The text could not be loaded. Please try again.' : 'Loading the stotram…';
     $('retryLoad').hidden = !loadFailed;
-    const active = route.page === 'library' ? 'learn' : route.page === 'guide' ? 'home' : route.page;
-    $('searchButton').hidden = route.page === 'durga';
-    devi.show(route);
-    if (route.page === 'listen') stage.show(route);
+    const active = ['library', 'guide'].includes(route.page) ? 'learn' : route.page;
+    let settled = devi.show(route);
+    if (route.page === 'listen') settled = stage.show(route);
     else stage.hide();
     for (const link of document.querySelectorAll('[data-nav]')) {
       if (link.dataset.nav === active) link.setAttribute('aria-current', 'page');
@@ -162,12 +166,18 @@
     }
     updateResume();
     if (route.page === 'library' && verses.length) renderLibrary();
+    return settled;
   }
 
   function navigate(moveFocus = false) {
     route = parseRoute();
     if (route.page === 'library') filter = route.filter || 'all';
-    renderPage();
+    const settled = renderPage();
+    arrive(moveFocus);
+    return settled;
+  }
+
+  function arrive(moveFocus) {
     if (route.page === 'listen') return;
     // The remote needs a focused control once the new page has settled.
     requestAnimationFrame(() => stage.focusFirst());
@@ -211,6 +221,13 @@
       (state.bookmarks.includes(verse.id) ? icon('bookmark', 'icon row-saved') : '') + icon('arrow', 'icon row-arrow');
   }
 
+  // A Durgā chapter or passage, as a row like the Lalitā ones.
+  function durgaRow(item, tag, target) {
+    const text = item.title ? '<span class="row-title">' + escape(item.title) + '</span>' : indic(item.scripts[state.script].split('\n')[0]);
+    return '<' + tag + ' class="index-row" ' + target + '="' + escape(item.hash) + '"><span class="row-text"><span class="row-meta">' +
+      escape(item.meta) + '</span>' + text + '</span>' + icon('arrow', 'icon row-arrow') + '</' + tag.split(' ')[0] + '>';
+  }
+
   function renderLibrary() {
     const query = $('learnSearch').value;
     const subset = verses.filter(verse => filter === 'all' ||
@@ -227,10 +244,18 @@
     for (const button of document.querySelectorAll('[data-filter]')) {
       button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
     }
+    const tokensIn = item => tokens.every(token => fold(item.meta + ' ' + Object.values(item.scripts).join(' ')).includes(token));
+    if (filter === 'saved' && devi.hasMarks()) devi.load().then(() => {
+      if (filter !== 'saved' || $('learnSearch').value !== query) return;
+      const marked = devi.marked().filter(tokensIn).map(item => durgaRow(item, 'a', 'href')).join('');
+      if (!marked) return;
+      if (!rows.length) $('libraryList').textContent = '';
+      $('libraryList').insertAdjacentHTML('beforeend', marked);
+    }).catch(() => {});
     $('libraryList').innerHTML = rows.length ? rows.map(({ verse, name }) => filter === 'names'
       ? '<button type="button" class="index-row" data-meaning="' + name.n + '">' + rowContent(verse, name) + '</button>'
       : '<a class="index-row" href="#listen/lalita/' + escape(verse.id) + '">' + rowContent(verse, name) + '</a>').join('') :
-      '<p class="empty-state">' + (filter === 'saved' && !query ? 'Use Save on any verse to keep it here.' : 'No matches. Try a different spelling, a verse number, or # followed by a name number.') + '</p>';
+      '<p class="empty-state">' + (filter === 'saved' && !query ? 'Use Save on any passage to keep it here.' : 'No matches. Try a different spelling, a verse number, or # followed by a name number.') + '</p>';
   }
 
   function renderJump() {
@@ -238,10 +263,17 @@
       $('jumpList').textContent = loadFailed ? 'The verse index is unavailable. Try reloading the text.' : 'Loading the verse index…';
       return;
     }
-    const rows = passageRows(verses, $('jumpSearch').value);
-    $('jumpList').innerHTML = rows.length ? rows.map(({ verse, name }) =>
-      '<button type="button" class="index-row" data-jump="' + escape(verse.id) + '">' + rowContent(verse, name) + '</button>').join('') :
-      '<p class="empty-state">No matching verses or names.</p>';
+    const query = $('jumpSearch').value.trim();
+    // "4.12" can only be a Durgā chapter and mantra.
+    const rows = /^\d+[\s.:/]+\d+$/.test(query) ? [] : passageRows(verses, query);
+    const durga = devi.find(query);
+    const group = (title, items) => items.length ? '<h3>' + title + '<small>' + items.length + '</small></h3>' + items.join('') : '';
+    const lalita = group('Lalitā', rows.map(({ verse, name }) =>
+      '<button type="button" class="index-row" data-jump="#listen/lalita/' + escape(verse.id) + '">' + rowContent(verse, name) + '</button>'));
+    const both = [group('Durgā', durga.map(item => durgaRow(item, 'button type="button"', 'data-jump')))];
+    // With nothing typed, the 14 chapters come before the 183 passages.
+    if (query) both.unshift(lalita); else both.push(lalita);
+    $('jumpList').innerHTML = both.join('') || '<p class="empty-state">Nothing found. Try another spelling, a śloka number, 4.12 for a Durgā mantra, or #1000 for a name.</p>';
   }
 
   function wordList(name) {
@@ -249,19 +281,31 @@
       '</dt><dd>' + escape(word.gloss) + '</dd></div>').join('') + '</dl>';
   }
 
-  function openMeaning(number, trigger) {
+  let openName = 0;
+
+  function fillMeaning(number) {
     const entry = namaByNumber.get(Number(number));
-    if (!entry) return;
+    if (!entry) return false;
+    openName = Number(number);
+    for (const button of document.querySelectorAll('[data-name-step]')) {
+      const next = namaByNumber.get(openName + Number(button.dataset.nameStep));
+      // Not "disabled": that would drop the keyboard focus at the first and last name.
+      button.setAttribute('aria-disabled', String(!next));
+    }
     const { name, verse } = entry;
     const parts = name.sandhi[state.script];
     $('meaningNumber').textContent = 'Nāma ' + name.n + ' · ' + passageTitle(verse);
     $('meaningTitle').innerHTML = indic(name.scripts[state.script]);
-    $('meaningBody').innerHTML = '<p class="meaning-gloss">' + escape(name.gloss) + '</p><p>' +
-      escape(name.meaning) + '</p>' + (state.sandhi && parts.length > 1
-        ? '<p class="word-breaks">' + indic(parts.join(' · ')) + '</p>' : '') + wordList(name) +
+    $('meaningBody').innerHTML = '<p class="meaning-gloss">' + escape(name.gloss) + '</p><p class="credit">Translation: R. Ananthakrishna Sastry, 1925</p>' + (state.sandhi && parts.length > 1
+        ? '<p class="word-breaks">' + indic(parts.join(' · ')) + '</p>' : '') + wordList(name) + '<p class="credit">Word notes: compiled by Uma Nagaswamy</p>' +
         (route.page === 'library' ? '<a class="text-link" href="#listen/lalita/' + escape(verse.id) + '">Open ' +
           escape(passageTitle(verse)) + icon('arrow') + '</a>' : '');
-    openDialog('meaningDialog', trigger);
+    $('meaningDialog').scrollTop = 0;
+    return true;
+  }
+
+  function openMeaning(number, trigger) {
+    if (fillMeaning(number)) openDialog('meaningDialog', trigger);
   }
 
   function openDialog(id, trigger) {
@@ -272,6 +316,7 @@
       $('jumpSearch').value = '';
       renderJump();
       $('jumpList').scrollTop = 0;
+      devi.load().then(() => { if (dialog.open) renderJump(); }).catch(() => {});
     }
     dialog.showModal();
   }
@@ -289,7 +334,7 @@
       for (const verse of items) {
         verse.search = fold([verse.id, verse.label, verse.meaning, verse.sandhiDisplay.iast, ...Object.values(verse.scripts)].join(' '));
         for (const name of verse.namas) {
-          name.search = fold([name.gloss, name.meaning, name.sandhi.iast.join(''), ...Object.values(name.scripts)].join(' '));
+          name.search = fold([name.gloss, name.sandhi.iast.join(''), ...Object.values(name.scripts)].join(' '));
           if (name.n) namaByNumber.set(name.n, { name, verse });
         }
       }
@@ -316,7 +361,8 @@
       }
       return;
     }
-    const { dialog, close, jump, meaning, filter: selectedFilter } = button.dataset;
+    const { dialog, close, jump, meaning, nameStep, filter: selectedFilter } = button.dataset;
+    if (nameStep) fillMeaning(openName + Number(nameStep));
     if (meaning) openMeaning(meaning, button);
     if (dialog) openDialog(dialog, button);
     if (close !== undefined) button.closest('dialog').close();
@@ -326,8 +372,14 @@
     }
     if (jump) {
       $('indexDialog').close('jump');
-      location.hash = 'listen/lalita/' + jump;
+      location.hash = jump;
     }
+  });
+
+  // The sample follows the slider while it moves.
+  document.addEventListener('input', event => {
+    if (event.target.dataset.setting !== 'fontScale') return;
+    document.documentElement.style.setProperty('--reading-scale', event.target.value);
   });
 
   document.addEventListener('change', event => {
@@ -336,7 +388,14 @@
     state[input.dataset.setting] = input.type === 'checkbox' ? input.checked : input.type === 'range' ? Number(input.value) : input.value;
     applySettings();
     persist();
+    if (input.dataset.setting === 'pitch' && Tanpura.isOn()) Tanpura.start(state.pitch);
     renderPage();
+  });
+
+  $('meaningDialog').addEventListener('keydown', event => {
+    if (document.documentElement.classList.contains('tv') || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    fillMeaning(openName + (event.key === 'ArrowLeft' ? -1 : 1));
   });
 
   document.addEventListener('keydown', event => {
@@ -372,10 +431,10 @@
   });
   window.addEventListener('hashchange', () => {
     if ($('meaningDialog').open) $('meaningDialog').close('route-change');
-    navigate(true);
+    Ambience.transition(route, parseRoute(), () => navigate(true));
   });
 
-  const devi = createDeviReader({ icon, escape });
+  const devi = createDeviReader({ icon, escape, fold });
   const stage = window.createListenStage({
     icon, indic, escape, passageTitle, devi,
     getVerses: () => verses, getSettings: () => state,
@@ -390,7 +449,7 @@
     },
   });
   const sky = document.querySelector('[data-scene="lalita"]');
-  sky.insertAdjacentHTML('afterbegin', Scene.stars + Scene.river());
+  sky.insertAdjacentHTML('afterbegin', Scene.stars + Scene.moon() + Scene.river());
   sky.insertAdjacentHTML('beforeend', Scene.ghat(34, 332));
   const setHour = () => { for (const item of document.querySelectorAll('.sky')) item.dataset.hour = Scene.hour(); };
   setHour();
@@ -401,6 +460,10 @@
   loadDataset();
 
   if ('serviceWorker' in navigator && !native) {
+    // The page keeps running the old version until it is loaded again.
+    const updating = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (updating) $('updateBanner').hidden = false; });
+    $('reload').addEventListener('click', () => location.reload());
     $('installArea').hidden = false;
     const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     $('installHelp').hidden = standalone || !(/iPhone|iPad/.test(navigator.userAgent) ||
@@ -423,7 +486,7 @@
           }
         });
         await navigator.serviceWorker.ready;
-        $('offlineStatus').textContent = 'All texts, the opening of Lalitā and Saptaślokī are on this device. You can keep Durgā chapter recordings from the Durgā page.';
+        $('offlineStatus').textContent = 'All the texts, and the Lalitā and Saptaślokī recordings, are on this device. Keep Durgā chapter recordings from the Durgā page.';
       } catch {
         $('offlineStatus').textContent = 'Offline storage is unavailable in this browser.';
       }

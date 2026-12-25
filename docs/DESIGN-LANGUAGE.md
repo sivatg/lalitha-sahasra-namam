@@ -68,6 +68,11 @@ Drawn things: outline `#2A1410`, brass `#E0AB54`, clay lamp `#B9673A`, flame `#F
 | Flame | 1.7s back and forth |
 | Lamp glow | 3s back and forth |
 | Stars, three layers | 5s, 7.5s and 11s |
+| River waves | one wave length in 9s, without a seam |
+| Mist | 38s across and back |
+| Floating leaf lamps | 74s, 88s and 104s to cross |
+| Touch ripple | 620ms from the point touched |
+| Painting between screens | 420ms, the rest cross-fades in 260ms |
 
 Standard easing is `cubic-bezier(.2,0,0,1)`. Ambient layers change only transform and opacity. Reduced motion removes all of it. Nothing moves in response to what was or was not recited.
 
@@ -90,4 +95,7 @@ Tab bar under 700px, a rail of 88px from 700px, a labelled sidebar of 232px from
 - **No gesture figures.** The texts here do not describe gestures, so there are none. The Varalakṣmī pūjā will need them.
 - **Ribbons** (`scene.js`). Lalitā is the four Dhyānam verses and then the passages that open each hundred names. Saptaśatī is 13 chapters by mantra count, tinted by carita. Saptaślokī is seven verses.
 - **Recitation.** The river stays at night whatever the hour. In Hide text the stars are still. A part card never interrupts a playing recitation.
+- **Atmosphere** (`ambience.js`, `scene.js`). Lamplight deepens and sparks rise only while a recitation or the tanpura sounds. The moon shows tonight’s phase from the mean month, on wide screens only, and it is not a pañcāṅga.
+- **Line light.** Amber moves along the line at the line’s own pace. Its edge is soft because it does not know each syllable.
+- **Meanings.** Every English meaning names its translator beside it. Where there is none, say so.
 - **Hour.** Dawn 5:00 to 8:00, day to 17:00, dusk to 19:30, then night, by the device clock. It is scenery, not a calculated sandhyā.

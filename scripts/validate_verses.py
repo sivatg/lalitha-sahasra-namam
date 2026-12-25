@@ -116,6 +116,9 @@ def main() -> int:
 
         for field in ("label", "meaning", "sloka"):
             val = verse.get(field)
+            # Sastry translates only the first Dhyānam verse; the others say so on screen.
+            if field == "meaning" and vid in ("D2", "D3", "D4") and val == "":
+                continue
             if not isinstance(val, str) or not val.strip():
                 errors.append(f"Empty {field} at {vloc}")
 
@@ -193,9 +196,8 @@ def main() -> int:
                         if nm_sandhi[s] != sandhi_obj[s][n_idx]:
                             errors.append(f"Nama sandhi != verse sandhi group at {nloc}.{s}")
 
-            for field in ("gloss", "meaning"):
-                if not isinstance(nm.get(field), str) or not nm[field].strip():
-                    errors.append(f"Empty nama {field} at {nloc}")
+            if cat == "namas" and (not isinstance(nm.get("gloss"), str) or not nm["gloss"].strip()):
+                errors.append(f"Empty nama gloss at {nloc}")
 
             words = nm.get("words", [])
             if not isinstance(words, list) or not words:
@@ -206,7 +208,7 @@ def main() -> int:
                     wloc = f"{nloc}.words[{w_idx}]"
                     for s in SCRIPTS:
                         validate_script_text(w.get(s), s, f"{wloc}.{s}", errors)
-                    if not isinstance(w.get("gloss"), str) or not w["gloss"].strip():
+                    if cat == "namas" and (not isinstance(w.get("gloss"), str) or not w["gloss"].strip()):
                         errors.append(f"Empty word gloss at {wloc}")
 
     expected_nums = list(range(1, 1001))

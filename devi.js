@@ -1,6 +1,6 @@
 /* Durgā chapter menu, plus the saved places and passages the recitation screen uses.
    Chapter zero is the seven-verse selection. */
-function createDeviReader({ icon, escape }) {
+function createDeviReader({ icon, escape, fold }) {
   const root = document.getElementById('durga');
   const names = ['Saptaślokī Durgā', 'Madhu and Kaiṭabha', 'The army of Mahiṣāsura',
     'The defeat of Mahiṣāsura', 'The gods praise Devī', 'Śumbha’s messenger',
@@ -15,7 +15,7 @@ function createDeviReader({ icon, escape }) {
   const place = saved.place || {};
   const marks = new Set(Array.isArray(saved.marks) ? saved.marks : []);
   let last = Number.isInteger(saved.last) && names[saved.last] ? saved.last : null;
-  let chapters, tracks, request, visible = false;
+  let chapters, tracks, request, visible = false, keepingAll = false;
 
   function save() {
     try { localStorage.setItem(storageKey, JSON.stringify({ ...saved, place, marks:[...marks], last })); }
@@ -31,6 +31,47 @@ function createDeviReader({ icon, escape }) {
     return parts.join(', ');
   }
 
+  function load() {
+    request ||= Promise.all(['data/devi.json','data/tracks.json'].map(async url => {
+      const response = await fetch('./' + url);
+      if (!response.ok) throw Error(url);
+      return response.json();
+    })).then(async data => {
+      [chapters, tracks] = data;
+      await Recordings.open(tracks);
+    }).catch(error => { request = null; throw error; });
+    return request;
+  }
+
+  const passage = (chapter, row) => ({
+    hash: '#listen/durga/' + chapter + '/' + row.n.split('-')[0], scripts: row.scripts,
+    meta: (chapter ? 'Durgā ' + chapter + '.' + row.n.replace('-', '–') : 'Saptaślokī ' + row.n) + ' · ' + names[chapter],
+  });
+
+  /** Finds "4", "4.12", a chapter title or words of the text. An empty query lists the chapters. */
+  function find(query) {
+    if (!chapters) return [];
+    const term = fold(query.trim());
+    const place = /^(?:durga\s*|chapter\s*|capter\s*)?(\d{1,2})(?:[\s.:/]+(\d{1,3}))?$/.exec(term);
+    const chapter = i => ({ hash: '#listen/durga/' + i, title: names[i],
+      meta: i ? 'Durgā, chapter ' + i + ' · ' + chapters[i].at(-1).n + ' mantras' : 'Durgā · seven verses' });
+    if (place?.[2]) {
+      const n = Number(place[2]);
+      const row = chapters[place[1]]?.find(({ n: range }) => {
+        const [first, last = first] = range.split('-').map(Number);
+        return n >= first && n <= last;
+      });
+      return row ? [passage(Number(place[1]), row)] : [];
+    }
+    if (place) return names[place[1]] && place[1] !== '0' ? [chapter(Number(place[1]))] : [];
+    const tokens = term.split(/\s+/);
+    const hits = text => tokens.every(token => text.includes(token));
+    const titles = names.map((name, i) => i).filter(i => hits(fold('durga ' + names[i]))).map(chapter);
+    if (!term) return titles;
+    return [...titles, ...chapters.flatMap((rows, i) => rows.filter(row =>
+      hits(row.search ??= fold(Object.values(row.scripts).join(' ')))).map(row => passage(i, row)))];
+  }
+
   /* Keep a chapter recording on this device, or take it off again. */
   function keepButton(i) {
     if (!Recordings.available || !i || !tracks[i]) return '';
@@ -42,7 +83,28 @@ function createDeviReader({ icon, escape }) {
     return '<button type="button" class="keep" data-keep="' + i + '" data-state="' + state + '" aria-label="' + name + '">' + glyph + label + '</button>';
   }
 
+  /* One control for every chapter, once there is more than one recording to keep. */
+  function keepAll() {
+    const all = Object.keys(tracks).map(Number).filter(Boolean);
+    const left = all.filter(i => !Recordings.isKept(i));
+    if (!Recordings.available || all.length < 2) return '';
+    if (keepingAll) return '<button type="button" class="button" data-keep-all>Stop saving. ' + left.length + ' left</button>';
+    if (!left.length) return '<p class="keep-note">' + icon('check') + ' All ' + all.length + ' chapter recordings are on this device.</p>';
+    const size = left.reduce((sum, i) => sum + tracks[i].bytes, 0) / 1e6;
+    return '<button type="button" class="button" data-keep-all>' + icon('download') + (left.length === all.length
+      ? 'Keep all ' + all.length + ' recordings' : 'Keep the other ' + left.length + (left.length > 1 ? ' recordings' : ' recording')) + ', ' + size.toFixed(0) + ' MB</button>';
+  }
+
+  function paintKeepAll() {
+    const slot = root.querySelector('.keep-all');
+    if (!slot) return;
+    const focused = slot.contains(document.activeElement);
+    slot.innerHTML = keepAll();
+    if (focused) slot.querySelector('button')?.focus();
+  }
+
   Recordings.onChange(i => {
+    if (Recordings.progress(i) === null || !Recordings.progress(i)) paintKeepAll();
     const button = root.querySelector('[data-keep="' + i + '"]');
     if (!button) return;
     const focused = button === document.activeElement;
@@ -61,14 +123,14 @@ function createDeviReader({ icon, escape }) {
         return '<div class="chapter"><a class="sitting" href="#listen/durga/' + escape(id) + '">' + icon('bookmark') +
           '<span>' + escape(names[c]) + '<small>' + (c === '0' ? 'Verse ' : 'Mantra ') + escape(n) + '</small></span></a></div>';
       }).join('') + '</details>' : '';
-    root.innerHTML = '<div class="sky" data-hour="' + Scene.hour() + '">' + Scene.stars + Scene.river() +
+    root.innerHTML = '<div class="sky" data-hour="' + Scene.hour() + '">' + Scene.stars + Scene.moon() + Scene.river() +
       '<h1>Durgā Saptaśatī</h1><p class="invocation script-dev" lang="sa">या देवी सर्वभूतेषु</p>' +
       '<img class="painting" src="./durga.webp" alt="Durgā seated on a lion beneath a vermilion halo" width="1200" height="800">' +
       Scene.ghat(34, 332) + '</div>' +
       '<div class="ground"><div class="whole is-big">' + Scene.ribbon('durga', mantra ? Scene.position('durga', { chapter: last, passage: Number(mantra) }) : null) +
-      '<p>' + (mantra ? 'You are at chapter ' + last + ', mantra ' + mantra + '. ' : '') + '13 chapters in three caritas, 700 mantras, drawn to scale.</p></div>' +
-      (last ? '<a class="continue" href="#listen/durga/' + last + '"><span><small>Continue</small><b>' + names[last] + '</b></span>' + icon('play') + '</a>' : '') +
-      kept + '<h2 class="division">The seven verses</h2>' + names.map((_, i) => row(i)).join('') +
+      '<p>13 chapters in three caritas, 700 mantras, drawn to scale.</p></div>' +
+      (last ? '<a class="continue" href="#listen/durga/' + last + '"><span><small>Continue at chapter ' + last + (mantra ? ', mantra ' + mantra : '') + '</small><b>' + names[last] + '</b></span>' + icon('play') + '</a>' : '') +
+      kept + '<div class="keep-all">' + keepAll() + '</div><h2 class="division">The seven verses</h2>' + names.map((_, i) => row(i)).join('') +
       '<p class="keep-note" role="status" id="keepNote"></p></div>';
   }
 
@@ -78,15 +140,9 @@ function createDeviReader({ icon, escape }) {
     if (!chapters) {
       root.innerHTML = '<p role="status">Opening the text…</p>';
       try {
-        request ||= Promise.all(['data/devi.json','data/tracks.json'].map(async url => {
-          const response = await fetch('./' + url);
-          if (!response.ok) throw Error(url);
-          return response.json();
-        }));
-        [chapters,tracks] = await request;
-        await Recordings.open(tracks);
+        await load();
       } catch {
-        request = null;
+        if (!visible) return;
         root.innerHTML = '<p>Could not load the text.</p><button class="button button-primary" id="retryDevi">Retry</button>';
         return;
       }
@@ -97,6 +153,23 @@ function createDeviReader({ icon, escape }) {
   }
 
   root.addEventListener('click', async event => {
+    if (event.target.closest('[data-keep-all]')) {
+      const list = Object.keys(tracks).map(Number).filter(i => i && !Recordings.isKept(i));
+      const note = message => { const el = document.getElementById('keepNote'); if (el) el.textContent = message; };
+      if (keepingAll) { keepingAll = false; list.forEach(Recordings.cancel); paintKeepAll(); return; }
+      keepingAll = true;
+      paintKeepAll();
+      let problem = '';
+      for (const i of list) {
+        if (keepingAll) problem = await Recordings.keep(i);
+        if (problem) break;
+      }
+      const stopped = !keepingAll;
+      keepingAll = false;
+      paintKeepAll();
+      note(problem || (stopped ? 'Stopped. The recordings saved so far stay on this device.' : 'The chapter recordings are on this device.'));
+      return;
+    }
     const button = event.target.closest('[data-keep]');
     if (button) {
       const i = Number(button.dataset.keep);
@@ -114,7 +187,13 @@ function createDeviReader({ icon, escape }) {
   });
 
   return {
-    show,
+    show, load, find,
+    marked: () => !chapters ? [] : [...marks].flatMap(id => {
+      const [chapter, n] = id.split('/');
+      const row = chapters[chapter]?.find(item => item.n.split('-')[0] === n);
+      return row ? [passage(Number(chapter), row)] : [];
+    }),
+    hasMarks: () => marks.size > 0,
     place: chapter => place[chapter],
     last: () => last,
     remember(chapter, index) { last = chapter; place[chapter] = index; save(); },

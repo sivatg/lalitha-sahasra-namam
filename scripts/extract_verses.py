@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import difflib
 import json
 import re
 import unicodedata
@@ -267,8 +268,32 @@ def load_stotram() -> list[str]:
     return ["\n".join(lines[i:i + 2]) for i in range(0, len(lines), 2)]
 
 
-def clean_gloss(gloss: str) -> str:
+SASTRY = {int(n): text for n, text in json.loads(
+    (ROOT / "scripts" / "source" / "sastry-1925.json").read_text(encoding="utf-8"))["names"].items()}
+
+# Hyphens lost at line ends in the study edition.
+HYPHENS = [
+    (r"\b(twenty|thirty|sixty)(?=(?:four|six|eight)\b)", r"\1-"),
+    (r"\b(treasure)(?=house)", r"\1-"), (r"\b(life)(?=giving)", r"\1-"), (r"\b(self)(?=interest|illuminated)", r"\1-"),
+    (r"\b(three|two|four|five|six|fawn|large|lotus)(?=faced|eyed)", r"\1-"), (r"\b(blood)(?=coloured)", r"\1-"),
+    (r"\b(creeper)(?=like)", r"\1-"), (r"\b(thousand)(?=petalled)", r"\1-"), (r"\b(all)(?=pervading|bewildering)", r"\1-"),
+    (r"\b(high|pure)(?=minded)", r"\1-"), (r"\b(tender)(?=limbed)", r"\1-"), (r"\b(triple)(?=formed)", r"\1-"),
+    (r"\b(non)(?=existence)", r"\1-"), (r"\b(first)(?=born)", r"\1-"), (r"\b(handsome)(?=faced)", r"\1-"),
+]
+
+
+def clean_gloss(number: int, gloss: str, name: str) -> str:
+    """Sastry's heading for a name, without the transliteration printed after it."""
+    if number in SASTRY:
+        return nfc(SASTRY[number])
     g = re.sub(r"\s+", " ", gloss).strip().rstrip(".")
+    g = g.replace("lionthrone'", "lion throne")  # misprint in the source, name 3
+    plain = lambda text: re.sub("[^a-z]", "", unicodedata.normalize("NFKD", text.lower()))
+    tail = re.search(r"[.\s]*\(([^()]+)\)?$", g)
+    if tail and tail.start() and difflib.SequenceMatcher(None, plain(tail.group(1)), plain(name)).ratio() > .7:
+        g = g[:tail.start()]
+    for lost, found in HYPHENS:
+        g = re.sub(lost, found, g, flags=re.I)
     if not g:
         return ""
     if g.startswith("THE "):
@@ -277,55 +302,39 @@ def clean_gloss(gloss: str) -> str:
 
 
 # Dhyānam text from the Sanskrit Documents stotram edition.
+# English is Sastry's (1925). The book translates only the first verse, so the others have none.
 DHYANAM = [
     (
         """सिन्दूरारुणविग्रहां त्रिनयनां माणिक्यमौलिस्फुरत्
 तारानायकशेखरां स्मितमुखीमापीनवक्षोरुहाम् ।
 पाणिभ्यामलिपूर्णरत्नचषकं रक्तोत्पलं विभ्रतीं
 सौम्यां रत्नघटस्थरक्तचरणां ध्यायेत्परामम्बिकाम् ॥""",
-        "Meditate on the supreme Mother, vermilion in hue, with three eyes and a crescent moon in her shining ruby crown. "
-        "She smiles gently, holds a jeweled cup and a red lotus, and rests her red feet on a jeweled vessel.",
-        [
-            ("सिन्दूरारुण", "Vermilion red"), ("त्रिनयनाम्", "Three-eyed"),
-            ("माणिक्यमौलि", "Ruby crown"), ("रक्तोत्पलम्", "Red lotus"),
-            ("परामम्बिकाम्", "The supreme Mother"),
-        ],
+        "One should meditate upon the supreme Mother, as reddish like the Sindūra powder, three-eyed, with the moon as her crest jewel shining above her crown of gems, with a smiling countenance and large breasts. In her two hands she bears a red lotus flower, and a gem-bedecked vessel above which bees hum. She is of a pleasant countenance and her red feet rest on a vase decked with precious stones.",
+        ['सिन्दूरारुण', 'त्रिनयनाम्', 'माणिक्यमौलि', 'रक्तोत्पलम्', 'परामम्बिकाम्'],
     ),
     (
         """अरुणां करुणातरङ्गिताक्षीं
 धृतपाशाङ्कुशपुष्पबाणचापाम् ।
 अणिमादिभिरावृतां मयूखैः
 अहमित्येव विभावये भवानीम् ॥""",
-        "Contemplate crimson Bhavānī, whose eyes brim with compassion. She bears a noose, a goad, flower arrows, and a bow. "
-        "Surrounded by rays that are the powers beginning with aṇimā, she is contemplated as the very Self.",
-        [
-            ("करुणा", "Compassion"), ("पाश", "Noose"), ("अङ्कुश", "Goad"),
-            ("पुष्पबाण", "Flower arrow"), ("भवानीम्", "Bhavānī"),
-        ],
+        "",
+        ['करुणा', 'पाश', 'अङ्कुश', 'पुष्पबाण', 'भवानीम्'],
     ),
     (
         """ध्यायेत्पद्मासनस्थां विकसितवदनां पद्मपत्रायताक्षीं
 हेमाभां पीतवस्त्रां करकलितलसद्धेमपद्मां वराङ्गीम् ।
 सर्वालङ्कारयुक्तां सततमभयदां भक्तनम्रां भवानीं
 श्रीविद्यां शान्तमूर्तिं सकलसुरनुतां सर्वसम्पत्प्रदात्रीम् ॥""",
-        "Meditate on Bhavānī seated on a lotus, with lotus-petal eyes and golden radiance. Clad in yellow and holding a golden lotus, "
-        "she grants fearlessness, embodies peace, and is praised by all the gods.",
-        [
-            ("पद्मासन", "Lotus seat"), ("हेमाभाम्", "Golden in radiance"),
-            ("अभयदाम्", "Giver of fearlessness"), ("शान्तमूर्तिम्", "Embodiment of peace"),
-        ],
+        "",
+        ['पद्मासन', 'हेमाभाम्', 'अभयदाम्', 'शान्तमूर्तिम्'],
     ),
     (
         """सकुङ्कुमविलेपनामलिकचुम्बिकस्तूरिकां
 समन्दहसितेक्षणां सशरचापपाशाङ्कुशाम् ।
 अशेषजनमोहिनीमरुणमाल्यभूषाम्बरां
 जपाकुसुमभासुरां जपविधौ स्मरेदम्बिकाम् ॥""",
-        "Remember Ambikā at the time of recitation. She wears crimson garlands and shines like a hibiscus, "
-        "with a gentle smile in her eyes. She carries arrows, a bow, a noose, and a goad.",
-        [
-            ("कुङ्कुम", "Vermilion powder"), ("मन्दहसित", "Gentle smile"),
-            ("अरुणमाल्य", "Crimson garland"), ("जपाकुसुम", "Hibiscus flower"),
-        ],
+        "",
+        ['कुङ्कुम', 'मन्दहसित', 'अरुणमाल्य', 'जपाकुसुम'],
     ),
 ]
 
@@ -336,8 +345,8 @@ def build_dhyanam_verses() -> list[dict[str, Any]]:
         scripts = reading_scripts(dev)
         words = [
             {"dev": word, "iast": dev_to_iast(word), "tam": dev_to_tam(word),
-             "tel": dev_to_tel(word), "gloss": gloss}
-            for word, gloss in vocabulary
+             "tel": dev_to_tel(word)}
+            for word in vocabulary
         ]
         sandhi = {script: [[word[script]] for word in words] for script in scripts}
         verses.append({
@@ -354,8 +363,7 @@ def build_dhyanam_verses() -> list[dict[str, Any]]:
                 "n": None,
                 "scripts": scripts,
                 "sandhi": {script: [word[script] for word in words] for script in scripts},
-                "gloss": "Selected Sanskrit words",
-                "meaning": meaning,
+                "gloss": "",
                 "words": words,
             }],
         })
@@ -428,7 +436,7 @@ def extract() -> dict[str, Any]:
                     "gloss": nfc(w["gloss"]),
                 })
 
-            cleaned_gloss = clean_gloss(nm["gloss"])
+            cleaned_gloss = clean_gloss(int(nm["n"]), nm["gloss"], nm_iast)
             gloss_previews.append(cleaned_gloss)
 
             namas_out.append({
@@ -446,7 +454,6 @@ def extract() -> dict[str, Any]:
                     "tel": pada_tel,
                 },
                 "gloss": cleaned_gloss,
-                "meaning": nfc(nm["wbw"]["meaning"]),
                 "words": words_out,
             })
 
@@ -457,8 +464,8 @@ def extract() -> dict[str, Any]:
             "tel": sandhi_tel,
         }
 
-        combined_meaning = v.get("combined")
-        verse_meaning = nfc(combined_meaning) if combined_meaning else nfc(" • ".join(gloss_previews))
+        # The study edition's own verse summaries are left out: they are unsigned, and two sit under the wrong verse.
+        verse_meaning = nfc(" • ".join(gloss_previews))
 
         verses_out.append({
             "id": f"S{v_idx + 1}",
@@ -477,7 +484,8 @@ def extract() -> dict[str, Any]:
         "meta": {
             "title": "Śrī Lalitā Sahasranāmam",
             "version": "1.1.0",
-            "source": "https://swamyuma.github.io/lalitha-sahasra-namam/ + https://sanskritdocuments.org/doc_devii/lalita.html",
+            "source": "https://sanskritdocuments.org/doc_devii/lalita.html + https://swamyuma.github.io/lalitha-sahasra-namam/",
+            "translation": "R. Ananthakrishna Sastry, Lalitā Sahasranāma with Bhāskararāya's Commentary, 2nd ed., 1925",
             "totalVerses": len(verses_out),
             "dhyanamCount": len(DHYANAM),
             "namaVerseCount": len(verses_out) - len(DHYANAM),

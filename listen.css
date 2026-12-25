@@ -9,7 +9,7 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 
 /* The painting hangs over the river at night. */
 .stage-art { flex: 0 0 calc(var(--art) + 28px); min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: calc(8px + env(safe-area-inset-top)) 12px 34px; transition: flex-basis 320ms var(--ease); }
-.stage-art .river { bottom: 20px; height: 110px; }
+.stage-art { --river: 110px; --low: 20px; }
 .stage-art .stars { -webkit-mask-image: linear-gradient(#000 60%, transparent 70%); mask-image: linear-gradient(#000 60%, transparent 70%); }
 .stage-frame { position: relative; flex: 0 1 auto; width: min(100%, calc((var(--art) - 58px - env(safe-area-inset-top)) * 1.5)); aspect-ratio: 3/2; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,226,178,.25), 0 0 90px 6px rgba(255,199,101,.22), 0 18px 40px rgba(0,0,0,.45); }
 .stage-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -47,6 +47,17 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .stage-line .companion { display: block; font-size: .6em; color: var(--muted); line-height: 1.5; margin-top: 2px; }
 .following .stage-line { opacity: .42; }
 .following .stage-line.current { opacity: 1; }
+/* The light moves along the line with the voice. The edge is soft because it follows the line's pace, not each syllable. */
+@property --sung { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+.following .stage-line.current { transition: opacity .35s var(--ease), --sung 300ms linear; }
+.following .stage-line.current .script { background: linear-gradient(90deg, var(--accent) calc(var(--sung) - 5%), var(--ink) calc(var(--sung) + 9%)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.concealed:not(.revealed) .stage-line.current .script { background: none; }
+/* While something sounds, the lamplight behind the painting deepens and sparks rise. */
+.stage-art::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(70% 62% at 50% 46%, rgba(255,176,74,.5), rgba(255,150,60,.16) 62%, transparent); opacity: 0; transition: opacity 1.6s var(--ease); pointer-events: none; }
+.reciting .stage-art::before { opacity: 1; }
+.motes { position: absolute; z-index: -1; inset: 0 0 60px; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 2s; }
+.reciting .motes { opacity: 1; }
+.motes i { position: absolute; bottom: -6px; width: 4px; height: 4px; border-radius: 50%; background: #ffd48a; box-shadow: 0 0 8px 2px rgba(255,176,74,.55); opacity: 0; }
 .stage-meaning { margin: 18px auto; max-width: 34rem; text-align: left; border-radius: 20px; background: var(--surface); box-shadow: var(--lift); padding: 16px 18px; font-size: calc(1rem * var(--reading-scale)); font-family: var(--display-font); line-height: 1.6; }
 .stage-names { margin: 12px 0; }
 .stage-names > * { display: grid; grid-template-columns: minmax(8rem, 2fr) 3fr; gap: 12px; width: 100%; padding: 9px 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
@@ -73,7 +84,7 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .stage-buttons .stage-play { width: 72px; height: 72px; background: var(--fill); color: var(--on-fill); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 28px rgba(242,169,59,.2); }
 .stage-play .icon { width: 30px; height: 30px; }
 
-.stage-toggles { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 8px; padding: 6px; border-radius: 24px; background: var(--surface); box-shadow: var(--lift); }
+.stage-toggles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; margin-top: 8px; padding: 6px; border-radius: 24px; background: var(--surface); box-shadow: var(--lift); }
 .stage-toggles button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; padding: 4px 0; border: 0; border-radius: 18px; background: none; font: 500 .75rem/1.2 var(--body-font); color: var(--muted); white-space: nowrap; transition: background-color .25s var(--ease), color .25s var(--ease), transform .2s var(--ease); }
 .stage-toggles button:active { transform: scale(.92); }
 .stage-toggles [aria-pressed="true"] { background: var(--accent-wash); color: var(--accent); }
@@ -99,6 +110,20 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .no-picture .stage-main { margin-top: 0; border-radius: 0; box-shadow: none; width: 100%; max-width: 860px; margin-inline: auto; padding-top: calc(62px + env(safe-area-inset-top)); }
 .no-picture .stage-grab { display: none; }
 
+/* No recording for this passage: the screen is a book, and the lit button turns the page. */
+.stage-buttons .stage-onward { display: none; }
+.unvoiced .stage-buttons { justify-content: center; gap: 14px; margin-block: 8px 4px; }
+.stage-tanpura { display: none !important; }
+.unvoiced .stage-tanpura:not([hidden]) { display: grid !important; }
+.unvoiced .stage-buttons :is(.stage-play, [data-el="repeat"], [data-el="next"], [data-el="rate"]) { display: none; }
+.stage-buttons .stage-onward { width: min(230px, 60vw); height: 56px; padding: 0 22px; border-radius: 28px; background: var(--fill); font-size: 1.05rem; }
+.unvoiced .stage-buttons .stage-onward { display: inline-flex; }
+.stage-onward .icon { width: 22px; height: 22px; }
+.stage-status button { min-height: 44px; margin-block: -12px; padding: 0 4px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; }
+
+/* A meaning or the whole text needs the room more than the painting does. A height the reader chose still wins. */
+@media (max-aspect-ratio: 1/1) and (max-width: 839px) { #stage:is(.with-meaning, .all-text) { --art: 26dvh; } }
+
 /* Tablet, landscape and TV: painting left, sheet right. */
 @media (min-aspect-ratio: 1/1), (min-width: 840px) {
   #stage { flex-direction: row; }
@@ -114,6 +139,7 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
   .stage-verse { padding-inline: 44px; } /* clear of the Aa button */
   .stage-buttons .stage-play { width: 52px; height: 52px; }
   .stage-buttons button { width: 44px; height: 44px; }
+  .stage-buttons .stage-onward { height: 44px; }
   .stage-toggles { margin-top: 2px; padding: 2px; }
   .stage-toggles button { min-height: 32px; flex-direction: row; justify-content: center; gap: 4px; }
   .stage-toggles .icon { display: none; }
@@ -142,6 +168,7 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .tv .stage-toggles button { min-height: 42px; }
 .tv .stage-track input { pointer-events: none; }
 .tv .stage-buttons button:focus-visible { transform: scale(1.12); }
+.tv .stage-buttons .stage-onward:focus-visible { transform: scale(1.04); }
 
 /* ---------- The card between two parts ---------- */
 .part-card { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 72px 28px 170px; text-align: center; }
@@ -151,17 +178,32 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .part-in h2 { font-size: 2.4rem; }
 .part-n { white-space: pre-line; margin: 14px 0 24px; color: #cfc4ae; font: 400 1.1rem/1.45 var(--display-font); }
 .part-card .button { min-width: 160px; min-height: 56px; border-radius: 28px; }
+.part-card { --river: 150px; }
+.part-card .moon { display: block; top: 5%; right: 7%; width: 92px; }
 .part-card .stars { -webkit-mask-image: radial-gradient(62% 34% at 50% 42%, transparent 88%, #000); mask-image: radial-gradient(62% 34% at 50% 42%, transparent 88%, #000); }
-@media (max-height: 640px) { .part-card { padding-bottom: 100px; } .part-card .river { height: 90px; } .part-in h2 { font-size: 1.9rem; } .part-n { margin: 8px 0 14px; } }
-@media (max-height: 420px) { .part-card { padding: 12px 28px 56px; } .part-card .river { height: 56px; } .part-k::after { margin: 6px auto; } }
+@media (max-height: 640px) { .part-card { padding-bottom: 100px; } .part-card { --river: 90px; } .part-in h2 { font-size: 1.9rem; } .part-n { margin: 8px 0 14px; } }
+@media (max-height: 420px) { .part-card { padding: 12px 28px 56px; } .part-card { --river: 56px; } .part-k::after { margin: 6px auto; } }
 
 @media (prefers-reduced-motion: no-preference) {
   #stage { animation: fade 260ms var(--ease); }
   .stage-main { animation: sheet-up 320ms var(--ease); }
   .stage-frame img { animation: fade 1.2s ease both; }
   .part-card { animation: fade 320ms ease both; }
+  .reciting .motes i { animation: mote 11s linear infinite; }
+  .reciting .stage-art::before { animation: glow 4.6s ease-in-out 1.6s infinite alternate; }
+  .stage-tanpura[aria-pressed="true"] .icon { animation: hum 1.15s ease-in-out infinite alternate; }
+  .concealed :is(.river-waves, .river-lotus, .mist, .diya, .diya svg, .motes i) { animation: none; }
+  @keyframes mote { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .9; } 70% { opacity: .5; } 100% { transform: translate(18px, -46vh); opacity: 0; } }
+  @keyframes glow { from { opacity: 1; } to { opacity: .55; } }
+  @keyframes hum { to { transform: rotate(-3deg) scale(1.06); } }
   .part-in > * { animation: settle 420ms 80ms var(--ease) backwards; }
   /* Reciting from memory: nothing moves. */
   .concealed .stars svg { animation: none; }
   @keyframes sheet-up { from { transform: translateY(32px); } }
+}
+
+/* Meanings on a phone: the name, then its meaning, so long names are not broken to fit a column. */
+@media (max-width: 899px) {
+  .stage-names :is(button, div) { display: block; }
+  .stage-names :is(button, div) > span { display: block; margin-top: 4px; }
 }
