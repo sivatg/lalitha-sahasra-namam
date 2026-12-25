@@ -7,12 +7,24 @@ import soundfile as sf
 root = Path(__file__).resolve().parents[1]
 vg = Path.home()/'vagdhenu'
 sys.path[:0] = [str(vg/'src'),str(Path.home()/'.grok/skills/sruti-underlay/scripts')]
-from vagdhenu_mlx import Renderer, detect_meter_key
+from vagdhenu_mlx import Renderer, detect_meter_key, renderer as engine
 import add_sruti as mixer
 
 chapters = json.loads((root/'data/devi.json').read_text())
 archive = root/'Archive/dry'
 renderer = None
+
+def whole_lines(voice, text):
+    """Vāgdhenu keeps an opening s/ś/h only on line 1 and a final t/k only on the last line. Keep both on every line."""
+    lines = engine.split_padas(text)
+    def stitch(segs, gaps, fric=False, halant=False):
+        assert len(segs) == len(lines)
+        out = []
+        for line, y, gap in zip(lines, segs, gaps):
+            first = (engine.PT.align_slp1(line) or ' ')[0]
+            out += [engine.gate(y, fric=first in 'Szsh', halant=len(gap) > int(voice.gap*engine.SR)), gap]
+        return np.concatenate(out[:-1])
+    return stitch
 
 def render(text, target, meter=None):
     global renderer
@@ -20,6 +32,7 @@ def render(text, target, meter=None):
         if renderer is None:
             renderer = Renderer(str(vg/'models/mlx'))
         meter = meter or detect_meter_key(text) or ('anushtubh' if len(text)<90 else 'vasantatilaka')
+        renderer._stitch = whole_lines(renderer, text)
         rate, wave = renderer.render_one(text,meter,seed=60,no_sandhi=False)
         if not np.isfinite(wave).all() or np.std(wave)<.012 or len(wave)<rate*.45:
             raise ValueError(target)
