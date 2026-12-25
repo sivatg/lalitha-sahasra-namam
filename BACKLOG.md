@@ -3,7 +3,7 @@
 ## P0 · Durgā Saptaśatī audio (offline batch, start now)
 
 - Run `~/vagdhenu/.venv/bin/python -u scripts/render_devi.py` in the background. Rendering is local Python and uses no AI tokens, so it does not compete with development work. It resumes from verified dry FLAC passages in `Archive/dry/devi/` and existing chapter masters.
-- Render full audio for Saptaśatī chapters 2–13. Chapter 1 is complete (104 passages, 13 min 26 s, published 24 December 2026).
+- Render full audio for Saptaśatī chapters 4–13. Published: chapter 1 on 24 December 2026 (104 passages, 13 min 26 s); chapters 2 (69 passages, 11 min 25 s) and 3 (44 passages, 7 min) on 25 December 2026. No recitation teacher has reviewed them.
 - Extend the Lalitā recitation past Śloka 5 with `scripts/render_lalita.py`. Ślokas 1–5 now use Vāgdhenu.
 - Tune chapter audio with the same Vāgdhenu tanpura underlay, retain dry versions, and check each rendered passage and chapter mix before publishing.
 - Done 24 December 2026: chapter recordings are no longer precached. They stream, and each one can be kept on the device from the Durgā page. Chapter 1 alone is 9.7 MB. “Keep all recordings” appears once two chapters exist.
