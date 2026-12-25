@@ -1,9 +1,0 @@
-Vercel deployment handoff
-
-The latest PWA is in the local workspace. It includes the Pattachitra paintings, three readings, four scripts and offline Śruti recitations. The remote GitHub repository at sivatg/lalitha-sahasra-namam does not yet contain these local changes.
-
-Ready: vercel.json runs npm run build:web and serves www/. The Chrome smoke test passed against www/, including offline audio and Durgā navigation. The web build needs no environment variables.
-
-Pending: Confirm the Vercel team or personal account and project name. Suggested name: lalitha-sahasranamam, subject to availability. Then start Vercel's device sign-in and have the user approve it in their browser. Deploy from the current workspace, verify the preview, then publish the production URL. Link GitHub for ongoing deployments if requested.
-
-The PWA has been deployed on Cloudflare at https://devi-parayana.sivakumar-tg.workers.dev/. Vercel remains optional.
