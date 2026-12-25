@@ -5,7 +5,9 @@
   "assets": {
     "directory": "./www",
     "binding": "ASSETS",
-    "run_worker_first": ["/audio/*", "/reminder/*"]
+    "run_worker_first": ["/audio/*", "/reminder/*", "/push/*"]
   },
+  "durable_objects": { "bindings": [{ "name": "REMINDERS", "class_name": "Reminder" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Reminder"] }],
   "previews": {}
 }

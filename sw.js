@@ -180,6 +180,19 @@ async function handleStaticAsset(request) {
   }
 }
 
+/* The daily reminder. worker.js sends an empty push at the chosen time. */
+self.addEventListener('push', (event) => {
+  event.waitUntil(self.registration.showNotification('Time for today’s chanting', {
+    body: 'Continue where you stopped.', icon: './icon-192.png', badge: './icon-192.png', tag: 'daily-chanting', renotify: true
+  }));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+    .then(([client]) => client ? client.focus() : self.clients.openWindow('./')));
+});
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -195,7 +208,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (url.pathname.startsWith('/reminder/')) return; // the calendar file, made by worker.js
+  if (/^\/(reminder|push)\//.test(url.pathname)) return; // made by worker.js
 
   if (request.mode === 'navigate') {
     event.respondWith(handleNavigation(event));

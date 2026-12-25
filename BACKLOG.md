@@ -5,7 +5,7 @@
 
 - Done 25 December 2026: log of days, 6 PM reminder, temple-door welcome with bells, one-tap script button, What's new, automatic refresh.
 - Try the calendar reminder and the bells on a real iPhone and Android phone. The Android notification has only been tested on an emulator.
-- Web push would let the web app ring while closed. It needs a push key, stored subscriptions and a scheduled job on Cloudflare. Not started; ask first.
+- Done 25 December 2026: web push for the PWA. Received in Chrome on a Mac. Try it on an iPhone (from the Home Screen) and an Android phone.
 
 ## P0 · Durgā Saptaśatī audio (offline batch, start now)
 

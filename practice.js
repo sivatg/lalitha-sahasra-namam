@@ -69,7 +69,33 @@ window.Practice = (() => {
   }
 
   /* ---------- the reminder ---------- */
+  /* The web app: worker.js sends a push at the time, also while the app is closed. */
+  const canPush = !window.Capacitor?.isNativePlatform?.() && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  let sent = '';
+  async function tellPush(on = true) {
+    reminder.id ||= Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('');
+    let wanted = { id: reminder.id, off: true };
+    if (on) {
+      const registration = await Promise.race([navigator.serviceWorker.ready, new Promise((_, fail) => setTimeout(fail, 10000, Error('no service worker')))]);
+      let subscription = await registration.pushManager.getSubscription();
+      if (!subscription) {
+        const response = await fetch('./push/key');
+        if (!response.ok) throw Error('no key');
+        const key = Uint8Array.from(atob((await response.text()).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+        subscription = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+      }
+      wanted = { id: reminder.id, endpoint: subscription.endpoint, time: reminder.time, zone: Intl.DateTimeFormat().resolvedOptions().timeZone, chanted: chanted(iso()) ? iso() : '' };
+    }
+    const body = JSON.stringify(wanted);
+    if (body === sent) return;
+    const response = await fetch('./push/reminder', { method: 'POST', body });
+    if (!response.ok) throw Error('push ' + response.status);
+    sent = body;
+  }
+
   function tellNative() {
+    // Offline or refused: the next start or change tries again.
+    if (reminder.push) return Notification.permission === 'granted' ? tellPush().catch(() => {}) : Promise.resolve();
     if (!plugin || isTv()) return Promise.resolve();
     const [hour, minute] = reminder.time.split(':').map(Number);
     return plugin.set({ on: reminder.on === true, hour, minute, chanted: chanted(iso()) ? iso() : '' }).catch(() => {});
@@ -84,6 +110,24 @@ window.Practice = (() => {
         return 'Notifications are off for this app. Allow them in the phone’s settings, then turn this on.';
       }
     }
+    if (kind() === 'push') {
+      const before = reminder.push;
+      try {
+        // Asked first, straight from the tap: iPhone allows it only there.
+        if (on && await Notification.requestPermission() !== 'granted') {
+          reminder.on = reminder.push = false;
+          changed();
+          return 'Notifications are off for this app. Allow them in the browser’s or phone’s settings, then turn this on.';
+        }
+        await tellPush(on);
+        if (!on) await (await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription())?.unsubscribe();
+      } catch {
+        reminder.push = before;
+        store();
+        return on ? 'The reminder could not be set. Check the connection and try again, or add it to your calendar.' : 'The reminder could not be turned off. Check the connection and try again.';
+      }
+      reminder.push = on;
+    }
     reminder.on = on;
     changed();
   }
@@ -92,7 +136,9 @@ window.Practice = (() => {
     changed();
   }
   const calendarLink = () => './reminder/' + iso().replaceAll('-', '') + '-' + reminder.time.replace(':', '') + '.ics';
-  const kind = () => isTv() ? 'tv' : plugin ? 'app' : 'web';
+  const kind = () => isTv() ? 'tv' : plugin ? 'app' : canPush ? 'push' : 'web';
+  // iPhone and iPad allow it only once the app is on the Home Screen.
+  const apple = /iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const times = () => {
     const all = Array.from({ length: 96 }, (_, i) => two(i >> 2) + ':' + two(i % 4 * 15));
     if (!all.includes(reminder.time)) all.push(reminder.time);
@@ -101,7 +147,7 @@ window.Practice = (() => {
 
   /* While the app is open, a bell and a card at the chosen time. The phone app has its own notification. */
   function watch() {
-    if (document.hidden || kind() === 'app' || reminder.on === false || chanted(iso()) || saved.told === iso() ||
+    if (document.hidden || kind() === 'app' || reminder.push || reminder.on === false || chanted(iso()) || saved.told === iso() ||
         document.body.classList.contains('stage-open') || document.querySelector('dialog[open]')) return;
     const now = new Date(), [h, m] = reminder.time.split(':').map(Number);
     const late = now.getHours() * 60 + now.getMinutes() - h * 60 - m;
@@ -159,9 +205,13 @@ window.Practice = (() => {
     if (kind() === 'tv') return time + '<p class="reminder-note">On the TV, a bell rings at this time only while the app is open. Set a reminder on your phone as well.</p>';
     if (kind() === 'app') return time + '<label>Remind me each day <input type="checkbox" role="switch" data-reminder="on"' + (reminder.on ? ' checked' : '') + '></label>' +
       '<p class="reminder-note">It rings within a few minutes of this time, and stays quiet on a day you have already chanted.</p>' + bad;
+    if (kind() === 'push') return time + '<label>Remind me each day <input type="checkbox" role="switch" data-reminder="on"' + (reminder.push ? ' checked' : '') + '></label>' +
+      '<p class="reminder-note">It comes even while the app is closed, and stays quiet on a day you have already chanted. For this, our server keeps your browser’s notification address, the time, your time zone and the last day you chanted. Turning it off deletes them.</p>' + bad +
+      '<p class="reminder-note">Or <a class="text-link" data-reminder="calendar" target="_blank" rel="noopener" href="' + calendarLink() + '">add it to your calendar</a> instead.</p>';
     return time + '<a class="button button-outline" data-reminder="calendar" target="_blank" rel="noopener" href="' + calendarLink() + '">Add to my calendar</a>' +
       '<p class="reminder-note">' + (reminder.on ? 'If you change the time, add it again and delete the old event. ' : '') +
-      'A web app cannot ring while it is closed, so your calendar gives the daily reminder. While this app is open, it rings a bell at this time.</p>';
+      (apple ? 'To get a notification instead, add this app to your Home Screen (Share, then Add to Home Screen) and open it from there. ' : '') +
+      'Your calendar gives the daily reminder. While this app is open, it also rings a bell at this time.</p>';
   }
 
   document.addEventListener('change', async event => {

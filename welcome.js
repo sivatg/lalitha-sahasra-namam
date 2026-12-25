@@ -41,7 +41,7 @@ window.Welcome = (() => {
       return '<h2>A lamp for each day</h2><div class="week" aria-hidden="true">' + Practice.lamps() + '</div>' +
         '<p>When you chant, that day’s lamp is lit. If you chant from memory or a book, you can light it yourself.</p>' +
         (kind === 'tv' ? '' : '<label class="when"><span>Remind me at</span>' + Practice.reminderHtml().match(/<select[\s\S]*?<\/select>/)[0] + '</label>') +
-        (kind === 'app' ? '<button type="button" class="button button-primary" data-go="remind">Remind me each day</button><button type="button" class="button button-outline" data-go="next">Not now</button>'
+        (kind === 'app' || kind === 'push' ? '<button type="button" class="button button-primary" data-go="remind">Remind me each day</button><button type="button" class="button button-outline" data-go="next">Not now</button>'
           : kind === 'web' ? '<a class="button button-primary" data-go="calendar" data-reminder="calendar" target="_blank" rel="noopener" href="' + Practice.calendarLink() + '">Add to my calendar</a><button type="button" class="button button-outline" data-go="next">Continue without it</button>'
             : '<button type="button" class="button button-primary" data-go="next">Continue</button>') + '<p class="welcome-problem" role="alert"></p>';
     },
@@ -123,7 +123,10 @@ window.Welcome = (() => {
       if (go === 'next') { Bell.strike(); step++; paint(); }
       if (go === 'calendar') later(() => { if (STEPS[step] === 'days') { step++; paint(); } }, 900);
       if (go === 'remind') {
+        target.disabled = true;
         const problem = await Practice.remind(true);
+        target.disabled = false;
+        if (!dialog) return;
         if (problem) { dialog.querySelector('.welcome-problem').textContent = problem; return; }
         Bell.ring();
         step++;

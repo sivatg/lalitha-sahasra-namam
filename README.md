@@ -49,7 +49,7 @@ On a phone, swipe the text to change passage, and drag the handle above it to gi
 ## Days, reminder and welcome
 
 - `practice.js` keeps the log of days in the browser or app only. A day is lit after three minutes of recitation, at the end of a text, or by hand.
-- The reminder starts at 6:00 PM on the device's clock. The phone app rings a notification (`ReminderReceiver.java`), within a few minutes of the time, and skips a day already chanted. A web app cannot ring while closed, so it offers a daily calendar event, made by `worker.js`. While the web or TV app is open, it rings a bell itself.
+- The reminder starts at 6:00 PM on the device's clock. The phone app rings a notification (`ReminderReceiver.java`), within a few minutes of the time, and skips a day already chanted. The web app gets a push from `worker.js`: one Durable Object for each device holds the push address, time, time zone and last day chanted, and deletes them when the reminder is turned off. The signing key is the Cloudflare secret `PUSH_KEY`. If it is replaced, every reader has to turn the reminder on again. Where push is missing, such as Safari on iPhone before the app is on the Home Screen, the app offers a daily calendar event. While the web or TV app is open without a push, it rings a bell itself.
 - `welcome.js` is the first visit. `bell.js` makes the bells. `scripts/render_bell.py` makes the notification sound.
 
 ## Publishing

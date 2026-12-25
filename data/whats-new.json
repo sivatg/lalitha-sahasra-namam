@@ -1,5 +1,15 @@
 [
  {
+  "id": "2026-12-25-push",
+  "date": "2026-12-25",
+  "title": "Reminders on your phone",
+  "items": [
+   "The web app can now remind you each day, even while it is closed. On Home, tap “Set a daily reminder” and turn on “Remind me each day”.",
+   "On iPhone, first add the app to your Home Screen (Share, then Add to Home Screen) and open it from there.",
+   "If you added the calendar event earlier, you can delete it, so you are not reminded twice."
+  ]
+ },
+ {
   "id": "2026-12-25-days",
   "date": "2026-12-25",
   "title": "A lamp for each day",
