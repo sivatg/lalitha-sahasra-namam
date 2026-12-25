@@ -250,8 +250,8 @@
         isSaved: i => lalita.isSaved(verses[i].id),
         toggleSave: i => lalita.toggleSave(verses[i].id),
         audio: ids.length ? {
-          src: 'audio/opening-sruti.mp3', first, cues: [...ids.map(id => cues[id][0]), cues[ids.at(-1)].at(-1)],
-          covers: 'Ślokas 1–5', credit: 'Recited by Ram Karan Sharma, tanpura by Vāgdhenu',
+          src: 'audio/lalita.mp3', first, cues: [...ids.map(id => cues[id][0]), cues[ids.at(-1)].at(-1)],
+          covers: 'Ślokas 1–' + ids.at(-1).slice(1), credit: 'Study recording, synthesized with Vāgdhenu',
           lines: [...ids.flatMap(id => cues[id].slice(0, -1)), cues[ids.at(-1)].at(-1)],
         } : null,
         art: passage => {

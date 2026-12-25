@@ -26,7 +26,7 @@ const SHELL_ASSETS = [
   './audio/devi-0.mp3',
   './reader.js',
   './recitation-cues.js',
-  './audio/opening-sruti.mp3',
+  './audio/lalita.mp3',
   './manifest.json',
   './icon.svg',
   './icon-32.png',

@@ -49,13 +49,13 @@ Run `python3 scripts/build_devi.py` to regenerate all four scripts and verify ev
 
 The two main paintings draw on [Lalitā’s Dhyānam](https://sanskritdocuments.org/doc_devii/lalitacomplete.html) and Durgā’s lion in the Devī Māhātmya. Tiro font license files ship alongside the fonts.
 
-## Opening recitation
+## Lalitā recitation
 
-`Archive/dry/opening-verses.mp3` preserves the original dry excerpt of Ślokas 1–5 from [Ram Karan Sharma’s Lalitā Sahasranāma, Part 2](https://mywhatever.com/home/sanskrit/ram-karan-sharma-archive/rks-original-mywhatever-collection/lalita-sahasranama/), recorded June 30, 2009 in San Francisco and published by MyWhatever.com. The app trims the source to 01:17.72–02:31.91 and encodes it as mono MP3. This audio excerpt is licensed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) per the [publisher’s usage agreement](https://mywhatever.com/home/sanskrit/). In `recitation-cues.js` each array marks the two spoken line starts and the passage end, relative to the excerpt. The opening spoken dedication precedes the excerpt, which begins with Śrīmātā.
+`audio/lalita.mp3` covers Ślokas 1–5, synthesized with [Vāgdhenu](https://prathosh.in/vagdhenu/) MLX over a 0.08 tanpura. It is a study rendition and no teacher has reviewed it.
 
-The distributed adaptation `audio/opening-sruti.mp3` adds Vāgdhenu tanpura under the voice and retains CC BY-NC-SA 3.0. The renderer uses the same Śruti underlay as Sandhyavandanam, with Sa detected at 122.41 Hz and level 0.08. It verifies the decoded duration and peak before replacing the mix. The web and Android builds exclude the dry archive.
+Run `~/vagdhenu/.venv/bin/python -u scripts/render_lalita.py 5` to render it. A higher number adds more ślokas and reuses the dry passages in `Archive/dry/lalita/`. The script checks the encoded file, then writes the recording and `recitation-cues.js` together. Each array there marks the two half-verse starts and the passage end.
 
-To reproduce locally, use `~/vagdhenu/.venv/bin/python scripts/render-sruti.py` with FFmpeg and the shared mixer at `~/.grok/skills/sruti-underlay/scripts/add_sruti.py`. The renderer always starts from the archived source.
+It replaced an excerpt of Ram Karan Sharma’s 2009 recitation in December 2026. `Archive/dry/opening-verses.mp3` keeps that excerpt, which is under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) and is not part of the web or Android builds. Source: [Lalitā Sahasranāma, Part 2](https://mywhatever.com/home/sanskrit/ram-karan-sharma-archive/rks-original-mywhatever-collection/lalita-sahasranama/), MyWhatever.com, 01:17.72–02:31.91.
 
 ## Android
 

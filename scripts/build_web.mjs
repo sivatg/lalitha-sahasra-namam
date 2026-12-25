@@ -39,7 +39,7 @@ const RUNTIME_FILES = [
   'design.css',
   'reader.js',
   'recitation-cues.js',
-  'audio/opening-sruti.mp3',
+  'audio/lalita.mp3',
   'manifest.json',
   'sw.js',
   'icon.svg',
