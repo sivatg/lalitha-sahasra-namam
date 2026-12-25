@@ -73,6 +73,10 @@ for (const relPath of RUNTIME_FILES) {
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.copyFileSync(src, dest);
 }
+// The same version and size for Lalitā, beside its timings.
+const lalita = fs.readFileSync(path.join(rootDir, 'audio/lalita.mp3'));
+fs.appendFileSync(path.join(wwwDir, 'recitation-cues.js'), 'window.lalitaRecording = Object.freeze(' +
+  JSON.stringify({ v: createHash('sha256').update(lalita).digest('hex').slice(0, 10), bytes: lalita.length }) + ');\n');
 
 const sw = path.join(wwwDir, 'sw.js');
 const hash = createHash('sha256');

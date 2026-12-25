@@ -11,22 +11,28 @@ window.Recordings = (() => {
   let kept = new Set(), tracks = {};
 
   /** The version in the address changes with the recording, so a new render is never mixed with an old copy. */
-  const path = i => 'audio/devi-' + i + '.mp3' + (native || i === 0 || !tracks[i]?.v ? '' : '?v=' + tracks[i].v);
+  // i is a chapter number, or 'lalita'. The build adds window.lalitaRecording to recitation-cues.js.
+  const about = i => i === 'lalita' ? window.lalitaRecording : tracks[i];
+  const path = i => 'audio/' + (i === 'lalita' ? i : 'devi-' + i) + '.mp3' + (native || i === 0 || !about(i)?.v ? '' : '?v=' + about(i).v);
   const url = i => new URL('./' + path(i), location.href.split('#')[0]).href;
   const tell = i => listeners.forEach(listener => listener(i));
 
   /** Reads what is on the device and drops copies of recordings that have since been replaced. */
   async function open(list) {
-    tracks = list;
+    if (list) tracks = list;
     if (!available) return;
     try {
       const cache = await caches.open(CACHE);
       const wanted = new Map(Object.keys(tracks).filter(i => i !== '0').map(i => [url(Number(i)), Number(i)]));
-      kept = new Set();
+      if (window.lalitaRecording) wanted.set(url('lalita'), 'lalita');
+      const found = new Set();
       for (const { url: stored } of await cache.keys()) {
-        if (wanted.has(stored)) kept.add(wanted.get(stored));
+        if (!list && !stored.includes('/lalita.mp3')) continue; // the chapters are not known yet
+        if (wanted.has(stored)) found.add(wanted.get(stored));
         else await cache.delete(stored);
       }
+      kept = found;
+      tell('lalita');
     } catch { kept = new Set(); }
   }
 
@@ -47,11 +53,11 @@ window.Recordings = (() => {
         if (done) break;
         chunks.push(value);
         size += value.length;
-        job.done = Math.min(1, size / tracks[i].bytes);
+        job.done = Math.min(1, size / about(i).bytes);
         if (job.done - shown > .02) { shown = job.done; tell(i); }
       }
       // Only a whole recording is kept. A broken download leaves nothing behind.
-      if (size !== tracks[i].bytes) throw Error('incomplete');
+      if (size !== about(i).bytes) throw Error('incomplete');
       await (await caches.open(CACHE)).put(url(i), new Response(new Blob(chunks, { type: 'audio/mpeg' }),
         { headers: { 'Content-Type': 'audio/mpeg', 'Content-Length': String(size) } }));
       kept.add(i);
@@ -70,12 +76,14 @@ window.Recordings = (() => {
     tell(i);
   }
 
+  if (available && window.lalitaRecording) open();
+
   return {
     available, open, keep, remove, path,
     cancel: i => jobs.get(i)?.abort.abort(),
     isKept: i => kept.has(i),
     progress: i => jobs.get(i)?.done ?? null,
-    size: i => (tracks[i].bytes / 1e6).toFixed(1) + ' MB',
+    size: i => (about(i).bytes / 1e6).toFixed(1) + ' MB',
     onChange: listener => listeners.add(listener),
   };
 })();

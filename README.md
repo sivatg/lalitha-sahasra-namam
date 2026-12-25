@@ -9,7 +9,7 @@ npm run build:web
 python3 -m http.server 8000 --directory www
 ```
 
-Open `http://localhost:8000`. After the service worker finishes installing, all texts, the opening of Lalitā and Saptaślokī are available offline. Durgā chapter recordings stream until you keep them from the Durgā page (`recordings.js`). Kept recordings survive app updates, and a copy is dropped when its recording is replaced.
+Open `http://localhost:8000`. After the service worker finishes installing, all texts and Saptaślokī are available offline. The Lalitā and Durgā chapter recordings stream until you keep them, from the listening screen and the Durgā page (`recordings.js`). Kept recordings survive app updates, and a copy is dropped when its recording is replaced.
 
 ## Publish on Cloudflare
 
@@ -58,9 +58,9 @@ The two main paintings draw on [Lalitā’s Dhyānam](https://sanskritdocuments.
 
 ## Lalitā recitation
 
-`audio/lalita.mp3` covers Ślokas 1–5, synthesized with [Vāgdhenu](https://prathosh.in/vagdhenu/) MLX over a 0.08 tanpura. It is a study rendition and no teacher has reviewed it.
+`audio/lalita.mp3` starts at Śloka 1 and grows as rendering goes on. It is synthesized with [Vāgdhenu](https://prathosh.in/vagdhenu/) MLX over a 0.08 tanpura. It is a study rendition and no teacher has reviewed it.
 
-Run `~/vagdhenu/.venv/bin/python -u scripts/render_lalita.py` to render the whole text. It reuses the dry passages in `Archive/dry/lalita/`, so it can be stopped and run again. The result goes to `Archive/review/` with its line timings. After someone has listened to it, `render_lalita.py --use` moves both into the app. `--check` shows how many pieces are ready.
+Run `~/vagdhenu/.venv/bin/python -u scripts/render_lalita.py` to render the whole text. It reuses the dry passages in `Archive/dry/lalita/`, so it can be stopped and run again. The result goes to `Archive/review/` with its line timings, and `--use` moves both into the app. `--check` shows how many pieces are ready, and `--ready` makes a recording of those. `./scripts/publish_recordings.sh` does all of this for Lalitā and every finished chapter, then commits, pushes and deploys.
 
 It replaced an excerpt of Ram Karan Sharma’s 2009 recitation in December 2026. `Archive/dry/opening-verses.mp3` keeps that excerpt, which is under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) and is not part of the web or Android builds. Source: [Lalitā Sahasranāma, Part 2](https://mywhatever.com/home/sanskrit/ram-karan-sharma-archive/rks-original-mywhatever-collection/lalita-sahasranama/), MyWhatever.com, 01:17.72–02:31.91.
 

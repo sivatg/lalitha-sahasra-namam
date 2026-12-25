@@ -1,7 +1,8 @@
 """Vāgdhenu recitation of the whole Lalitā Sahasranāmam with tanpura: Dhyānam, 182 ślokas and the last couplet.
 
   ~/vagdhenu/.venv/bin/python -u scripts/render_lalita.py            render, then write Archive/review/ to listen to
-  ~/vagdhenu/.venv/bin/python -u scripts/render_lalita.py --use      put the reviewed recording into the app
+  ~/vagdhenu/.venv/bin/python -u scripts/render_lalita.py --ready    make a recording of the ślokas finished so far, from the first
+  ~/vagdhenu/.venv/bin/python -u scripts/render_lalita.py --use      put the recording in Archive/review into the app
 
 Dry passages stay in Archive/dry/lalita and are reused, so it can be stopped and run again.
 Nothing in audio/ changes until --use, which moves the recording and recitation-cues.js together."""
@@ -45,6 +46,14 @@ if sys.argv[1:] == ['--check']:
     print('unknown metre', [r['id'] for r in rows for t in parts(r) if not detect_meter_key(t) and r['id'] not in METRES])
     print('ready', sum((dry/f'{hashlib.sha256(t.encode()).hexdigest()[:20]}.flac').exists() for r in rows for t in parts(r)), 'of', sum(len(parts(r)) for r in rows))
     sys.exit()
+
+if sys.argv[1:] == ['--ready']:
+    done, everything = [], all((dry/f'{hashlib.sha256(t.encode()).hexdigest()[:20]}.flac').exists() for r in rows for t in parts(r))
+    for row in rows:
+        if row['category'] == 'dhyanam' and not everything: continue
+        if not all((dry/f'{hashlib.sha256(t.encode()).hexdigest()[:20]}.flac').exists() for t in parts(row)): break
+        done.append(row)
+    rows = done
 
 # The names come first, so the longest-awaited part is ready soonest. The Dhyānam verses are sung last and placed first.
 for row in sorted(rows, key=lambda row: row['category'] == 'dhyanam'):

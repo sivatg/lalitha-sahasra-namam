@@ -29,7 +29,6 @@ const SHELL_ASSETS = [
   './audio/devi-0.mp3',
   './reader.js',
   './recitation-cues.js',
-  './audio/lalita.mp3',
   './manifest.json',
   './icon.svg',
   './icon-32.png',
@@ -152,7 +151,7 @@ async function serveAudioRange(request, cached) {
   });
 }
 
-/* Chapters 1 to 13 are streamed unless they were kept, and are never stored on their own. */
+/* Lalitā and chapters 1 to 13 are streamed unless they were kept, and are never stored on their own. */
 async function handleRecording(request) {
   const cached = await (await caches.open(RECORDINGS_CACHE)).match(request.url);
   if (cached) return request.headers.has('range') ? serveAudioRange(request, cached) : cached;
@@ -206,7 +205,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (isSameOrigin && /\/audio\/devi-[1-9]\d?\.mp3$/.test(url.pathname)) {
+  if (isSameOrigin && /\/audio\/(devi-[1-9]\d?|lalita)\.mp3$/.test(url.pathname)) {
     event.respondWith(handleRecording(request));
     return;
   }

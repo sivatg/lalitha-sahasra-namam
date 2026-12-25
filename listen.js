@@ -295,8 +295,8 @@
         isSaved: i => lalita.isSaved(verses[i].id),
         toggleSave: i => lalita.toggleSave(verses[i].id),
         audio: ids.length ? {
-          src: 'audio/lalita.mp3', first, cues: [...ids.map(id => cues[id][0]), cues[ids.at(-1)].at(-1)],
-          covers: ids.length === verses.length ? 'the whole hymn' : 'Ślokas 1–' + ids.at(-1).slice(1), credit: 'Study recording, synthesized with Vāgdhenu',
+          src: Recordings.path('lalita'), streamed: Recordings.available, first, cues: [...ids.map(id => cues[id][0]), cues[ids.at(-1)].at(-1)],
+          covers: ids.length === verses.length ? 'the whole hymn' : 'Ślokas 1–' + passageTitle(verses[first + ids.length - 1]).match(/\d+(?!.*\d)/)[0], credit: 'Study recording, synthesized with Vāgdhenu',
           lines: [...ids.flatMap(id => cues[id].slice(0, -1)), cues[ids.at(-1)].at(-1)],
         } : null,
         art: passage => {
@@ -413,6 +413,8 @@
         status('The shrine cannot be shown on this device.');
       },
     });
+    Recordings.onChange(i => { if (i === 'lalita' && open && deck?.work === 'lalita') status(); });
+
     const inShrine = () => Boolean(saved.shrine) && ShrineView.available();
     const gated = () => stage.classList.contains('gated');
 
@@ -691,6 +693,12 @@
       if (message === undefined && deck.audio && audioSlot() < 0) {
         $('status').insertAdjacentHTML('beforeend', ' <button type="button" data-stage="listen">Listen to ' + escape(deck.audio.covers) + '</button>');
       }
+      // The chapters are kept from the Durgā page. Lalitā is kept from here.
+      if (message === undefined && !bare && deck.work === 'lalita' && Recordings.available && window.lalitaRecording) {
+        const done = Recordings.progress('lalita');
+        $('status').insertAdjacentHTML('beforeend', Recordings.isKept('lalita') ? '<span>. Kept on this device</span>'
+          : ' <button type="button" data-stage="keep">' + (done !== null ? 'Saving, ' + Math.round(done * 100) + '%. Stop' : 'Keep offline, ' + Recordings.size('lalita')) + '</button>');
+      }
     }
 
     function remember(force = false) {
@@ -783,7 +791,7 @@
 
     function onState(state) {
       if (!open || !deck?.audio) return;
-      if (state.error) { playing = false; renderControls(); status(deck.audio.streamed && !Recordings.isKept(deck.chapter)
+      if (state.error) { playing = false; renderControls(); status(deck.audio.streamed && !Recordings.isKept(deck.chapter ?? 'lalita')
         ? 'This recording is not on this device. Connect to play it, or read at your own pace.' : 'The recording could not play.'); return; }
       const changed = playing !== state.playing;
       playing = state.playing;
@@ -910,6 +918,10 @@
       if (action === 'bell') shrine.ring();
       if (action === 'flowers') { shrine.offer(); $('announce').textContent = 'Flowers offered'; }
       if (action === 'above') shrine.raise();
+      if (action === 'keep') {
+        if (Recordings.progress('lalita') !== null) Recordings.cancel('lalita');
+        else Recordings.keep('lalita').then(problem => { if (problem && open && deck?.work === 'lalita') status(problem); });
+      }
       // A tap on the grabber steps through the sheet heights, for those who do not drag.
       if (action === 'size' && !dragged) {
         saved.size = SIZES[(SIZES.indexOf(saved.size ?? SIZES[0]) + 1) % SIZES.length];
