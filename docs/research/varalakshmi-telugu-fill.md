@@ -191,6 +191,8 @@ This matters for every year, not only 2027.
 24. Friday evening worship · VS
 25. Saturday morning worship and farewell · VS
 
+The open questions are on a sheet to print for a vādhiyār, in [English](varalakshmi-vadhiyar-sheet.pdf) and [Tamil](varalakshmi-vadhiyar-sheet-ta.pdf).
+
 ## What this settles and what it does not
 
 **Best supported, by two or more sources:** Gaṇapati before the water-kalaśa; the main kalaśa verses; nine knots and their names; the right hand; the thread-taking verse; the thread tied after the camphor light and before the second arghya; nearly all of the 108 names.
