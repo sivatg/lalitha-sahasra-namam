@@ -15,7 +15,7 @@
   const SCRIPT_SAMPLE = { dev: 'श्रीमाता', iast: 'śrīmātā', tam: 'ஸ்ரீமாதா', tel: 'శ్రీమాతా' };
   const native = window.Capacitor?.isNativePlatform?.();
   // Most readers of this app read Tamil. A script chosen in the Aa menu is kept.
-  const defaults = { script: 'tam', theme: 'sandhya', fontScale: 1, sandhi: true, dualScript: false, partCards: true, bells: true, pitch: 'F', bhagas: false, bhagasAsked: false };
+  const defaults = { script: 'tam', theme: 'sandhya', fontScale: 1, sandhi: true, dualScript: false, partCards: true, bells: true, pitch: 'F', tanpura: .5, bhagas: false, bhagasAsked: false };
   const state = { ...defaults, bookmarks: [], chantId: 'D1', hasChanted: false };
   let verses = [];
   let bhagas = []; // the Pūrva Bhāga and Uttara Bhāga, chanted only by those who choose them
@@ -35,6 +35,7 @@
       if (Object.hasOwn(LANG, script)) state.script = script;
       if (['sandhya', 'sandstone'].includes(theme)) state.theme = theme;
       if (Object.hasOwn(Tanpura.PITCHES, previous.pitch)) state.pitch = previous.pitch;
+      if (previous.tanpura >= 0 && previous.tanpura <= 1) state.tanpura = Number(previous.tanpura);
       const fontScale = Number(previous.fontScale);
       if (fontScale >= 0.85 && fontScale <= 1.35) state.fontScale = fontScale;
       for (const key of ['sandhi', 'dualScript', 'hasChanted', 'partCards', 'bells', 'bhagas', 'bhagasAsked']) {
@@ -83,6 +84,7 @@
   function applySettings() {
     paintScripts();
     Bell.allow(state.bells);
+    Tanpura.setVolume(state.tanpura);
     paintOpenings();
     document.documentElement.dataset.theme = state.theme;
     document.documentElement.style.setProperty('--reading-scale', state.fontScale);
@@ -427,6 +429,7 @@
 
   // The sample follows the slider while it moves.
   document.addEventListener('input', event => {
+    if (event.target.dataset.setting === 'tanpura') Tanpura.setVolume(Number(event.target.value));
     if (event.target.dataset.setting !== 'fontScale') return;
     document.documentElement.style.setProperty('--reading-scale', event.target.value);
   });

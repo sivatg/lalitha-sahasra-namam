@@ -1,77 +1,74 @@
-/* A tanpura to chant with where there is no recording. It is the drone under the recordings
-   (add_sruti.py), made on the device, so it works offline and at any pitch. */
+/* The tanpura, kept with the app, so it works offline, at any pitch and at the volume chosen in Aa.
+   It plays where there is no recording, and beside a recording at that recording's own Sa. */
 window.Tanpura = (() => {
   'use strict';
 
   // Sa for each pitch, named the Western way and by kaṭṭai. The recordings sit close to F.
   const PITCHES = { C: 130.81, D: 146.83, E: 164.81, F: 174.61, G: 196, A: 220 };
-  const RATE = 24000, SPACING = 1.15, RING = 3.6, ROUNDS = 4, LEVEL = .3;
+  // tanpura.mp3 is one loop at the recordings' own Sa, with a little of itself on both sides (scripts/tanpura_loop.py).
+  const SA = 171.5, MARGIN = .25, LENGTH = 21;
+  // The loudest setting is the level that was found too strong beside the voice on a TV.
+  const FULL = 0.4;
   const Context = window.AudioContext || window.webkitAudioContext;
-  let context = null, playing = null;
+  let context = null, playing = null, volume = .5, loop = null;
 
-  function pluck(hz, seed) {
-    const wave = new Float32Array(Math.floor(RING * RATE));
-    for (let k = 1; k <= 40 && hz * k < RATE / 2; k++) {
-      const level = 1 / k * (1 + 1.8 * Math.exp(-((k - 9) ** 2) / 50));
-      const step = 2 * Math.PI * hz * k * (1 + .0003 * k) / RATE;
-      // Each sample follows from the two before it, which is far quicker than calling sin for every one.
-      const turn = 2 * Math.cos(step), phase = (seed * k * 2.39996) % (2 * Math.PI);
-      let before = Math.sin(phase - step), now = Math.sin(phase);
-      for (let i = 0; i < wave.length; i++) {
-        wave[i] += level * now;
-        const next = turn * now - before;
-        before = now; now = next;
-      }
-    }
-    const rise = .006 * RATE, tail = .4 * RATE;
-    for (let i = 0; i < wave.length; i++) {
-      wave[i] *= Math.exp(-i / RATE / (RING * .4)) * Math.min(1, i / rise, (wave.length - i) / tail);
-    }
-    return wave;
-  }
+  const start = pitch => sound(PITCHES[pitch] || PITCHES.F, false);
 
-  /** Pa, Sa, Sa and low Sa, four rounds. What rings past the end wraps to the start, so the loop has no seam. */
-  function rounds(sa) {
-    const strings = [pluck(.75 * sa, 1), pluck(sa, 2), pluck(sa, 3), pluck(.5 * sa, 4)];
-    const loop = new Float32Array(Math.round(SPACING * 4 * ROUNDS * RATE));
-    for (let n = 0; n < 4 * ROUNDS; n++) {
-      const start = Math.round(n * SPACING * RATE), touch = .88 + .12 * Math.sin(n * 2.4);
-      const string = strings[n % 4];
-      for (let i = 0; i < string.length; i++) loop[(start + i) % loop.length] += string[i] * touch;
-    }
-    const peak = loop.reduce((most, value) => Math.max(most, Math.abs(value)), 0);
-    return loop.map(value => value / peak);
-  }
-
-  function start(pitch) {
+  function sound(sa, beside) {
     stop();
+    if (!volume || !Context) return false;
     try {
       context ||= new Context();
       context.resume();
-      const loop = rounds(PITCHES[pitch] || PITCHES.F);
-      const buffer = context.createBuffer(1, loop.length, RATE);
-      buffer.copyToChannel(loop, 0);
-      const source = context.createBufferSource(), gain = context.createGain();
-      source.buffer = buffer;
-      source.loop = true;
-      gain.gain.setValueAtTime(0, context.currentTime);
-      gain.gain.linearRampToValueAtTime(LEVEL, context.currentTime + 1.2);
-      source.connect(gain).connect(context.destination);
-      source.start();
-      playing = { source, gain };
+      const mine = playing = { sa, beside, source: null, gain: null };
+      loop ||= fetch('./tanpura.mp3').then(response => {
+        if (!response.ok) throw Error(response.status);
+        return response.arrayBuffer();
+      }).then(bytes => context.decodeAudioData(bytes));
+      loop.then(buffer => {
+        if (playing !== mine) return;
+        const source = mine.source = context.createBufferSource(), gain = mine.gain = context.createGain();
+        source.buffer = buffer;
+        source.loop = true;
+        source.loopStart = MARGIN;
+        source.loopEnd = MARGIN + LENGTH;
+        source.playbackRate.value = sa / SA;
+        gain.gain.setValueAtTime(0, context.currentTime);
+        gain.gain.linearRampToValueAtTime(volume * FULL, context.currentTime + 1.2);
+        source.connect(gain).connect(context.destination);
+        source.start(0, MARGIN);
+      }).catch(() => { loop = null; if (playing === mine) playing = null; });
       return true;
     } catch { return false; }
+  }
+
+  /** Keeps the tanpura beside a recording while it plays. Without a Sa, or once the voice stops, it fades. */
+  function accompany(sa) {
+    if (!sa) { if (playing?.beside) stop(); return; }
+    if (!playing?.beside || playing.sa !== sa) sound(sa, true);
+  }
+
+  /** From 0, silent, to 1. */
+  function setVolume(value) {
+    volume = value;
+    if (!volume) { stop(); return; }
+    if (!playing?.gain) return;
+    const now = context.currentTime, { gain } = playing;
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(gain.gain.value, now);
+    gain.gain.linearRampToValueAtTime(volume * FULL, now + .3);
   }
 
   function stop() {
     if (!playing) return;
     const { source, gain } = playing, now = context.currentTime;
     playing = null;
+    if (!source) return; // it was still loading
     gain.gain.cancelScheduledValues(now);
     gain.gain.setValueAtTime(gain.gain.value, now);
     gain.gain.linearRampToValueAtTime(0, now + .7);
     source.stop(now + .75);
   }
 
-  return { available: Boolean(Context), PITCHES, start, stop, isOn: () => Boolean(playing), rounds };
+  return { available: Boolean(Context), PITCHES, start, stop, accompany, setVolume, isSilent: () => !volume, isOn: () => Boolean(playing && !playing.beside) };
 })();

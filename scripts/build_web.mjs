@@ -15,7 +15,7 @@ for (const [i, rows] of chapters.entries()) {
   if (i > durgaUpTo) continue;
   const metadata = path.join(rootDir, 'audio', 'devi-' + i + '.json');
   if (!fs.existsSync(metadata)) continue;
-  const { cues, digest } = JSON.parse(fs.readFileSync(metadata));
+  const { cues, digest, sa, voice } = JSON.parse(fs.readFileSync(metadata));
   // Python json.dumps uses one space after each field and item separator.
   const serialized = JSON.stringify(rows.slice(0,cues.length-1)).replace(/"(?:[^"\\]|\\.)*"|[:,]/g, token =>
     token.length === 1 ? token + ' ' : token);
@@ -31,7 +31,8 @@ for (const [i, rows] of chapters.entries()) {
   const lines = fs.existsSync(lineFile) && JSON.parse(fs.readFileSync(lineFile));
   const fits = lines && lines.digest === digest && lines.starts.length === cues.length - 1 &&
     lines.starts.every((starts, j) => starts.every(t => t > 0 && t < cues[j + 1] - cues[j]));
-  tracks[i] = { cues, ...(fits ? { starts: lines.starts } : {}), v: createHash('sha256').update(recording).digest('hex').slice(0, 10), bytes: recording.length };
+  // Only a recording of the voice alone carries its Sa: the app then plays the tanpura beside it.
+  tracks[i] = { cues, ...(voice ? { sa: Number(sa.toFixed(2)) } : {}), ...(fits ? { starts: lines.starts } : {}), v: createHash('sha256').update(recording).digest('hex').slice(0, 10), bytes: recording.length };
 }
 if (!tracks[0]) throw Error('Missing Saptaślokī');
 fs.writeFileSync(path.join(rootDir,'data/tracks.json'), JSON.stringify(tracks));
@@ -44,7 +45,7 @@ if (!news.length || new Set(news.map(entry => entry.id)).size !== news.length ||
 
 const RUNTIME_FILES = [
   'shrine.js', 'shrine-view.js', 'shrine.css', 'shrine/lalita.webp', 'shrine/durga.webp', 'shrine/card.webp', 'data/voice-light.json',
-  'scene.js', 'ambience.js', 'tanpura.js', 'bell.js', 'practice.js', 'updates.js', 'data/whats-new.json', 'welcome.js', 'welcome.css', 'finish.js', 'finish.css', 'recordings.js', 'listen.js', 'listen.css', ...paintings,
+  'scene.js', 'ambience.js', 'tanpura.js', 'tanpura.mp3', 'bell.js', 'practice.js', 'updates.js', 'data/whats-new.json', 'welcome.js', 'welcome.css', 'finish.js', 'finish.css', 'recordings.js', 'listen.js', 'listen.css', ...paintings,
   'devi.js', 'data/bhaga.json', 'data/devi.json', 'data/devi-en.json', 'data/tracks.json', 'durga.webp', 'lalita.webp',
   ...Object.keys(tracks).map(i => 'audio/devi-' + i + '.mp3'),
   'index.html',

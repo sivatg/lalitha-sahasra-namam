@@ -1,4 +1,4 @@
-"""Vāgdhenu recitation of the whole Lalitā Sahasranāmam with tanpura: Dhyānam, 182 ślokas and the last couplet.
+"""Vāgdhenu recitation of the whole Lalitā Sahasranāmam, voice only: Dhyānam, 182 ślokas and the last couplet.
 
   ~/vagdhenu/.venv/bin/python -u scripts/render_lalita.py            render, then write Archive/review/ to listen to
   ~/vagdhenu/.venv/bin/python -u scripts/render_lalita.py --ready    make a recording of the ślokas finished so far, from the first
@@ -9,11 +9,9 @@ Nothing in audio/ changes until --use, which moves the recording and recitation-
 import hashlib, json, subprocess, sys, tempfile
 import numpy as np
 import soundfile as sf
-from render_devi import archive, mixer, render, root, detect_meter_key
+from render_devi import SA, archive, mixer, render, root, detect_meter_key
 
 review = root/'Archive/review'
-# How loud the tanpura is beside the voice. At .08 it was more than 20 dB under it and could not be heard on a TV.
-TANPURA = .26
 if sys.argv[1:] == ['--use']:
     (root/'audio/lalita.mp3').write_bytes((review/'lalita.mp3').read_bytes())
     (root/'recitation-cues.js').write_text((review/'recitation-cues.js').read_text())
@@ -84,9 +82,7 @@ for row in rows:
     cues[row['id']] = [*(marks if clear else marks[:1]), at]
 
 voice = np.concatenate(segments)
-names_from = cues['S1'][0]
-sa = mixer.detect_sa(voice[names_from:names_from + rate * 20], rate)
-mixed = mixer.mix(voice, mixer.synthesize_tanpura(len(voice), rate, sa), TANPURA)
+mixed = mixer.mix(voice, 0, 0)  # the voice alone: the app plays the tanpura beside it, at this Sa and at the volume chosen there
 with tempfile.TemporaryDirectory(dir=review) as tmp:
     wav, mp3 = f'{tmp}/master.wav', f'{tmp}/master.mp3'
     sf.write(wav, mixed * .91, rate, subtype='FLOAT')
@@ -99,6 +95,7 @@ with tempfile.TemporaryDirectory(dir=review) as tmp:
     (review/'recitation-cues.js').write_text(
         '// Line starts and passage ends, in seconds from the start of audio/lalita.mp3.\n'
         '// Written by scripts/render_lalita.py from the rendered segment lengths.\n'
-        'window.lalitaRecitationCues = Object.freeze({\n' + lines + '});\n')
+        'window.lalitaRecitationCues = Object.freeze({\n' + lines + '});\n'
+        f'window.lalitaSa = {SA};\n')
     (review/'lalita.mp3').write_bytes(open(mp3, 'rb').read())
-print(f'MASTER {rows[0]["id"]}-{rows[-1]["id"]} Sa {sa:.2f} Hz, {len(voice) / rate:.2f} s, peak {peak:.3f}, no clear line break: {unclear or "none"}', flush=True)
+print(f'MASTER {rows[0]["id"]}-{rows[-1]["id"]} Sa {SA} Hz, {len(voice) / rate:.2f} s, peak {peak:.3f}, no clear line break: {unclear or "none"}', flush=True)

@@ -180,6 +180,11 @@
     <div id="newsList" class="news-list"></div>
   </dialog>
   <dialog id="wayDialog" aria-label="Go to a śloka"></dialog>
+  <dialog id="paceDialog" aria-labelledby="paceName">
+    <div class="dialog-heading"><h2 id="paceName">Pace</h2><button type="button" class="icon-button" data-close aria-label="Close pace"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+    <div class="paces" id="paces" role="radiogroup" aria-labelledby="paceName"></div>
+    <div class="settings"><label>Tanpura volume <input data-setting="tanpura" type="range" min="0" max="1" step="0.05"></label></div>
+  </dialog>
   <dialog id="bhagaDialog" aria-labelledby="bhagaTitle">
     <h2 id="bhagaTitle">How will you chant Lalitā?</h2>
     <button type="button" data-bhagas="false"><b>Straight to the names</b><span>The Dhyānam, then the thousand names</span></button>
@@ -211,7 +216,8 @@
       <label>Show a card when a new part begins <input data-setting="partCards" type="checkbox" role="switch"></label>
       <label>Chant Lalitā with Pūrva and Uttara Bhāga <input data-setting="bhagas" type="checkbox" role="switch"></label>
       <label>Ring temple bells <input data-setting="bells" type="checkbox" role="switch"></label>
-      <label>Tanpura pitch <select data-setting="pitch"><option value="C">C, 1 kaṭṭai</option><option value="D">D, 2 kaṭṭai</option><option value="E">E, 3 kaṭṭai</option><option value="F">F, 4 kaṭṭai</option><option value="G">G, 5 kaṭṭai</option><option value="A">A, 6 kaṭṭai</option></select></label>
+      <label>Tanpura volume <input data-setting="tanpura" type="range" min="0" max="1" step="0.05"></label>
+      <label>Tanpura pitch, for reading <select data-setting="pitch"><option value="C">C, 1 kaṭṭai</option><option value="D">D, 2 kaṭṭai</option><option value="E">E, 3 kaṭṭai</option><option value="F">F, 4 kaṭṭai</option><option value="G">G, 5 kaṭṭai</option><option value="A">A, 6 kaṭṭai</option></select></label>
       <label>Appearance <select data-setting="theme"><option value="sandhya">Night</option><option value="sandstone">Paper</option></select></label>
       <label>Daily reminder and your days <button type="button" class="button button-outline" id="openPractice">Open</button></label>
       <label>What’s new <button type="button" class="button button-outline" id="openNews">Open</button></label>

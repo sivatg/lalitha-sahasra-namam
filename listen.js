@@ -43,7 +43,11 @@
     'Śumbha', 'Nārāyaṇī Stuti', 'Devī’s promise', 'Boons for Suratha and Samādhi'];
 
   const KEY = 'devi-listen-1';
-  const SPEEDS = [0.65, 0.8, 1, 1.25, 1.5];
+  // Paces of the voice, as in Sandhyavandanam, and a slow one to learn with. The pitch never changes, so it stays on the tanpura's Sa.
+  const PACES = [[.65, 'For learning'], [.85, 'Slower'], [1, 'As recorded'], [1.15, 'Faster'], [1.35, 'Brisk']];
+  const paceNear = value => PACES.reduce((best, pace) => Math.abs(pace[0] - value) < Math.abs(best[0] - value) ? pace : best)[0];
+  const lasts = seconds => { const m = Math.round(seconds / 60);
+    return seconds < 600 ? Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0') : m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + m % 60 + ' min'; };
   const ART_SECONDS = 45;
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
@@ -58,6 +62,7 @@
   function webBackend(emit) {
     const audio = new Audio();
     audio.preload = 'auto';
+    audio.preservesPitch = audio.webkitPreservesPitch = true;
     let cues = [], repeat = false, timer = 0, meta = null, pending = null;
 
     const passageAt = time => Math.max(0, Math.min(cues.length - 2, cues.findLastIndex(c => c <= time + .02)));
@@ -266,7 +271,7 @@
     const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     let durga = null, loading = null, deck = null, index = 0, playing = false, position = 0;
     let open = false, opened = null, token = 0, hideTimer = 0, artTimer = 0, artIndex = 0, artList = [];
-    let repeat = 0, direction = 1, lastRoute = null, hidden = false, listKey = '', rate = SPEEDS.includes(saved.rate) ? saved.rate : 1;
+    let repeat = 0, direction = 1, lastRoute = null, hidden = false, listKey = '', rate = saved.rate > 0 ? paceNear(saved.rate) : 1;
     let card = null, cardTimer = 0, entering = 0, carryOn = false, voiceless = false;
     let wakeLock = null, enteredFromApp = false, lastSave = 0, sleepTimer = 0;
 
@@ -299,7 +304,7 @@
         isSaved: i => lalita.isSaved(all[i].id),
         toggleSave: i => lalita.toggleSave(all[i].id),
         audio: ids.length ? {
-          src: Recordings.path('lalita'), streamed: Recordings.available, first, cues: [...ids.map(id => cues[id][0]), cues[ids.at(-1)].at(-1)],
+          sa: window.lalitaSa, src: Recordings.path('lalita'), streamed: Recordings.available, first, cues: [...ids.map(id => cues[id][0]), cues[ids.at(-1)].at(-1)],
           covers: ids.length === verses.length ? before.length ? 'the Dhyānam and the names' : 'the whole hymn' : 'Ślokas 1–' + passageTitle(all[first + ids.length - 1]).match(/\d+(?!.*\d)/)[0], credit: 'Study recording, synthesized with Vāgdhenu',
           lines: [...ids.flatMap(id => cues[id].slice(0, -1)), cues[ids.at(-1)].at(-1)],
         } : null,
@@ -335,7 +340,7 @@
         isSaved: i => devi.isMarked(chapter + '/' + rows[i].n.split('-')[0]),
         toggleSave: i => devi.toggleMark(chapter + '/' + rows[i].n.split('-')[0]),
         audio: count ? {
-          src: Recordings.path(chapter), first: 0, cues, streamed: Recordings.available && chapter > 0,
+          sa: durga.tracks[chapter].sa, src: Recordings.path(chapter), first: 0, cues, streamed: Recordings.available && chapter > 0,
           covers: count === rows.length ? 'the whole ' + (chapter ? 'chapter' : 'hymn')
             : label + rows[0].n + '–' + rows[count - 1].n.split('-').at(-1),
           credit: 'Study recording, synthesized with Vāgdhenu',
@@ -383,7 +388,7 @@
               '<button type="button" data-stage="next" data-el="onward" class="stage-onward button button-primary"><span></span>' + icon('arrow') + '</button>' +
               '<button type="button" data-stage="tanpura" data-el="tanpura" class="stage-tanpura" aria-label="Tanpura" title="Tanpura">' + icon('tanpura') + '</button>' +
               '<button type="button" data-stage="next" data-el="next" aria-label="Next passage">' + icon('arrow') + '</button>' +
-              '<button type="button" data-stage="rate" data-el="rate" aria-label="Playback speed"></button>' +
+              '<button type="button" data-stage="rate" data-el="rate" aria-haspopup="dialog"></button>' +
             '</div>' +
             '<div class="stage-toggles" role="group" aria-label="View">' + TOGGLES.map(([name, label, glyph]) =>
               '<button type="button" data-stage="' + name + '" data-el="' + name + 'Toggle">' + icon(glyph) + label + '</button>').join('') +
@@ -437,9 +442,9 @@
       $('gateTitle').textContent = deck.heading;
       const here = deck.passages[index].title, voiced = audioSlot() >= 0, listen = opensAtVoice();
       $('gatePlace').textContent = voiced ? here + ', with the recitation' : listen ? 'The recitation of ' + deck.audio.covers
-        : here + '. No recording here yet, so the tanpura plays.';
+        : here + (Tanpura.isSilent() ? '. No recording here yet.' : '. No recording here yet, so the tanpura plays.');
       $('gateOther').hidden = voiced || !deck.audio;
-      if (deck.audio) $('gateOther').textContent = listen ? 'Read from ' + here + ' with the tanpura' : 'Listen to ' + deck.audio.covers;
+      if (deck.audio) $('gateOther').textContent = listen ? 'Read from ' + here + (Tanpura.isSilent() ? '' : ' with the tanpura') : 'Listen to ' + deck.audio.covers;
       shrine.open(deck);
       if (gate) $('gate').querySelector('button').focus({ preventScroll: true });
     }
@@ -738,6 +743,20 @@
       (dialog.querySelector(focus) || dialog.querySelector('[data-way-go]')).focus({ preventScroll: true });
     }
 
+    function renderPaces() {
+      document.getElementById('paces').innerHTML = PACES.map(([value, name]) => '<button type="button" role="radio" data-pace="' + value +
+        '" aria-checked="' + (value === rate) + '"><b>' + name + '</b><small>' + lasts(deck.audio.cues.at(-1) / value) + '</small></button>').join('');
+    }
+    document.getElementById('paces').addEventListener('click', event => {
+      const button = event.target.closest('[data-pace]');
+      if (!button || !deck?.audio) return;
+      rate = Number(button.dataset.pace);
+      backend.rate(rate);
+      renderPaces();
+      document.querySelector('#paces [aria-checked="true"]').focus();
+      renderControls();
+      remember(true);
+    });
     document.getElementById('wayDialog').addEventListener('click', event => {
       const button = event.target.closest('button');
       if (!button || !way) return;
@@ -790,6 +809,7 @@
       $('repeat').setAttribute('aria-label', ['Repeat off', 'Repeating this passage', 'Repeating this line'][repeat]);
       $('repeat').dataset.mode = repeat === 2 ? 'line' : '';
       $('rate').textContent = rate + '×';
+      $('rate').setAttribute('aria-label', 'Pace: ' + PACES.find(pace => pace[0] === rate)[1] + '. Change the pace or the tanpura');
       $('rate').disabled = !track;
       $('track').hidden = slot < 0;
       for (const [name, on] of [['shrine', inShrine()], ['picture', saved.picture !== false], ['meaning', saved.meaning], ['all', saved.all],
@@ -928,10 +948,11 @@
 
     function onState(state) {
       if (!open || !deck?.audio) return;
-      if (state.error) { playing = false; renderControls(); status(deck.audio.streamed && !Recordings.isKept(deck.chapter ?? 'lalita')
+      if (state.error) { playing = false; Tanpura.accompany(); renderControls(); status(deck.audio.streamed && !Recordings.isKept(deck.chapter ?? 'lalita')
         ? 'This recording is not on this device. Connect to play it, or read at your own pace.' : 'The recording could not play.'); return; }
       const changed = playing !== state.playing;
       playing = state.playing;
+      Tanpura.accompany(playing && deck.audio.sa);
       const slot = audioSlot();
       if (playing) {
         position = state.position;
@@ -1123,7 +1144,7 @@
       if (action === 'play' || action === 'listen') play();
       if (action === 'tanpura') {
         if (Tanpura.isOn()) Tanpura.stop();
-        else if (!Tanpura.start(getSettings().pitch)) status('The tanpura could not play on this device.');
+        else if (!Tanpura.start(getSettings().pitch)) status(Tanpura.isSilent() ? 'The tanpura is off. Set its volume in Aa.' : 'The tanpura could not play on this device.');
         awake(Tanpura.isOn());
         renderControls();
       }
@@ -1132,10 +1153,9 @@
       if (action === 'art') { showArt(artIndex + 1); cycleArt(); }
       if (action === 'repeat') setRepeat();
       if (action === 'rate') {
-        rate = SPEEDS[(SPEEDS.indexOf(rate) + 1) % SPEEDS.length];
-        backend.rate(rate);
-        renderControls();
-        remember(true);
+        renderPaces();
+        document.getElementById('paceDialog').showModal();
+        document.querySelector('#paces [aria-checked="true"]').focus();
       }
       if (action === 'shrine') {
         saved.shrine = !inShrine();

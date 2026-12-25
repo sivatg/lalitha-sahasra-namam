@@ -13,6 +13,9 @@ import add_sruti as mixer
 chapters = json.loads((root/'data/devi.json').read_text())
 archive = root/'Archive/dry'
 renderer = None
+# Every recording has this Sa. Measured from the pitch of all the voices together (docs/research/tuning.md). Reading it
+# from one passage can be off by a whole note, where the passage lingers on Ri or Ni.
+SA = 171.5
 
 def whole_lines(voice, text):
     """Vāgdhenu keeps an opening s/ś/h only on line 1 and a final t/k only on the last line. Keep both on every line."""
@@ -45,7 +48,7 @@ def master(chapter, rows):
     dest = root/'audio'/f'devi-{chapter}.mp3'
     key = dest.with_suffix('.json')
     digest = hashlib.sha256(json.dumps(rows,ensure_ascii=False).encode()).hexdigest()
-    if key.exists() and dest.exists() and json.loads(key.read_text())['digest']==digest:
+    if key.exists() and dest.exists() and (made := json.loads(key.read_text()))['digest']==digest and made.get('voice'):
         return
     segments, cues = [], [0]
     for idx,row in enumerate(rows):
@@ -63,9 +66,7 @@ def master(chapter, rows):
         cues.append(cues[-1]+len(wave)+len(segments[-1]))
         print(chapter,row['n'],len(wave)/sr,src.name,flush=True)
     voice = np.concatenate(segments)
-    sa = mixer.detect_sa(voice[:rate*20], rate)
-    drone = mixer.synthesize_tanpura(len(voice), rate, sa)
-    mixed = mixer.mix(voice, drone,.08)
+    mixed = mixer.mix(voice, 0, 0)  # the voice alone: the app plays the tanpura beside it, at this Sa and at the volume chosen there
     with tempfile.TemporaryDirectory(dir=root/'audio') as tmp:
         wav = Path(tmp)/'master.wav'
         mp3 = wav.with_suffix('.mp3')
@@ -76,10 +77,10 @@ def master(chapter, rows):
         if sample!=48000 or len(check)*rate!=len(voice)*sample or not 0<np.max(np.abs(check))<1 or mp3.stat().st_size>24*1024**2:
             raise ValueError('encode verification failed')
         mp3.replace(dest)
-        metadata=dict(sa=sa,cues=[round(c/rate,5) for c in cues],digest=digest)
+        metadata=dict(voice=True,sa=SA,cues=[round(c/rate,5) for c in cues],digest=digest)
         (Path(tmp)/'cues.json').write_text(json.dumps(metadata))
         (Path(tmp)/'cues.json').replace(key)
-    print('MASTER',chapter,sa,cues[-1]/rate,flush=True)
+    print('MASTER',chapter,SA,cues[-1]/rate,flush=True)
 
 (archive/'devi').mkdir(parents=True,exist_ok=True)
 if __name__ == '__main__':
