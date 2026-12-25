@@ -49,6 +49,15 @@ window.Practice = (() => {
     const entry = days[iso()];
     return Boolean(entry && !entry.off && (entry.s || 0) >= SHORTEST && light(iso()));
   }
+  /** A whole text was closed with Finish. Gives what the last screen says; times counts days, not days in a row. */
+  function finished(key) {
+    const day = iso(), entry = days[day] ||= {};
+    const lit = light(day);
+    delete entry.off;
+    if (!(entry.full ||= []).includes(key)) entry.full.push(key);
+    changed();
+    return { lit, minutes: Math.round((entry.s || 0) / 60), times: Object.values(days).filter(d => d.full?.includes(key)).length };
+  }
   function toggle(day) {
     if (day > iso()) return;
     if (chanted(day)) { delete days[day].at; days[day].off = true; changed(); }
@@ -233,7 +242,7 @@ window.Practice = (() => {
   setInterval(watch, 20000);
 
   return {
-    note, done, render, remind, setTime, reminderHtml, calendarLink, kind, clock, lamps,
+    note, done, finished, render, remind, setTime, reminderHtml, calendarLink, kind, clock, lamps,
     time: () => reminder.time,
     start() { render(); tellNative(); setTimeout(watch, 1500); },
     welcomed: () => Boolean(saved.welcomed),

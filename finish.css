@@ -1,0 +1,48 @@
+/* The close of a recitation: finish.js. In the shrine the dialog is clear glass over the scene. */
+dialog.finish { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border-radius: 0; overflow: hidden; background: #070a14; color: #f4e9d0; box-shadow: none; outline: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+.finish.over-shrine, .finish.over-shrine::backdrop { background: none; }
+.finish::backdrop { background: #070a14; }
+.closing :is(.stage-main, .stage-top, .shrine-acts, .stage-art) { visibility: hidden; }
+.finish-night { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 34%, #4a2a18, #070a14 70%); }
+.finish-picture { position: absolute; left: 50%; top: 32%; width: min(86vw, 52dvh, 620px); transform: translate(-50%, -50%); border-radius: 16px; }
+.finish-words { position: absolute; z-index: 2; inset: auto 0 0; display: grid; justify-items: center; gap: 12px; padding: 96px 24px calc(34px + env(safe-area-inset-bottom)); text-align: center; background: linear-gradient(transparent, rgba(4,7,16,.82) 34%, rgba(4,7,16,.95)); }
+.finish-words h2 { font: 400 1.85rem/1.3 var(--display-font); text-wrap: balance; }
+.finish-words p { max-width: 30rem; color: #dccfb2; line-height: 1.5; }
+.finish-k { font-size: 1.05rem; } .finish-source { font-size: .86rem; }
+.finish-verse { font-size: clamp(1.3rem, 5.4vw, 1.75rem); line-height: 1.65; color: #ffce7a; } .finish-verse .script { display: block; text-wrap: balance; }
+.finish-words .button { min-height: 54px; min-width: min(300px, 80vw); border-radius: 27px; }
+.finish-on, .finish-more button { min-height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: rgba(244,233,208,.1); color: #f4e9d0; font: 500 1rem var(--body-font); }
+.finish-more { display: flex; gap: 10px; }
+.finish-words .week { width: min(340px, 86vw); color: #dccfb2; }
+.finish-rounds { display: flex; gap: 12px; padding: 4px; } .finish-rounds i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 2px #a87f4a; transition: background .5s, box-shadow .5s; } .finish-rounds .on { background: #ffc35a; box-shadow: 0 0 14px 3px rgba(255,170,60,.7); }
+
+.finish-flame { position: absolute; z-index: 1; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; }
+.finish-flame svg { position: absolute; width: clamp(64px, 11dvh, 104px); left: calc(clamp(64px, 11dvh, 104px) / -2); top: calc(clamp(64px, 11dvh, 104px) * -.72); }
+.finish-flame::before { content: ""; position: absolute; inset: -170px; border-radius: 50%; background: radial-gradient(rgba(255,196,98,.5), rgba(255,150,50,.16) 38%, transparent 68%); }
+.finish[data-phase="arati"] .finish-flame.lit { opacity: 1; }
+
+.finish .doors { z-index: 3; } .finish .door-light { display: none; }
+.finish.parted .doors { visibility: hidden; transition: none; }
+.finish-last { position: absolute; z-index: 4; inset: 40% 24px auto; margin: 0; text-align: center; font-size: clamp(1.9rem, 7vw, 3rem); color: #ffe2a6; text-shadow: 0 2px 14px #000, 0 0 5px #000; opacity: 0; transition: opacity 1s; }
+.finish.closed .finish-last { opacity: 1; } .finish[data-phase="shut"] .finish-words { opacity: 0; }
+.finish.leaving { opacity: 0; transition: opacity .8s; }
+.finish[data-phase="sit"] .finish-words { background: none; } .finish[data-phase="sit"] .finish-on { opacity: .45; }
+
+@media (min-aspect-ratio: 1/1), (min-width: 840px) and (min-aspect-ratio: 105/100) {
+  .finish-words { inset: 0 auto 0 0; width: 46%; align-content: center; padding: 24px 40px; background: linear-gradient(90deg, rgba(4,7,16,.9), rgba(4,7,16,.7) 58%, transparent); }
+  .finish-picture { left: 71%; top: 50%; width: min(46vw, 100dvh); }
+  .finish-verse { font-size: clamp(1.15rem, 2.3vw, 1.7rem); } .finish-last { top: 54%; }
+  .finish-words h2 { font-size: 2rem; } .finish-words .button { min-width: 0; padding-inline: 30px; }
+}
+@media (max-height: 500px) { .finish-words { gap: 8px; } .finish-words h2 { font-size: 1.5rem; } .finish-verse { font-size: 1.2rem; } .finish-words .button { min-height: 48px; } }
+.tv .finish-words { padding: 24px 20px 24px 48px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .finish-flame { transition: opacity 1.1s; }
+  .finish .finish-words > * { animation: settle 700ms var(--ease) backwards; } .finish-words > :nth-child(2) { animation-delay: 160ms !important; } .finish-words > :nth-child(3) { animation-delay: 300ms !important; } .finish-words > :nth-child(n+4) { animation-delay: 440ms !important; }
+  .finish[data-phase="still"] h2 { animation: finish-in 2.4s 1.4s ease both; }
+  .arati-fire { transform-origin: 0 2px; animation: flame .5s ease-in-out infinite alternate; }
+  .finish .just-lit .now .day-lamp { animation: finish-lit 1.6s .5s var(--ease) both; }
+  @keyframes finish-in { from { opacity: 0; } }
+  @keyframes finish-lit { 0% { opacity: .3; scale: .6; } 55% { opacity: 1; scale: 1.5; filter: drop-shadow(0 0 14px #ffb648); } 100% { scale: 1; } }
+}

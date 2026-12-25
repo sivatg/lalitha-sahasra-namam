@@ -127,6 +127,10 @@ window.ShrineView = (() => {
       kindle() { kindled = true; since = performance.now(); scene?.kindle(false); },
       forget() { kindled = false; },
       ring() { Bell.ring(true); scene?.ring(); },
+      /** The close of a recitation: every lamp swells and the whole lotus is seen, then the eye returns to Her. */
+      farewell() { ended = true; clearTimeout(resting); raise(true); scene?.praise(); },
+      front() { ended = true; clearTimeout(resting); raise(false); },
+      where: () => scene?.where(),
       /** The bell in the scene moves with a stroke that is sounded elsewhere. */
       swing() { scene?.ring(); },
       offer() { scene?.offer(5); },

@@ -257,7 +257,7 @@
 
   /* ---------- stage ---------- */
 
-  window.createListenStage = ({ icon, indic, escape, getVerses, getSettings, passageTitle, lalita, devi }) => {
+  window.createListenStage = ({ paintOpenings, icon, indic, escape, getVerses, getSettings, passageTitle, lalita, devi }) => {
     const stage = document.getElementById('stage');
     const $ = name => stage.querySelector('[data-el="' + name + '"]');
     const behind = () => [document.querySelector('.site-header'), document.getElementById('mainContent'),
@@ -362,7 +362,9 @@
         '<div class="stage-main">' +
           '<button type="button" class="stage-grab" data-stage="size" data-el="grab" aria-label="Resize the text sheet"></button>' +
           '<div class="stage-title stage-chrome"><h1 data-el="heading"></h1>' +
-            '<div class="stage-passage"><select data-el="pick" aria-label="Go to passage"></select></div><div class="stage-ribbon" data-el="ribbon"></div></div>' +
+            '<div class="stage-passage"><select data-el="pick" aria-label="Go to passage"></select></div><div class="stage-ribbon" data-el="ribbon"></div>' +
+            '<button type="button" class="stage-way" data-stage="way" data-el="way" aria-haspopup="dialog" hidden></button>' +
+            '<button type="button" class="stage-undo" data-stage="undo" data-el="undo" hidden>Back to where I was</button></div>' +
           '<div class="stage-reading" data-el="reading" tabindex="-1">' +
             '<div class="stage-verse" data-el="verse"></div>' +
             '<section class="stage-meaning" data-el="meaning" hidden aria-label="Meaning"></section></div>' +
@@ -583,6 +585,8 @@
       const key = [deck.key, saved.all ? 'all' : index, script, dualScript].join('/');
       const rebuilt = key !== listKey;
       $('pick').value = index;
+      stage.classList.toggle('has-way', deck.work === 'lalita');
+      $('way').hidden = deck.work !== 'lalita';
       const work = deck.work === 'lalita' ? 'lalita' : deck.chapter ? 'durga' : 'sapta';
       $('ribbon').innerHTML = Scene.ribbon(work, Scene.position(work, { chapter: deck.chapter, index, passage: Number(passage.id) }));
       stage.classList.toggle('all-text', Boolean(saved.all));
@@ -644,7 +648,112 @@
     // Without a recording for this passage, the lit action is to read on.
     const main = () => $(stage.classList.contains('unvoiced') ? 'onward' : 'play');
 
+    /* ---------- the way through the thousand names ----------
+       The arch, the numbering and "Go there" follow Sandhyavandanam's Viṣṇu Sahasranāma. */
+    let way = null, aim = 0, undoTo = null, undoTimer = 0;
+
+    /** Every passage has its share of the arch, as long as it takes to chant. Those without a recording count as the usual length. */
+    function layWay() {
+      if (deck.work !== 'lalita') { way = null; return; }
+      const cues = deck.audio?.cues || [], first = deck.audio?.first ?? 0, usual = cues.length > 1 ? (cues.at(-1) - cues[0]) / (cues.length - 1) : 1;
+      const at = [0];
+      deck.passages.forEach((_, i) => at.push(at[i] + (cues[i - first + 1] - cues[i - first] || usual)));
+      const total = at.at(-1), names = deck.passages.findIndex(passage => passage.id === 'S1');
+      const hundreds = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(h => deck.passages.findIndex(({ verse }) => verse.namas?.some(nama => nama.n === h * 100 + 1)));
+      way = { at: at.map(x => x / total), total, names, hundreds, whole: cues.length === deck.passages.length + 1 };
+    }
+
+    /** What a passage is called: its number among the ślokas, or its place in the Dhyānam. */
+    function called(i) {
+      const { title, verse } = deck.passages[i];
+      if (verse.category === 'dhyanam') return ['Dhyānam', title.match(/\d+/)[0] + ' of ' + way.names];
+      return [title, /\d/.test(title) ? 'of 182' : ''];
+    }
+
+    function namesIn(i) {
+      const numbers = (deck.passages[i].verse.namas || []).map(nama => nama.n).filter(Boolean);
+      return !numbers.length ? 'Contemplation' : numbers.length === 1 ? 'Name ' + numbers[0] : 'Names ' + numbers[0] + ' to ' + numbers.at(-1);
+    }
+
+    /** Minutes still to come. Said only when the recording covers the whole hymn. */
+    function left(share) {
+      if (!way.whole) return '';
+      const minutes = Math.round((1 - share) * way.total / rate / 60);
+      return minutes < 1 ? 'Under a minute left' : minutes + ' min left';
+    }
+
+    /** The tiruvāci, the arch of fire round a deity. The flame climbs from the left foot, over the top and down to the right.
+        One dot marks where each hundred names begins. */
+    const ARCH = 'M5 38V19a15 15 0 0 1 30 0v19';
+    function onArch(share) {
+      const post = 19, all = post * 2 + Math.PI * 15, q = share * all;
+      if (q < post) return [5, 38 - q];
+      if (q > all - post) return [35, 38 - (all - q)];
+      const a = (q - post) / 15;
+      return [20 - Math.cos(a) * 15, 19 - Math.sin(a) * 15];
+    }
+    function arch(share) {
+      const dot = (s, r, name) => { const [x, y] = onArch(s); return '<circle class="' + name + '" cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + r + '"/>'; };
+      return '<svg viewBox="0 0 40 42" aria-hidden="true"><path d="' + ARCH + '"/><path class="lit" d="' + ARCH + '" pathLength="1" stroke-dasharray="' + share.toFixed(4) + ' 2"/>' +
+        way.hundreds.map(i => dot(way.at[i], 1.1, 'joint')).join('') + dot(share, 3.4, 'flame') + '</svg>';
+    }
+
+    let wayShown = '';
+    function renderWay() {
+      if (!way) return;
+      const slot = audioSlot(), start = way.at[index], length = way.at[index + 1] - start;
+      const within = slot >= 0 ? Math.min(1, Math.max(0, (position - deck.audio.cues[slot]) / (deck.audio.cues[slot + 1] - deck.audio.cues[slot]))) : 0;
+      const share = start + length * within, [name, of] = called(index), time = left(share), note = [namesIn(index), time].filter(Boolean).join(' · ');
+      const key = [share.toFixed(4), name, note].join();
+      if (key === wayShown && $('way').firstChild) return;
+      wayShown = key;
+      $('way').innerHTML = arch(share) + '<span><b>' + escape(name) + ' <i>' + of + '</i></b><small>' + escape(note) + '</small></span>';
+      $('way').setAttribute('aria-label', [name + ' ' + of, note, 'Go to another śloka'].join('. '));
+    }
+
+    /** The sheet that chooses another place. Nothing moves until "Go there". */
+    function renderAim(focus) {
+      const dialog = document.getElementById('wayDialog'), passage = deck.passages[aim], [name, of] = called(aim), script = getSettings().script;
+      const group = aim < way.names ? -1 : way.hundreds.findLastIndex(i => i <= aim);
+      const chip = (label, i, on) => '<button type="button" data-aim="' + i + '" aria-pressed="' + on + '">' + label + '</button>';
+      dialog.innerHTML = '<p class="way-k" id="wayNames">Go to names</p><div class="way-chips" role="group" aria-labelledby="wayNames">' + chip('Dhyānam', 0, group < 0) +
+        way.hundreds.map((i, h) => chip((h * 100 + 1) + '–' + (h + 1) * 100, i, group === h)).join('') + '</div>' +
+        '<div class="way-at"><button type="button" data-step="-1" aria-label="Śloka before"' + (aim ? '' : ' disabled') + '>' + icon('back') + '</button>' +
+          '<p aria-live="polite"><b>' + escape(name) + ' ' + of + '</b>' + indic(passage.scripts[script].split('\n')[0], script) +
+          '<small>' + escape([namesIn(aim), when(aim) ? 'at ' + when(aim) : 'no recording yet'].join(' · ')) + '</small></p>' +
+          '<button type="button" data-step="1" aria-label="Next śloka"' + (aim === deck.passages.length - 1 ? ' disabled' : '') + '>' + icon('arrow') + '</button></div>' +
+        '<div class="way-do"><button type="button" class="button button-outline" data-close>Stay here</button><button type="button" class="button button-primary" data-way-go>Go there</button></div>';
+      (dialog.querySelector(focus) || dialog.querySelector('[data-way-go]')).focus({ preventScroll: true });
+    }
+
+    document.getElementById('wayDialog').addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button || !way) return;
+      if (button.dataset.aim) { aim = Number(button.dataset.aim); renderAim('[data-aim="' + aim + '"]'); }
+      if (button.dataset.step) { aim += Number(button.dataset.step); renderAim('[data-step="' + button.dataset.step + '"]:not(:disabled)'); }
+      if ('wayGo' in button.dataset) {
+        const from = index;
+        event.currentTarget.close();
+        if (aim === from) return;
+        go(aim);
+        undoTo = from;
+        $('undo').hidden = false;
+        clearTimeout(undoTimer);
+        undoTimer = setTimeout(forgetUndo, 9000);
+      }
+    });
+
+    function forgetUndo() {
+      clearTimeout(undoTimer);
+      undoTo = null;
+      const button = $('undo');
+      if (!button) return;
+      if (button === document.activeElement) main().focus({ preventScroll: true });
+      button.hidden = true;
+    }
+
     function renderControls() {
+      renderWay();
       const track = deck.audio;
       const slot = audioSlot();
       const last = index === deck.passages.length - 1;
@@ -654,8 +763,8 @@
         if (!voiceless) Tanpura.stop();
         if (held) main().focus({ preventScroll: true });
       }
-      $('onward').firstElementChild.textContent = last && deck.next ? 'Chapter ' + (deck.chapter + 1) : 'Next';
-      $('onward').disabled = last && !deck.next;
+      $('onward').firstElementChild.textContent = !last ? 'Next' : deck.next ? 'Chapter ' + (deck.chapter + 1) : 'Finish';
+      $('next').setAttribute('aria-label', last && !deck.next ? 'Finish' : 'Next passage');
       $('play').innerHTML = icon(playing ? 'pause' : 'play');
       $('play').disabled = !track;
       $('play').setAttribute('aria-label', playing ? 'Pause' : slot >= 0 || !track ? 'Play' : 'Play ' + track.covers);
@@ -663,7 +772,6 @@
       $('tanpura').hidden = !Tanpura.available;
       $('tanpura').setAttribute('aria-pressed', String(Tanpura.isOn()));
       stage.classList.toggle('reciting', playing || Tanpura.isOn());
-      $('next').disabled = $('onward').disabled;
       $('repeat').disabled = slot < 0;
       $('repeat').setAttribute('aria-pressed', String(repeat > 0));
       $('repeat').setAttribute('aria-label', ['Repeat off', 'Repeating this passage', 'Repeating this line'][repeat]);
@@ -841,7 +949,7 @@
     function finished() {
       const lit = Practice.done() ? ' Today’s lamp is lit.' : '';
       if (deck.audio.first + deck.audio.cues.length - 1 < deck.passages.length) { status('End of the recording. The text continues.' + lit); return; }
-      if (!deck.next) { status('Recitation complete.' + lit); Bell.ring(); return; }
+      if (!deck.next) { status('Recitation complete.' + lit); closeRecitation(); return; }
       if (!durga.tracks[deck.chapter + 1]) { status('End of the chapter. The next one has no recording yet.' + lit); Bell.ring(); return; }
       carryOn = true;
       go(deck.passages.length);
@@ -908,6 +1016,36 @@
       };
     }
 
+    /* The close of a whole text: Finish asks nothing of a reader who stops half way. */
+    const finishes = () => index === deck.passages.length - 1 && !deck.next;
+    function closeRecitation() {
+      if (Finish.isOpen() || document.querySelector('dialog[open]')) return;
+      if (playing) backend.pause();
+      const shrineOpen = inShrine() && shrine.kindled;
+      stage.classList.add('closing');
+      if (!document.hidden && !Tanpura.isOn()) Tanpura.start(getSettings().pitch);
+      awake(true);
+      // The next recitation starts from the beginning again.
+      const restart = () => { if (deck) { go(deck.audio ? deck.audio.first : 0); remember(true); } };
+      Finish.open({
+        key: deck.key, tv: isTv(), escape, indic, paintOpenings, script: () => getSettings().script,
+        title: deck.work === 'lalita' ? 'The thousand names are complete' : deck.chapter ? 'Durgā Saptaśatī is complete' : 'Saptaślokī is complete',
+        picture: deck.work === 'lalita' ? './lalita.webp' : './durga.webp',
+        scene: shrineOpen ? { farewell: shrine.farewell, front: shrine.front, where: shrine.where, swing: shrine.swing, offer: shrine.offer } : null,
+        quiet: () => Tanpura.stop(),
+        home() { restart(); location.hash = 'home'; },
+        again() { restart(); Tanpura.stop(); if (deck?.audio) play(); },
+        left() {
+          stage.classList.remove('closing');
+          if (!open) { focusFirst(); return; }
+          Tanpura.stop();
+          awake(playing);
+          renderControls();
+          main().focus({ preventScroll: true });
+        },
+      });
+    }
+
     function setRepeat() {
       const modes = deck.audio?.lines ? 3 : 2;
       const wasLine = repeat === 2;
@@ -942,6 +1080,8 @@
       const action = button.dataset.stage;
       if (action === 'back') leave();
       if ((action === 'kindle' || action === 'kindle-other') && deck) { kindle(action === 'kindle-other'); return; }
+      if (action === 'way') { aim = index; renderAim(); document.getElementById('wayDialog').showModal(); renderAim(); }
+      if (action === 'undo' && undoTo !== null) { const to = undoTo; forgetUndo(); go(to); }
       if (action === 'bell') shrine.ring();
       if (action === 'flowers') { shrine.offer(); $('announce').textContent = 'Flowers offered'; }
       if (action === 'above') shrine.raise();
@@ -965,7 +1105,7 @@
         renderControls();
       }
       if (action === 'previous') go(index - 1);
-      if (action === 'next') go(index + 1);
+      if (action === 'next') { if (finishes()) { Practice.done(); closeRecitation(); } else go(index + 1); }
       if (action === 'art') { showArt(artIndex + 1); cycleArt(); }
       if (action === 'repeat') setRepeat();
       if (action === 'rate') {
@@ -1202,6 +1342,8 @@
         hidden = false;
         if (repeat === 2) repeat = 1;
         artList = [];
+        layWay();
+        forgetUndo();
         $('heading').textContent = deck.heading;
         $('pick').innerHTML = deck.passages.map((passage, i) => '<option value="' + i + '">' + escape(passage.title) + (when(i) && ' · ' + when(i)) + '</option>').join('');
         const slot = audioSlot();

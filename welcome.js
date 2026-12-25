@@ -164,5 +164,5 @@ window.Welcome = (() => {
     }
   }
 
-  return { bell: bell('home-brass'), open, back, isOpen: () => Boolean(dialog) };
+  return { bell: bell('home-brass'), doors: () => '<div class="doors" aria-hidden="true">' + leaf('left') + leaf('right') + '<i class="door-light"></i></div>', open, back, isOpen: () => Boolean(dialog) };
 })();

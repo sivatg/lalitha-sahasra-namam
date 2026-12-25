@@ -748,6 +748,12 @@ export function create(host, { work = 'lalita', tv = false, calm = false, read, 
       }
     },
     praise() { const t = (performance.now() - clock0) / 1000; wave = t; showerStart.value = t; },
+    /** The middle of Her picture on the screen, in CSS pixels, and a radius that goes round it. */
+    where() {
+      const mid = icon.localToWorld(new Vector3(0, (SPRING + TOP) * .5, 0)).project(camera), top = icon.localToWorld(new Vector3(0, SPRING + TOP, 0)).project(camera);
+      const w = host.clientWidth, h = host.clientHeight, x = (mid.x + 1) / 2 * w, y = (1 - mid.y) / 2 * h;
+      return { x, y, r: Math.min(Math.abs(mid.y - top.y) / 2 * h * 1.12, w - x - 34) };
+    },
     state: () => ({ front, alight, azimuth, raised, near, ratio, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
     dispose() {
       stop(); gone = true; watch.disconnect();

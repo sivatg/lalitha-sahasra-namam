@@ -475,7 +475,7 @@
   window.addEventListener('hashchange', () => {
     if ($('meaningDialog').open) $('meaningDialog').close('route-change');
     // Behind the temple doors the page changes unseen.
-    if (Welcome.isOpen()) navigate(true);
+    if (Welcome.isOpen() || Finish.isOpen()) navigate(true);
     else Ambience.transition(route, parseRoute(), () => navigate(true));
   });
 
@@ -488,7 +488,7 @@
 
   const devi = createDeviReader({ icon, escape, fold, paintOpenings });
   const stage = window.createListenStage({
-    icon, indic, escape, passageTitle, devi,
+    paintOpenings, icon, indic, escape, passageTitle, devi,
     getVerses: () => verses, getSettings: () => state,
     lalita: {
       place: () => (state.hasChanted ? state.chantId : null),

@@ -78,3 +78,4 @@ Deliver a dedicated TV APK for recitation and study from across the room.
 - Keep typography, artwork and controls fluid across common TV resolutions and overscan areas. Respect TV safe areas and handle audio focus, interruptions, resume and screen sleep appropriately.
 - Bundle or deliberately cache the text, artwork and available Śruti audio for offline use. Keep TV behavior in parity with the approved phone experience where the remote permits it.
 - Test on an Android TV emulator and physical TV device at 720p and 1080p with D-pad-only navigation, text scaling, audio focus changes and offline launch before release.
+- Ask a vādhiyār about the closing of a recitation: the prayer, the number of ārati rounds, and whether the phalaśruti should be added before it. See `docs/research/finishing.md`.

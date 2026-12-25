@@ -34,6 +34,10 @@ There is one reading and listening screen (`listen.js`, `listen.css`) for Lalit�
 
 **Shrine** shows the same recitation in a stone pavilion in a temple tank at night. You light the lamp to begin. Then one clay lamp is lit on the water for each of the thousand names, or for each of the 700 mantras, up to your place, and together they form a lotus. Buttons ring the bell, offer flowers and show the lotus from above. Dragging looks around. `shrine/scene.src.js` is the scene, made with three.js, and `node scripts/build_shrine.mjs` bundles it into `shrine.js`. `shrine-view.js` ties it to the text. Without WebGL 2 the option is hidden and the paintings remain. After a new render, run `~/vagdhenu/.venv/bin/python scripts/voice_light.py` so the lamps brighten with the voice. Lamps inside a recorded verse are spaced by the length of each name, not by marked timings.
 
+In Lalitā an arch shows the way through the thousand names, with the śloka, its names and, once the whole hymn is recorded, the minutes left. Tap it to go to another place. The arch and numbering follow Sandhyavandanam's Viṣṇu Sahasranāma.
+
+A text closes with `finish.js`: the ārati, a prayer for anything missed, today's lamp and the temple doors. Its order and sources are in [docs/research/finishing.md](docs/research/finishing.md).
+
 Toggles on the screen: **Shrine**, **Picture**, **Meaning**, **All text** (one continuous scroll), **Hide text** (recite from memory, tap to reveal) and **Save**. Repeat cycles off, passage and, where line timings exist, line. Passages without a recording are read one at a time, with a tanpura to chant with (`tanpura.js`, made on the device, pitch in the Aa menu). Older `#chant`, `#practice` and `#learn` links open this screen.
 
 | Platform | Playback | Input |
