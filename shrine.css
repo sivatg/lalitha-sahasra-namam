@@ -30,10 +30,9 @@
 .in-shrine .stage-toggles { box-shadow: inset 0 0 0 1px var(--line); }
 .in-shrine .stage-track input::-webkit-slider-thumb { box-shadow: none; }
 
-/* The name whose lamp has just been lit, with its translator beside it. */
+/* The meaning of the name whose lamp has just been lit, with its number and translator. */
 .in-shrine:not(.with-meaning, .all-text, .concealed) .shrine-name:not([hidden]) { display: block; flex: none; min-height: 3.9em; margin: 0 auto 4px; max-width: 32rem; text-align: center; font: 400 1rem/1.4 var(--display-font); }
-.shrine-name .script { hyphens: manual; text-wrap: balance; display: block; color: var(--accent); font-size: 1.12em; }
-.shrine-name span:not(.script) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.shrine-name span { font-size: 1.12em; text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .shrine-name small { color: var(--muted); font: 400 .75rem/1.4 var(--body-font); }
 
 .in-shrine .shrine-acts { position: absolute; z-index: 2; right: max(12px, env(safe-area-inset-right)); top: calc(72px + env(safe-area-inset-top)); display: grid; gap: 10px; }
@@ -58,7 +57,7 @@
   .in-shrine .stage-buttons .stage-play { width: 62px; height: 62px; }
   .in-shrine .stage-toggles { margin-top: 4px; padding: 3px; }
   .in-shrine .shrine-name { font-size: .94rem !important; line-height: 1.3 !important; }
-  .in-shrine .shrine-name span:not(.script) { -webkit-line-clamp: 1; }
+  .in-shrine .shrine-name span { -webkit-line-clamp: 1; }
 }
 @media (min-aspect-ratio: 1/1), (min-width: 840px) and (min-aspect-ratio: 105/100) {
   .in-shrine .stage-main, .in-shrine:is(.all-text, .with-meaning) .stage-main { inset: 0 auto 0 0; width: 44%; height: auto; border-radius: 0; padding-top: 60px; padding-left: max(32px, env(safe-area-inset-left)); padding-right: 40px; }
@@ -94,7 +93,7 @@
 .tv .shrine-card span { inset: 0 34% 0 0; align-content: center; padding: 0 16px; background: linear-gradient(90deg, rgba(4,7,16,.94) 55%, transparent); }
 @media (prefers-reduced-motion: no-preference) {
   .shrine-gate > * { animation: settle 700ms 300ms var(--ease) backwards; }
-  .in-shrine .shrine-name .script { animation: fade 500ms ease; }
+  .in-shrine .shrine-name span { animation: fade 500ms ease; }
 }
 @media (prefers-reduced-motion: reduce) { .shrine-canvas { transition: none; } }
 .in-shrine .stage-title { text-shadow: 0 1px 8px rgba(0,0,0,.9), 0 0 3px rgba(0,0,0,.8); }

@@ -403,7 +403,8 @@
         if (!box || !deck) return;
         // Its room is kept for the whole verse, so the text does not move when the first name lights.
         box.hidden = !deck.passages[index]?.verse?.namas?.length;
-        box.innerHTML = !nama ? '' : indic(divide(nama.scripts[getSettings().script], getSettings().script)) + '<span>' + escape(nama.gloss) + '</span><small>Sastry, 1925</small>';
+        // The name itself is already on screen, being sung. Only its meaning is added here.
+        box.innerHTML = !nama ? '' : '<span>' + escape(nama.gloss) + '</span><small>' + (nama.n ? 'Name ' + nama.n + ' · ' : '') + 'Sastry, 1925</small>';
       },
       turned: on => $('above')?.setAttribute('aria-pressed', String(on)),
       fail() {
