@@ -23,6 +23,7 @@ const SHELL_ASSETS = [
 
   './lalita.webp', './durga.webp', './devi.js',
   './listen.js',
+  './shrine-view.js', './shrine.css', './shrine.js', './shrine/lalita.webp', './shrine/durga.webp', './shrine/card.webp',
   './listen.css',
   /* paintings */
   './audio/devi-0.mp3',
@@ -39,7 +40,7 @@ const SHELL_ASSETS = [
 ];
 
 const DATA_ASSETS = [
-  './data/devi.json', './data/devi-en.json', './data/tracks.json', './data/verses.json'
+  './data/devi.json', './data/devi-en.json', './data/tracks.json', './data/verses.json', './data/voice-light.json'
 ];
 
 function offlineHtmlResponse() {

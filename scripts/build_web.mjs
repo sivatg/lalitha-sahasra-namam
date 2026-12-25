@@ -36,6 +36,7 @@ fs.writeFileSync(path.join(rootDir,'data/tracks.json'), JSON.stringify(tracks));
 const paintings = fs.readdirSync(path.join(rootDir, 'art')).filter(name => /\.(webp|jpg)$/.test(name)).map(name => 'art/' + name);
 
 const RUNTIME_FILES = [
+  'shrine.js', 'shrine-view.js', 'shrine.css', 'shrine/lalita.webp', 'shrine/durga.webp', 'shrine/card.webp', 'data/voice-light.json',
   'scene.js', 'ambience.js', 'tanpura.js', 'recordings.js', 'listen.js', 'listen.css', ...paintings,
   'devi.js', 'data/devi.json', 'data/devi-en.json', 'data/tracks.json', 'durga.webp', 'lalita.webp',
   ...Object.keys(tracks).map(i => 'audio/devi-' + i + '.mp3'),

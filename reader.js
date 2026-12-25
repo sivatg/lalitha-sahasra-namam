@@ -448,6 +448,7 @@
       },
     },
   });
+  document.getElementById('shrineCard').hidden = !ShrineView.available();
   const sky = document.querySelector('[data-scene="lalita"]');
   sky.insertAdjacentHTML('afterbegin', Scene.stars + Scene.moon() + Scene.river());
   sky.insertAdjacentHTML('beforeend', Scene.ghat(34, 332));

@@ -15,11 +15,13 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=3" sizes="180x180">
   <link rel="stylesheet" href="./design.css?v=17">
   <link rel="stylesheet" href="./listen.css">
+  <link rel="stylesheet" href="./shrine.css">
   <script src="./recitation-cues.js" defer></script>
   <script src="./scene.js" defer></script>
   <script src="./ambience.js" defer></script>
   <script src="./tanpura.js" defer></script>
   <script src="./recordings.js" defer></script>
+  <script src="./shrine-view.js" defer></script>
   <script src="./listen.js" defer></script>
   <script src="./devi.js" defer></script>
   <script src="./reader.js?v=17" defer></script>
@@ -48,6 +50,10 @@
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M5 19.500h14"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></symbol>
     <symbol id="i-tanpura" viewBox="0 0 24 24"><circle cx="8" cy="16" r="5"/><path d="M11.500 12.500 19 5M10 11l7.500-7.500M17 3l4 4M19.500 1.500l3 3M8 13.500v5M5.500 16h5"/></symbol>
+    <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M12 2.500c2.600 3 3.200 4.700 3.200 6.200a3.200 3.200 0 0 1-6.400 0c0-1.500.6-3.200 3.200-6.200Z"/><path d="M3 14.500c5 1.600 13 1.600 18 0-1 4.200-4.500 6.500-9 6.500s-8-2.300-9-6.500Z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 2v5M9.500 4.500h5M12 7c-3.500 0-4.500 3-4.800 6.500C7 16 6 17 5 18.500h14c-1-1.500-2-2.500-2.200-5C16.500 10 15.500 7 12 7ZM10 21.500h4"/></symbol>
+    <symbol id="i-flowers" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.200"/><path d="M12 9.800c-3.500-2.500-2.500-7 0-7s3.500 4.500 0 7Zm2.100 1.500c1.300-4.100 5.900-4 6.700-1.600s-3.200 4.700-6.700 1.600Zm-.8 2.500c4.300 0 5.600 4.400 3.600 5.900s-5.500-1.600-3.600-5.900Zm-2.600 0c1.900 4.300-1.600 7.400-3.600 5.900s-.7-5.900 3.600-5.900Zm-.8-2.500c-3.500 3.100-7.500.8-6.700-1.600s5.400-2.500 6.700 1.600Z"/></symbol>
+    <symbol id="i-above" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.500" fill="currentColor"/><circle cx="12" cy="12" r="5.200" stroke-dasharray=".1 3.160" stroke-width="2.200"/><circle cx="12" cy="12" r="9.300" stroke-dasharray=".1 3.550" stroke-width="2.200"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
   </svg>
   <header class="site-header">
@@ -81,6 +87,7 @@
       </div>
       <div class="ground">
         <a class="continue" id="continue" href="#listen/lalita/D1"><span><small id="continueKicker">Begin</small><b id="continueTitle">Dhyānam 1</b></span><svg class="icon"><use href="#i-play"></use></svg></a>
+        <a class="shrine-card" id="shrineCard" href="#listen/lalita" data-enter-shrine hidden><img src="./shrine/card.webp" alt="" width="900" height="420"><span><b>Enter the shrine</b><small>A lamp for each of the thousand names</small></span></a>
         <h2>Recite</h2>
         <div class="works">
           <a class="work" href="#listen/lalita"><img src="./art/s-lalita.jpg" alt="" width="64" height="64"><span><b>Lalitā Sahasranāmam</b><small id="lalitaDetail">Dhyānam and 182 ślokas</small></span><span data-ribbon="lalita"></span></a>

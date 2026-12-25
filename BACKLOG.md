@@ -60,6 +60,8 @@ Depends on: the P0 recitation player, so TV reuses it.
 
 Status: ships in the same APK as the phone app. Checked on an Android 14 TV emulator at 1080p and 720p, with remote keys only, through Home, Durgā, Names, search, settings, the sources page and the reading screen (25 December 2026). Still open: a physical TV, and whether a separate TV-only APK is still wanted.
 
+Shrine (25 December 2026): built for the PWA and TV, checked in Chrome on this Mac at phone, desktop and TV sizes. Not checked on a real phone or on the Shield, where smoothness is the open question. The pavilion, its lamps and the order of offering need a practitioner's review.
+
 Deliver a dedicated TV APK for recitation and study from across the room.
 
 - Shape the layout for landscape screens and viewing distance, with large readable śloka text, contextual Pattachitra artwork, restrained information density and a clear audio focus.

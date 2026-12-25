@@ -1,0 +1,93 @@
+/* The recitation screen inside the shrine. The scene fills the screen; the text lies over its darkest part. */
+.stage-shrine, .shrine-acts, .shrine-name { display: none; }
+.in-shrine {
+  color-scheme: dark;
+  --paper: #060a15; --surface: rgba(22,20,24,.82); --wash: rgba(255,236,205,.16); --ink: #f6ecd8; --muted: #c9bca2; --line: rgba(255,226,178,.18);
+  --accent: #f6b24a; --accent-wash: rgba(242,169,59,.2); --lift: none;
+}
+.in-shrine .stage-shrine { display: block; position: absolute; inset: 0; overflow: hidden; background: #060a15; touch-action: pan-y; cursor: grab; }
+.in-shrine .stage-shrine:active { cursor: grabbing; }
+.shrine-canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s ease; }
+.ready > .shrine-canvas { opacity: 1; }
+.in-shrine .stage-art, .in-shrine .stage-grab, .in-shrine [data-stage="picture"] { display: none; }
+.in-shrine .stage-main {
+  position: absolute; inset: auto 0 0; height: 59dvh; margin: 0; border-radius: 0; box-shadow: none; pointer-events: none; background: none;
+  }
+.in-shrine .stage-main::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; transition: opacity .8s var(--ease);
+  background: linear-gradient(transparent, rgba(4,7,16,.62) 14%, rgba(4,7,16,.84) 46%, rgba(4,7,16,.94)); }
+/* When the controls rest, the lamps on the water are seen under the verse. */
+.in-shrine.quiet .stage-main::before { opacity: .62; }
+.in-shrine .stage-main { z-index: 1; }
+.in-shrine .stage-main > * { pointer-events: auto; }
+.in-shrine:is(.all-text, .with-meaning) .stage-main { height: 66dvh; }
+.in-shrine:is(.all-text, .with-meaning) .stage-main::before { background: linear-gradient(transparent, rgba(4,7,16,.86) 12%, rgba(4,7,16,.95) 40%); opacity: 1; }
+.in-shrine .stage-title { padding-top: 18px; }
+.in-shrine.unvoiced .stage-status { display: none; }
+.in-shrine .stage-verse { text-shadow: 0 1px 12px rgba(0,0,0,.75); }
+.in-shrine .following .current .script, .in-shrine.following .current .script { text-shadow: none; }
+.in-shrine .stage-toggles { box-shadow: inset 0 0 0 1px var(--line); }
+.in-shrine .stage-track input::-webkit-slider-thumb { box-shadow: none; }
+
+/* The name whose lamp has just been lit, with its translator beside it. */
+.in-shrine:not(.with-meaning, .all-text, .concealed) .shrine-name:not([hidden]) { display: block; flex: none; min-height: 3.9em; margin: 0 auto 4px; max-width: 32rem; text-align: center; font: 400 1rem/1.4 var(--display-font); }
+.shrine-name .script { display: block; color: var(--accent); font-size: 1.12em; }
+.shrine-name span:not(.script) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.shrine-name small { color: var(--muted); font: 400 .75rem/1.4 var(--body-font); }
+
+.in-shrine .shrine-acts { position: absolute; z-index: 2; right: max(12px, env(safe-area-inset-right)); top: calc(72px + env(safe-area-inset-top)); display: grid; gap: 10px; }
+.shrine-acts button { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(8,10,20,.6); color: #f4e9d0; transition: transform .2s var(--ease), background-color .2s ease; }
+.shrine-acts button:active { transform: scale(.88); }
+.shrine-acts [aria-pressed="true"] { background: #f2a93b; color: #1a1206; }
+
+/* Before the first lamp. */
+.gated .stage-main, .gated .shrine-acts, .gated .stage-top button + button { opacity: 0; visibility: hidden; }
+.shrine-gate { position: absolute; z-index: 3; inset: auto 0 0; display: grid; justify-items: center; gap: 6px; padding: 90px 24px calc(56px + env(safe-area-inset-bottom)); text-align: center; background: linear-gradient(transparent, rgba(4,7,16,.8) 45%); }
+.shrine-gate h2 { font-size: 1.9rem; color: #f6ecd8; }
+.shrine-gate p { color: #c9bca2; }
+.shrine-gate .button { min-height: 58px; min-width: 220px; margin-top: 16px; border-radius: 29px; font-size: 1.08rem; }
+
+.in-shrine .part-card { background: radial-gradient(70% 60% at 50% 50%, rgba(4,7,16,.86), rgba(4,7,16,.45)); }
+.in-shrine .part-card > :not(.part-in) { display: none; }
+
+@media (max-aspect-ratio: 1/1) and (max-width: 839px) {
+  .in-shrine .stage-title h1 { display: none; }
+  .in-shrine .stage-verse { font-size: calc(clamp(1.3rem, 5.9vw, 2rem) * var(--reading-scale)); line-height: 1.5; }
+  .in-shrine .stage-line { padding-block: 3px; }
+  .in-shrine .stage-buttons .stage-play { width: 62px; height: 62px; }
+  .in-shrine .stage-toggles { margin-top: 4px; padding: 3px; }
+  .in-shrine .shrine-name { font-size: .94rem !important; line-height: 1.3 !important; }
+  .in-shrine .shrine-name span:not(.script) { -webkit-line-clamp: 1; }
+}
+@media (min-aspect-ratio: 1/1), (min-width: 840px) and (min-aspect-ratio: 105/100) {
+  .in-shrine .stage-main, .in-shrine:is(.all-text, .with-meaning) .stage-main { inset: 0 auto 0 0; width: 44%; height: auto; border-radius: 0; padding-top: 60px; padding-left: max(32px, env(safe-area-inset-left)); padding-right: 40px; }
+  .in-shrine .stage-main::before, .in-shrine:is(.all-text, .with-meaning) .stage-main::before { background: linear-gradient(90deg, rgba(4,7,16,.90), rgba(4,7,16,.76) 58%, transparent); }
+  .shrine-gate { inset: 0 auto 0 0; width: 46%; align-content: center; padding: 24px 40px; background: linear-gradient(90deg, rgba(4,7,16,.86), rgba(4,7,16,.66) 55%, transparent); }
+  .in-shrine .shrine-acts { top: auto; bottom: max(24px, env(safe-area-inset-bottom)); right: max(24px, env(safe-area-inset-right)); grid-auto-flow: column; }
+  .shrine-gate h2 { font-size: 2.5rem; }
+}
+@media (max-height: 500px) {
+  .in-shrine .stage-main, .in-shrine:is(.all-text, .with-meaning) .stage-main { padding-top: 8px; }
+  .in-shrine .shrine-name { font-size: .85rem !important; }
+  .shrine-name small { display: none; }
+}
+.tv .shrine-acts { right: 48px !important; bottom: 30px !important; }
+.tv .shrine-acts button { width: 56px; height: 56px; }
+.tv.tv .in-shrine .stage-main { padding: 27px 44px 24px 48px; }
+.tv .in-shrine .stage-top { left: auto; right: 48px; top: 27px; gap: 10px; }
+.tv .shrine-gate { padding-left: 48px; }
+
+/* The way in, on Home. */
+.shrine-card { position: relative; display: block; margin-top: 14px; border-radius: 22px; overflow: hidden; box-shadow: var(--lift); color: #f6ecd8; }
+.shrine-card img { display: block; width: 100%; height: 168px; object-fit: cover; object-position: 100% 30%; }
+.shrine-card span { position: absolute; inset: auto 0 0; display: grid; padding: 34px 16px 12px; background: linear-gradient(transparent, rgba(4,7,16,.94) 70%); }
+.shrine-card b { font: 400 1.3rem/1.2 var(--display-font); }
+.shrine-card small { color: #d9ccb2; font-size: .86rem; }
+.tv .shrine-card img { height: 100px; object-position: 100% 26%; }
+.tv .shrine-card span { inset: 0 34% 0 0; align-content: center; padding: 0 16px; background: linear-gradient(90deg, rgba(4,7,16,.94) 55%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .shrine-gate > * { animation: settle 700ms 300ms var(--ease) backwards; }
+  .in-shrine .shrine-name .script { animation: fade 500ms ease; }
+}
+@media (prefers-reduced-motion: reduce) { .shrine-canvas { transition: none; } }
+.in-shrine .stage-title { text-shadow: 0 1px 8px rgba(0,0,0,.9), 0 0 3px rgba(0,0,0,.8); }
+@media (max-width: 400px) { .stage-toggles { grid-auto-columns: auto; justify-content: space-between; gap: 0; } .stage-toggles button { padding-inline: 1px; } } @media (max-width: 340px) { .stage-toggles { margin-inline: -8px; } }

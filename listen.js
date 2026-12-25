@@ -185,7 +185,7 @@
     if (scope.contains(document.activeElement) && document.activeElement !== scope &&
         document.activeElement.matches(FOCUSABLE)) return;
     const items = candidates();
-    (items.find(el => el.matches('[data-stage="play"], .stage-onward, .continue, .sitting, #libraryList .index-row')) ||
+    (items.find(el => el.matches('[data-stage="kindle"]')) || items.find(el => el.matches('[data-stage="play"], .stage-onward, .continue, .sitting, #libraryList .index-row')) ||
       items.find(el => el.closest('main')) || items.find(el => el.matches('[aria-current]')) || items[0])?.focus({ preventScroll: true });
   }
 
@@ -346,12 +346,12 @@
       return slot >= 0 && slot < deck.audio?.cues.length - 1 ? slot : -1;
     };
 
-    const TOGGLES = [['picture', 'Picture', 'image'], ['meaning', 'Meaning', 'book'], ['all', 'All text', 'list'],
+    const TOGGLES = [['shrine', 'Shrine', 'lamp'], ['picture', 'Picture', 'image'], ['meaning', 'Meaning', 'book'], ['all', 'All text', 'list'],
       ['hide', 'Hide text', 'eye'], ['save', 'Save', 'bookmark']];
 
     function frame() {
       stage.innerHTML =
-        '<div class="stage-art night">' + Scene.stars + Scene.river() + Ambience.motes +
+        '<div class="stage-shrine"></div><div class="stage-art night">' + Scene.stars + Scene.river() + Ambience.motes +
           '<div class="stage-frame" data-el="frame"></div>' +
           '<button type="button" class="stage-caption" data-stage="art" data-el="caption" aria-label="Show the next painting"></button></div>' +
         '<header class="stage-top stage-chrome"><button type="button" data-stage="back" aria-label="Back">' + icon('back') + '</button>' +
@@ -363,6 +363,7 @@
           '<div class="stage-reading" data-el="reading" tabindex="-1">' +
             '<div class="stage-verse" data-el="verse"></div>' +
             '<section class="stage-meaning" data-el="meaning" hidden aria-label="Meaning"></section></div>' +
+          '<div class="shrine-name" data-el="named" hidden></div>' +
           '<div class="stage-controls stage-chrome">' +
             '<p class="stage-status" data-el="status" role="status"></p>' +
             '<div class="stage-track" data-el="track"><input type="range" data-el="seek" min="0" step=".01" aria-label="Recitation position">' +
@@ -379,10 +380,70 @@
             '<div class="stage-toggles" role="group" aria-label="View">' + TOGGLES.map(([name, label, glyph]) =>
               '<button type="button" data-stage="' + name + '" data-el="' + name + 'Toggle">' + icon(glyph) + label + '</button>').join('') +
             '</div></div></div>' +
+        '<div class="shrine-acts stage-chrome" role="group" aria-label="In the shrine">' + [['bell', 'Ring the bell'], ['flowers', 'Offer flowers'], ['above', 'See from above']].map(([name, label]) =>
+          '<button type="button" data-stage="' + name + '" data-el="' + name + '" aria-label="' + label + '" title="' + label + '">' + icon(name) + '</button>').join('') + '</div>' +
+        '<section class="shrine-gate" data-el="gate" aria-label="Before you begin" hidden><h2 data-el="gateTitle"></h2><p data-el="gatePlace"></p>' +
+          '<button type="button" class="button button-primary" data-stage="kindle">' + icon('lamp') + 'Light the lamp</button></section>' +
         '<p class="sr-only" aria-live="polite" data-el="announce"></p>';
+      $('shrineToggle').hidden = !ShrineView.available();
       $('seek').tabIndex = isTv() ? -1 : 0;
       size(SIZES.includes(saved.size) ? saved.size : SIZES[0]);
     }
+
+    /* ---------- the shrine: the same recitation, seen before Her in the temple tank ---------- */
+    const shrine = ShrineView.create({
+      stage, icon, tv: isTv(),
+      ask: () => ({ deck, index, position, playing, rate, slot: audioSlot(), sounding: Tanpura.isOn() }),
+      name(nama) {
+        const box = $('named');
+        if (!box) return;
+        box.hidden = !nama;
+        if (nama) box.innerHTML = indic(nama.scripts[getSettings().script]) + '<span>' + escape(nama.gloss) + '</span><small>Sastry, 1925</small>';
+      },
+      turned: on => $('above')?.setAttribute('aria-pressed', String(on)),
+      fail() {
+        saved.shrine = false;
+        store();
+        if (!open || !deck) return;
+        dress();
+        renderControls();
+        status('The shrine cannot be shown on this device.');
+      },
+    });
+    const inShrine = () => Boolean(saved.shrine) && ShrineView.available();
+    const gated = () => stage.classList.contains('gated');
+
+    /** Puts the screen in the shrine or takes it out, as chosen. */
+    function dress() {
+      const on = inShrine(), gate = on && !shrine.kindled;
+      stage.classList.toggle('in-shrine', on);
+      stage.classList.toggle('gated', gate);
+      $('gate').hidden = !gate;
+      stage.querySelector('.stage-main').inert = stage.querySelector('.shrine-acts').inert = gate;
+      if (!on) { shrine.close(); return; }
+      $('gateTitle').textContent = deck.heading;
+      $('gatePlace').textContent = deck.passages[index].title;
+      shrine.open(deck);
+      if (gate) $('gate').querySelector('button').focus({ preventScroll: true });
+    }
+
+    function kindle() {
+      shrine.kindle();
+      dress();
+      main().focus({ preventScroll: true });
+      // A recording starts by itself. Where there is none, the bell is rung and the tanpura begins.
+      if (audioSlot() >= 0) { if (!playing) play(); }
+      else {
+        shrine.ring();
+        if (!Tanpura.isOn() && Tanpura.start(getSettings().pitch)) awake(true);
+        renderControls();
+      }
+      wake();
+    }
+
+    document.addEventListener('click', event => {
+      if (event.target.closest?.('[data-enter-shrine]')) { saved.shrine = true; store(); }
+    }, true);
 
     /* The sheet rests at one of these painting heights on a portrait phone. */
     const SIZES = [40, 56, 26];
@@ -528,7 +589,7 @@
       $('rate').textContent = rate + '×';
       $('rate').disabled = !track;
       $('track').hidden = slot < 0;
-      for (const [name, on] of [['picture', saved.picture !== false], ['meaning', saved.meaning], ['all', saved.all],
+      for (const [name, on] of [['shrine', inShrine()], ['picture', saved.picture !== false], ['meaning', saved.meaning], ['all', saved.all],
           ['hide', hidden], ['save', deck.isSaved(index)]]) {
         $(name + 'Toggle').setAttribute('aria-pressed', String(Boolean(on)));
       }
@@ -747,6 +808,7 @@
     stage.addEventListener('click', event => {
       const wasQuiet = stage.classList.contains('quiet');
       wake();
+      if (looked) { looked = false; return; } // the end of a drag round the shrine is not a tap
       if (card && !event.target.closest('.stage-top')) { passCard(); return; }
       const picked = event.target.closest('[data-pick]');
       const line = event.target.closest('.stage-line');
@@ -766,6 +828,10 @@
       }
       const action = button.dataset.stage;
       if (action === 'back') leave();
+      if (action === 'kindle' && deck) { kindle(); return; }
+      if (action === 'bell') shrine.ring();
+      if (action === 'flowers') { shrine.offer(); $('announce').textContent = 'Flowers offered'; }
+      if (action === 'above') shrine.raise();
       // A tap on the grabber steps through the sheet heights, for those who do not drag.
       if (action === 'size' && !dragged) {
         saved.size = SIZES[(SIZES.indexOf(saved.size ?? SIZES[0]) + 1) % SIZES.length];
@@ -790,6 +856,13 @@
         backend.rate(rate);
         renderControls();
         remember(true);
+      }
+      if (action === 'shrine') {
+        saved.shrine = !inShrine();
+        store();
+        dress();
+        renderControls();
+        return;
       }
       if (action === 'picture') { saved.picture = saved.picture === false; store(); renderControls(); }
       if (action === 'hide') { hidden = !hidden; stage.classList.remove('revealed'); renderControls(); }
@@ -823,7 +896,7 @@
       renderControls();
     });
 
-    let swipe = null, drag = null, dragged = false;
+    let swipe = null, drag = null, dragged = false, looked = false, press = null;
 
     function spring() {
       const verse = $('verse');
@@ -835,7 +908,8 @@
     }
 
     stage.addEventListener('pointerdown', event => {
-      dragged = false;
+      dragged = looked = false;
+      press = event.target.closest('.stage-shrine') ? event.clientX : null;
       if (event.target.closest('[data-stage="size"]')) {
         drag = { y: event.clientY, height: stage.querySelector('.stage-art').offsetHeight - 28 };
         event.target.setPointerCapture(event.pointerId);
@@ -845,6 +919,7 @@
         : { x: event.clientX, y: event.clientY, live: false };
     });
     stage.addEventListener('pointermove', event => {
+      if (press !== null && event.buttons && Math.abs(event.clientX - press) > 6) looked = true;
       if (drag) {
         const percent = (drag.height + event.clientY - drag.y) / innerHeight * 100;
         if (Math.abs(event.clientY - drag.y) > 6) dragged = true;
@@ -922,6 +997,11 @@
       if (!deck) return;
       const quiet = stage.classList.contains('quiet');
       if (event.key === 'Escape') { event.preventDefault(); leave(); return; }
+      if (gated()) {
+        // Only the lamp and the way back are here.
+        if (arrow && isTv()) { event.preventDefault(); moveFocus(event.key); }
+        return;
+      }
       if (card) {
         if (event.key === 'Tab' || event.target.closest('.stage-top')) return;
         if (arrow || event.key === 'Enter' || event.key === ' ') { event.preventDefault(); passCard(); }
@@ -1022,6 +1102,7 @@
         if (target >= 0 && target !== index) { update(); go(target); return; }
       }
       update();
+      dress();
       focusFirst();
       const chapter = deck.chapter;
       if (!entering || entering !== chapter) carryOn = false;
@@ -1051,9 +1132,11 @@
       card = null;
       carryOn = voiceless = false;
       Tanpura.stop();
+      shrine.close();
+      shrine.forget();
       stage.hidden = true;
       stage.textContent = '';
-      stage.classList.remove('quiet', 'following', 'revealed', 'unvoiced', 'reciting');
+      stage.classList.remove('quiet', 'following', 'revealed', 'unvoiced', 'reciting', 'in-shrine', 'gated');
       document.body.classList.remove('stage-open');
       for (const element of behind()) if (element) element.inert = false;
       plugin?.immersive({ on: false }).catch(() => {});
