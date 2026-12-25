@@ -68,7 +68,7 @@ The two main paintings draw on [Lalitā’s Dhyānam](https://sanskritdocuments.
 
 ## Lalitā recitation
 
-`audio/lalita.mp3` starts at Śloka 1 and grows as rendering goes on. It is synthesized with [Vāgdhenu](https://prathosh.in/vagdhenu/) MLX over a 0.08 tanpura. It is a study rendition and no teacher has reviewed it.
+`audio/lalita.mp3` starts at Śloka 1 and grows as rendering goes on. It is synthesized with [Vāgdhenu](https://prathosh.in/vagdhenu/) MLX over a 0.26 tanpura. It is a study rendition and no teacher has reviewed it.
 
 Run `~/vagdhenu/.venv/bin/python -u scripts/render_lalita.py` to render the whole text. It reuses the dry passages in `Archive/dry/lalita/`, so it can be stopped and run again. The result goes to `Archive/review/` with its line timings, and `--use` moves both into the app. `--check` shows how many pieces are ready, and `--ready` makes a recording of those. `./scripts/publish_recordings.sh` does all of this for Lalitā and every finished chapter, then commits, pushes and deploys.
 

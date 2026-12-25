@@ -127,6 +127,8 @@ window.ShrineView = (() => {
       kindle() { kindled = true; since = performance.now(); scene?.kindle(false); },
       forget() { kindled = false; },
       ring() { Bell.ring(true); scene?.ring(); },
+      /** The bell in the scene moves with a stroke that is sounded elsewhere. */
+      swing() { scene?.ring(); },
       offer() { scene?.offer(5); },
       raise,
       state: () => scene?.state(),

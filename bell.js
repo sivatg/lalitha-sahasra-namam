@@ -38,6 +38,8 @@ window.Bell = (() => {
     strike() { if (on) sound({ strokes: [0], pitch: 8, gain: .03, length: .8 }); },
     /** The large bell that hangs at a temple door. */
     toll() { if (on) sound({ strokes: [0, .95, 1.9], pitch: 4, gain: .085, length: 2.2 }); },
+    /** One low, soft stroke that marks a place in the recitation without covering the voice. */
+    mark() { if (on) sound({ strokes: [0], pitch: 4, gain: .06, length: 2 }); },
     allow(value) { on = value; },
   };
 })();

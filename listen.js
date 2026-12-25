@@ -793,6 +793,15 @@
       if (carryOn) { carryOn = false; play(); }
     }
 
+    /* In Lalitā a bell marks the start, the first of the names, and each hundred names once its śloka is complete.
+       The hand bell at the very end is rung by finished(). */
+    function bellBefore(i) {
+      if (deck.work !== 'lalita') return false;
+      if (i === deck.audio.first || deck.passages[i].id === 'S1') return true;
+      return Boolean(deck.passages[i - 1]?.verse?.namas?.some(nama => nama.n && nama.n % 100 === 0 && nama.n < 1000));
+    }
+    function mark() { Bell.mark(); if (inShrine()) shrine.swing(); }
+
     function onState(state) {
       if (!open || !deck?.audio) return;
       if (state.error) { playing = false; renderControls(); status(deck.audio.streamed && !Recordings.isKept(deck.chapter ?? 'lalita')
@@ -804,6 +813,8 @@
         position = state.position;
         const at = deck.audio.cues.findLastIndex(c => c <= position + .02);
         const current = Math.max(0, Math.min(deck.audio.cues.length - 2, at)) + deck.audio.first;
+        const sungOn = current === index + 1 && Math.abs(position - deck.audio.cues[at]) < 2;
+        if (sungOn && bellBefore(current)) mark();
         if (current !== index) go(current, { fromAudio: true });
         else remember();
       } else if (slot >= 0) {
@@ -846,6 +857,8 @@
         position = deck.audio.cues[slot];
         backend.seek(position);
       }
+      const slot = audioSlot();
+      if (slot >= 0 && (slot === 0 || deck.passages[index].id === 'S1') && position - deck.audio.cues[slot] < 1 && bellBefore(index)) mark();
       backend.play();
     }
 

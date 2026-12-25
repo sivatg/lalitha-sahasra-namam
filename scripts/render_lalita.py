@@ -12,6 +12,8 @@ import soundfile as sf
 from render_devi import archive, mixer, render, root, detect_meter_key
 
 review = root/'Archive/review'
+# How loud the tanpura is beside the voice. At .08 it was more than 20 dB under it and could not be heard on a TV.
+TANPURA = .26
 if sys.argv[1:] == ['--use']:
     (root/'audio/lalita.mp3').write_bytes((review/'lalita.mp3').read_bytes())
     (root/'recitation-cues.js').write_text((review/'recitation-cues.js').read_text())
@@ -84,7 +86,7 @@ for row in rows:
 voice = np.concatenate(segments)
 names_from = cues['S1'][0]
 sa = mixer.detect_sa(voice[names_from:names_from + rate * 20], rate)
-mixed = mixer.mix(voice, mixer.synthesize_tanpura(len(voice), rate, sa), .08)
+mixed = mixer.mix(voice, mixer.synthesize_tanpura(len(voice), rate, sa), TANPURA)
 with tempfile.TemporaryDirectory(dir=review) as tmp:
     wav, mp3 = f'{tmp}/master.wav', f'{tmp}/master.mp3'
     sf.write(wav, mixed * .91, rate, subtype='FLOAT')
