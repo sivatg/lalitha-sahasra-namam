@@ -70,13 +70,31 @@ function offlineJsonResponse() {
   );
 }
 
+// The SHA-256 of every saved file, written by scripts/build_web.mjs.
+const DIGESTS = {/* digests */};
+
+/* For a few seconds after a release the network can still hand out an old file beside the new ones. A file that is not
+   this version's is fetched again, and if it stays wrong nothing is saved: the version already here goes on working. */
+async function fetchExact(asset) {
+  const wanted = DIGESTS[asset];
+  for (let attempt = 0; ; attempt++) {
+    const response = await fetch(new Request(asset, { cache: 'reload' }));
+    if (!response.ok) throw new Error(asset + ' ' + response.status);
+    if (!wanted) return response;
+    const digest = await crypto.subtle.digest('SHA-256', await response.clone().arrayBuffer());
+    if ([...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('') === wanted) return response;
+    if (attempt === 5) throw new Error(asset + ' is from another version');
+    await new Promise(resolve => setTimeout(resolve, 4000));
+  }
+}
+
 /** Downloads the app and its texts. With onlyMissing, it fetches just the files that are no longer saved. */
 async function fillCaches(onlyMissing = false) {
   await Promise.all([[SHELL_CACHE, SHELL_ASSETS], [DATA_CACHE, DATA_ASSETS]].map(async ([name, assets]) => {
     const cache = await caches.open(name);
     const wanted = [];
     for (const asset of assets) if (!onlyMissing || !(await cache.match(asset))) wanted.push(asset);
-    await cache.addAll(wanted.map(asset => new Request(asset, { cache: 'reload' })));
+    await Promise.all(wanted.map(async asset => cache.put(asset, await fetchExact(asset))));
   }));
 }
 

@@ -800,7 +800,8 @@
       if (i === deck.audio.first || deck.passages[i].id === 'S1') return true;
       return Boolean(deck.passages[i - 1]?.verse?.namas?.some(nama => nama.n && nama.n % 100 === 0 && nama.n < 1000));
     }
-    function mark() { Bell.mark(); if (inShrine()) shrine.swing(); }
+    // A bell must never keep the voice from starting.
+    function mark() { try { Bell.mark(); if (inShrine()) shrine.swing(); } catch {} }
 
     function onState(state) {
       if (!open || !deck?.audio) return;

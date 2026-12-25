@@ -1,5 +1,13 @@
 [
  {
+  "id": "2026-12-25-steadier-updates",
+  "date": "2026-12-25",
+  "title": "Steadier updates",
+  "items": [
+   "Fixed: on some devices the shrine could open without starting the recitation just after an update."
+  ]
+ },
+ {
   "id": "2026-12-25-1017",
   "date": "2026-12-25",
   "title": "More of Lalitā to hear",

@@ -90,6 +90,8 @@ const hash = createHash('sha256');
 for (const file of RUNTIME_FILES) hash.update(fs.readFileSync(path.join(wwwDir,file)));
 fs.writeFileSync(sw, fs.readFileSync(sw,'utf8')
   .replace('v14-dev', hash.digest('hex').slice(0,16))
+  .replace('/* digests */', RUNTIME_FILES.filter(file => file !== 'sw.js' && !file.startsWith('audio/')).map(file =>
+    "'./" + (file === 'index.html' ? '' : file) + "':'" + createHash('sha256').update(fs.readFileSync(path.join(wwwDir, file))).digest('hex') + "'").join(','))
   .replace('/* paintings */', paintings.map(file => "'./" + file + "',").join('\n  ')));
 fs.copyFileSync(path.join(rootDir,'_headers'),path.join(wwwDir,'_headers'));
 console.log(`Built www/ with ${RUNTIME_FILES.length} verified runtime files.`);
