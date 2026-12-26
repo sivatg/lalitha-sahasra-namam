@@ -39,6 +39,9 @@ BREATHS = {'D1': ('shardulavikridita', [
 # where the second line begins, in seconds, measured in the take.
 RUN_ON = {'D1': 5.41}
 
+# Ślokas sung with another seed because 60 blurs a word: the r of tryakṣarī (123) and the v of parvata (140).
+SEEDS = {'S123': 62, 'S140': 62}
+
 def parts(row):
     """A passage with two ślokas is sung as two, each in its own metre. A line-end hyphen is for the eye only."""
     lines = row['scripts']['dev'].replace('-\n', '').split('\n')
@@ -47,13 +50,13 @@ def parts(row):
     return ['\n'.join(lines[:2]), '\n'.join(lines[2:])]
 
 def take(row, text):
-    """Where a passage's recording is kept. One sung in shorter pieces is named by its pieces, apart from the older take."""
-    name = json.dumps(BREATHS[row['id']], ensure_ascii=False) if row['id'] in BREATHS else text
+    """Where a passage's recording is kept. One sung in shorter pieces or with its own seed is named apart from the older take."""
+    name = json.dumps(BREATHS[row['id']], ensure_ascii=False) if row['id'] in BREATHS else text + (f" {SEEDS[row['id']]}" if row['id'] in SEEDS else '')
     return dry/f'{hashlib.sha256(name.encode()).hexdigest()[:20]}.flac'
 
 def sing(row, text):
     target = take(row, text)
-    if row['id'] not in BREATHS or target.exists(): return render(text, target, METRES.get(row['id']))
+    if row['id'] not in BREATHS or target.exists(): return render(text, target, METRES.get(row['id']), SEEDS.get(row['id'], 60))
     metre, pieces = BREATHS[row['id']]
     out = []
     for piece, seed, rest in pieces:
