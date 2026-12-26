@@ -180,3 +180,5 @@ dialog:not(.welcome, .finish) { border-radius: 24px 24px 0 0; box-shadow: 0 0 60
 .tv .begun .home-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .tv .begun .continue .folio-go { min-height: 48px; }
 .tv #home .doors-card { min-height: 58px; padding-block: 6px; } .tv #home .doors-card b { font-size: 1.15rem; white-space: nowrap; } .tv #home .doors-card small { display: none; }
 @media (min-width: 700px) and (max-height: 500px) { .in-tamil:not(.tv) .primary-nav :is(a, button) { font-size: .75rem; } }
+/* The smallest phones: the longest Tamil button stays inside its row. */
+@media (max-width: 340px) { .in-tamil .folio-go { padding-inline: 12px 10px; gap: 6px; } }

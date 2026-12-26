@@ -44,7 +44,7 @@ window.Tour = (() => {
 
   const usable = id => id === 'remote' ? isTv() : id === 'keep' ? Boolean(window.Recordings?.available) : true;
   const all = () => GROUPS.flatMap(group => group[1]).filter(usable);
-  const words = text => T(text || '').replace(/\[(.+?)\]/g, (all, name) => '“' + T(name) + '”').replace('{tap}', isTv() ? 'தேர்ந்து OK அழுத்துங்கள்' : 'தட்டுங்கள்').replace('{Tap}', isTv() ? 'Press OK on' : 'Tap').replace('Press OK on here', 'Press OK here');
+  const words = text => T(text || '').replace(/\[(.+?)\]/g, (all, name) => '“' + T(name) + '”').replace('{tap}', isTv() ? 'தேர்ந்தெடுத்து OK அழுத்துங்கள்' : 'தட்டுங்கள்').replace('{Tap}', isTv() ? 'Press OK on' : 'Tap').replace('Press OK on here', 'Press OK here');
 
   let hooks = null, stop = null, id = '', line = null, from = '', target = null, layer = null, card = null, finished = false, aside = false, frame = 0, began = 0, last = '';
 

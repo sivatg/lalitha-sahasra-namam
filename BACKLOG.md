@@ -3,7 +3,7 @@
 ## P1 · Simple start and the painted folio (published 25 December 2026)
 
 - Done: Home with one question, a chanting screen with four worded controls, Tamil buttons and guide, and a new look. Reasons: `docs/research/painted-folio.md`.
-- Published before a Tamil reader had checked the words (decided 25 December 2026). Still to do: a Tamil reader checks `docs/tamil-labels.md`.
+- Published before a Tamil reader had checked the words (decided 25 December 2026). Reviewed by Claude against Android’s own Tamil the same day: 31 words corrected. Still to do: a Tamil reader checks `docs/tamil-labels.md`.
 - Hand a phone to an older reader, say nothing, and see whether chanting starts. Ask which screen the first one stopped on.
 - Try focus from the sofa on the Shield, and a real Android phone and iPhone.
 - Not built: an option to hide the small numbers in Tamil (க², க³). Tamil for the days sheet, the sources page and the picture captions.
@@ -23,8 +23,8 @@
 
 ## P0 · Durgā Saptaśatī audio (paused)
 
-- Published: chapters 1–4 and Saptaślokī. Chapters 5–13 are paused (decided 25 December 2026) while testers use Lalitā and Saptaślokī. To go on, run `./scripts/render_chapters.sh 5 6`, then raise `scripts/durga-up-to.txt` and run `./scripts/publish_recordings.sh`. Finished passages in `Archive/dry/devi/` are reused.
-- Done 25 December 2026: the whole Lalitā recitation, with the Pūrva Bhāga and Uttara Bhāga. No recitation teacher has reviewed any recording. Listen with care to Dhyānam 2 and 4, whose metres the engine has no model for, and to Durgā 1.48 and 2.20, where the final “k” is soft.
+- Published: chapters 1–4 and Saptaślokī. Chapters 5–13: the owner starts them by hand (decided 25 December 2026) with `./scripts/render_chapters.sh 5 6 7 8 9 10 11 12 13`. When they are ready, raise `scripts/durga-up-to.txt` and run `./scripts/publish_recordings.sh`. Finished passages in `Archive/dry/devi/` are reused.
+- Done 25 December 2026: the whole Lalitā recitation, with the Pūrva Bhāga and Uttara Bhāga. No recitation teacher has reviewed any recording. Dhyānam 2 and 4, whose metres the engine has no model for, are final for now (decided 25 December 2026). The final “k” of Durgā 1.48 is soft, but it is there.
 - Recordings are published as they finish, without a listening step (decided 25 December 2026). `audio/lalita.mp3` is 22.9 MB, close to Cloudflare’s 25 MiB limit for one file.
 - Keep the dry passages, and check each rendered passage and chapter mix before publishing.
 - Done 24 December 2026: chapter recordings are no longer precached. They stream, and each one can be kept on the device from the Durgā page. Chapter 1 alone is 9.7 MB. “Keep all recordings” appears once two chapters exist.
