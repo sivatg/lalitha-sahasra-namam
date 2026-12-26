@@ -8,7 +8,7 @@ const ACTIVE_CACHES = new Set([SHELL_CACHE, DATA_CACHE]);
 
 const SHELL_ASSETS = [
   './',
-  './design.css',
+  './design.css', './folio.css', './border.svg', './words.js',
   './scene.js',
   './ambience.js',
   './tanpura.js',

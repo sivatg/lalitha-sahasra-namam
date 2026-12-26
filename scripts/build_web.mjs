@@ -59,7 +59,7 @@ const RUNTIME_FILES = [
   ...Object.keys(tracks).map(i => 'audio/devi-' + i + '.mp3'),
   'index.html',
   ...fs.readdirSync(path.join(rootDir, 'fonts')).map(name => 'fonts/' + name),
-  'design.css',
+  'design.css', 'folio.css', 'border.svg', 'words.js',
   'reader.js',
   'recitation-cues.js', 'bhaga-cues.js',
   'audio/lalita.mp3', 'audio/purva.mp3', 'audio/uttara.mp3',

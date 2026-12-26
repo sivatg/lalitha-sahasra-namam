@@ -4,17 +4,21 @@ Shared with Sandhyavandanam. The values come from its `ui-redesign` branch at 5e
 
 ## Colour
 
-Amber is the only accent. One filled amber action per screen is the lit thing.
+**This app has its own colours since December 2026** (the painted folio). Sandhyavandanam's amber set is in its own `tokens.css`. The reasons for each choice are in `docs/research/painted-folio.md`.
+
+Three colours, each with one meaning. Vermilion: press to chant. Yellow: sung, lit or chosen. Conch white: where the focus is.
 
 | Role | Night | Paper |
 |---|---|---|
-| Page | `#0E0C0A` | `#F5EEDF` |
-| Card | `#17140F` | `#FDFAF0` |
-| Text | `#EFE6D3` | `#1B1712` |
-| Second text | `#B5A68B` | `#6B5F51` |
-| Hairline | `rgba(255,226,178,.13)` | `rgba(107,83,45,.24)` |
-| Accent for text and icons | `#F2A93B` | `#8A4A0C` |
-| Filled action | `#F9BE5E` to `#EE9F2D`, text `#1A1206` | same |
+| Page | `#12131C` | `#F3E6C8` |
+| Card | `#1D1E2A` | `#FFF9E9` |
+| Text | `#FBEED0` | `#24140F` |
+| Second text | `#CBBD9C` | `#655240` |
+| Rule and button edge | `#8F7F5E` | `#8D7652` |
+| Filled action, its lower edge | `#C23A1F`, `#8E2511` | `#B02C15`, `#7C1C0B` |
+| Lettering on it | `#FFF6DF` | `#FFF6DF` |
+| Sung, lit, chosen | `#F6B62E` | `#7A4A00` |
+| Focus | `#FBEED0` | `#24140F` |
 
 Skies, top to horizon:
 
@@ -61,7 +65,7 @@ Drawn things: outline `#2A1410`, brass `#E0AB54`, clay lamp `#B9673A`, flame `#F
 
 | Use | Value |
 |---|---|
-| Press | 140ms, scale .975 |
+| Press | the painted button goes down 3px onto its lower edge |
 | Page settles | 240ms, 8px up |
 | Card fades in | 320ms, its words 420ms after 80ms |
 | Selected tab | 280ms |
@@ -71,7 +75,7 @@ Drawn things: outline `#2A1410`, brass `#E0AB54`, clay lamp `#B9673A`, flame `#F
 | River waves | one wave length in 9s, without a seam |
 | Mist | 38s across and back |
 | Floating leaf lamps | 74s, 88s and 104s to cross |
-| Touch ripple | 620ms from the point touched |
+| Touch ripple | 620ms from the point touched, on rows only, never on painted buttons |
 | Painting between screens | 420ms, the rest cross-fades in 260ms |
 
 Standard easing is `cubic-bezier(.2,0,0,1)`. Ambient layers change only transform and opacity. Reduced motion removes all of it. Nothing moves in response to what was or was not recited.
@@ -82,10 +86,12 @@ Standard easing is `cubic-bezier(.2,0,0,1)`. Ambient layers change only transfor
 - No streaks, scores, badges, praise or urgency.
 - Say plainly what is missing: "No recording yet. Read at your own pace."
 - An error says what happened and what to do next.
+- Every control carries its word. Its name for a screen reader is the same word.
+- When Tamil is the script, buttons and menus are Tamil (`words.js`). Scripture and meanings never pass through that list.
 
 ## Layout
 
-Tab bar under 700px, a rail of 88px from 700px, a labelled sidebar of 232px from 1000px. Cards have a 22px radius, sheets 28px. Touch targets are at least 44px, and 48px for main controls. TV keeps margins of 27px and 48px and a 4px amber focus ring.
+Tab bar under 700px, a rail of 88px from 700px, a labelled sidebar of 232px from 1000px. Every corner is 5px and sheets are square. One strip of flower border a screen, no more. Touch targets are at least 44px, and 48px for main controls. TV keeps margins of 27px and 48px and a 4px conch-white focus ring with a dark gap inside it.
 
 ## Only in this app
 
@@ -96,7 +102,8 @@ Tab bar under 700px, a rail of 88px from 700px, a labelled sidebar of 232px from
 - **Ribbons** (`scene.js`). Lalitā is the four Dhyānam verses and then the passages that open each hundred names. Saptaśatī is 13 chapters by mantra count, tinted by carita. Saptaślokī is seven verses.
 - **Recitation.** The river stays at night whatever the hour. In Hide text the stars are still. A part card never interrupts a playing recitation.
 - **Atmosphere** (`ambience.js`, `scene.js`). Lamplight deepens and sparks rise only while a recitation or the tanpura sounds. The moon shows tonight’s phase from the mean month, on wide screens only, and it is not a pañcāṅga.
-- **Line light.** Amber moves along the line at the line’s own pace. Its edge is soft because it does not know each syllable.
+- **Start.** Home asks one question and shows three paintings. Days, bell and news wait until something has been chanted. The chanting screen has Back, Play, Next and More.
+- **Line light.** Yellow moves along the line at the line’s own pace. Its edge is soft because it does not know each syllable.
 - **Meanings.** Every English meaning names its translator beside it. Where there is none, say so.
 - **Hour.** Dawn 5:00 to 8:00, day to 17:00, dusk to 19:30, then night, by the device clock. It is scenery, not a calculated sandhyā.
 - **Pūjāgṛha.** One act of worship: bell, lamp, recitation, ārati, doors. The bell rings once to begin. Menus stay plain, with no bell or doors. Modelled on a nīrāḻi maṇḍapam: weathered granite, brass, clay, jasmine and mango leaf, lit by flame. No neon, glass or floating shapes. The painting hangs upright in the arch, and nothing covers the face. The lotus of lamps comes from names 528 and 61 as Sastry translates them. Lamps show where you are in the text. They go out again if you go back, and they are never a score. The screen stays dark in every theme.

@@ -31,7 +31,7 @@ window.Finish = (() => {
 
   /** Every lamp burns and flowers fall. Nothing is asked. */
   function still() {
-    show('still', '<h2>' + hooks.escape(hooks.title) + '</h2><button type="button" class="finish-on" data-go="arati">Continue</button>');
+    show('still', '<h2>' + hooks.escape(hooks.title) + '</h2><button type="button" class="finish-on" data-go="arati">' + T('Continue') + '</button>');
     if (hooks.scene) hooks.scene.farewell();
     later(arati, hooks.scene && !calm() ? 8500 : 3600);
   }
@@ -41,8 +41,8 @@ window.Finish = (() => {
     clear();
     hooks.scene?.front();
     angle = Math.PI / 2; turned = 0; held = null; touched = 0; rung = 0;
-    show('arati', '<h2>Offer the ārati</h2><p>' + (hooks.tv || calm() ? 'The flame is offered three times round Her.' : 'Circle the flame round Her three times, or watch it go.') +
-      '</p><div class="finish-rounds" aria-hidden="true">' + '<i></i>'.repeat(ROUNDS) + '</div><button type="button" class="finish-on" data-go="prayer">Continue</button>');
+    show('arati', '<h2>' + T('Offer the ārati') + '</h2><p>' + T(hooks.tv || calm() ? 'The flame is offered three times round Her.' : 'Circle the flame round Her three times, or watch it go.') +
+      '</p><div class="finish-rounds" aria-hidden="true">' + '<i></i>'.repeat(ROUNDS) + '</div><button type="button" class="finish-on" data-go="prayer">' + T('Continue') + '</button>');
     last = performance.now();
     // The view first comes back down to stand before Her.
     begins = last + (hooks.scene && !calm() ? 2600 : 900);
@@ -91,22 +91,22 @@ window.Finish = (() => {
     if (!dialog || phase === 'prayer') return;
     clear();
     const script = hooks.script();
-    show('prayer', '<p class="finish-k">For anything missed</p><div class="finish-verse">' + PRAYER[script].split('\n').map(line => hooks.indic(line, script)).join('') +
-      '</div><p class="finish-source">From the Devī kṣamā-prārthanā</p><button type="button" class="button button-primary" data-go="lamp">Continue</button>');
+    show('prayer', '<p class="finish-k">' + T('For anything missed') + '</p><div class="finish-verse">' + PRAYER[script].split('\n').map(line => hooks.indic(line, script)).join('') +
+      '</div><p class="finish-source">' + T('From the Devī kṣamā-prārthanā') + '</p><button type="button" class="button button-primary" data-go="lamp">' + T('Continue') + '</button>');
   }
 
   function lamp() {
     clear();
     const { minutes, times, lit } = Practice.finished(hooks.part ? null : hooks.key);
-    show('lamp', '<div class="week' + (lit ? ' just-lit' : '') + '" aria-hidden="true">' + Practice.lamps() + '</div><h2>Today’s lamp is lit</h2>' +
-      '<p>' + [minutes ? minutes + (minutes === 1 ? ' minute' : ' minutes') + ' of recitation today' : '', hooks.part ? 'Your place is kept: ' + hooks.escape(hooks.part) : times > 1 ? 'Completed on ' + times + ' days so far' : ''].filter(Boolean).join('<br>') + '</p>' +
-      '<button type="button" class="button button-primary" data-go="shut">Close the doors</button>' +
-      '<div class="finish-more"><button type="button" data-go="sit">Sit quietly</button><button type="button" data-go="again">' + (hooks.part ? 'Go on chanting' : 'Chant again') + '</button></div>');
+    show('lamp', '<div class="week' + (lit ? ' just-lit' : '') + '" aria-hidden="true">' + Practice.lamps() + '</div><h2>' + T('Today’s lamp is lit') + '</h2>' +
+      '<p>' + [minutes ? T(minutes === 1 ? '1 minute of recitation today' : '{n} minutes of recitation today', { n: minutes }) : '', hooks.part ? T('Your place is kept: {place}', { place: hooks.escape(Words.place(hooks.part)) }) : times > 1 ? T('Completed on {n} days so far', { n: times }) : ''].filter(Boolean).join('<br>') + '</p>' +
+      '<button type="button" class="button button-primary" data-go="shut">' + T('Close the doors') + '</button>' +
+      '<div class="finish-more"><button type="button" data-go="sit">' + T('Sit quietly') + '</button><button type="button" data-go="again">' + T(hooks.part ? 'Go on chanting' : 'Chant again') + '</button></div>');
     Bell.strike();
   }
 
   /** Only Her, the lamps and the tanpura. A touch or any key brings the words back. */
-  function sit() { show('sit', '<button type="button" class="finish-on" data-go="lamp-again">Return</button>'); }
+  function sit() { show('sit', '<button type="button" class="finish-on" data-go="lamp-again">' + T('Return') + '</button>'); }
 
   function shut() {
     clear();

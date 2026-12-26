@@ -16,7 +16,7 @@
   const native = window.Capacitor?.isNativePlatform?.();
   const tv = document.documentElement.classList.contains('tv');
   // Most readers of this app read Tamil. A script chosen in the Aa menu is kept.
-  const defaults = { script: 'tam', theme: 'sandhya', fontScale: 1, sandhi: true, dualScript: false, partCards: true, bells: true, pitch: 'F', tanpura: .5, bhagas: false, bhagasAsked: false };
+  const defaults = { script: 'tam', theme: 'sandhya', fontScale: 1, sandhi: true, dualScript: false, partCards: true, bells: true, pitch: 'F', tanpura: .5, bhagas: false, bhagasAsked: false, labels: 'script' };
   const state = { ...defaults, bookmarks: [], chantId: 'D1', hasChanted: false };
   let verses = [];
   let bhagas = []; // the Pūrva Bhāga and Uttara Bhāga, chanted only by those who choose them
@@ -38,6 +38,7 @@
       if (Object.hasOwn(LANG, script)) state.script = script;
       if (['sandhya', 'sandstone'].includes(theme)) state.theme = theme;
       if (Object.hasOwn(Tanpura.PITCHES, previous.pitch)) state.pitch = previous.pitch;
+      if (previous.labels === 'en') state.labels = 'en';
       if (previous.tanpura >= 0 && previous.tanpura <= 1) state.tanpura = Number(previous.tanpura);
       const fontScale = Number(previous.fontScale);
       if (fontScale >= 0.85 && fontScale <= 1.35) state.fontScale = fontScale;
@@ -85,7 +86,10 @@
   }
 
   function applySettings() {
+    Words.use(state.labels, state.script);
+    $('labelsRow').hidden = state.script !== 'tam';
     paintScripts();
+    Practice.render();
     Bell.allow(state.bells);
     Tanpura.setVolume(state.tanpura);
     paintOpenings();
@@ -102,9 +106,9 @@
 
   /* The bar above the page takes the colour of what is under it: the sky, or the paper. */
   function paintStatusBar() {
-    const sky = route.page === 'listen' ? Scene.SKY.night : ['home', 'durga'].includes(route.page) && Scene.SKY[Scene.hour()];
+    const sky = route.page === 'listen' ? Scene.SKY.night : route.page === 'durga' && Scene.SKY[Scene.hour()];
     const dark = Boolean(sky) || state.theme === 'sandhya';
-    const color = sky || (dark ? '#0e0c0a' : '#f5eedf');
+    const color = sky || (dark ? '#12131c' : '#f3e6c8');
     document.querySelector('meta[name="theme-color"]').content = color;
     const statusBar = window.Capacitor?.Plugins?.StatusBar;
     statusBar?.setBackgroundColor({ color }).catch(() => {});
@@ -170,20 +174,26 @@
     const verse = state.hasChanted && verseById.get(state.chantId);
     const href = listened?.hash || '#listen/lalita' + (verse ? '/' + verse.id : '');
     const work = href.startsWith('#listen/durga/0') ? 'sapta' : href.startsWith('#listen/durga') ? 'durga' : 'lalita';
+    // Someone who only opened a text and came back still sees the three texts, and nothing more to decide.
+    const begun = Practice.begun() || Boolean(listened || verse) && !/^#listen\/(lalita(\/(D1|P1))?|durga\/0\/1|durga\/1\/1)$/i.test(href);
+    const resume = begun && Boolean(listened || verse);
+    document.body.classList.toggle('begun', begun);
     $('continue').href = href;
-    $('continueKicker').textContent = listened || verse ? 'Continue' : 'Begin';
-    $('continueTitle').textContent = document.querySelector('[data-work="' + work + '"] b').textContent;
+    $('continue').hidden = !resume;
+    const card = document.querySelector('.folio[data-work="' + work + '"]');
+    $('continueTitle').textContent = card.querySelector('b').textContent;
+    $('continueArt').src = card.querySelector('img').getAttribute('src');
     // "Lalitā, śloka 3" is said here without the title above it. A chapter keeps its number.
     const at = listened ? work === 'durga' ? listened.label : listened.label.replace(/^[^,]*, /, '') : verse ? passageTitle(verse) : 'Dhyānam 1';
-    $('continueNote').textContent = at[0].toUpperCase() + at.slice(1);
-    $('doorsNote').textContent = 'Chant ' + { lalita: 'Lalitā', sapta: 'Saptaślokī', durga: 'Durgā' }[work] + ', ' + (work === 'durga' ? at.replace('Chapter', 'chapter') : at);
-    for (const row of document.querySelectorAll('[data-work]')) row.hidden = row.dataset.work === work;
+    $('continueNote').textContent = T('You are at {place}', { place: Words.place(at) });
+    for (const row of document.querySelectorAll('.folio')) row.hidden = resume && row.dataset.work === work;
     const chapter = devi.last(), mantra = chapter && stage.place('durga/' + chapter), sapta = stage.place('durga/0');
+    const here = place => T('You are at {place}', { place: Words.place(place) });
     // The length is shown once the whole hymn has a recording.
     const sung = Object.values(window.lalitaRecitationCues || {});
-    $('lalitaDetail').textContent = verse ? 'You are at ' + passageTitle(verse) : 'In one sitting' + (sung.length && sung.length === verses.length ? ', ' + Math.round(sung.at(-1).at(-1) / 60) + ' minutes' : '');
-    $('saptaDetail').textContent = sapta ? 'You are at verse ' + sapta : 'In one sitting, about a minute';
-    $('durgaDetail').textContent = mantra ? 'You are at chapter ' + chapter + ', mantra ' + mantra : 'Chapter by chapter, 13 in all';
+    $('lalitaDetail').textContent = begun && verse ? here(passageTitle(verse)) : sung.length && sung.length === verses.length ? T('The thousand names, {n} minutes', { n: Math.round(sung.at(-1).at(-1) / 60) }) : T('The thousand names');
+    $('saptaDetail').textContent = begun && sapta && sapta !== '1' ? here('Verse ' + sapta) : T('Seven verses, about a minute');
+    $('durgaDetail').textContent = mantra ? here('Chapter ' + chapter + ', mantra ' + mantra) : T('Thirteen chapters, one at a time');
   }
 
   function renderPage() {
@@ -196,7 +206,7 @@
     $('loadStatus').hidden = !requiresData || Boolean(verses.length);
     $('loadMessage').textContent = loadFailed ? 'The text could not be loaded. Please try again.' : 'Loading the stotram…';
     $('retryLoad').hidden = !loadFailed;
-    const active = ['library', 'guide'].includes(route.page) ? 'learn' : route.page;
+    const active = ['library', 'guide'].includes(route.page) ? 'learn' : route.page === 'durga' ? 'home' : route.page;
     let settled = devi.show(route);
     if (route.page === 'listen') settled = stage.show(route);
     else stage.hide();
@@ -286,7 +296,7 @@
         ? Number(number[1]) === name.n
         : tokens.every(token => name.search.includes(token)))
       : passageRows(subset, query);
-    $('learnSearch').placeholder = filter === 'names' ? 'Search by name, meaning or number' : 'Search verses, meanings or #name';
+    $('learnSearch').placeholder = T(filter === 'names' ? 'Search by name, meaning or number' : 'Search verses, meanings or #name');
     if (tv) $('learnSearch').placeholder = 'Press OK to search by name or number';
     // A thousand rows are too many to walk through.
     $('nameJumps').hidden = filter !== 'names' || Boolean(query);
@@ -525,7 +535,7 @@
   function welcome(how) {
     Welcome.open({
       scripts: SCRIPTS, script: () => state.script, setScript, sample: id => indic(SCRIPT_SAMPLE[id], id), paintOpenings,
-      shrine: ShrineView.available, stayOut: () => stage.stayOut(), place: () => $('continue').hash, tour: Tour.walk, left() { Practice.render(); stage.focusFirst(); stage.ask(); },
+      shrine: ShrineView.available, stayOut: () => stage.stayOut(), place: () => $('continue').hash, left() { Practice.render(); stage.focusFirst(); },
     }, how);
   }
 
@@ -552,9 +562,6 @@
     for (const link of document.querySelectorAll('#guide a[href^="http"]')) link.removeAttribute('href');
   }
   $('doorsBell').innerHTML = Welcome.bell;
-  const sky = document.querySelector('[data-scene="lalita"]');
-  sky.insertAdjacentHTML('afterbegin', Scene.stars + Scene.moon() + Scene.river());
-  sky.insertAdjacentHTML('beforeend', Scene.ghat(34, 332));
   const setHour = () => { for (const item of document.querySelectorAll('.sky')) item.dataset.hour = Scene.hour(); };
   setHour();
   document.addEventListener('visibilitychange', setHour);

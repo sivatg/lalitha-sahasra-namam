@@ -1,10 +1,10 @@
-/* The first visit: a bell at a closed temple door, the doors open on the Devī, then three short choices.
+/* The first visit: a bell at a closed temple door, the doors open on the Devī, then one choice, the script, and Home asks what to chant.
    Every step can be skipped, and everything chosen here can be changed later. */
 window.Welcome = (() => {
   'use strict';
 
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const FIRST = ['door', 'script', 'days', 'begin'], ON_TV = ['door', 'remote', 'script', 'days', 'begin'], VISIT = ['door', 'inside'];
+  const FIRST = ['door', 'script'], ON_TV = ['door', 'remote', 'script'], VISIT = ['door', 'inside'];
   let behind = false; // the shrine itself waits behind the doors
   let STEPS = FIRST, dialog = null, step = 0, timers = [], hooks = null, opening = false;
 
@@ -32,30 +32,19 @@ window.Welcome = (() => {
   const SCRIPTS = () => hooks.scripts.map(([id, name, note]) =>
     '<button type="button" role="radio" class="script-choice" data-pick="' + id + '" aria-checked="' + (hooks.script() === id) + '">' + hooks.sample(id) + '<span><b>' + name + '</b><small>' + note + '</small></span></button>').join('');
 
+  // Until a script has been chosen, nobody knows which language the reader reads. So the first words are said in both.
+  const both = english => Words.TAMIL[english] && !chosen ? '<span lang="ta">' + Words.TAMIL[english] + '</span><small>' + english + '</small>' : T(english);
+  let chosen = false;
+
   const panels = {
-    door: () => (STEPS === VISIT ? '' : '<h2>Devī Pārāyaṇa</h2><p>Lalitā Sahasranāmam and Durgā Saptaśatī, to hear, read and chant.</p>') +
-      '<button type="button" class="button button-primary" data-go="ring">Ring the bell to enter</button>',
-    remote: () => '<h2>Your remote</h2><div class="remote-box">' + Tour.remoteHtml() + '</div><button type="button" class="button button-outline" data-go="next">Skip this</button>',
-    script: () => '<h2>Which script do you read?</h2><p>You can change it on any screen.</p>' +
-      '<div class="script-choices" role="radiogroup" aria-label="Script">' + SCRIPTS() + '</div><button type="button" class="button button-primary" data-go="next">Continue</button>',
-    days() {
-      const kind = Practice.kind();
-      return '<h2>A lamp for each day</h2><div class="week" aria-hidden="true">' + Practice.lamps() + '</div>' +
-        '<p>When you chant, that day’s lamp is lit. If you chant from memory or a book, you can light it yourself.</p>' +
-        (kind === 'tv' ? '' : '<label class="when"><span>Remind me at</span>' + Practice.reminderHtml().match(/<select[\s\S]*?<\/select>/)[0] + '</label>') +
-        (kind === 'app' || kind === 'push' ? '<button type="button" class="button button-primary" data-go="remind">Remind me each day</button><button type="button" class="button button-outline" data-go="next">Not now</button>'
-          : kind === 'web' ? '<a class="button button-primary" data-go="calendar" data-reminder="calendar" target="_blank" rel="noopener" href="' + Practice.calendarLink() + '">Add to my calendar</a><button type="button" class="button button-outline" data-go="next">Continue without it</button>'
-            : '<button type="button" class="button button-primary" data-go="next">Continue</button>') + '<p class="welcome-problem" role="alert"></p>';
-    },
+    door: () => (STEPS === VISIT ? '' : '<h2>Devī Pārāyaṇa</h2><p>' + both('Lalitā Sahasranāmam and Durgā Saptaśatī, to hear, read and chant.') + '</p>') +
+      '<button type="button" class="button button-primary" data-go="ring"><span>' + both('Ring the bell to enter') + '</span></button>',
+    remote: () => '<h2>' + both('Your remote') + '</h2><div class="remote-box">' + Tour.remoteHtml() + '</div><button type="button" class="button button-outline" data-go="next">' + both('Skip this') + '</button>',
+    script: () => '<h2>' + both('Which script do you read?') + '</h2>' +
+      '<div class="script-choices" role="radiogroup" aria-label="Script">' + SCRIPTS() + '</div><button type="button" class="button button-primary" data-go="leave">' + Words.span('Continue') + '</button>',
     // Coming back only to ring the bell and see the doors open: no questions.
-    inside: () => '<h2>The doors are open</h2>' + '<a class="button button-primary" href="' + hooks.place() + '" data-go="leave">Begin chanting</a>' +
-      '<button type="button" class="button button-outline" data-go="close">Close the doors and ring again</button><button type="button" class="button button-outline" data-go="leave">Back to Home</button>',
-    begin: () => '<h2>Where shall we begin?</h2><div class="works">' + [
-      ['#listen/lalita', 's-lalita', 'Lalitā Sahasranāmam', hooks.shrine() ? 'In the Pūjāgṛha, a lamp for each name' : 'The thousand names', hooks.shrine()],
-      ['#listen/durga/0', 's-durga-stuti', 'Saptaślokī Durgā', 'Seven verses, about a minute'],
-      ['#durga', 's-durga', 'Durgā Saptaśatī', 'Thirteen chapters, a part at a time'],
-    ].map(([href, art, name, note, shrine]) => '<a class="work" href="' + href + '" data-go="leave"' + (shrine ? ' data-enter-shrine' : '') + '><img src="./art/' + art + '.jpg" alt="" width="64" height="64"><span><b>' + name + '</b><small>' + note + '</small></span></a>').join('') +
-      '</div><button type="button" class="button button-outline" data-go="tour">Show me around first</button>',
+    inside: () => '<h2>' + T('The doors are open') + '</h2><a class="button button-primary" href="' + hooks.place() + '" data-go="leave">' + T('Begin chanting') + '</a>' +
+      '<button type="button" class="button button-outline" data-go="close">' + T('Close the doors and ring again') + '</button><button type="button" class="button button-outline" data-go="leave">' + T('Back to Home') + '</button>',
   };
 
   const later = (what, after) => timers.push(setTimeout(what, after));
@@ -67,12 +56,12 @@ window.Welcome = (() => {
     dialog.querySelector('.welcome-panel').innerHTML = '<div class="welcome-in">' + panels[name]() + '</div>';
     dialog.querySelector('.welcome-panel').scrollTop = 0;
     dialog.querySelector('[data-go="back"]').hidden = step < 2;
-    dialog.querySelector('.welcome-steps').innerHTML = step && STEPS !== VISIT ? STEPS.slice(1).map((_, i) => '<i' + (i < step ? ' class="on"' : '') + '></i>').join('') : '';
+    dialog.querySelector('.welcome-steps').innerHTML = step && STEPS === ON_TV ? STEPS.slice(1).map((_, i) => '<i' + (i < step ? ' class="on"' : '') + '></i>').join('') : '';
     if (name === 'remote') {
       Tour.remote(dialog.querySelector('.remote-box'), () => {
         const on = dialog.querySelector('.welcome-panel [data-go="next"]');
         on.className = 'button button-primary';
-        on.textContent = 'Continue';
+        on.innerHTML = both('Continue');
         on.focus();
       });
       return;
@@ -122,6 +111,7 @@ window.Welcome = (() => {
     if (dialog) return;
     hooks = given;
     STEPS = visit ? VISIT : FIRST;
+    chosen = again || visit;
     step = 0;
     dialog = document.createElement('dialog');
     dialog.id = 'welcome';
@@ -133,10 +123,10 @@ window.Welcome = (() => {
       '<div class="doors" aria-hidden="true">' + leaf('left') + leaf('right') + '<i class="door-light"></i></div>' +
       '<button type="button" class="door-bell" data-go="ring" tabindex="-1" aria-hidden="true">' + bell('door-brass') + '<i></i><i></i><i></i></button>' +
       '<header><button type="button" class="icon-button" data-go="back" aria-label="Back" hidden><svg class="icon"><use href="#i-back"></use></svg></button><span class="welcome-steps" aria-hidden="true"></span>' +
-      '<button type="button" class="welcome-skip" data-go="leave">' + (again || visit ? 'Close' : 'Skip') + '</button></header><div class="welcome-panel"></div>';
+      '<button type="button" class="welcome-skip" data-go="leave">' + T(again || visit ? 'Close' : 'Skip') + '</button></header><div class="welcome-panel"></div>';
     document.body.append(dialog);
     dialog.addEventListener('cancel', event => { event.preventDefault(); back(); });
-    dialog.addEventListener('click', async event => {
+    dialog.addEventListener('click', event => {
       const target = event.target.closest('button, a');
       if (!target) return;
       const { go, pick } = target.dataset;
@@ -149,22 +139,8 @@ window.Welcome = (() => {
       if (go === 'back') back();
       if (go === 'close') close();
       if (go === 'next') { Bell.strike(); step++; paint(); }
-      if (go === 'calendar') later(() => { if (STEPS[step] === 'days') { step++; paint(); } }, 900);
-      if (go === 'remind') {
-        target.disabled = true;
-        const problem = await Practice.remind(true);
-        target.disabled = false;
-        if (!dialog) return;
-        if (problem) { dialog.querySelector('.welcome-problem').textContent = problem; return; }
-        Bell.ring();
-        step++;
-        paint();
-      }
       if (go === 'leave') leave();
-      if (go === 'tour') { leave(); hooks.tour(); }
     });
-    // The calendar file carries the time, so the link follows the choice.
-    dialog.addEventListener('change', () => setTimeout(() => dialog?.querySelector('[data-go="calendar"]')?.setAttribute('href', Practice.calendarLink())));
     dialog.showModal();
     hooks.paintOpenings();
     paint();

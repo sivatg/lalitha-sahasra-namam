@@ -1,10 +1,18 @@
 # Remaining work
 
+## P1 · Simple start and the painted folio (built 25 December 2026, not published)
+
+- Built on the branch `simple-start`, on top of `pujagrha`: Home with one question, a chanting screen with four worded controls, Tamil buttons and guide, and a new look. Reasons: `docs/research/painted-folio.md`.
+- Before it goes out: a Tamil reader checks `docs/tamil-labels.md`.
+- Hand a phone to an older reader, say nothing, and see whether chanting starts. Ask which screen the first one stopped on.
+- Try focus from the sofa on the Shield, and a real Android phone and iPhone.
+- Not built: an option to hide the small numbers in Tamil (க², க³). Tamil for the days sheet, the sources page and the picture captions.
+
 ## P1 · Phone and TV experience
 
 - Done 25 December 2026: two outside reviews of every screen (50 findings), each checked against the code. The confirmed ones are fixed.
 - Kept on purpose: controls step back while chanting, Night is the default look, the TV bell starts switched on, the Pūrva and Uttara Bhāga switch applies at once, and Saptaślokī stays apart from the 13 chapters.
-- Not built: marking the meaning of the name being sung, choosing one line to repeat with the remote, a Go to sheet with a preview for Durgā chapters, and Tamil, Telugu and Kannada wording for the menus.
+- Not built: marking the meaning of the name being sung, choosing one line to repeat with the remote, a Go to sheet with a preview for Durgā chapters, and Telugu and Kannada wording for the menus.
 - Try with the real remote: All text, the ten-second steps on the time bar, and “Your remote” in the welcome.
 
 ## P1 · Days, reminder, welcome and updates

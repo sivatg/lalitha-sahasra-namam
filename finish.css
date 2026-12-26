@@ -4,14 +4,14 @@ dialog.finish { position: fixed; inset: 0; width: 100%; height: 100dvh; max-widt
 .finish::backdrop { background: #070a14; }
 .closing :is(.stage-main, .stage-top, .shrine-acts, .stage-art, .stage-meaning) { visibility: hidden; }
 .finish-night { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 34%, #4a2a18, #070a14 70%); }
-.finish-picture { position: absolute; left: 50%; top: 32%; width: min(86vw, 52dvh, 620px); transform: translate(-50%, -50%); border-radius: 16px; }
+.finish-picture { position: absolute; left: 50%; top: 32%; width: min(86vw, 52dvh, 620px); transform: translate(-50%, -50%); border-radius: var(--r); }
 .finish-words { position: absolute; z-index: 2; inset: auto 0 0; display: grid; justify-items: center; gap: 12px; padding: 96px 24px calc(34px + env(safe-area-inset-bottom)); text-align: center; background: linear-gradient(transparent, rgba(4,7,16,.82) 34%, rgba(4,7,16,.95)); }
 .finish-words h2 { font: 400 1.85rem/1.3 var(--display-font); text-wrap: balance; }
 .finish-words p { max-width: 30rem; color: #dccfb2; line-height: 1.5; }
 .finish-k { font-size: 1.05rem; } .finish-source { font-size: .86rem; }
 .finish-verse { font-size: clamp(1.3rem, 5.4vw, 1.75rem); line-height: 1.65; color: #ffce7a; } .finish-verse .script { display: block; text-wrap: balance; }
-.finish-words .button { min-height: 54px; min-width: min(300px, 80vw); border-radius: 27px; }
-.finish-on, .finish-more button { min-height: 48px; padding: 0 22px; border: 0; border-radius: 24px; background: rgba(244,233,208,.1); color: #f4e9d0; font: 500 1rem var(--body-font); }
+.finish-words .button { min-height: 54px; min-width: min(300px, 80vw); border-radius: var(--r); }
+.finish-on, .finish-more button { min-height: 48px; padding: 0 22px; border: 0; border-radius: var(--r); background: rgba(244,233,208,.1); color: #f4e9d0; font: 500 1rem var(--body-font); }
 .finish-more { display: flex; gap: 10px; }
 .finish-words .week { width: min(340px, 86vw); color: #dccfb2; }
 .finish-rounds { display: flex; gap: 12px; padding: 4px; } .finish-rounds i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 2px #a87f4a; transition: background .5s, box-shadow .5s; } .finish-rounds .on { background: #ffc35a; box-shadow: 0 0 14px 3px rgba(255,170,60,.7); }

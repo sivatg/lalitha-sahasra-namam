@@ -53,10 +53,9 @@ window.Updates = (() => {
     // Someone new has nothing to catch up on.
     if (!returning) { seen(); return; }
     if (read() === entries[0].id) return;
-    // A row of Home, never a card over the page: first on TV, where the remote looks for it, and under Continue elsewhere.
-    if (document.documentElement.classList.contains('tv')) document.querySelector('#home .ground').prepend($('newsBanner'));
-    else $('continue').after($('newsBanner'));
-    $('newsText').innerHTML = '<small>New in the app</small>' + escape(entries[0].title);
+    // A row of Home, never a card over the page.
+    document.querySelector('#home .extras').prepend($('newsBanner'));
+    $('newsText').innerHTML = '<small>' + Words.span('New in the app') + '</small>' + escape(entries[0].title);
     $('newsBanner').hidden = false;
   }
 

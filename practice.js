@@ -157,13 +157,13 @@ window.Practice = (() => {
   /* While the app is open, a bell and a card at the chosen time. The phone app has its own notification. */
   function watch() {
     if (document.hidden || kind() === 'app' || reminder.push || reminder.on === false || chanted(iso()) || saved.told === iso() ||
-        document.body.classList.contains('stage-open') || window.Tour?.isOpen() || document.querySelector('dialog[open]')) return;
+        document.body.classList.contains('stage-open') || window.Tour?.isOpen() || document.querySelector('dialog[open]') || (reminder.on === null && !Object.keys(days).length)) return;
     const now = new Date(), [h, m] = reminder.time.split(':').map(Number);
     const late = now.getHours() * 60 + now.getMinutes() - h * 60 - m;
     if (late < 0 || late > 30) return;
     saved.told = iso();
     store();
-    $('dueText').textContent = 'It is time for today’s chanting.';
+    $('dueText').textContent = T('It is time for today’s chanting.');
     before = document.activeElement;
     $('dueBanner').hidden = false;
     Bell.toll();
@@ -175,7 +175,7 @@ window.Practice = (() => {
   let month = null, picked = null, problem = '';
 
   // Two letters: "S S M T" at the end of a rolling week reads like a mistake.
-  const weekday = date => date.toLocaleDateString([], { weekday: 'short' }).slice(0, 2);
+  const weekday = date => Words.tamil() ? date.toLocaleDateString('ta-IN', { weekday: 'narrow' }) : date.toLocaleDateString([], { weekday: 'short' }).slice(0, 2);
   const lamps = () => Array.from({ length: 7 }, (_, i) => {
     const date = new Date();
     date.setDate(date.getDate() - 6 + i);
@@ -186,8 +186,8 @@ window.Practice = (() => {
   function render() {
     const lit = chanted(iso());
     $('todayLamps').innerHTML = lamps();
-    $('todayTitle').textContent = lit ? 'Chanted today' : 'Not recorded yet';
-    $('todayNote').textContent = reminder.on ? 'Reminder at ' + clock(reminder.time) : reminder.on === null && kind() !== 'tv' ? 'Set a daily reminder' : 'See your days';
+    $('todayTitle').textContent = T(lit ? 'Chanted today' : 'Today');
+    $('todayNote').textContent = reminder.on ? T('Reminder at {n}', { n: clock(reminder.time) }) : T(reminder.on === null && kind() !== 'tv' ? 'Set a daily reminder' : 'See your days');
     $('todayMark').hidden = lit;
     if (lit) $('dueBanner').hidden = true;
     if ($('practiceDialog').open) renderDialog();
@@ -198,7 +198,7 @@ window.Practice = (() => {
     const first = new Date(y, m, 1), length = new Date(y, m + 1, 0).getDate();
     const count = Array.from({ length }, (_, i) => iso(new Date(y, m, i + 1))).filter(chanted).length;
     const held = document.activeElement?.dataset?.day;
-    $('monthName').textContent = first.toLocaleDateString([], { month: 'long', year: 'numeric' });
+    $('monthName').textContent = first.toLocaleDateString(Words.tamil() ? 'ta-IN' : [], { month: 'long', year: 'numeric' });
     $('monthNext').disabled = iso(new Date(y, m + 1, 1)) > today;
     $('monthDays').innerHTML = Array.from({ length: 7 }, (_, i) => '<small aria-hidden="true">' + weekday(new Date(2026, 1, 1 + i)) + '</small>').join('') +
       Array.from({ length }, (_, i) => {
@@ -249,6 +249,8 @@ window.Practice = (() => {
     note, done, finished, render, remind, setTime, reminderHtml, calendarLink, kind, clock, lamps,
     time: () => reminder.time,
     start() { if (isTv()) $('dayHelp').textContent = $('dayHelp').textContent.replace('Tap any day', 'Press OK on any day'); render(); tellNative(); setTimeout(watch, 1500); },
+    /** Has chanted here for a while, once, or marked a day. */
+    begun: () => Object.values(days).some(day => day.at || day.s >= SHORTEST),
     welcomed: () => Boolean(saved.welcomed),
     welcome() { saved.welcomed = true; store(); },
   };

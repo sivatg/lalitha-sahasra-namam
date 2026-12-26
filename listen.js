@@ -207,7 +207,7 @@
     if (scope.contains(document.activeElement) && document.activeElement !== scope &&
         document.activeElement.matches(FOCUSABLE) && document.activeElement.getClientRects().length) return;
     const items = candidates();
-    (items.find(el => el.matches('[data-stage="kindle"]')) || items.find(el => el.matches('[data-stage="play"], .stage-onward, .continue, .sitting, #libraryList .index-row')) ||
+    (items.find(el => el.matches('[data-stage="kindle"]')) || items.find(el => el.matches('[data-stage="play"], .stage-onward, .continue, .folio, .sitting, #libraryList .index-row')) ||
       items.find(el => el.closest('main')) || items.find(el => el.matches('[aria-current]')) || items[0])?.focus({ preventScroll: true });
   }
 
@@ -438,8 +438,12 @@
       return slot >= 0 && slot < deck.audio?.cues.length - 1 ? slot : -1;
     };
 
-    const TOGGLES = [['shrine', 'Pūjāgṛha', 'lamp'], ['picture', 'Picture', 'image'], ['meaning', 'Meaning', 'book'], ['all', 'All text', 'list'],
-      ['hide', 'Hide', 'eye'], ['save', 'Save', 'bookmark']];
+    /* Everything but Play, Back and Next is under More, each with a line that says what it does or how it stands.
+       "stays": the sheet stays open, because nothing on the screen behind has changed. */
+    const TOOLS = [['meaning', 'meaningToggle', 'Meaning', 'book', 'In English'], ['repeat', 'repeat', 'Repeat', 'repeat', '', 'stays'], ['rate', 'rate', 'Pace', 'chant', ''],
+      ['settings', 'size', 'Text size', 'size', 'And other settings'], ['tanpura', 'tanpura', 'Tanpura', 'tanpura', '', 'stays'], ['save', 'saveToggle', 'Save', 'bookmark', 'Keep this verse in Names', 'stays'],
+      ['hide', 'hideToggle', 'Hide the words', 'eye', 'To chant from memory'], ['all', 'allToggle', 'All text', 'list', 'One long page'], ['picture', 'pictureToggle', 'Picture', 'image', ''],
+      ['shrine', 'shrineToggle', 'Pūjāgṛha', 'lamp', 'Bell, lamp, chanting and ārati']];
     // On a wide screen the meaning takes the painting's side. On a phone it takes the painting's room.
     const WIDE = matchMedia('(min-aspect-ratio: 1/1), (min-width: 840px)');
     const beside = () => WIDE.matches && !saved.all;
@@ -450,15 +454,15 @@
         '<div class="stage-shrine"></div><div class="stage-art night">' + Scene.stars + Scene.river() + Ambience.motes +
           '<div class="stage-frame" data-el="frame"></div>' +
           '<button type="button" class="stage-caption" data-stage="art" data-el="caption" aria-label="Show the next painting"></button></div>' +
-        '<header class="stage-top stage-chrome"><button type="button" data-stage="back" aria-label="Back">' + icon('back') + '</button>' +
+        '<header class="stage-top stage-chrome"><button type="button" data-stage="back" data-t-label="Leave the text" aria-label="Leave the text">' + icon('back') + '</button>' +
           '<span class="stage-side"><button type="button" class="script-button" data-dialog="scriptDialog"><span class="sr-only">Script: </span><span data-script-name></span></button>' +
-          '<button type="button" data-dialog="settingsDialog" aria-label="Text size and settings">Aa</button></span></header>' +
+          '<button type="button" class="stage-help" data-open-tour>' + icon('help') + Words.span('Help') + '</button></span></header>' +
         '<div class="stage-main">' +
           '<button type="button" class="stage-grab" data-stage="size" data-el="grab" aria-label="Resize the text sheet"></button>' +
           '<div class="stage-title stage-chrome"><h1 data-el="heading"></h1>' +
             '<div class="stage-passage"><select data-el="pick" aria-label="Go to passage"></select></div><div class="stage-ribbon" data-el="ribbon"></div>' +
             '<button type="button" class="stage-way" data-stage="way" data-el="way" aria-haspopup="dialog" hidden></button>' +
-            '<button type="button" class="stage-undo" data-stage="undo" data-el="undo" hidden>Back to where I was</button></div>' +
+            '<button type="button" class="stage-undo" data-stage="undo" data-el="undo" hidden>' + Words.span('Back to where I was') + '</button></div>' +
           '<div class="stage-reading" data-el="reading" tabindex="-1">' +
             '<div class="stage-verse" data-el="verse"></div>' +
             '<button type="button" class="stage-peek stage-chrome" data-stage="peek" data-el="peek" hidden></button>' +
@@ -466,25 +470,24 @@
           '<div class="shrine-name" data-el="named" hidden></div>' +
           '<div class="stage-controls stage-chrome">' +
             '<p class="stage-status" data-el="status" role="status"></p>' +
-            '<div class="stage-track" data-el="track"><input type="range" data-el="seek" min="0" step=".01" aria-label="Recitation position">' +
-              '<span><em data-el="clock"></em><em data-el="total"></em></span></div>' +
             '<div class="stage-buttons">' +
-              '<button type="button" data-stage="repeat" data-el="repeat" aria-label="Repeat passage">' + icon('repeat') + '</button>' +
-              '<button type="button" data-stage="previous" data-el="previous" aria-label="Previous passage">' + icon('back') + '</button>' +
+              '<button type="button" data-stage="previous" data-el="previous">' + icon('back') + Words.span('Back') + '</button>' +
               '<button type="button" data-stage="play" data-el="play" class="stage-play"></button>' +
-              '<button type="button" data-stage="next" data-el="onward" class="stage-onward button button-primary"><span></span>' + icon('arrow') + '</button>' +
-              '<button type="button" data-stage="tanpura" data-el="tanpura" class="stage-tanpura" aria-label="Tanpura" title="Tanpura"><span>' + icon('tanpura') + '<small>Tanpura</small></span></button>' +
-              '<button type="button" data-stage="next" data-el="next" aria-label="Next passage">' + icon('arrow') + '</button>' +
-              '<button type="button" data-stage="rate" data-el="rate" aria-haspopup="dialog"></button>' +
-            '</div>' +
-            '<div class="stage-toggles" role="group" aria-label="View">' + TOGGLES.map(([name, label, glyph]) =>
-              '<button type="button" data-stage="' + name + '" data-el="' + name + 'Toggle">' + icon(glyph) + '<span>' + label + '</span></button>').join('') +
+              '<button type="button" data-stage="next" data-el="onward" class="stage-onward button button-primary"><span></span></button>' +
+              '<button type="button" data-stage="next" data-el="next">' + icon('arrow') + '<span></span></button>' +
+              '<button type="button" class="stage-more-button" data-stage="more" data-el="more" aria-haspopup="dialog">' + icon('more') + Words.span('More') + '</button>' +
             '</div></div></div>' +
+        '<dialog class="stage-more" data-el="sheet" aria-labelledby="moreName"><div class="dialog-heading"><h2 id="moreName">' + Words.span('More') + '</h2><button type="button" class="icon-button" data-close data-t-label="Close" aria-label="Close">' + icon('close') + '</button></div>' +
+          '<div class="stage-track" data-el="track"><input type="range" data-el="seek" min="0" step=".01" aria-label="Recitation position">' +
+            '<span><em data-el="clock"></em><em data-el="total"></em></span></div>' +
+          '<div class="tools">' + TOOLS.map(([action, name, label, glyph, note]) =>
+            '<button type="button" class="tool" data-stage="' + action + '" data-el="' + name + '">' + icon(glyph) + '<span>' + Words.span(label) + '<small>' + (note ? Words.span(note) : '') + '</small></span></button>').join('') + '</div>' +
+          '<p class="stage-credit" data-el="credit" role="status"></p></dialog>' +
         '<div class="shrine-acts stage-chrome" role="group" aria-label="In the Pūjāgṛha">' + [['bell', 'Ring the bell'], ['flowers', 'Offer flowers'], ['arati', 'Close with the ārati']].map(([name, label]) =>
-          '<button type="button" data-stage="' + name + '" data-el="' + name + '" aria-label="' + label + '" title="' + label + '">' + icon(name) + '<span aria-hidden="true">' + label.split(' ').at(-1).replace(/^./u, c => c.toUpperCase()) + '</span></button>').join('') + '</div>' +
+          '<button type="button" data-stage="' + name + '" data-el="' + name + '" aria-label="' + label + '" data-t-label="' + label + '">' + icon(name) + '<span aria-hidden="true">' + Words.span(label.split(' ').at(-1).replace(/^./u, c => c.toUpperCase())) + '</span></button>').join('') + '</div>' +
         '<section class="shrine-gate" data-el="gate" aria-label="Before you begin" hidden><p class="gate-word" data-el="gateWord"></p><h2 data-el="gateTitle"></h2><p data-el="gatePlace"></p>' +
-          '<button type="button" class="button button-primary" data-stage="kindle">' + icon('lamp') + 'Light the lamp</button>' +
-          '<button type="button" class="gate-other" data-stage="kindle-other" data-el="gateOther"></button><p class="gate-close">When you finish, or wish to stop, offer the ārati.</p></section>' +
+          '<button type="button" class="button button-primary" data-stage="kindle">' + icon('lamp') + Words.span('Light the lamp') + '</button>' +
+          '<button type="button" class="gate-other" data-stage="kindle-other" data-el="gateOther"></button><p class="gate-close">' + Words.span('When you finish, or wish to stop, offer the ārati.') + '</p></section>' +
         '<p class="sr-only" aria-live="polite" data-el="announce"></p>';
       $('shrineToggle').hidden = !ShrineView.available();
       // On TV the paintings change by themselves, and their name is not a stop for the remote.
@@ -492,6 +495,9 @@
       if (isTv()) $('seek').setAttribute('aria-label', 'Recitation position. Left and right move ten seconds');
       size(SIZES.includes(saved.size) ? saved.size : SIZES[0]);
       paintScripts();
+      Words.paint(stage);
+      // The sheet closes when the space round it is pressed.
+      $('sheet').addEventListener('click', event => { if (event.target === $('sheet')) { const box = $('sheet').getBoundingClientRect(); if (event.clientY < box.top || event.clientY > box.bottom || event.clientX < box.left || event.clientX > box.right) $('sheet').close(); } });
     }
 
     /* ---------- the Pūjāgṛha ("shrine" in the code): bell, lamp, recitation, ārati and closing doors as one act of worship ---------- */
@@ -534,7 +540,7 @@
       $('gateWord').innerHTML = indic(PUJAGRHA[getSettings().script], getSettings().script);
       $('gateTitle').textContent = deck.heading;
       const here = deck.passages[index].title, voiced = audioSlot() >= 0, listen = opensAtVoice();
-      $('gatePlace').textContent = voiced ? here + ', with the recitation' : listen ? 'The recitation of ' + deck.audio.covers
+      $('gatePlace').textContent = voiced ? T('{place}, with the recitation', { place: Words.place(here) }) : listen ? 'The recitation of ' + deck.audio.covers
         : here + (Tanpura.isSilent() ? '. No recording here yet.' : '. No recording here yet, so the tanpura plays.');
       $('gateOther').hidden = voiced || !deck.audio;
       if (deck.audio) $('gateOther').textContent = listen ? 'Read from ' + here + (Tanpura.isSilent() ? '' : ' with the tanpura') : 'Listen to ' + deck.audio.covers;
@@ -699,8 +705,9 @@
       const passage = deck.passages[index];
       const { script, dualScript } = getSettings();
       const verse = $('verse'), meaning = $('meaning'), reading = $('reading');
-      const key = [deck.key, saved.all ? 'all' : index, script, dualScript].join('/');
+      const key = [deck.key, saved.all ? 'all' : index, script, dualScript, Words.tamil()].join('/');
       const rebuilt = key !== listKey;
+      if (rebuilt || !$('pick').length) $('pick').innerHTML = deck.passages.map((passage, i) => '<option value="' + i + '">' + escape(Words.place(passage.title + (deck.work === 'durga' ? ' of ' + deck.passages.at(-1).title.match(/\d+$/)[0] : ''))) + (when(i) && ' · ' + when(i)) + '</option>').join('');
       $('pick').value = index;
       stage.classList.toggle('has-way', deck.work === 'lalita');
       $('way').hidden = deck.work !== 'lalita';
@@ -736,7 +743,7 @@
       const secret = hidden && !stage.classList.contains('revealed');
       $('meaning').hidden = !saved.meaning || secret;
       $('peek').hidden = !hidden;
-      $('peek').textContent = secret ? 'Show the words' : 'Hide them again';
+      $('peek').textContent = T(secret ? 'Show the words' : 'Hide the words');
       for (const line of $('verse').querySelectorAll('.stage-line')) line.toggleAttribute('aria-hidden', secret) && line.setAttribute('aria-hidden', 'true');
     }
 
@@ -801,9 +808,8 @@
     /** What a passage is called: its number among the ślokas, or its place in the Dhyānam. */
     function called(i) {
       const { title, verse } = deck.passages[i];
-      if (verse.category === 'dhyanam') return ['Dhyānam', title.match(/\d+/)[0] + ' of ' + (way.names - way.dhyanam)];
-      if (verse.english) return [title, verse.category === 'purva' ? 'of 50' : 'of 87'];
-      return [title, /\d/.test(title) ? 'of 182' : ''];
+      const of = verse.category === 'dhyanam' ? way.names - way.dhyanam : verse.english ? (verse.category === 'purva' ? 50 : 87) : /\d/.test(title) ? 182 : 0;
+      return [Words.place(title), of ? T('of {n}', { n: of }) : ''];
     }
 
     function namesIn(i) {
@@ -811,14 +817,14 @@
       if (category === 'purva') return 'How the names came to be';
       if (category === 'uttara') return 'The fruits of chanting';
       const numbers = (deck.passages[i].verse.namas || []).map(nama => nama.n).filter(Boolean);
-      return !numbers.length ? 'Contemplation' : numbers.length === 1 ? 'Name ' + numbers[0] : 'Names ' + numbers[0] + ' to ' + numbers.at(-1);
+      return !numbers.length ? T('Contemplation') : numbers.length === 1 ? T('Name {n}', { n: numbers[0] }) : T('Names {n} to {m}', { n: numbers[0], m: numbers.at(-1) });
     }
 
     /** Minutes still to come. Said only when the recording covers the whole hymn. */
     function left(share) {
       if (!way.whole) return '';
       const minutes = Math.round((1 - share) * way.total / rate / 60);
-      return minutes < 1 ? 'Under a minute left' : minutes + ' min left';
+      return minutes < 1 ? T('Under a minute left') : T('{n} min left', { n: minutes });
     }
 
     /** The tiruvāci, the arch of fire round a deity. The flame climbs from the left foot, over the top and down to the right.
@@ -861,7 +867,7 @@
           '<p aria-live="polite"><b>' + escape(name) + ' ' + of + '</b>' + indic(passage.scripts[script].split('\n')[0], script) +
           '<small>' + escape([namesIn(aim), when(aim) ? 'at ' + when(aim) : 'no recording yet'].join(' · ')) + '</small></p>' +
           '<button type="button" data-step="1" aria-label="Next śloka"' + (aim === deck.passages.length - 1 ? ' disabled' : '') + '>' + icon('arrow') + '</button></div>' +
-        '<div class="way-do"><button type="button" class="button button-outline" data-close>Stay here</button><button type="button" class="button button-primary" data-way-go>Go there</button></div>' +
+        '<div class="way-do"><button type="button" class="button button-outline" data-close>' + T('Stay here') + '</button><button type="button" class="button button-primary" data-way-go>' + T('Go there') + '</button></div>' +
         (getBhagas().length ? '<button type="button" class="way-whole" role="switch" data-whole aria-checked="' + deck.whole + '">With Pūrva and Uttara Bhāga<i></i></button>' : '');
       // A long word is made a little smaller rather than broken in the middle.
       const line = dialog.querySelector('.way-at .script');
@@ -926,21 +932,20 @@
         if (!voiceless) Tanpura.stop();
         if (held) main().focus({ preventScroll: true });
       }
-      $('onward').firstElementChild.textContent = !last ? 'Next' : deck.next ? 'Chapter ' + (deck.chapter + 1) : 'Finish';
-      $('next').setAttribute('aria-label', last && !deck.next ? 'Finish' : 'Next passage');
-      $('play').innerHTML = icon(underway() ? 'pause' : 'play');
+      $('onward').firstElementChild.textContent = $('next').lastChild.textContent = !last ? T('Next') : deck.next ? T('Chapter {n}', { n: deck.chapter + 1 }) : T('Finish');
+      $('play').innerHTML = icon(underway() ? 'pause' : 'play') + '<span>' + T(underway() ? 'Pause' : 'Play') + '</span>';
       $('play').disabled = !track;
-      $('play').setAttribute('aria-label', underway() ? 'Pause' : slot >= 0 || !track ? 'Play' : 'Play ' + track.covers);
       $('previous').disabled = index === 0;
       $('tanpura').hidden = !Tanpura.available;
       $('tanpura').setAttribute('aria-pressed', String(Tanpura.isOn()));
+      const says = (name, text) => { $(name).querySelector('small').textContent = text; };
+      says('tanpura', T(Tanpura.isOn() ? 'On' : 'Off'));
       stage.classList.toggle('reciting', underway() || Tanpura.isOn());
       $('repeat').disabled = slot < 0;
       $('repeat').setAttribute('aria-pressed', String(repeat > 0));
-      $('repeat').setAttribute('aria-label', ['Repeat off', 'Repeating this passage', 'Repeating this line'][repeat]);
+      says('repeat', T(['Repeat off', 'Repeating this passage', 'Repeating this line'][repeat]));
       $('repeat').dataset.mode = repeat === 2 ? 'line' : '';
-      $('rate').innerHTML = '<span>' + rate + '×<small>Pace</small></span>';
-      $('rate').setAttribute('aria-label', 'Pace: ' + PACES.find(pace => pace[0] === rate)[1] + '. Change the pace or the tanpura');
+      says('rate', rate + '×' + (Words.tamil() ? '' : ', ' + PACES.find(pace => pace[0] === rate)[1].toLowerCase()));
       $('rate').disabled = !track;
       $('track').hidden = slot < 0;
       for (const [name, on] of [['shrine', inShrine()], ['picture', saved.picture !== false && !crowded()], ['meaning', saved.meaning], ['all', saved.all],
@@ -950,8 +955,10 @@
       stage.classList.toggle('with-meaning', Boolean(saved.meaning));
       stage.classList.toggle('no-picture', saved.picture === false || (crowded() && !WIDE.matches));
       stage.classList.toggle('concealed', hidden);
-      $('hideToggle').lastChild.textContent = hidden ? 'Show' : 'Hide';
-      $('hideToggle').setAttribute('aria-label', 'Hide the words, to chant from memory');
+      says('pictureToggle', T($('pictureToggle').getAttribute('aria-pressed') === 'true' ? 'Shown' : 'Hidden'));
+      says('saveToggle', T(deck.isSaved(index) ? 'Saved' : 'Keep this verse in Names'));
+      // Something under More is changing how the text is heard or seen.
+      $('more').toggleAttribute('data-on', Boolean(repeat || hidden || saved.all || saved.meaning));
       showMeaning();
       if (track) {
         const end = track.cues.at(-1);
@@ -982,19 +989,22 @@
     /** action: [data-stage, label] for something the reader can do about the message. */
     function status(message, action) {
       $('status').classList.toggle('said', message !== undefined);
-      const bare = message === undefined && audioSlot() < 0;
-      $('status').innerHTML = '<span' + (bare ? ' class="bare"' : '') + '>' + escape(message ?? (bare ? 'No recording here yet. Read at your own pace.' : deck.audio.credit)) + '</span>';
-      if (action) $('status').insertAdjacentHTML('beforeend', ' <button type="button" data-stage="' + action[0] + '">' + escape(action[1]) + '</button>');
-      if (message === undefined && deck.audio && audioSlot() < 0) {
-        $('status').insertAdjacentHTML('beforeend', ' <button type="button" data-stage="listen">Listen to ' + escape(deck.audio.covers) + '</button>');
-      }
+      const bare = message === undefined && audioSlot() < 0, button = (name, label) => ' <button type="button" data-stage="' + name + '">' + escape(T(label)) + '</button>';
+      $('status').innerHTML = message !== undefined ? '<span>' + escape(T(message)) + '</span>' : bare ? Words.span('No recording here yet. Read at your own pace.', 'bare') : '<span class="credit-line">' + escape(T(deck.audio.credit)) + '</span>';
+      if (action) $('status').insertAdjacentHTML('beforeend', button(...action));
+      if (bare && deck.audio) $('status').insertAdjacentHTML('beforeend', button('listen', 'Listen to ' + deck.audio.covers));
+      // Under More: the same message when there is one, who made the recording, and keeping it on this device.
+      const credit = $('credit');
+      credit.innerHTML = (message !== undefined ? '<b>' + escape(T(message)) + '</b>' : '') + (deck?.audio ? '<span>' + escape(T(deck.audio.credit)) + '</span>' : '');
       // The chapters are kept from the Durgā page. Lalitā is kept from here.
-      if (message === undefined && !bare && deck.work === 'lalita' && Recordings.available && window.lalitaRecording) {
+      if (deck?.work === 'lalita' && Recordings.available && window.lalitaRecording) {
         const keys = deck.parts.map(part => part.key), left = keys.filter(key => !Recordings.isKept(key));
         const total = keys.reduce((sum, key) => sum + Recordings.bytes(key), 0);
         const done = keeping ? keys.reduce((sum, key) => sum + Recordings.bytes(key) * (Recordings.isKept(key) ? 1 : Recordings.progress(key) ?? 0), 0) / total : null;
-        $('status').insertAdjacentHTML('beforeend', !left.length ? '<span>. Kept on this device</span>'
-          : ' <button type="button" data-stage="keep">' + (done !== null ? 'Saving, ' + Math.round(done * 100) + '%. Stop' : 'Keep offline, ' + (left.reduce((sum, key) => sum + Recordings.bytes(key), 0) / 1e6).toFixed(1) + ' MB') + '</button>');
+        const held = credit.contains(document.activeElement);
+        credit.insertAdjacentHTML('beforeend', !left.length ? '<span>. ' + T('Kept on this device') + '</span>'
+          : button('keep', done !== null ? T('Saving, {n}%. Stop', { n: Math.round(done * 100) }) : T('Keep offline, {n} MB', { n: (left.reduce((sum, key) => sum + Recordings.bytes(key), 0) / 1e6).toFixed(1) })));
+        if (held) credit.querySelector('button')?.focus();
       }
     }
 
@@ -1144,10 +1154,10 @@
     /* At the end of a chapter the recitation goes on into the next one, when that has a recording. */
     function finished() {
       if (touring) return;
-      const lit = Practice.done() ? ' Today’s lamp is lit.' : '';
+      const lit = Practice.done() ? ' ' + T('Today’s lamp is lit.') : '';
       const onward = deck.audio.first + deck.audio.cues.length - 1;
       if (partOf(onward)) { go(onward, { carry: true }); return; } // the next part has a recording of its own
-      if (deck.audio.first + deck.audio.cues.length - 1 < deck.passages.length) { status('End of the recording. The text continues.' + lit);
+      if (deck.audio.first + deck.audio.cues.length - 1 < deck.passages.length) { status(T('End of the recording. The text continues.') + lit);
         // Those who chant the whole of it read on into the Uttara Bhāga, with the tanpura.
         if (deck.whole && deck.passages[index + 1]?.verse.category === 'uttara') {
           go(index + 1);
@@ -1156,8 +1166,8 @@
         }
         return;
       }
-      if (!deck.next) { status('Recitation complete.' + lit); closeRecitation(); return; }
-      if (!durga.tracks[deck.chapter + 1]) { status('End of the chapter. The next one is to read, with no recording yet.' + lit, ['next', 'Read chapter ' + (deck.chapter + 1)]); Bell.ring(); return; }
+      if (!deck.next) { status(T('Recitation complete.') + lit); closeRecitation(); return; }
+      if (!durga.tracks[deck.chapter + 1]) { status(T('End of the chapter. The next one is to read, with no recording yet.') + lit, ['next', T('Read chapter {n}', { n: deck.chapter + 1 })]); Bell.ring(); return; }
       carryOn = true;
       go(deck.passages.length);
     }
@@ -1301,6 +1311,10 @@
         return;
       }
       const action = button.dataset.stage;
+      if (action === 'more') { $('sheet').showModal(); $('meaningToggle').focus({ preventScroll: true }); return; }
+      // What was chosen under More is seen on the screen behind it.
+      if (button.closest('.stage-more') && action !== 'keep' && !TOOLS.some(tool => tool[0] === action && tool[5])) $('sheet').close();
+      if (action === 'settings') { document.getElementById('settingsDialog').showModal(); return; }
       if (action === 'back') leave();
       if (action === 'retry' && asked) { status('Opening the text…'); if (asked.work === 'durga') show(asked); else loadTexts(); return; }
       if ((action === 'kindle' || action === 'kindle-other') && deck) { kindle(action === 'kindle-other'); return; }
@@ -1475,6 +1489,12 @@
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
       const arrow = event.key.startsWith('Arrow');
       const dialog = document.querySelector('dialog[open]');
+      if (isTv() && open && deck && event.target === $('seek') && /Left|Right/.test(event.key)) {
+        event.preventDefault();
+        event.target.value = event.target.valueAsNumber + (event.key === 'ArrowLeft' ? -10 : 10);
+        event.target.dispatchEvent(new Event('input', { bubbles: true }));
+        return;
+      }
       if (!open || dialog) {
         // Remote navigation through the rest of the app.
         if (isTv() && arrow && !(event.target.matches('input[type="range"]') && /Left|Right/.test(event.key))) {
@@ -1507,12 +1527,7 @@
         else if (idle && event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1); }
         else if (idle && event.key === 'ArrowRight') { event.preventDefault(); go(index + 1); }
         else if (idle && arrow) { event.preventDefault(); main().focus(); }
-        else if (document.activeElement === $('seek') && /Left|Right/.test(event.key)) {
-          event.preventDefault();
-          const seek = $('seek');
-          seek.value = seek.valueAsNumber + (event.key === 'ArrowLeft' ? -10 : 10);
-          seek.dispatchEvent(new Event('input', { bubbles: true }));
-        } else if (arrow) {
+        else if (arrow) {
           event.preventDefault();
           const before = document.activeElement;
           moveFocus(event.key);
@@ -1602,7 +1617,6 @@
         layWay();
         forgetUndo();
         $('heading').textContent = deck.heading;
-        $('pick').innerHTML = deck.passages.map((passage, i) => '<option value="' + i + '">' + escape(passage.title) + (deck.work === 'durga' ? ' of ' + deck.passages.at(-1).title.match(/\d+$/)[0] : '') + (when(i) && ' · ' + when(i)) + '</option>').join('');
         const slot = audioSlot();
         position = 0;
         if (deck.audio) {
@@ -1635,10 +1649,10 @@
       if (carryOn && !card) { carryOn = false; play(); }
     }
 
-    /* Asked once, by a reader who is about to begin: straight to the names, or with the two outer parts. */
+    /* Asked once, of a reader who has chanted before and is about to begin: straight to the names, or with the two outer parts. */
     const bhagaDialog = document.getElementById('bhagaDialog');
     function ask() {
-      if (!open || touring || deck?.work !== 'lalita' || getSettings().bhagasAsked || !getBhagas().length || underway()) return;
+      if (!open || touring || deck?.work !== 'lalita' || !Practice.begun() || getSettings().bhagasAsked || !getBhagas().length || underway()) return;
       if (index > deck.passages.findIndex(passage => passage.id === 'S1') || document.querySelector('dialog[open]')) return;
       bhagaDialog.showModal();
       bhagaDialog.querySelector('button').focus();

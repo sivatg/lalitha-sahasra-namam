@@ -93,8 +93,8 @@ function createDeviReader({ icon, escape, fold, paintOpenings }) {
     if (keepingAll) return '<button type="button" class="button" data-keep-all>Stop saving. ' + left.length + ' left</button>';
     if (!left.length) return '<p class="keep-note">' + icon('check') + ' All ' + all.length + ' chapter recordings are on this device.</p>';
     const size = left.reduce((sum, i) => sum + tracks[i].bytes, 0) / 1e6;
-    return '<button type="button" class="button" data-keep-all>' + icon('download') + (left.length === all.length
-      ? 'Keep the ' + all.length + ' recordings' : 'Keep the other ' + left.length + (left.length > 1 ? ' recordings' : ' recording')) + ', ' + size.toFixed(0) + ' MB</button>';
+    return '<button type="button" class="button" data-keep-all>' + icon('download') + (left.length === all.length ? T('Keep the {n} recordings, {m} MB', { n: all.length, m: size.toFixed(0) }) + '</button>'
+      : 'Keep the other ' + left.length + (left.length > 1 ? ' recordings' : ' recording') + ', ' + size.toFixed(0) + ' MB</button>');
   }
 
   function paintKeepAll() {
@@ -117,10 +117,10 @@ function createDeviReader({ icon, escape, fold, paintOpenings }) {
   /** Which chapters can be heard, said once above the list. */
   function heard() {
     const sung = Object.keys(tracks).map(Number).filter(Boolean).sort((a, b) => a - b);
-    if (!sung.length) return 'All are here to read.';
-    if (sung.length === 13) return 'All can be heard.';
+    if (!sung.length) return T('All are here to read.');
+    if (sung.length === 13) return T('All can be heard.');
     const run = sung.at(-1) - sung[0] === sung.length - 1;
-    return 'All are here to read. ' + (sung.length === 1 ? 'Chapter ' + sung[0] : 'Chapters ' + (run ? sung[0] + ' to ' + sung.at(-1) : sung.join(', '))) + ' can also be heard.';
+    return T('All are here to read.') + ' ' + (run && sung.length > 1 ? T('Chapters {n} to {m} can also be heard.', { n: sung[0], m: sung.at(-1) }) : (sung.length === 1 ? 'Chapter ' + sung[0] : 'Chapters ' + (run ? sung[0] + ' to ' + sung.at(-1) : sung.join(', '))) + ' can also be heard.');
   }
 
   function chapterList() {
@@ -139,8 +139,8 @@ function createDeviReader({ icon, escape, fold, paintOpenings }) {
       '<img class="painting" src="./durga.webp" alt="Durgā seated on a lion beneath a vermilion halo" width="1200" height="800">' +
       Scene.ghat(34, 332) + '</div>' +
       '<div class="ground"><div class="whole is-big">' + Scene.ribbon('durga', mantra ? Scene.position('durga', { chapter: last, passage: Number(mantra) }) : null) +
-      '<p>13 chapters in three parts, called caritas, with 700 mantras. ' + heard() + '</p></div>' +
-      (last ? '<a class="continue" href="#listen/durga/' + last + '"><span><small>Continue at chapter ' + last + (mantra ? ', mantra ' + mantra : '') + '</small><b>' + names[last] + '</b></span>' + icon('arrow') + '</a>' : '') +
+      '<p>' + T('13 chapters in three parts, called caritas, with 700 mantras.') + ' ' + heard() + '</p></div>' +
+      (last ? '<a class="continue" href="#listen/durga/' + last + '"><span><small>' + T('Continue at {place}', { place: mantra ? (Words.tamil() ? T('Chapter {n}, mantra {m}', { n: last, m: mantra }) : 'chapter ' + last + ', mantra ' + mantra) : Words.tamil() ? T('Chapter {n}', { n: last }) : 'chapter ' + last }) + '</small><b>' + names[last] + '</b><i class="folio-go">' + Words.span('Continue') + icon('play') + '</i></span></a>' : '') +
       kept + '<div class="keep-all">' + keepAll() + '</div>' + names.map((_, i) => i ? row(i) : '').join('') +
       '<p class="keep-note" role="status" id="keepNote"></p></div>';
   }
