@@ -1,9 +1,9 @@
 # Remaining work
 
-## P1 · Simple start and the painted folio (built 25 December 2026, not published)
+## P1 · Simple start and the painted folio (published 25 December 2026)
 
-- Built on the branch `simple-start`, on top of `pujagrha`: Home with one question, a chanting screen with four worded controls, Tamil buttons and guide, and a new look. Reasons: `docs/research/painted-folio.md`.
-- Before it goes out: a Tamil reader checks `docs/tamil-labels.md`.
+- Done: Home with one question, a chanting screen with four worded controls, Tamil buttons and guide, and a new look. Reasons: `docs/research/painted-folio.md`.
+- Published before a Tamil reader had checked the words (decided 25 December 2026). Still to do: a Tamil reader checks `docs/tamil-labels.md`.
 - Hand a phone to an older reader, say nothing, and see whether chanting starts. Ask which screen the first one stopped on.
 - Try focus from the sofa on the Shield, and a real Android phone and iPhone.
 - Not built: an option to hide the small numbers in Tamil (க², க³). Tamil for the days sheet, the sources page and the picture captions.
