@@ -39,8 +39,10 @@ BREATHS = {'D1': ('shardulavikridita', [
 # where the second line begins, in seconds, measured in the take.
 RUN_ON = {'D1': 5.41}
 
-# Ślokas sung with another seed because 60 blurs a word: the r of tryakṣarī (123) and the v of parvata (140).
-SEEDS = {'S123': 62, 'S140': 62}
+# Sung with another seed because 60 blurs a word: the first sa of saśaracāpa (Dhyānam 4), the r of
+# tryakṣarī (123), the v of parvata (140) and the r of tryambakā (142).
+# Two seeds are one for each line: 66 sings tryambakā whole but clips the k that opens the śloka, so line 1 stays with 60.
+SEEDS = {'D4': 61, 'S123': 62, 'S140': 62, 'S142': (60, 66)}
 
 def parts(row):
     """A passage with two ślokas is sung as two, each in its own metre. A line-end hyphen is for the eye only."""
@@ -56,6 +58,9 @@ def take(row, text):
 
 def sing(row, text):
     target = take(row, text)
+    if isinstance(seeds := SEEDS.get(row['id']), tuple) and not target.exists():
+        (one, rate), (two, _) = [render(text, dry/f'{hashlib.sha256((text + tail).encode()).hexdigest()[:20]}.flac', None, seed) for seed, tail in zip(seeds, ('', f' {seeds[1]}'))]
+        sf.write(target, np.concatenate([one[:line_starts(one, rate, 1)[0]], two[line_starts(two, rate, 1)[0]:]]), rate)
     if row['id'] not in BREATHS or target.exists(): return render(text, target, METRES.get(row['id']), SEEDS.get(row['id'], 60))
     metre, pieces = BREATHS[row['id']]
     out = []
