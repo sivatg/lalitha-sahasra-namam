@@ -14,7 +14,7 @@
   const SCRIPT_NAME = { tam: 'தமிழ்', dev: 'देवनागरी', tel: 'తెలుగు', iast: 'English' };
   const SCRIPT_SAMPLE = { dev: 'श्रीमाता', iast: 'śrīmātā', tam: 'ஸ்ரீமாதா', tel: 'శ్రీమాతా' };
   const native = window.Capacitor?.isNativePlatform?.();
-  const tv = document.documentElement.classList.contains('tv');
+  const onTv = () => document.documentElement.classList.contains('tv');
   // Most readers of this app read Tamil. A script chosen in the Aa menu is kept.
   const defaults = { script: 'tam', theme: 'sandhya', fontScale: 1, sandhi: true, dualScript: false, partCards: true, bells: true, pitch: 'F', tanpura: .5, bhagas: false, bhagasAsked: false, labels: 'script' };
   const state = { ...defaults, bookmarks: [], chantId: 'D1', hasChanted: false };
@@ -189,10 +189,10 @@
     for (const row of document.querySelectorAll('.folio')) row.hidden = resume && row.dataset.work === work;
     const chapter = devi.last(), mantra = chapter && stage.place('durga/' + chapter), sapta = stage.place('durga/0');
     const here = place => T('You are at {place}', { place: Words.place(place) });
-    // On TV what it is and how long it lasts have a line each, the time smaller and beside a clock.
+    // On TV what it is and how long it lasts have a line each, the time smaller and beside a clock. folio.css shows one form.
     const detail = (id, whole, what, more, clock) => {
-      if (!tv || !what) { $(id).textContent = whole; return; }
-      $(id).innerHTML = '<span>' + escape(what) + '</span><span class="lasts">' + (clock ? '<svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>' : '') + escape(more) + '</span>';
+      if (!what) { $(id).textContent = whole; return; }
+      $(id).innerHTML = '<span class="in-one">' + escape(whole) + '</span><span class="in-two">' + escape(what) + '</span><span class="lasts">' + (clock ? '<svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>' : '') + escape(more) + '</span>';
     };
     // The length is shown once the whole hymn has a recording.
     const sung = Object.values(window.lalitaRecitationCues || {});
@@ -307,7 +307,7 @@
         : tokens.every(token => name.search.includes(token)))
       : passageRows(subset, query);
     $('learnSearch').placeholder = T(filter === 'names' ? 'Search by name, meaning or number' : 'Search verses, meanings or #name');
-    if (tv) $('learnSearch').placeholder = 'Press OK to search by name or number';
+    if (onTv()) $('learnSearch').placeholder = T('Press OK to search by name or number');
     // A thousand rows are too many to walk through.
     $('nameJumps').hidden = filter !== 'names' || Boolean(query);
     for (const button of document.querySelectorAll('[data-filter]')) {
@@ -567,11 +567,13 @@
   });
   Tour.start({ stage });
   $('nameJumps').innerHTML = Array.from({ length: 10 }, (_, i) => '<button type="button" class="button" data-from="' + (i * 100 + 1) + '">' + (i * 100 + 1) + '–' + (i + 1) * 100 + '</button>').join('');
-  if (tv) {
-    $('jumpSearch').placeholder = 'Press OK to type a name, verse or chapter';
+  const setTv = () => {
+    $('jumpSearch').placeholder = T('Press OK to type a name, verse or chapter');
+    $('learnSearch').placeholder = T('Press OK to search by name or number');
     // A website opened on a TV has no pointer and no way back, so there the sources are named, not linked.
     for (const link of document.querySelectorAll('#guide a[href^="http"]')) link.removeAttribute('href');
-  }
+  };
+  if (onTv()) setTv(); else document.addEventListener('tv', setTv, { once: true });
   $('doorsBell').innerHTML = Welcome.bell;
   const setHour = () => { for (const item of document.querySelectorAll('.sky')) item.dataset.hour = Scene.hour(); };
   setHour();

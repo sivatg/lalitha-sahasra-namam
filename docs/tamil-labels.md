@@ -1,6 +1,6 @@
 # Tamil words in the app, to check
 
-252 labels and short notes. They were drafted by Claude and **no Tamil reader has checked them yet**. On 25 December 2026 Claude compared the buttons with Android's own published Tamil, and gave them all one respectful form (தொடங்குக, not தொடங்கு). Please read them as a grandmother opening the app for the first time would.
+254 labels and short notes. They were drafted by Claude and **no Tamil reader has checked them yet**. On 25 December 2026 Claude compared the buttons with Android's own published Tamil, and gave them all one respectful form (தொடங்குக, not தொடங்கு). Please read them as a grandmother opening the app for the first time would.
 
 - Write a better word in the last column, or say the line to change. Words are changed in `words.js`; then run `node scripts/tamil_labels.mjs`.
 - The eight that matter most are on the first screen and the four large buttons: **What would you like to chant, Begin, Choose, Play, Pause, Back, Next, More**.
@@ -290,6 +290,8 @@
 | Verses | ஸ்லோகங்கள் |  | |
 | Dhyānam | தியானம் |  | |
 | Pronunciation and sources | உச்சரிப்பும் ஆதாரங்களும் |  | |
+| Press OK to search by name or number | OK அழுத்தி, நாமம் அல்லது எண்ணைத் தேடுங்கள் |  | |
+| Press OK to type a name, verse or chapter | OK அழுத்தி, நாமம், ஸ்லோகம் அல்லது அத்தியாயத்தை எழுதுங்கள் |  | |
 | Search by name, meaning or number | நாமம், பொருள் அல்லது எண் |  | |
 | Search verses, meanings or #name | ஸ்லோகம், பொருள் அல்லது #நாமம் |  | |
 

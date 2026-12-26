@@ -10,6 +10,7 @@
     // Reaching a search field must not open the on-screen keyboard, which would take over the arrow keys.
     for (const field of document.querySelectorAll('input[type="search"]')) field.readOnly = true;
     window.Practice?.render();
+    document.dispatchEvent(new Event('tv')); // the app learns this a moment after the first drawing
   };
   if (new URLSearchParams(location.search).has('tv')) markTv();
   plugin?.device().then(info => {

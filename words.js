@@ -245,6 +245,8 @@ window.Words = (() => {
     'Verses': 'ஸ்லோகங்கள்',
     'Dhyānam': 'தியானம்',
     'Pronunciation and sources': 'உச்சரிப்பும் ஆதாரங்களும்',
+    'Press OK to search by name or number': 'OK அழுத்தி, நாமம் அல்லது எண்ணைத் தேடுங்கள்',
+    'Press OK to type a name, verse or chapter': 'OK அழுத்தி, நாமம், ஸ்லோகம் அல்லது அத்தியாயத்தை எழுதுங்கள்',
     'Search by name, meaning or number': 'நாமம், பொருள் அல்லது எண்',
     'Search verses, meanings or #name': 'ஸ்லோகம், பொருள் அல்லது #நாமம்',
     // Help and settings
