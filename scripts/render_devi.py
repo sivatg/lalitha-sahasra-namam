@@ -29,14 +29,14 @@ def whole_lines(voice, text):
         return np.concatenate(out[:-1])
     return stitch
 
-def render(text, target, meter=None):
+def render(text, target, meter=None, seed=60):
     global renderer
     if not target.exists():
         if renderer is None:
             renderer = Renderer(str(vg/'models/mlx'))
         meter = meter or detect_meter_key(text) or ('anushtubh' if len(text)<90 else 'vasantatilaka')
         renderer._stitch = whole_lines(renderer, text)
-        rate, wave = renderer.render_one(text,meter,seed=60,no_sandhi=False)
+        rate, wave = renderer.render_one(text,meter,seed=seed,no_sandhi=False)
         if not np.isfinite(wave).all() or np.std(wave)<.012 or len(wave)<rate*.45:
             raise ValueError(target)
         temp = target.with_suffix('.part.flac')

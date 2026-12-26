@@ -24,6 +24,10 @@ Sung again on 25 December 2026 and chosen by ear over the old take. Same voice, 
 
 ## Found afterwards, 25 December 2026
 
-Both takes leave out **saumyāṃ**, the first word of line 4: the voice starts at *ratnaghaṭastha*. An outside review (agy) heard it, and the sound confirms it: there is no "s" at the start of that line. Of the 77 lines in the Lalitā recording that open with s, ś or ṣ, this is the only clear miss; Dhyānam 3 line 4 and śloka 115 open weakly and are to be heard.
+Both takes leave out **saumyāṃ**, the first word of line 4: the voice starts at *ratnaghaṭastha*. An outside review (agy) found it in a machine transcript of the recording, and the sound confirms it: there is no "s" at the start of that line. Of the 77 lines in the Lalitā recording that open with s, ś or ṣ, this is the only clear miss; Dhyānam 3 line 4 and śloka 115 open weakly and are to be heard.
 
-A listener also found that the verse does not breathe where it should. Lines 1 and 2 were sent to the voice as one piece of 38 syllables, and the voice rests only between pieces. The new recording rests after *trinayanāṃ* (the caesura after 12 syllables) and briefly at the end of the printed line, after *sphurat*. The reviewer decides whether it replaces the present take.
+A listener also found that the verse does not breathe where it should. Lines 1 and 2 were sent to the voice as one piece of 38 syllables, and the voice rests only between pieces. The new recording rests after *trinayanāṃ* (the caesura after 12 syllables) and briefly at the end of the printed line, after *sphurat*. Pieces, seeds and rests are in `BREATHS` in `scripts/render_lalita.py`.
+
+- Newest take: `Archive/dry/lalita/42cb9614c3dc6487acd0.flac`
+
+**How it was checked.** agy does not hear sound: it is given an automatic transcript. Five takes of line 4 were transcribed without saying which was which. Only two had a clear m in *parāmambikām*, and the spectra show the longest nasal in the same two; one of those (seed 65) is used. The transcript of the finished verse matches the text in every syllable. A second model wrote श for ष in *caṣakaṃ*, which a transcript cannot settle. No teacher has listened.

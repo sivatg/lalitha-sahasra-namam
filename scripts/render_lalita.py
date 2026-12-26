@@ -7,6 +7,7 @@
 Dry passages stay in Archive/dry/lalita and are reused, so it can be stopped and run again.
 Nothing in audio/ changes until --use, which moves the recording and recitation-cues.js together."""
 import hashlib, json, subprocess, sys, tempfile
+from pathlib import Path
 import numpy as np
 import soundfile as sf
 from render_devi import SA, archive, mixer, render, root, detect_meter_key
@@ -27,9 +28,16 @@ review.mkdir(parents=True, exist_ok=True)
 # Dhyānam 2 (Mālabhāriṇī) or 4 (Pṛthvī), so they borrow the nearest and need a listener's judgement. S1 opens with Oṃ.
 METRES = {'D2': 'drutavilambita', 'D3': 'sragdhara', 'D4': 'shardulavikridita', 'S1': 'anushtubh'}
 
-# A line that ends in a hyphen runs on into the next, so the two are sung as one breath. There is no silence to find the
-# second line by: this is where it begins, in seconds, measured in the take (the release of the tt in sphurat-tārā).
-RUN_ON = {'D1': 4.55}
+# The engine rests only between the pieces it is given. Dhyānam 1 is sung in shorter pieces, each with its seed and the
+# rest after it in seconds: at the caesura of line 1, briefly inside the compound where the printed line ends, then at
+# the half-verse. The last line has its own seed: 60 leaves out saumyāṃ, and 61 blurs the m of parām (docs/research/dhyanam-1.md).
+BREATHS = {'D1': ('shardulavikridita', [
+    ('सिन्दूरारुणविग्रहां त्रिनयनां', 60, .24), ('माणिक्यमौलिस्फुरत्', 60, .36), ('तारानायकशेखरां स्मितमुखीमापीनवक्षोरुहाम्', 60, .8),
+    ('पाणिभ्यामलिपूर्णरत्नचषकं रक्तोत्पलं बिभ्रतीं', 60, .55), ('सौम्यां रत्नघटस्थरक्तचरणां ध्यायेत्परामम्बिकाम्', 65, 0)])}
+
+# A line that ends in a hyphen runs on into the next. The rest there is too short to be found as a line break, so this is
+# where the second line begins, in seconds, measured in the take.
+RUN_ON = {'D1': 5.41}
 
 def parts(row):
     """A passage with two ślokas is sung as two, each in its own metre. A line-end hyphen is for the eye only."""
@@ -37,6 +45,23 @@ def parts(row):
     if row['category'] == 'dhyanam' or len(lines) == 2: return ['\n'.join(lines)]
     if len(lines) != 4: raise ValueError(row['id'])
     return ['\n'.join(lines[:2]), '\n'.join(lines[2:])]
+
+def take(row, text):
+    """Where a passage's recording is kept. One sung in shorter pieces is named by its pieces, apart from the older take."""
+    name = json.dumps(BREATHS[row['id']], ensure_ascii=False) if row['id'] in BREATHS else text
+    return dry/f'{hashlib.sha256(name.encode()).hexdigest()[:20]}.flac'
+
+def sing(row, text):
+    target = take(row, text)
+    if row['id'] not in BREATHS or target.exists(): return render(text, target, METRES.get(row['id']))
+    metre, pieces = BREATHS[row['id']]
+    out = []
+    for piece, seed, rest in pieces:
+        with tempfile.TemporaryDirectory() as tmp: wave, rate = render(piece, Path(tmp)/'piece.flac', metre, seed)
+        out += [wave * (.135 / np.std(wave)), np.zeros(int(rate * rest), np.float32)]
+    wave = np.concatenate(out)
+    sf.write(target, wave * min(1, .94 / np.abs(wave).max()), rate)
+    return sf.read(target, dtype='float32')
 
 def line_starts(wave, rate, wanted):
     """The engine joins lines with digital silence. The end of each silence is where the next line starts."""
@@ -48,23 +73,22 @@ if sys.argv[1:] == ['--check']:
     from collections import Counter
     print(Counter((row['category'], detect_meter_key(text)) for row in rows for text in parts(row)))
     print('unknown metre', [r['id'] for r in rows for t in parts(r) if not detect_meter_key(t) and r['id'] not in METRES])
-    print('ready', sum((dry/f'{hashlib.sha256(t.encode()).hexdigest()[:20]}.flac').exists() for r in rows for t in parts(r)), 'of', sum(len(parts(r)) for r in rows))
+    print('ready', sum(take(r, t).exists() for r in rows for t in parts(r)), 'of', sum(len(parts(r)) for r in rows))
     sys.exit()
 
 if sys.argv[1:] == ['--ready']:
-    done, everything = [], all((dry/f'{hashlib.sha256(t.encode()).hexdigest()[:20]}.flac').exists() for r in rows for t in parts(r))
+    done, everything = [], all(take(r, t).exists() for r in rows for t in parts(r))
     for row in rows:
         if row['category'] == 'dhyanam' and not everything: continue
-        if not all((dry/f'{hashlib.sha256(t.encode()).hexdigest()[:20]}.flac').exists() for t in parts(row)): break
+        if not all(take(row, t).exists() for t in parts(row)): break
         done.append(row)
     rows = done
 
 # The names come first, so the longest-awaited part is ready soonest. The Dhyānam verses are sung last and placed first.
 for row in sorted(rows, key=lambda row: row['category'] == 'dhyanam'):
     for text in parts(row):
-        target = dry/f'{hashlib.sha256(text.encode()).hexdigest()[:20]}.flac'
-        if target.exists(): continue
-        wave, rate = render(text, target, METRES.get(row['id']))
+        if take(row, text).exists(): continue
+        wave, rate = sing(row, text)
         print(row['id'], round(len(wave) / rate, 2), flush=True)
 
 segments, cues, unclear, at = [], {}, [], 0
@@ -72,7 +96,7 @@ for row in rows:
     marks, clear = [at], True
     pieces = parts(row)
     for n, text in enumerate(pieces):
-        wave, rate = render(text, dry/f'{hashlib.sha256(text.encode()).hexdigest()[:20]}.flac')
+        wave, rate = sing(row, text)
         starts = line_starts(wave, rate, text.count('\n'))
         clear = clear and starts is not None
         if n: marks.append(at)
