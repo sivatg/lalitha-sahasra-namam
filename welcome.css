@@ -76,7 +76,6 @@ dialog.welcome { position: fixed; inset: 0; width: 100%; height: 100dvh; max-wid
 .welcome-panel { position: relative; z-index: 1; overflow-y: auto; max-height: 68dvh; margin-top: -26px; padding: 24px 18px calc(18px + env(safe-area-inset-bottom)); border-radius: 0; background: var(--paper); }
 .welcome-in { display: grid; gap: 14px; max-width: 520px; margin: auto; }
 .welcome-panel h2 { font-size: 1.75rem; } .welcome-panel p { color: var(--muted); } .welcome-panel .button { min-height: 54px; border-radius: var(--r); font-size: 1rem; }
-.welcome-problem:empty { display: none; }
 .welcome .when { display: flex; align-items: center; justify-content: space-between; gap: 14px; } .when select { font: 700 1.35rem/1 var(--display-font); min-height: 56px; padding-inline: 16px; }
 
 .doors { position: absolute; inset: 0; z-index: 2; perspective: 1500px; pointer-events: none; }

@@ -21,3 +21,9 @@ Sung again on 25 December 2026 and chosen by ear over the old take. Same voice, 
 
 - New take: `Archive/dry/lalita/f94c12adf2ab069adc16.flac`
 - Old take, kept: `Archive/dry/lalita/d61ed999441338624985.flac`
+
+## Found afterwards, 25 December 2026
+
+Both takes leave out **saumyāṃ**, the first word of line 4: the voice starts at *ratnaghaṭastha*. An outside review (agy) heard it, and the sound confirms it: there is no "s" at the start of that line. Of the 77 lines in the Lalitā recording that open with s, ś or ṣ, this is the only clear miss; Dhyānam 3 line 4 and śloka 115 open weakly and are to be heard.
+
+A listener also found that the verse does not breathe where it should. Lines 1 and 2 were sent to the voice as one piece of 38 syllables, and the voice rests only between pieces. The new recording rests after *trinayanāṃ* (the caesura after 12 syllables) and briefly at the end of the printed line, after *sphurat*. The reviewer decides whether it replaces the present take.

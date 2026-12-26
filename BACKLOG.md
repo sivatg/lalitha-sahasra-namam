@@ -24,6 +24,7 @@
 ## P0 · Durgā Saptaśatī audio (paused)
 
 - Published: chapters 1–4 and Saptaślokī. Chapters 5–13: the owner starts them by hand (decided 25 December 2026) with `./scripts/render_chapters.sh 5 6 7 8 9 10 11 12 13`. When they are ready, raise `scripts/durga-up-to.txt` and run `./scripts/publish_recordings.sh`. Finished passages in `Archive/dry/devi/` are reused.
+- Dhyānam 1 is being sung again: the present take leaves out *saumyāṃ* in line 4 and runs lines 1 and 2 together (docs/research/dhyanam-1.md). Dhyānam 2, 3 and 4 were heard and accepted on 25 December 2026. Still to do: a listening check that no other line loses its opening word.
 - Done 25 December 2026: the whole Lalitā recitation, with the Pūrva Bhāga and Uttara Bhāga. No recitation teacher has reviewed any recording. Dhyānam 2 and 4, whose metres the engine has no model for, are final for now (decided 25 December 2026). The final “k” of Durgā 1.48 is soft, but it is there.
 - Recordings are published as they finish, without a listening step (decided 25 December 2026). `audio/lalita.mp3` is 22.9 MB, close to Cloudflare’s 25 MiB limit for one file.
 - Keep the dry passages, and check each rendered passage and chapter mix before publishing.
