@@ -25,10 +25,10 @@ window.Tour = (() => {
     way: { at: LALITA, find: onStage('way'), icon: 'lotus', title: 'See how far you have come', note: 'An arch fills as you go through Lalitā', ask: 'The flame climbs as you chant. {Tap} the arch to go to another śloka.', done: 'Each dot on the arch begins a hundred names.', blind: 'As you chant Lalitā, a flame climbs an arch. Hold the phone upright to see it.' },
     pace: { at: LALITA, find: onStage('rate'), icon: 'chant', title: 'Set the pace', note: 'Slower to learn, and the tanpura as soft as you like', ask: '{Tap} here for the pace of the voice and the volume of the tanpura.', done: 'The pitch stays the same at every pace.' },
     repeat: { at: SAPTA, find: onStage('repeat'), icon: 'repeat', title: 'Repeat to learn', note: 'One passage, again and again', ask: '{Tap} repeat, and this passage plays until you know it.', done: 'It will repeat. The same button changes it or turns it off.' },
-    hide: { at: SAPTA, find: onStage('hideToggle'), icon: 'eye', title: 'Chant from memory', note: 'Hide the words and check yourself', ask: '{Tap} Hide text, then chant.', done: 'The words are hidden. The same button brings them back.', touch: ' Tap the verse to peek.' },
+    hide: { at: SAPTA, find: onStage('hideToggle'), icon: 'eye', title: 'Chant from memory', note: 'Hide the words and check yourself', ask: '{Tap} Hide, then chant.', done: 'The words are hidden. The same button brings them back.', touch: ' Tap the verse to peek.' },
     durga: { at: '#durga', find: '#durga .sitting, #durga .chapter', icon: 'durga', title: 'Durgā Saptaśatī', note: 'Thirteen chapters, with English from 1904', ask: 'All thirteen chapters are here, to read a part at a time. The first ones can be heard.' },
     meaning: { at: LALITA, find: onStage('meaningToggle'), icon: 'book', look: true, title: 'Read the meaning', note: 'R. Ananthakrishna Sastry’s English, from 1925', ask: '{Tap} Meaning.', done: 'The English is with the verse. The same button puts it away.' },
-    names: { at: '#learn', find: '#library .search-field', icon: 'search', title: 'Look up a name', note: 'By name, meaning or number', on: 'input', ask: 'Search all thousand names here. Try 1000, or lotus.', done: 'Choose any name to read about it.' },
+    names: { at: '#learn', find: '#library .search-field', icon: 'search', title: 'Look up a name', note: 'By name, meaning or number', on: 'input', ask: isTv() ? 'Press OK to type, and search all thousand names. Try 1000, or lotus.' : 'Search all thousand names here. Try 1000, or lotus.', done: 'Choose any name to read about it.' },
     save: { at: LALITA, find: onStage('saveToggle'), icon: 'bookmark', title: 'Save a verse', note: 'Keep the ones you love together', ask: '{Tap} Save to keep this verse.', done: 'Saved verses are in Names, under Saved. The same button takes one off.' },
     script: { at: LALITA, find: '#stage .script-button', icon: 'list', title: 'Change the script', note: 'Tamil, Devanagari, Telugu or English letters', ask: '{Tap} here to choose the script you read.', done: 'This button is at the top of every screen.' },
     bhaga: { open: 'bhagaDialog', icon: 'flowers', title: 'Pūrva and Uttara Bhāga', note: 'Chant Lalitā with both, or go straight to the names' },
@@ -50,9 +50,8 @@ window.Tour = (() => {
 
   function see(name) { if (saved.seen[name]) return; saved.seen[name] = 1; store(); count(); }
   function count() {
-    const list = all(), seen = list.filter(name => saved.seen[name]).length;
     const slot = $('tourCount');
-    if (slot) slot.textContent = seen ? seen + ' of ' + list.length + ' tried' : 'A guide to everything in the app';
+    if (slot) slot.textContent = 'A short guide';
   }
 
   /* ---------- the list ---------- */
@@ -261,7 +260,7 @@ window.Tour = (() => {
   }
   function tell(before) {
     const { box, step } = practice, now = PRESSES[step];
-    box.querySelector('.remote-say').innerHTML = (before ? before + ' ' : '') + (now ? '<b>' + now[1] + '.</b>' : 'When the controls fade, press up to see them again. Back takes you out.');
+    box.querySelector('.remote-say').innerHTML = (before ? before + ' ' : '') + (now ? '<b>' + now[1] + '.</b>' : 'Left and right turn the verse while the controls are hidden. Press up to see the controls, then the arrows move between them. Back takes you out.');
     for (const key of box.querySelectorAll('[data-key]')) key.classList.toggle('want', key.dataset.key === now?.[0]);
   }
   function trying(event) {
@@ -269,7 +268,11 @@ window.Tour = (() => {
     const { box, ready } = practice;
     if (!box.isConnected || !box.closest('dialog')?.open) { practice = null; return false; }
     const { key } = event;
-    if (document.activeElement !== box.querySelector('.remote') || !['ArrowLeft', 'ArrowRight', 'Enter'].includes(key) || practice.step >= PRESSES.length) return false;
+    const pad = box.querySelector('.remote'), held = document.activeElement === pad;
+    // Up has nowhere to go from the remote. Left and Right count from any button here, and bring the remote back.
+    if (held && key === 'ArrowUp') { event.preventDefault(); event.stopImmediatePropagation(); return true; }
+    if (!(/^Arrow(Left|Right)$/.test(key) || (held && key === 'Enter')) || practice.step >= PRESSES.length) return false;
+    if (!held) pad.focus({ preventScroll: true });
     event.preventDefault();
     event.stopImmediatePropagation();
     if (event.repeat) return true;

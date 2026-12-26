@@ -28,7 +28,8 @@ function createDeviReader({ icon, escape, fold, paintOpenings }) {
       : i ? chapters[i].at(-1).n + ' mantras' : 'Seven verses'];
     const count = tracks[i]?.cues.length - 1;
     const minutes = count ? Math.round(tracks[i].cues.at(-1) / 60) : 0;
-    if (count) parts.push(count === chapters[i].length ? 'recording ' + (minutes || 1) + '\u00a0min' : 'recording of 1\u2060–\u2060' + chapters[i][count - 1].n.split('-').at(-1));
+    if (!count) parts.push('to\u00a0read');
+    else parts.push(count === chapters[i].length ? (minutes || 1) + '\u00a0min' : 'recording of 1\u2060–\u2060' + chapters[i][count - 1].n.split('-').at(-1));
     return parts.join(', ');
   }
 
@@ -93,7 +94,7 @@ function createDeviReader({ icon, escape, fold, paintOpenings }) {
     if (!left.length) return '<p class="keep-note">' + icon('check') + ' All ' + all.length + ' chapter recordings are on this device.</p>';
     const size = left.reduce((sum, i) => sum + tracks[i].bytes, 0) / 1e6;
     return '<button type="button" class="button" data-keep-all>' + icon('download') + (left.length === all.length
-      ? 'Keep all ' + all.length + ' recordings' : 'Keep the other ' + left.length + (left.length > 1 ? ' recordings' : ' recording')) + ', ' + size.toFixed(0) + ' MB</button>';
+      ? 'Keep the ' + all.length + ' recordings' : 'Keep the other ' + left.length + (left.length > 1 ? ' recordings' : ' recording')) + ', ' + size.toFixed(0) + ' MB</button>';
   }
 
   function paintKeepAll() {
@@ -113,6 +114,15 @@ function createDeviReader({ icon, escape, fold, paintOpenings }) {
     if (focused) root.querySelector('[data-keep="' + i + '"]').focus();
   });
 
+  /** Which chapters can be heard, said once above the list. */
+  function heard() {
+    const sung = Object.keys(tracks).map(Number).filter(Boolean).sort((a, b) => a - b);
+    if (!sung.length) return 'All are here to read.';
+    if (sung.length === 13) return 'All can be heard.';
+    const run = sung.at(-1) - sung[0] === sung.length - 1;
+    return 'All are here to read. ' + (sung.length === 1 ? 'Chapter ' + sung[0] : 'Chapters ' + (run ? sung[0] + ' to ' + sung.at(-1) : sung.join(', '))) + ' can also be heard.';
+  }
+
   function chapterList() {
     const row = i => (divisions[i] ? '<h2 class="division">' + divisions[i][0] + '<small>' + divisions[i][1] + '</small></h2>' : '') +
       '<div class="chapter"><a href="#listen/durga/' + i + '" class="sitting"><img src="./art/s-durga-' + thumbs[i] + '.jpg" alt="" loading="lazy" width="62" height="62">' +
@@ -129,8 +139,8 @@ function createDeviReader({ icon, escape, fold, paintOpenings }) {
       '<img class="painting" src="./durga.webp" alt="Durgā seated on a lion beneath a vermilion halo" width="1200" height="800">' +
       Scene.ghat(34, 332) + '</div>' +
       '<div class="ground"><div class="whole is-big">' + Scene.ribbon('durga', mantra ? Scene.position('durga', { chapter: last, passage: Number(mantra) }) : null) +
-      '<p>13 chapters in three caritas, 700 mantras, drawn to scale.</p></div>' +
-      (last ? '<a class="continue" href="#listen/durga/' + last + '"><span><small>Continue at chapter ' + last + (mantra ? ', mantra ' + mantra : '') + '</small><b>' + names[last] + '</b></span>' + icon('play') + '</a>' : '') +
+      '<p>13 chapters in three parts, called caritas, with 700 mantras. ' + heard() + '</p></div>' +
+      (last ? '<a class="continue" href="#listen/durga/' + last + '"><span><small>Continue at chapter ' + last + (mantra ? ', mantra ' + mantra : '') + '</small><b>' + names[last] + '</b></span>' + icon('arrow') + '</a>' : '') +
       kept + '<div class="keep-all">' + keepAll() + '</div>' + names.map((_, i) => i ? row(i) : '').join('') +
       '<p class="keep-note" role="status" id="keepNote"></p></div>';
   }
@@ -157,7 +167,7 @@ function createDeviReader({ icon, escape, fold, paintOpenings }) {
   root.addEventListener('click', async event => {
     if (event.target.closest('[data-keep-all]')) {
       const list = Object.keys(tracks).map(Number).filter(i => i && !Recordings.isKept(i));
-      const note = message => { const el = document.getElementById('keepNote'); if (el) el.textContent = message; };
+      const note = message => { const el = document.getElementById('keepNote'); if (el) { el.textContent = message; root.querySelector('.keep-all').after(el); } };
       if (keepingAll) { keepingAll = false; list.forEach(Recordings.cancel); paintKeepAll(); return; }
       keepingAll = true;
       paintKeepAll();
@@ -175,7 +185,13 @@ function createDeviReader({ icon, escape, fold, paintOpenings }) {
     const button = event.target.closest('[data-keep]');
     if (button) {
       const i = Number(button.dataset.keep);
-      const note = message => { const el = document.getElementById('keepNote'); if (el) el.textContent = message; };
+      // Said under the chapter it is about, not at the far end of the list.
+      const note = message => {
+        const el = document.getElementById('keepNote');
+        if (!el) return;
+        el.textContent = message;
+        if (message) root.querySelector('[data-keep="' + i + '"]')?.closest('.chapter').after(el);
+      };
       note('');
       if (Recordings.progress(i) !== null) Recordings.cancel(i);
       else if (Recordings.isKept(i)) { await Recordings.remove(i); note('Chapter ' + i + ' recording removed from this device.'); }

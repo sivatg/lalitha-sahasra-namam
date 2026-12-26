@@ -2,7 +2,7 @@
 dialog.finish { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border-radius: 0; overflow: hidden; background: #070a14; color: #f4e9d0; box-shadow: none; outline: none; touch-action: none; user-select: none; -webkit-user-select: none; }
 .finish.over-shrine, .finish.over-shrine::backdrop { background: none; }
 .finish::backdrop { background: #070a14; }
-.closing :is(.stage-main, .stage-top, .shrine-acts, .stage-art) { visibility: hidden; }
+.closing :is(.stage-main, .stage-top, .shrine-acts, .stage-art, .stage-meaning) { visibility: hidden; }
 .finish-night { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 34%, #4a2a18, #070a14 70%); }
 .finish-picture { position: absolute; left: 50%; top: 32%; width: min(86vw, 52dvh, 620px); transform: translate(-50%, -50%); border-radius: 16px; }
 .finish-words { position: absolute; z-index: 2; inset: auto 0 0; display: grid; justify-items: center; gap: 12px; padding: 96px 24px calc(34px + env(safe-area-inset-bottom)); text-align: center; background: linear-gradient(transparent, rgba(4,7,16,.82) 34%, rgba(4,7,16,.95)); }

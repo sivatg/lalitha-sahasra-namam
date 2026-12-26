@@ -248,7 +248,8 @@ main > :is(#home, #durga) { max-width: none; padding: 0; }
 dialog { width: min(560px, calc(100% - 28px)); max-height: 88dvh; overflow: auto; padding: 20px; border: 0; border-radius: 28px; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 24px 80px rgba(0,0,0,.5); }
 dialog::backdrop { background: rgba(6,8,16,.66); }
 @media (max-width: 699px) { dialog { width: 100%; max-width: none; margin: auto 0 0; border-radius: 28px 28px 0 0; padding-bottom: calc(20px + env(safe-area-inset-bottom)); } }
-.dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+/* The name of a sheet and its way out stay in sight while the sheet scrolls. */
+.dialog-heading { position: sticky; z-index: 2; top: -20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: -20px -20px 12px; padding: 14px 14px 8px 20px; background: var(--surface); }
 .dialog-heading h2 { font-size: 1.7rem; line-height: 1.35; }
 .eyebrow { color: var(--accent); font-size: .88rem; font-weight: 600; }
 dialog .search-field { width: 100%; }
@@ -264,7 +265,7 @@ dialog .search-field { width: 100%; }
 .settings input[type="checkbox"]::after { content: ""; position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--muted); transition: transform 200ms var(--ease), background-color 200ms; }
 .settings input[type="checkbox"]:checked { background: var(--accent); }
 .settings input[type="checkbox"]:checked::after { transform: translateX(20px); background: var(--surface); }
-.sample { display: grid; place-content: center; min-height: 118px; margin-bottom: 14px; padding: 12px; border-radius: 20px; background: var(--paper); text-align: center; font-size: calc(1.6rem * var(--reading-scale)); line-height: 1.5; }
+.sample { display: grid; place-content: center; min-height: 118px; margin-block: 14px; padding: 12px; border-radius: 20px; background: var(--paper); text-align: center; font-size: calc(1.6rem * var(--reading-scale)); line-height: 1.5; }
 .sample .companion { display: block; font-size: .62em; color: var(--muted); }
 .settings input[type="range"] { min-width: 0; height: 44px; }
 .offline-info { padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
@@ -272,7 +273,7 @@ dialog .search-field { width: 100%; }
 .meaning-gloss { color: var(--accent); font: 400 1.25rem/1.4 var(--display-font); margin-bottom: 8px; }
 .word-breaks { margin-top: 12px; font-size: 1.1rem; }
 .word-list { margin: 12px 0 8px; }
-.word-list > div { display: grid; grid-template-columns: minmax(30%, 7rem) 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.word-list > div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
 .word-list dd { margin: 0; color: var(--muted); }
 .credit { color: var(--muted); font-size: .86rem; }
 
@@ -297,7 +298,7 @@ dialog .search-field { width: 100%; }
   html:not(.tv) .header-inner { gap: 2px; padding: 8px 8px 8px calc(8px + env(safe-area-inset-left)); }
   html:not(.tv) .brand { display: none; }
   html:not(.tv) .primary-nav { gap: 2px; }
-  html:not(.tv) .primary-nav a { flex-direction: column; justify-content: center; height: 52px; gap: 2px; padding: 0; font-size: .7rem; }
+  html:not(.tv) .primary-nav a { flex-direction: column; justify-content: center; height: 52px; gap: 2px; padding: 0; font-size: .75rem; }
   html:not(.tv) .header-actions { flex-direction: column; }
   .sky { padding: 12px 16px 40px; }
   .sky .invocation, #durga .sky .invocation { font-size: 1.3rem; margin-bottom: 8px; }
@@ -309,6 +310,7 @@ dialog .search-field { width: 100%; }
 /* ---------- TV: ten-foot view with overscan margins ---------- */
 .tv .header-inner { padding: 27px 8px; }
 .tv .brand { margin-bottom: 4px; }
+.tv .primary-nav a { font-size: .86rem; } .tv .keep { font-size: .86rem; }
 .tv .ground { padding: 27px 44px 27px 24px; }
 .tv main > :is(#library, #guide) { padding: 27px 48px; }
 .tv .ground h2 { margin: 14px 2px 8px; }
@@ -363,3 +365,16 @@ dialog .search-field { width: 100%; }
 @keyframes breathe { from { transform: scale(.94); opacity: .8; } to { transform: scale(1.1); opacity: 1; } }
 @keyframes settle { from { opacity: 0; transform: translateY(8px); } }
 @keyframes fade { from { opacity: 0; } }
+
+/* Search, before anything is typed */
+.jump-try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 2px 10px; }
+.jump-try span { color: var(--muted); font-size: .92rem; } .jump-try .button { min-height: 44px; padding-inline: 16px; font-weight: 500; }
+.library-credit { margin: 0 4px 10px; }
+@media (max-width: 380px) { .brand { gap: 7px; font-size: 1.12rem; } .brand span { white-space: nowrap; } .brand-mark { width: 26px; height: 26px; } .header-inner { padding-left: 12px; } .header-actions .script-button { padding-inline: 8px; } }
+.name-jumps { display: flex; gap: 8px; margin: 0 -16px 12px; padding: 2px 16px; overflow-x: auto; scrollbar-width: none; } .name-jumps .button { flex: none; min-height: 44px; padding-inline: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+@media (min-width: 700px) { .name-jumps { flex-wrap: wrap; margin-inline: 0; padding-inline: 2px; } }
+/* What the remote moves to must not stop under a heading or a row of buttons that stays in place. */
+dialog { scroll-padding-block: 74px 20px; } #meaningDialog { scroll-padding-bottom: 92px; }
+#settingsDialog .script-choice { min-height: 64px; gap: 2px; padding: 10px 14px; } #settingsDialog .script-choice small { display: none; } #settingsDialog .script-choice > .script { font-size: 1.25rem; }
+#settingsDialog .sample { min-height: 84px; }
+.aside-card p a:not([href]) { color: inherit; text-decoration: none; }

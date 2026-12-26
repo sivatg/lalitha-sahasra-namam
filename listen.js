@@ -188,7 +188,17 @@
   function candidates() {
     return [...focusScope().querySelectorAll(FOCUSABLE)].filter(el =>
       el.offsetParent !== null || getComputedStyle(el).position === 'fixed')
-      .filter(el => !el.closest('[inert], .skip-link') && el.tabIndex >= 0 && el.getClientRects().length);
+      .filter(el => !el.closest('[inert], .skip-link, .tv .brand') && el.tabIndex >= 0 && el.getClientRects().length)
+      .filter(inSight);
+  }
+
+  /** On the recitation screen a verse or name scrolled out of its pane lies, unseen, behind the controls. In a pane that
+      holds the focus, the next one along can be scrolled to. */
+  function inSight(el) {
+    const pane = el.closest('.stage-reading, #stage > .stage-meaning');
+    if (!pane || pane.contains(document.activeElement)) return true;
+    const box = pane.getBoundingClientRect(), at = el.getBoundingClientRect();
+    return at.bottom > box.top + 8 && at.top < box.bottom - 8;
   }
 
   function focusFirst() {
@@ -208,13 +218,20 @@
     const items = candidates();
     const current = document.activeElement;
     if (!items.includes(current)) { focusFirst(); return; }
+    // The long scroll of all the text is walked verse by verse. Left and Right leave it for the controls.
+    if (current.matches('.stage-item')) {
+      const list = [...current.parentElement.querySelectorAll('.stage-item')], at = list.indexOf(current);
+      const next = /Up|Down/.test(key) ? list[at + (key === 'ArrowUp' ? -1 : 1)] : null;
+      if (next) { next.focus({ preventScroll: true }); next.scrollIntoView({ block: 'center' }); return; }
+      if (!/Up/.test(key)) { document.querySelector('#stage [data-el="play"], #stage [data-el="onward"]')?.focus(); return; }
+    }
     const from = current.getBoundingClientRect();
     const horizontal = key === 'ArrowLeft' || key === 'ArrowRight';
     const sign = key === 'ArrowLeft' || key === 'ArrowUp' ? -1 : 1;
     const centre = rect => [rect.left + rect.width / 2, rect.top + rect.height / 2];
     const [x, y] = centre(from);
     const scope = focusScope();
-    let choices = items.filter(item => item !== current);
+    let choices = items.filter(item => item !== current && item.getAttribute('aria-disabled') !== 'true');
     if (scope === document.body) {
       // The menu and the page are separate columns. Up and Down stay inside one, Left and Right cross over.
       const menu = inMenu(current);
@@ -224,7 +241,8 @@
       else if (sign < 0) {
         const beside = same.filter(item => {
           const rect = item.getBoundingClientRect();
-          return rect.right <= from.left + 4 && rect.top < from.bottom && rect.bottom > from.top;
+          // Beside it, or a wide row that this control stands on, as "I chanted today" does.
+          return (rect.right <= from.left + 4 || (rect.left < from.left - 4 && rect.right >= from.right)) && rect.top < from.bottom && rect.bottom > from.top;
         });
         if (beside.length) choices = beside;
         else {
@@ -268,7 +286,7 @@
 
   /* ---------- stage ---------- */
 
-  window.createListenStage = ({ paintOpenings, icon, indic, escape, getVerses, getBhagas, chooseBhagas, getSettings, passageTitle, lalita, devi }) => {
+  window.createListenStage = ({ paintOpenings, paintScripts, textsFailed, loadTexts, icon, indic, escape, getVerses, getBhagas, chooseBhagas, getSettings, passageTitle, lalita, devi }) => {
     const stage = document.getElementById('stage');
     const $ = name => stage.querySelector('[data-el="' + name + '"]');
     const behind = () => [document.querySelector('.site-header'), document.getElementById('mainContent'),
@@ -285,6 +303,7 @@
     let repeat = 0, direction = 1, lastRoute = null, hidden = false, listKey = '', rate = saved.rate > 0 ? paceNear(saved.rate) : 1;
     let card = null, cardTimer = 0, entering = 0, carryOn = false, voiceless = false;
     let arriving = null, begun = false; // the tanpura is sounding and the voice is about to enter; this recording has been started
+    let asked = null; // the route last asked for, to try again when its text could not be loaded
     let touring = false; // the guide is showing the controls: nothing is saved, counted or hidden
     let wakeLock = null, enteredFromApp = false, lastSave = 0, sleepTimer = 0;
 
@@ -293,7 +312,7 @@
     function arrive() {
       if (arriving) return;
       const first = !begun, silent = Tanpura.isSilent() || !deck.audio.sa;
-      const lead = silent ? (first ? 1200 : 0) : first ? 2500 : 900;
+      const lead = silent ? 0 : first ? 2500 : 900;
       begun = true;
       // With the screen off a browser may not let the voice start later.
       if (document.hidden || !lead) { player.play(); return; }
@@ -307,11 +326,16 @@
       Tanpura.accompany(deck.audio.sa);
       awake(true);
       renderControls();
+      saidWait = true;
+      status('The tanpura first, then the voice.');
       // The first time, the tanpura may still be loading. The voice does not wait long for it.
       Promise.race([Tanpura.heard(), new Promise(done => setTimeout(done, 1500))]).then(() => {
         if (arriving === mine && !mine.entered) mine.timer = setTimeout(mine.enter, lead);
       });
     }
+
+    let saidWait = false; // the line under the verse says that the voice is coming
+    function heardVoice() { if (saidWait) { saidWait = false; status(); } }
 
     /** Gives up the wait, and the tanpura fades. */
     function settle() {
@@ -319,7 +343,7 @@
       clearTimeout(arriving.timer);
       arriving = null;
       Tanpura.accompany();
-      if (open && deck) { awake(playing); renderControls(); }
+      if (open && deck) { heardVoice(); awake(playing); renderControls(); }
     }
 
     async function loadDurga() {
@@ -415,7 +439,11 @@
     };
 
     const TOGGLES = [['shrine', 'Shrine', 'lamp'], ['picture', 'Picture', 'image'], ['meaning', 'Meaning', 'book'], ['all', 'All text', 'list'],
-      ['hide', 'Hide text', 'eye'], ['save', 'Save', 'bookmark']];
+      ['hide', 'Hide', 'eye'], ['save', 'Save', 'bookmark']];
+    // On a wide screen the meaning takes the painting's side. On a phone it takes the painting's room.
+    const WIDE = matchMedia('(min-aspect-ratio: 1/1), (min-width: 840px)');
+    const beside = () => WIDE.matches && !saved.all;
+    const crowded = () => Boolean(saved.meaning) && !saved.all && !inShrine();
 
     function frame() {
       stage.innerHTML =
@@ -433,6 +461,7 @@
             '<button type="button" class="stage-undo" data-stage="undo" data-el="undo" hidden>Back to where I was</button></div>' +
           '<div class="stage-reading" data-el="reading" tabindex="-1">' +
             '<div class="stage-verse" data-el="verse"></div>' +
+            '<button type="button" class="stage-peek stage-chrome" data-stage="peek" data-el="peek" hidden></button>' +
             '<section class="stage-meaning" data-el="meaning" hidden aria-label="Meaning"></section></div>' +
           '<div class="shrine-name" data-el="named" hidden></div>' +
           '<div class="stage-controls stage-chrome">' +
@@ -444,22 +473,25 @@
               '<button type="button" data-stage="previous" data-el="previous" aria-label="Previous passage">' + icon('back') + '</button>' +
               '<button type="button" data-stage="play" data-el="play" class="stage-play"></button>' +
               '<button type="button" data-stage="next" data-el="onward" class="stage-onward button button-primary"><span></span>' + icon('arrow') + '</button>' +
-              '<button type="button" data-stage="tanpura" data-el="tanpura" class="stage-tanpura" aria-label="Tanpura" title="Tanpura">' + icon('tanpura') + '</button>' +
+              '<button type="button" data-stage="tanpura" data-el="tanpura" class="stage-tanpura" aria-label="Tanpura" title="Tanpura"><span>' + icon('tanpura') + '<small>Tanpura</small></span></button>' +
               '<button type="button" data-stage="next" data-el="next" aria-label="Next passage">' + icon('arrow') + '</button>' +
               '<button type="button" data-stage="rate" data-el="rate" aria-haspopup="dialog"></button>' +
             '</div>' +
             '<div class="stage-toggles" role="group" aria-label="View">' + TOGGLES.map(([name, label, glyph]) =>
-              '<button type="button" data-stage="' + name + '" data-el="' + name + 'Toggle">' + icon(glyph) + label + '</button>').join('') +
+              '<button type="button" data-stage="' + name + '" data-el="' + name + 'Toggle">' + icon(glyph) + '<span>' + label + '</span></button>').join('') +
             '</div></div></div>' +
         '<div class="shrine-acts stage-chrome" role="group" aria-label="In the shrine">' + [['bell', 'Ring the bell'], ['flowers', 'Offer flowers'], ['above', 'See from above']].map(([name, label]) =>
-          '<button type="button" data-stage="' + name + '" data-el="' + name + '" aria-label="' + label + '" title="' + label + '">' + icon(name) + '</button>').join('') + '</div>' +
+          '<button type="button" data-stage="' + name + '" data-el="' + name + '" aria-label="' + label + '" title="' + label + '">' + icon(name) + '<span aria-hidden="true">' + label.split(' ').at(-1).replace(/^./, c => c.toUpperCase()) + '</span></button>').join('') + '</div>' +
         '<section class="shrine-gate" data-el="gate" aria-label="Before you begin" hidden><h2 data-el="gateTitle"></h2><p data-el="gatePlace"></p>' +
           '<button type="button" class="button button-primary" data-stage="kindle">' + icon('lamp') + 'Light the lamp</button>' +
           '<button type="button" class="gate-other" data-stage="kindle-other" data-el="gateOther"></button></section>' +
         '<p class="sr-only" aria-live="polite" data-el="announce"></p>';
       $('shrineToggle').hidden = !ShrineView.available();
-      $('seek').tabIndex = isTv() ? -1 : 0;
+      // On TV the paintings change by themselves, and their name is not a stop for the remote.
+      if (isTv()) $('caption').tabIndex = -1;
+      if (isTv()) $('seek').setAttribute('aria-label', 'Recitation position. Left and right move ten seconds');
       size(SIZES.includes(saved.size) ? saved.size : SIZES[0]);
+      paintScripts();
     }
 
     /* ---------- the shrine: the same recitation, seen before Her in the temple tank ---------- */
@@ -525,8 +557,11 @@
       wake();
     }
 
+    let before = false; // whether the shrine was already chosen when its doors were shown
+    /** The doors were closed again without going in. */
+    function stayOut() { saved.shrine = before; store(); if (open && deck) { dress(); renderControls(); } }
     document.addEventListener('click', event => {
-      if (event.target.closest?.('[data-enter-shrine]')) { saved.shrine = true; store(); }
+      if (event.target.closest?.('[data-enter-shrine]')) { before = Boolean(saved.shrine); saved.shrine = true; store(); }
     }, true);
 
     /* The sheet rests at one of these painting heights on a portrait phone. */
@@ -542,6 +577,7 @@
       const [src, caption] = ART[artList[artIndex]];
       const frameEl = $('frame');
       $('caption').textContent = caption;
+      $('caption').setAttribute('aria-label', caption + '. Show the next painting');
       if (frameEl.lastElementChild?.dataset.src === src) return;
       const image = new Image();
       image.dataset.src = src;
@@ -583,7 +619,7 @@
       if (passage.verse.category === 'dhyanam') return passage.verse.meaning ? '<p>' + escape(passage.verse.meaning) + '</p>' + credit
         : '<p class="stage-unavailable">Sastry’s book does not translate this verse, so there is no English for it here.</p>';
       return '<div class="stage-names">' + passage.verse.namas.map(name =>
-        '<button type="button" data-meaning="' + name.n + '" aria-haspopup="dialog">' + indic(name.scripts[script]) +
+        '<button type="button" data-meaning="' + name.n + '" aria-haspopup="dialog">' + indic(name.scripts[script]) + ' ' +
         '<span>' + escape(name.gloss) + '</span></button>').join('') + '</div>' + credit;
     }
 
@@ -623,9 +659,9 @@
         else { item.classList.add('divided'); item.style.setProperty('--fit', Math.max(least, .86).toFixed(3)); }
       });
       if (saved.all) return;
-      const height = (reading.clientHeight - 22) * (saved.meaning ? .62 : 1);
+      const height = (reading.clientHeight - 22 - $('peek').offsetHeight) * (saved.meaning && !beside() ? .5 : 1);
       let scale = parseFloat(verse.style.getPropertyValue('--fit')) || 1;
-      const floor = Math.min(least, 15.5 / size); // only the few four-line verses need this
+      const floor = Math.min(least, (isTv() ? 18 : 15.5) / size); // only the few four-line verses need this; across a room, scrolling is better
       while (verse.offsetHeight > height && scale > floor) {
         scale = Math.max(floor, scale - .04);
         verse.style.setProperty('--fit', scale.toFixed(3));
@@ -659,23 +695,23 @@
       const work = deck.work === 'lalita' ? 'lalita' : deck.chapter ? 'durga' : 'sapta';
       $('ribbon').innerHTML = Scene.ribbon(work, Scene.position(work, { chapter: deck.chapter, index, passage: Number(passage.id) }));
       stage.classList.toggle('all-text', Boolean(saved.all));
-      reading.append(meaning);
+      (beside() ? stage : reading).append(meaning);
       if (rebuilt) {
         listKey = key;
         verse.innerHTML = saved.all ? deck.passages.map((item, i) =>
-          '<button type="button" class="stage-item" data-pick="' + i + '" aria-label="' + escape(item.title) + '">' +
+          '<button type="button" class="stage-item" data-pick="' + i + '">' +
           '<small>' + escape(item.title) + (when(i) && '<time>' + when(i) + '</time>') + '</small>' + verseHtml(item) + '</button>').join('') : verseHtml(passage);
       }
       meaning.innerHTML = meaningHtml(passage);
-      meaning.hidden = !saved.meaning;
+      showMeaning();
       if (rebuilt && !saved.all) fit();
       if (saved.all) {
         verse.querySelector('.selected')?.classList.remove('selected');
         const item = verse.children[index];
         item.classList.add('selected');
         item.after(meaning);
-        if (rebuilt) fit();
-        item.scrollIntoView({ block: rebuilt || item.offsetHeight > reading.clientHeight - 20 ? 'start' : 'nearest' });
+        if (rebuilt) { fit(); browsedAt = 0; }
+        if (!browsing()) item.scrollIntoView({ block: rebuilt || item.offsetHeight > reading.clientHeight - 20 ? 'start' : 'nearest' });
       } else if (rebuilt) reading.scrollTop = 0;
       if (animate && !saved.all && !calm()) {
         verse.animate([{ opacity: 0, transform: 'translateX(' + direction * 56 + 'px)' }, { opacity: 1, transform: 'none' }],
@@ -683,8 +719,25 @@
       }
     }
 
+    /** What is hidden to be said from memory is hidden from everyone: the words, their meaning, and a screen reader. */
+    function showMeaning() {
+      const secret = hidden && !stage.classList.contains('revealed');
+      $('meaning').hidden = !saved.meaning || secret;
+      $('peek').hidden = !hidden;
+      $('peek').textContent = secret ? 'Show the words' : 'Hide them again';
+      for (const line of $('verse').querySelectorAll('.stage-line')) line.toggleAttribute('aria-hidden', secret) && line.setAttribute('aria-hidden', 'true');
+    }
+
+    /* In the long scroll, someone looking at another verse is not pulled back to the voice for a while. */
+    let browsedAt = 0;
+    const browsing = () => Boolean(saved.all) && Date.now() - browsedAt < 12000;
+    for (const type of ['wheel', 'touchmove']) stage.addEventListener(type, event => { if (event.target.closest('.stage-reading')) browsedAt = Date.now(); }, { passive: true });
+    stage.addEventListener('focusin', event => { if (event.target.matches('.stage-item:not(.selected)')) browsedAt = Date.now(); });
+    WIDE.addEventListener('change', () => { if (open && deck) { renderText(false); renderControls(); refit(); } });
+
     /** Brings the line now being sung into view when the text is taller than its room. */
     function follow(line) {
+      if (browsing()) return;
       const reading = $('reading'), box = reading.getBoundingClientRect(), at = line.getBoundingClientRect();
       if (at.top >= box.top + 10 && at.bottom <= box.bottom - 14) return;
       reading.scrollBy({ top: at.top - box.top - Math.max(14, (box.height - at.height) / 2), behavior: calm() ? 'auto' : 'smooth' });
@@ -790,8 +843,8 @@
       const dialog = document.getElementById('wayDialog'), passage = deck.passages[aim], [name, of] = called(aim), script = getSettings().script;
       const group = aim < way.names || (way.after >= 0 && aim >= way.after) ? -1 : way.hundreds.findLastIndex(i => i <= aim);
       const chip = (label, i, on) => '<button type="button" data-aim="' + i + '"' + (/\d/.test(label) ? '' : ' class="way-part"') + ' aria-pressed="' + on + '">' + label + '</button>';
-      dialog.innerHTML = '<p class="way-k" id="wayNames">Go to</p><div class="way-chips" role="group" aria-labelledby="wayNames">' + (deck.whole ? chip('Pūrva Bhāga', 0, aim < way.dhyanam) : '') + chip('Dhyānam', way.dhyanam, aim >= way.dhyanam && aim < way.names) +
-        way.hundreds.map((i, h) => chip((h * 100 + 1) + '–' + (h + 1) * 100, i, group === h)).join('') + (deck.whole ? chip('Phalaśruti', way.after, aim >= way.after) : '') + '</div>' +
+      dialog.innerHTML = '<p class="way-k" id="wayNames">Go to a part, or to the names by number</p><div class="way-chips" role="group" aria-labelledby="wayNames">' + (deck.whole ? chip('Pūrva Bhāga', 0, aim < way.dhyanam) : '') + chip('Dhyānam', way.dhyanam, aim >= way.dhyanam && aim < way.names) +
+        way.hundreds.map((i, h) => chip((h * 100 + 1) + '–' + (h + 1) * 100, i, group === h)).join('') + (deck.whole ? chip('Uttara Bhāga', way.after, aim >= way.after) : '') + '</div>' +
         '<div class="way-at"><button type="button" data-step="-1" aria-label="Śloka before"' + (aim ? '' : ' disabled') + '>' + icon('back') + '</button>' +
           '<p aria-live="polite"><b>' + escape(name) + ' ' + of + '</b>' + indic(passage.scripts[script].split('\n')[0], script) +
           '<small>' + escape([namesIn(aim), when(aim) ? 'at ' + when(aim) : 'no recording yet'].join(' · ')) + '</small></p>' +
@@ -874,17 +927,20 @@
       $('repeat').setAttribute('aria-pressed', String(repeat > 0));
       $('repeat').setAttribute('aria-label', ['Repeat off', 'Repeating this passage', 'Repeating this line'][repeat]);
       $('repeat').dataset.mode = repeat === 2 ? 'line' : '';
-      $('rate').textContent = rate + '×';
+      $('rate').innerHTML = '<span>' + rate + '×<small>Pace</small></span>';
       $('rate').setAttribute('aria-label', 'Pace: ' + PACES.find(pace => pace[0] === rate)[1] + '. Change the pace or the tanpura');
       $('rate').disabled = !track;
       $('track').hidden = slot < 0;
-      for (const [name, on] of [['shrine', inShrine()], ['picture', saved.picture !== false], ['meaning', saved.meaning], ['all', saved.all],
+      for (const [name, on] of [['shrine', inShrine()], ['picture', saved.picture !== false && !crowded()], ['meaning', saved.meaning], ['all', saved.all],
           ['hide', hidden], ['save', deck.isSaved(index)]]) {
         $(name + 'Toggle').setAttribute('aria-pressed', String(Boolean(on)));
       }
       stage.classList.toggle('with-meaning', Boolean(saved.meaning));
-      stage.classList.toggle('no-picture', saved.picture === false);
+      stage.classList.toggle('no-picture', saved.picture === false || (crowded() && !WIDE.matches));
       stage.classList.toggle('concealed', hidden);
+      $('hideToggle').lastChild.textContent = hidden ? 'Show' : 'Hide';
+      $('hideToggle').setAttribute('aria-label', 'Hide the words, to chant from memory');
+      showMeaning();
       if (track) {
         const end = track.cues.at(-1);
         $('seek').max = end;
@@ -911,9 +967,12 @@
       if (open && deck?.work === 'lalita') status(problem || undefined);
     }
 
-    function status(message) {
+    /** action: [data-stage, label] for something the reader can do about the message. */
+    function status(message, action) {
+      $('status').classList.toggle('said', message !== undefined);
       const bare = message === undefined && audioSlot() < 0;
       $('status').innerHTML = '<span' + (bare ? ' class="bare"' : '') + '>' + escape(message ?? (bare ? 'No recording here yet. Read at your own pace.' : deck.audio.credit)) + '</span>';
+      if (action) $('status').insertAdjacentHTML('beforeend', ' <button type="button" data-stage="' + action[0] + '">' + escape(action[1]) + '</button>');
       if (message === undefined && deck.audio && audioSlot() < 0) {
         $('status').insertAdjacentHTML('beforeend', ' <button type="button" data-stage="listen">Listen to ' + escape(deck.audio.covers) + '</button>');
       }
@@ -975,6 +1034,7 @@
       const part = partOf(index), swap = Boolean(part) && part !== deck.audio, resume = swap && (carry || underway());
       if (swap) deck.audio = part;
       stage.classList.remove('revealed');
+      if (!fromAudio) browsedAt = 0;
       const slot = audioSlot();
       if (!fromAudio) {
         turnedAt = Date.now();
@@ -1039,7 +1099,7 @@
         ? 'This recording is not on this device. Connect to play it, or read at your own pace.' : 'The recording could not play.'); return; }
       const changed = playing !== state.playing;
       playing = state.playing;
-      if (playing) arriving = null;
+      if (playing) { arriving = null; heardVoice(); }
       Tanpura.accompany(underway() && deck.audio.sa);
       const slot = audioSlot();
       if (playing) {
@@ -1085,7 +1145,7 @@
         return;
       }
       if (!deck.next) { status('Recitation complete.' + lit); closeRecitation(); return; }
-      if (!durga.tracks[deck.chapter + 1]) { status('End of the chapter. The next one has no recording yet.' + lit); Bell.ring(); return; }
+      if (!durga.tracks[deck.chapter + 1]) { status('End of the chapter. The next one is to read, with no recording yet.' + lit, ['next', 'Read chapter ' + (deck.chapter + 1)]); Bell.ring(); return; }
       carryOn = true;
       go(deck.passages.length);
     }
@@ -1189,7 +1249,7 @@
       if (wasLine || repeat === 2) backend.loops(track(position), repeat > 0, playing);
       backend.repeat(repeat > 0);
       renderControls();
-      status(['Repeat off', 'Repeating this passage', 'Repeating one line. Tap a line to choose it.'][repeat]);
+      status(['Repeat off', 'Repeating this passage', isTv() ? 'Repeating this line' : 'Repeating one line. Tap a line to choose it.'][repeat]);
     }
 
     stage.addEventListener('click', event => {
@@ -1199,7 +1259,7 @@
       if (card && !event.target.closest('.stage-top')) { passCard(); return; }
       const picked = event.target.closest('[data-pick]');
       const line = event.target.closest('.stage-line');
-      if (deck && hidden && event.target.closest('.stage-verse')) stage.classList.toggle('revealed');
+      if (deck && hidden && event.target.closest('.stage-verse')) { stage.classList.toggle('revealed'); renderControls(); }
       if (deck && repeat === 2 && line && deck.passages[index].lines && (!picked || Number(picked.dataset.pick) === index)) {
         position = deck.passages[index].lines[Number(line.dataset.line)];
         backend.seek(position);
@@ -1215,6 +1275,7 @@
       }
       const action = button.dataset.stage;
       if (action === 'back') leave();
+      if (action === 'retry' && asked) { status('Opening the text…'); if (asked.work === 'durga') show(asked); else loadTexts(); return; }
       if ((action === 'kindle' || action === 'kindle-other') && deck) { kindle(action === 'kindle-other'); return; }
       if (action === 'way') { aim = index; renderAim(); document.getElementById('wayDialog').showModal(); renderAim(); }
       if (action === 'undo' && undoTo !== null) { const to = undoTo; forgetUndo(); go(to); }
@@ -1252,12 +1313,21 @@
       if (action === 'shrine') {
         saved.shrine = !inShrine();
         store();
+        // Already being sung: go straight in. A gate here would hide Pause while the voice went on.
+        if (saved.shrine && underway()) shrine.kindle();
         dress();
         renderControls();
         return;
       }
-      if (action === 'picture') { saved.picture = saved.picture === false; store(); renderControls(); }
-      if (action === 'hide') { hidden = !hidden; stage.classList.remove('revealed'); renderControls(); }
+      if (action === 'picture') {
+        // The meaning has the painting's room, so asking for the painting puts the meaning away.
+        if (crowded()) { saved.meaning = false; saved.picture = true; } else saved.picture = saved.picture === false;
+        store();
+        renderControls();
+        refit();
+      }
+      if (action === 'hide') { hidden = !hidden; stage.classList.remove('revealed'); renderControls(); refit(); }
+      if (action === 'peek') { stage.classList.toggle('revealed'); renderControls(); }
       if (action === 'save') { deck.toggleSave(index); renderControls(); }
       if (action === 'all') { saved.all = !saved.all; store(); renderText(false); highlight(); renderControls(); }
       if (action === 'meaning') {
@@ -1386,7 +1456,11 @@
         }
         return;
       }
-      if (!deck) return;
+      if (!deck) {
+        if (event.key === 'Escape') { event.preventDefault(); leave(); }
+        else if (arrow && isTv()) { event.preventDefault(); moveFocus(event.key); }
+        return;
+      }
       const quiet = stage.classList.contains('quiet');
       if (event.key === 'Escape') { event.preventDefault(); leave(); return; }
       if (gated()) {
@@ -1406,13 +1480,17 @@
         else if (idle && event.key === 'ArrowLeft') { event.preventDefault(); go(index - 1); }
         else if (idle && event.key === 'ArrowRight') { event.preventDefault(); go(index + 1); }
         else if (idle && arrow) { event.preventDefault(); main().focus(); }
-        else if (arrow) {
+        else if (document.activeElement === $('seek') && /Left|Right/.test(event.key)) {
           event.preventDefault();
-          const reading = $('reading');
+          const seek = $('seek');
+          seek.value = seek.valueAsNumber + (event.key === 'ArrowLeft' ? -10 : 10);
+          seek.dispatchEvent(new Event('input', { bubbles: true }));
+        } else if (arrow) {
+          event.preventDefault();
           const before = document.activeElement;
           moveFocus(event.key);
           // Nothing further up: scroll a long stanza or meaning instead.
-          if (document.activeElement === before && /Up|Down/.test(event.key)) reading.scrollBy(0, event.key === 'ArrowUp' ? -120 : 120);
+          if (document.activeElement === before && /Up|Down/.test(event.key)) for (const pane of [$('reading'), $('meaning')]) pane.scrollBy(0, event.key === 'ArrowUp' ? -120 : 120);
         }
         return;
       }
@@ -1440,8 +1518,14 @@
     });
     window.addEventListener('pagehide', () => remember(true));
 
+    function stuck() {
+      status('The text could not be opened. Check the connection.', ['retry', 'Try again']);
+      if (isTv()) $('status').querySelector('button').focus();
+    }
+
     async function show(route) {
       const request = ++token;
+      asked = route;
       if (!open) {
         open = true;
         enteredFromApp = Boolean(opened);
@@ -1457,9 +1541,12 @@
       }
       try {
         if (route.work === 'durga') durga ||= await loadDurga();
-        else if (!getVerses().length) { status('Opening the text…'); return; }
+        else if (!getVerses().length) {
+          if (textsFailed()) stuck(); else status('Opening the text…');
+          return;
+        }
       } catch {
-        status('Could not load the text. Go back and try again.');
+        if (request === token) stuck();
         return;
       }
       if (request !== token) return;
@@ -1488,7 +1575,7 @@
         layWay();
         forgetUndo();
         $('heading').textContent = deck.heading;
-        $('pick').innerHTML = deck.passages.map((passage, i) => '<option value="' + i + '">' + escape(passage.title) + (when(i) && ' · ' + when(i)) + '</option>').join('');
+        $('pick').innerHTML = deck.passages.map((passage, i) => '<option value="' + i + '">' + escape(passage.title) + (deck.work === 'durga' ? ' of ' + deck.passages.at(-1).title.match(/\d+$/)[0] : '') + (when(i) && ' · ' + when(i)) + '</option>').join('');
         const slot = audioSlot();
         position = 0;
         if (deck.audio) {
@@ -1570,10 +1657,13 @@
     const busy = () => underway() || Tanpura.isOn() || (open && !document.hidden);
 
     /** The guide begins or ends. leaving: the stage is about to close, and closing it must save nothing either. */
+    let kept; // whether the meaning was showing before the guide
     function tour(on, leaving = false) {
       if (!on && underway()) backend.pause();
       if (on === touring || (!on && leaving && open)) return;
       if (!on && deck) go(Math.max(0, deck.passages.findIndex(passage => passage.id === deck.start())));
+      if (on) kept = saved.meaning;
+      else if (Boolean(saved.meaning) !== Boolean(kept)) { saved.meaning = kept; store(); if (open && deck) renderText(false); }
       touring = on;
       if (!open || !deck) return;
       closeCard();
@@ -1585,7 +1675,7 @@
     // Play and the pace are shown where there is a recording. The reader's own place comes back at the end.
     const sound = () => { if (touring && deck.audio && audioSlot() < 0) go(deck.audio.first); };
 
-    return { tour, show, hide, ask, busy, last: () => saved.last, place: key => saved.places[key]?.passage, focusFirst };
+    return { tour, stayOut, show, hide, ask, busy, last: () => saved.last, place: key => saved.places[key]?.passage, focusFirst };
   };
 
   /* Android system Back and the TV remote's Back button. Returns false to leave the app. */
@@ -1603,10 +1693,9 @@
       return true;
     }
     if (!location.hash || location.hash === '#home') return false;
-    if (document.body.classList.contains('stage-open')) {
-      document.querySelector('[data-stage="back"]')?.click();
-    } else if (history.length > 1) history.back();
-    else location.hash = 'home';
+    if (document.body.classList.contains('stage-open')) document.querySelector('[data-stage="back"]')?.click();
+    // From a page of the menu, Back is always Home, never the pages looked at before it.
+    else location.hash = location.hash === '#guide' ? 'learn' : 'home';
     return true;
   };
 })();

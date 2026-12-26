@@ -1,5 +1,22 @@
 [
  {
+  "id": "2026-12-25-clearer",
+  "date": "2026-12-25",
+  "title": "Easier to read",
+  "items": [
+   "The script button now says which script is on, such as தமிழ், on the chanting screen too.",
+   "Meaning has room of its own. On a phone it takes the place of the painting. On TV and wide screens it stands beside the verse.",
+   "While the voice sings one line, the next lines are easier to read ahead.",
+   "Hide the words to chant from memory, and “Show the words” is there when you need it, with the remote as well.",
+   "Turn a phone on its side and you still see which śloka you are at and the time.",
+   "On TV, arrows walk All text verse by verse, move through the recording ten seconds at a time, and Back always leads Home.",
+   "On TV, the daily bell can now be turned off in Your days.",
+   "In Names, go straight to 501–600 or any other hundred. In search, try an example with one tap.",
+   "Come back from a chapter and you are at the same place in the list.",
+   "Pronunciation now explains the small numbers in Tamil, such as க² and க³."
+  ]
+ },
+ {
   "id": "2026-12-25-tv-cards",
   "date": "2026-12-25",
   "title": "Cards the remote can reach",

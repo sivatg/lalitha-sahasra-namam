@@ -49,12 +49,13 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .stage-item .script { font-size: calc(1em * var(--fit, 1)); }
 .stage-line { display: block; transition: opacity .35s var(--ease), color .35s var(--ease); padding-block: 6px; }
 .stage-line .companion { display: block; font-size: .6em; color: var(--muted); line-height: 1.5; margin-top: 2px; }
-.following .stage-line { opacity: .42; }
+/* Quieter than the line being sung, and still easy to read ahead in. */
+.following .stage-line { opacity: .66; }
 .following .stage-line.current { opacity: 1; }
 /* The light moves along the line with the voice. The edge is soft because it follows the line's pace, not each syllable. */
 @property --sung { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
 .following .stage-line.current { transition: opacity .35s var(--ease), --sung 300ms linear; }
-.following .stage-line.current .script { background: linear-gradient(90deg, var(--accent) calc(var(--sung) - 5%), var(--ink) calc(var(--sung) + 9%)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.following .stage-line.current .script { background: linear-gradient(90deg, var(--accent) calc(var(--sung) - 5%), var(--ink) calc(var(--sung) + 9%)); padding-block: .4em; -webkit-box-decoration-break: clone; box-decoration-break: clone; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .concealed:not(.revealed) .stage-line.current .script { background: none; }
 /* While something sounds, the lamplight behind the painting deepens and sparks rise. */
 .stage-art::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(70% 62% at 50% 46%, rgba(255,176,74,.5), rgba(255,150,60,.16) 62%, transparent); opacity: 0; transition: opacity 1.6s var(--ease); pointer-events: none; }
@@ -71,7 +72,7 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 /* Player */
 .stage-controls { padding-bottom: 8px; width: 100%; max-width: 520px; margin: 0 auto; }
 .stage-status { text-align: center; font-size: .82rem; color: var(--muted); min-height: 1.6em; }
-.stage-track input { display: block; width: 100%; height: 28px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.stage-track input { display: block; width: 100%; height: 44px; margin: -8px 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
 .stage-track input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--accent) var(--fill, 0%), var(--wash) var(--fill, 0%)); }
 .stage-track input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--paper); transition: transform .15s var(--ease); }
 .stage-track input:active::-webkit-slider-thumb { transform: scale(1.5); }
@@ -85,12 +86,12 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .stage-buttons button:active { transform: scale(.88); }
 .stage-buttons .icon { width: 27px; height: 27px; }
 .stage-buttons [aria-pressed="true"] { color: var(--accent); background: var(--accent-wash); }
-.stage-buttons [data-mode="line"]::after { content: "line"; font-size: .7rem; line-height: 0; }
+.stage-buttons [data-mode="line"]::after { content: "line"; font-size: .75rem; line-height: 0; }
 .stage-buttons .stage-play { width: 72px; height: 72px; background: var(--fill); color: var(--on-fill); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 28px rgba(242,169,59,.2); }
 .stage-play .icon { width: 30px; height: 30px; }
 
 .stage-toggles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; margin-top: 8px; padding: 6px; border-radius: 24px; background: var(--surface); box-shadow: var(--lift); }
-.stage-toggles button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; padding: 4px 0; border: 0; border-radius: 18px; background: none; font: 500 .75rem/1.2 var(--body-font); color: var(--muted); white-space: nowrap; transition: background-color .25s var(--ease), color .25s var(--ease), transform .2s var(--ease); }
+.stage-toggles button { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; padding: 4px 0; border: 0; border-radius: 18px; background: none; font: 500 .75rem/1.2 var(--body-font); color: var(--muted); white-space: nowrap; transition: background-color .25s var(--ease), color .25s var(--ease), transform .2s var(--ease); }
 .stage-toggles button:active { transform: scale(.92); }
 .stage-toggles [aria-pressed="true"] { background: var(--accent-wash); color: var(--accent); }
 
@@ -107,7 +108,7 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .all-text.following .stage-item:not(.selected) .stage-line { opacity: 1; }
 
 /* Hide text, to recite from memory. */
-.concealed:not(.revealed) .stage-line { color: transparent; background: var(--wash); border-radius: 10px; margin-block: 10px; user-select: none; }
+.concealed:not(.revealed) .stage-line { color: transparent; background: var(--wash); border-radius: 10px; margin-block: 5px; user-select: none; }
 .concealed:not(.revealed) .stage-line * { color: transparent; }
 
 /* Picture off */
@@ -126,8 +127,25 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .stage-onward .icon { width: 22px; height: 22px; }
 .stage-status button { min-height: 44px; margin-block: -12px; padding: 0 4px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; }
 
-/* A meaning or the whole text needs the room more than the painting does. A height the reader chose still wins. */
-@media (max-aspect-ratio: 1/1) and (max-width: 839px) { #stage:is(.with-meaning, .all-text) { --art: 26dvh; } }
+/* The whole text needs the room more than the painting does. A height the reader chose still wins. */
+@media (max-aspect-ratio: 1/1) and (max-width: 839px) { #stage.all-text { --art: 26dvh; } }
+
+/* With the meaning, the verse and its English share the sheet, and the lines about the recording step aside. */
+:is(.with-meaning, .all-text, .concealed) .stage-status:not(.said) { display: none; }
+.with-meaning:not(.all-text) .stage-verse { margin-block: 0; }
+.with-meaning:not(.all-text) .stage-meaning { margin: 10px auto 24px; width: 100%; }
+/* On a wide screen it stands where the painting was, with a scroll of its own. */
+#stage > .stage-meaning { position: absolute; z-index: 2; top: calc(74px + env(safe-area-inset-top)); bottom: max(27px, env(safe-area-inset-bottom)); left: max(24px, env(safe-area-inset-left)); width: calc(52% - 72px); max-width: none; margin: 0; overflow-y: auto; font-size: calc(1.06rem * var(--reading-scale)); overscroll-behavior: contain; }
+#stage > .stage-meaning > .credit { position: sticky; bottom: -16px; margin: 0 -18px -16px; padding: 8px 18px 14px; background: var(--surface); }
+#stage > .stage-meaning .stage-names > * { display: block; } #stage > .stage-meaning .stage-names span { display: block; }
+.stage-meaning .stage-names { margin-top: 0; } .stage-meaning .stage-names > :first-child { border-top: 0; padding-top: 0; }
+#stage:has(> .stage-meaning:not([hidden])) .stage-frame, #stage:has(> .stage-meaning:not([hidden])) .stage-caption { visibility: hidden; }
+#stage.no-picture > .stage-meaning { left: auto; right: 24px; width: 44%; }
+#stage.no-picture:has(> .stage-meaning:not([hidden])) .stage-main { width: 52%; margin-left: 0; }
+
+/* Hidden to be said from memory: a way to look, for a finger and for the remote. */
+.stage-peek { flex: none; align-self: center; min-height: 44px; margin-top: 6px; padding: 0 20px; border: 0; border-radius: 22px; background: var(--accent-wash); color: var(--accent); font: 600 .92rem var(--body-font); }
+.stage-peek[hidden] { display: none; }
 
 /* Tablet, landscape and TV: painting left, sheet right. */
 @media (min-aspect-ratio: 1/1), (min-width: 840px) {
@@ -137,16 +155,23 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
   .stage-main { flex: 10 1 0; margin: 0 0 0 -24px; border-radius: 28px 0 0 28px; padding-top: max(16px, env(safe-area-inset-top)); }
   .stage-grab { display: none; }
   .no-picture .stage-main { border-radius: 0; margin-inline: auto; }
+  /* All three buttons over the sky, so none stands on the words. */
+  #stage:not(.in-shrine) .stage-top { right: auto; gap: 8px; }
 }
 @media (max-height: 500px) {
   .stage-verse { font-size: calc(1.3rem * var(--reading-scale) * var(--fit, 1)); line-height: 1.6; }
-  .stage-title, .stage-status, .stage-track span { display: none; }
-  .stage-verse { padding-inline: 44px; } /* clear of the Aa button */
+  /* What is kept: where you are, the time, and anything that went wrong. */
+  .stage-title h1, .stage-ribbon, .stage-status:not(.said) { display: none; }
+  .stage-main { padding-top: 8px; }
+  #stage .stage-way { min-height: 44px; margin-top: 0; padding-block: 2px; } #stage .stage-way svg { width: 30px; height: 32px; }
+  .stage-track { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; } .stage-track[hidden] { display: none; }
+  .stage-track span { gap: 4px; } .stage-track em + em::before { content: "/ "; }
+  .stage-controls { padding-bottom: 2px; }
   .stage-buttons .stage-play { width: 52px; height: 52px; }
   .stage-buttons button { width: 44px; height: 44px; }
   .stage-buttons .stage-onward { height: 44px; }
   .stage-toggles { margin-top: 2px; padding: 2px; }
-  .stage-toggles button { min-height: 32px; flex-direction: row; justify-content: center; gap: 4px; }
+  .stage-toggles button { min-height: 44px; flex-direction: row; justify-content: center; gap: 4px; }
   .stage-toggles .icon { display: none; }
 }
 
@@ -157,22 +182,25 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
   .stage-verse { font-size: calc(1.4rem * var(--reading-scale) * var(--fit, 1)); }
   .stage-buttons .stage-play { width: 60px; height: 60px; }
   .stage-toggles { margin-top: 4px; padding: 4px; }
-  .stage-toggles button { min-height: 40px; justify-content: center; }
+  .stage-toggles button { min-height: 44px; justify-content: center; }
   .stage-toggles .icon { display: none; }
 }
 
 /* Ten-foot view with overscan margins. */
-.tv .stage-main { padding: 16px 44px 20px 32px; }
+.tv .stage-main { padding: 27px 48px 27px 28px; }
 .tv .stage-art { padding: 27px 48px 27px 40px; }
-.tv .stage-top { left: 24px; right: 36px; }
+.tv .stage-top { top: 27px; left: 48px; right: 48px; }
 .stage-item time { margin-left: 8px; font-variant-numeric: tabular-nums; color: var(--accent); }
-.tv .stage-track span { font-size: .8rem; margin-top: -6px; }
+.tv .stage-track span { font-size: .9rem; margin-top: -6px; }
 .tv .stage-verse { font-size: calc(1.75rem * var(--reading-scale) * var(--fit, 1)); line-height: 1.45; }
 .tv .stage-line { padding-block: 3px; }
+.tv .stage-item { padding-block: 8px; line-height: 1.45; }
 .tv .stage-caption { font-size: 1rem; }
 .tv .stage-buttons .stage-play { width: 60px; height: 60px; }
-.tv .stage-toggles button { min-height: 42px; }
-.tv .stage-track input { pointer-events: none; }
+.tv .stage-toggles button { min-height: 44px; font-size: .84rem; }
+.tv .stage-track input:focus-visible { border-radius: 14px; outline-offset: -6px; }
+.tv .has-way .stage-title h1 { display: none; }
+.tv #stage > .stage-meaning { top: 88px; left: 48px; font-size: calc(1.12rem * var(--reading-scale)); }
 .tv .stage-buttons button:focus-visible { transform: scale(1.12); }
 .tv .stage-buttons .stage-onward:focus-visible { transform: scale(1.04); }
 
@@ -198,7 +226,7 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .way-chips button { min-height: 44px; padding: 0 2px; border: 0; border-radius: 22px; background: var(--wash); color: var(--ink); font: 500 .84rem var(--body-font); font-variant-numeric: tabular-nums; }
 .way-chips .way-part { grid-column: span 2; }
 .way-chips button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
-.way-at { display: flex; align-items: center; gap: 6px; margin: 16px 0; } .way-at p { flex: 1; min-width: 0; min-height: 8.2em; margin: 0; display: grid; align-content: center; gap: 4px; }
+.way-at { display: flex; align-items: center; gap: 6px; margin: 16px 0; } .way-at p { flex: 1; min-width: 0; min-height: 8.2em; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 4px; }
 .way-at b { font: 600 1.15rem/1.4 var(--body-font); color: var(--accent-text, var(--accent)); } .way-at .script { font-size: 1.1rem; line-height: 1.6; } .way-at small { color: var(--muted); font-size: .88rem; }
 .way-at button { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--wash); color: var(--ink); } .way-at button:disabled { opacity: .35; }
 .way-do { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .way-do .button { min-height: 48px; }
@@ -253,7 +281,7 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 #bhagaDialog button b { display: block; font: 500 1.15rem/1.4 var(--display-font, var(--body-font)); } #bhagaDialog button span, #bhagaDialog p { color: var(--muted); font-size: .94rem; }
 #bhagaDialog p { margin: 6px 0 0; text-align: center; }
 @media (max-width: 699px) { #bhagaDialog { width: 100%; } }
-@media (max-height: 600px) { #wayDialog { padding-block: 14px 8px; } .way-chips button { min-height: 38px; } .way-at { margin-block: 8px; } .way-whole { min-height: 44px; margin-top: 4px; } }
+@media (max-height: 600px) { #wayDialog { padding-block: 14px 8px; } .way-at { margin-block: 8px; } .way-at p { min-height: 7em; } .way-whole { min-height: 44px; margin-top: 4px; } }
 
 /* ---------- Pace ---------- */
 #paceDialog { width: min(440px, calc(100% - 28px)); }
@@ -263,3 +291,15 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .paces button[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
 @media (max-width: 699px) { #paceDialog { width: 100%; } }
 @media (max-height: 600px) { .paces { grid-template-columns: 1fr 1fr; } .paces button:first-child { grid-column: span 2; } }
+
+/* The arch on Paper: darker, so its path, joints and flame stand out from the pale ground. */
+:root[data-theme="sandstone"] #stage:not(.in-shrine) .stage-way svg { stroke: #b99a68; }
+:root[data-theme="sandstone"] #stage:not(.in-shrine) .stage-way .lit { stroke: #b5640c; }
+:root[data-theme="sandstone"] #stage:not(.in-shrine) .stage-way .joint { fill: #5d3f16; }
+:root[data-theme="sandstone"] #stage:not(.in-shrine) .stage-way .flame { fill: #ffd77c; stroke: #a85a10; }
+:root[data-theme="sandstone"] #stage:not(.in-shrine) .stage-way :is(i, small) { color: #5c4a30; }
+
+/* A word under the two buttons whose sign does not speak for itself. */
+.stage-buttons :is([data-el="rate"], .stage-tanpura) > span { display: grid; justify-items: center; gap: 1px; line-height: 1.2; }
+.stage-buttons small { font: 500 .75rem/1.2 var(--body-font); color: var(--muted); } .stage-tanpura { min-width: 60px; }
+.tv .stage-buttons small { font-size: .84rem; }

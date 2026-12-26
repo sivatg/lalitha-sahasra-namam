@@ -101,7 +101,7 @@ window.Welcome = (() => {
   /** entered: through the open doors. Otherwise the shrine waiting behind them is left as well. */
   function leave(entered = false) {
     quiet();
-    if (behind && !entered && location.hash.startsWith('#listen')) history.back();
+    if (behind && !entered) { hooks.stayOut(); if (location.hash.startsWith('#listen')) history.back(); }
     behind = false;
     opening = false;
     Practice.welcome();

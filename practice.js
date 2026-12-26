@@ -164,25 +164,29 @@ window.Practice = (() => {
     saved.told = iso();
     store();
     $('dueText').textContent = 'It is time for today’s chanting.';
+    before = document.activeElement;
     $('dueBanner').hidden = false;
     Bell.toll();
     if (isTv()) $('dueBegin').focus();
   }
 
   /* ---------- on screen ---------- */
+  let before = null; // where the remote was when the reminder came
   let month = null, picked = null, problem = '';
 
+  // Two letters: "S S M T" at the end of a rolling week reads like a mistake.
+  const weekday = date => date.toLocaleDateString([], { weekday: 'short' }).slice(0, 2);
   const lamps = () => Array.from({ length: 7 }, (_, i) => {
     const date = new Date();
     date.setDate(date.getDate() - 6 + i);
     const day = iso(date);
-    return '<i class="day' + (chanted(day) ? ' lit' : '') + (i === 6 ? ' now' : '') + '">' + LAMP + '<small>' + date.toLocaleDateString([], { weekday: 'narrow' }) + '</small></i>';
+    return '<i class="day' + (chanted(day) ? ' lit' : '') + (i === 6 ? ' now' : '') + '">' + LAMP + '<small>' + weekday(date) + '</small></i>';
   }).join('');
 
   function render() {
     const lit = chanted(iso());
     $('todayLamps').innerHTML = lamps();
-    $('todayTitle').textContent = lit ? 'Chanted today' : 'Not chanted yet';
+    $('todayTitle').textContent = lit ? 'Chanted today' : 'Not recorded yet';
     $('todayNote').textContent = reminder.on ? 'Reminder at ' + clock(reminder.time) : reminder.on === null && kind() !== 'tv' ? 'Set a daily reminder' : 'See your days';
     $('todayMark').hidden = lit;
     if (lit) $('dueBanner').hidden = true;
@@ -196,14 +200,14 @@ window.Practice = (() => {
     const held = document.activeElement?.dataset?.day;
     $('monthName').textContent = first.toLocaleDateString([], { month: 'long', year: 'numeric' });
     $('monthNext').disabled = iso(new Date(y, m + 1, 1)) > today;
-    $('monthDays').innerHTML = Array.from({ length: 7 }, (_, i) => '<small aria-hidden="true">' + new Date(2026, 1, 1 + i).toLocaleDateString([], { weekday: 'narrow' }) + '</small>').join('') +
+    $('monthDays').innerHTML = Array.from({ length: 7 }, (_, i) => '<small aria-hidden="true">' + weekday(new Date(2026, 1, 1 + i)) + '</small>').join('') +
       Array.from({ length }, (_, i) => {
         const day = iso(new Date(y, m, i + 1));
         return '<button type="button" class="day' + (chanted(day) ? ' lit' : '') + (day === today ? ' now' : '') + '" data-day="' + day + '" aria-pressed="' + chanted(day) + '" aria-label="' + spoken(day) + ', chanted"' +
           (day > today ? ' disabled' : '') + (i ? '' : ' style="grid-column-start:' + (first.getDay() + 1) + '"') + '>' + LAMP + '<b>' + (i + 1) + '</b></button>';
       }).join('');
     if (held) $('monthDays').querySelector('[data-day="' + held + '"]')?.focus({ preventScroll: true });
-    $('monthNote').textContent = (picked ? detail(picked) + '. ' : '') + (count === 1 ? '1 day' : count + ' days') + ' this month.';
+    $('monthNote').textContent = (picked ? detail(picked) + '. ' : '') + (!count ? 'No days recorded this month.' : (count === 1 ? '1 day' : count + ' days') + ' this month.');
     $('reminderArea').innerHTML = reminderHtml();
   }
 
@@ -211,7 +215,7 @@ window.Practice = (() => {
   function reminderHtml() {
     const time = '<label>Time <select data-reminder="time" aria-label="Reminder time">' + times() + '</select></label>';
     const bad = problem ? '<p class="reminder-note" role="alert">' + problem + '</p>' : '';
-    if (kind() === 'tv') return time + '<p class="reminder-note">On the TV, a bell rings at this time only while the app is open. Set a reminder on your phone as well.</p>';
+    if (kind() === 'tv') return '<label>Ring at this time <input type="checkbox" role="switch" data-reminder="on"' + (reminder.on === false ? '' : ' checked') + '></label>' + time + '<p class="reminder-note">On the TV, a bell rings at this time only while the app is open. Set a reminder on your phone as well.</p>';
     if (kind() === 'app') return time + '<label>Remind me each day <input type="checkbox" role="switch" data-reminder="on"' + (reminder.on ? ' checked' : '') + '></label>' +
       '<p class="reminder-note">It rings within a few minutes of this time, and stays quiet on a day you have already chanted.</p>' + bad;
     if (kind() === 'push') return time + '<label>Remind me each day <input type="checkbox" role="switch" data-reminder="on"' + (reminder.push ? ' checked' : '') + '></label>' +
@@ -236,7 +240,7 @@ window.Practice = (() => {
     if (target.dataset.reminder === 'calendar') { reminder.on = true; setTimeout(changed); }
     if (target.id === 'todayMark') { toggle(iso()); if (isTv()) $('todayOpen').focus(); }
     if (target.dataset.dialog === 'practiceDialog') { const now = new Date(); month = [now.getFullYear(), now.getMonth()]; picked = null; problem = ''; setTimeout(renderDialog); }
-    if (['dueBegin', 'dueLater'].includes(target.id)) { $('dueBanner').hidden = true; if (target.id === 'dueBegin') $('continue').click(); else window.focusTv?.(); }
+    if (['dueBegin', 'dueLater'].includes(target.id)) { $('dueBanner').hidden = true; if (target.id === 'dueBegin') $('continue').click(); else if (isTv()) { if (before?.isConnected) before.focus(); window.focusTv?.(); } }
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); tellNative(); watch(); } });
   setInterval(watch, 20000);
@@ -244,7 +248,7 @@ window.Practice = (() => {
   return {
     note, done, finished, render, remind, setTime, reminderHtml, calendarLink, kind, clock, lamps,
     time: () => reminder.time,
-    start() { render(); tellNative(); setTimeout(watch, 1500); },
+    start() { if (isTv()) $('dayHelp').textContent = $('dayHelp').textContent.replace('Tap any day', 'Press OK on any day'); render(); tellNative(); setTimeout(watch, 1500); },
     welcomed: () => Boolean(saved.welcomed),
     welcome() { saved.welcomed = true; store(); },
   };

@@ -87,7 +87,7 @@
   </header>
 
   <div class="storage-banner" id="storageBanner" hidden>Reading settings and saved verses are available for this session only.</div>
-  <div class="update-banner news-banner" id="newsBanner" role="status" hidden><span id="newsText"></span><button type="button" class="button" id="newsOpen">What’s new</button><button type="button" class="icon-button" id="newsClose" aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+  <div class="update-banner news-banner" id="newsBanner" role="status" hidden><span id="newsText"></span><button type="button" class="button" id="newsOpen" aria-label="Read what’s new">Read</button><button type="button" class="icon-button" id="newsClose" aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button></div>
   <div class="update-banner due-banner" id="dueBanner" role="alert" hidden><span id="dueText"></span><button type="button" class="button button-outline" id="dueLater">Later</button><button type="button" class="button" id="dueBegin">Begin</button></div>
   <div class="sr-only" id="srAnnouncer" role="status" aria-live="polite"></div>
   <main id="mainContent" tabindex="-1">
@@ -98,9 +98,9 @@
         <img class="painting" src="./lalita.webp" alt="Lalitā seated on a lotus beneath a crescent moon, flanked by parrots" width="1200" height="800">
       </div>
       <div class="ground">
-        <a class="continue" id="continue" href="#listen/lalita"><span><small id="continueKicker">Begin</small><b id="continueTitle">Lalitā Sahasranāmam</b><small id="continueNote">Dhyānam 1</small></span><svg class="icon"><use href="#i-play"></use></svg></a>
+        <a class="continue" id="continue" href="#listen/lalita"><span><small id="continueKicker">Begin</small><b id="continueTitle">Lalitā Sahasranāmam</b><small id="continueNote">Dhyānam 1</small></span><svg class="icon"><use href="#i-arrow"></use></svg></a>
         <section class="today" aria-label="Your days of chanting">
-          <button type="button" class="today-open" id="todayOpen" data-dialog="practiceDialog"><span class="week" id="todayLamps" aria-hidden="true"></span><span class="today-row"><span><b id="todayTitle">Not chanted yet</b><small id="todayNote">See your days</small></span></span></button>
+          <button type="button" class="today-open" id="todayOpen" data-dialog="practiceDialog"><span class="week" id="todayLamps" aria-hidden="true"></span><span class="today-row"><span><b id="todayTitle">Not recorded yet</b><small id="todayNote">See your days</small></span></span></button>
           <button type="button" class="button" id="todayMark">I chanted today</button>
         </section>
         <button type="button" class="doors-card" id="openDoors" data-enter-shrine><span class="doors-bell" id="doorsBell" aria-hidden="true"></span><span><b id="doorsTitle">Enter the shrine</b><small>Ring the bell to open it</small></span></button>
@@ -129,10 +129,13 @@
           <button type="button" data-filter="saved" aria-pressed="false">Saved</button>
         </div>
       </div>
+      <div class="name-jumps" id="nameJumps" role="group" aria-label="Go to names by number" hidden></div>
+      <p class="credit library-credit">Meanings: R. Ananthakrishna Sastry, 1925</p>
       <div id="libraryList" class="library-list"></div>
     </section>
 
     <section id="guide" aria-labelledby="guideTitle" hidden>
+      <a class="text-link" href="#learn"><svg class="icon"><use href="#i-back"></use></svg>The thousand names</a>
       <div class="page-title"><h1 id="guideTitle">Pronunciation and sources</h1></div>
       <div class="guide-grid">
         <article class="aside-card">
@@ -141,16 +144,21 @@
           <p>Listen to a short passage, say it back, and then read both lines together. Start slowly enough to hear where one sound ends and the next begins.</p>
         </article>
         <article class="aside-card">
+          <h2>The small numbers in Tamil</h2>
+          <p>Tamil writes <b>ka</b>, <b>kha</b>, <b>ga</b> and <b>gha</b> with one letter, so a small number tells them apart: <b>க</b> ka, <b>க²</b> kha, <b>க³</b> ga, <b>க⁴</b> gha. The same numbers are used with <b>ச</b>, <b>ட</b>, <b>த</b> and <b>ப</b>.</p>
+          <p>In <b lang="ta">கூ³ட⁴கு³ல்பா²</b>, gūḍhagulphā, <b lang="ta">கூ³</b> is gū, <b lang="ta">ட⁴</b> is ḍha, <b lang="ta">கு³</b> is gu and <b lang="ta">பா²</b> is phā.</p>
+        </article>
+        <article class="aside-card">
           <h2>Read the marks in IAST</h2>
           <p>Hold long vowels such as <b>ā</b>, <b>ī</b>, and <b>ū</b> longer than their short forms. The dots in <b>ṭ</b>, <b>ḍ</b>, and <b>ṇ</b> mark retroflex sounds. In <b>kh</b> and <b>th</b>, the <b>h</b> marks a puff of breath.</p>
           <a class="text-link" href="https://chinmayaottawa.com/chanting-and-pronunciation-guidelines/" target="_blank" rel="noopener noreferrer">Chinmaya Mission pronunciation guide <svg class="icon"><use href="#i-external"></use></svg></a>
         </article>
         <article class="aside-card">
           <h2>Devī Māhātmya</h2>
-          <p>The thirteen chapters follow <a href="https://rampuri.com/durga-saptashati-text/">Baba Rampuri’s recitation edition</a>, based on <a href="https://sa.wikisource.org/wiki/मार्कण्डेयपुराणम्">Wikisource’s Mārkaṇḍeya Purāṇa</a>, chapters 81–93, and the 1894 Nirṇaya Sāgar edition. The optional half at 1.101 is omitted. Chapter 5 groups repeated salutations under their original number ranges.</p>
+          <p>The thirteen chapters follow <a href="https://rampuri.com/durga-saptashati-text/" target="_blank" rel="noopener noreferrer">Baba Rampuri’s recitation edition</a>, based on <a href="https://sa.wikisource.org/wiki/मार्कण्डेयपुराणम्" target="_blank" rel="noopener noreferrer">Wikisource’s Mārkaṇḍeya Purāṇa</a>, chapters 81–93, and the 1894 Nirṇaya Sāgar edition. The optional half at 1.101 is omitted. Chapter 5 groups repeated salutations under their original number ranges.</p>
           <p>The English is F. Eden Pargiter’s, from his <a href="https://archive.org/details/cu31924022991974" target="_blank" rel="noopener noreferrer">Mārkaṇḍeya Purāṇa, 1904</a>. His wording is kept, with misprints corrected and Sanskrit names respelled. No Sanskrit reader has yet checked which words go with which mantra.</p>
           <p>The seven verses of Saptaślokī are drawn from chapters 1, 4 and 11. The Durgā readings are synthesized with Vāgdhenu and a tanpura for study. Please check pronunciation with your teacher.</p>
-          <p>Adapted Sanskrit text, script conversions and Durgā audio are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The paintings are AI-generated study illustrations, not the work of a traditional artisan.</p>
+          <p>Adapted Sanskrit text, script conversions and Durgā audio are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. The paintings are AI-generated study illustrations, not the work of a traditional artisan.</p>
         </article>
         <article class="aside-card">
           <h2>About this reading</h2>
@@ -176,7 +184,7 @@
   </dialog>
   <dialog id="indexDialog" aria-label="Find a passage">
     <div class="dialog-heading"><h2>Find a passage</h2><button type="button" class="icon-button" data-close aria-label="Close search"><svg class="icon"><use href="#i-close"></use></svg></button></div>
-    <label class="search-field"><svg class="icon"><use href="#i-search"></use></svg><span class="sr-only">Find a śloka, name, chapter or mantra</span><input type="search" id="jumpSearch" placeholder="Mahisha, 4.12, śloka 12 or #1000" autocomplete="off" autofocus></label>
+    <label class="search-field"><svg class="icon"><use href="#i-search"></use></svg><span class="sr-only">Find a śloka, name, chapter or mantra</span><input type="search" id="jumpSearch" placeholder="A name, verse or chapter" autocomplete="off" autofocus></label>
     <div class="jump-list" id="jumpList"></div>
   </dialog>
   <dialog id="newsDialog" aria-label="What’s new">
@@ -196,13 +204,14 @@
   <dialog id="paceDialog" aria-labelledby="paceName">
     <div class="dialog-heading"><h2 id="paceName">Pace</h2><button type="button" class="icon-button" data-close aria-label="Close pace"><svg class="icon"><use href="#i-close"></use></svg></button></div>
     <div class="paces" id="paces" role="radiogroup" aria-labelledby="paceName"></div>
+    <p class="reminder-note pace-note">The time is for the whole text, from the beginning.</p>
     <div class="settings"><label>Tanpura volume <input data-setting="tanpura" type="range" min="0" max="1" step="0.05"></label></div>
   </dialog>
   <dialog id="bhagaDialog" aria-labelledby="bhagaTitle">
     <h2 id="bhagaTitle">How will you chant Lalitā?</h2>
     <button type="button" data-bhagas="false"><b>Straight to the names</b><span>The Dhyānam, then the thousand names</span></button>
     <button type="button" data-bhagas="true"><b>With Pūrva and Uttara Bhāga</b><span>How the names came to be, before them, and the fruits of chanting, after. About 55 minutes.</span></button>
-    <p>You can change this from the arch, or in Aa.</p>
+    <p>You can change this later, in Go to or in the settings, Aa.</p>
   </dialog>
   <dialog id="scriptDialog" aria-label="Script">
     <div class="dialog-heading"><h2>Which script do you read?</h2><button type="button" class="icon-button" data-close aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button></div>
@@ -214,7 +223,7 @@
     <div class="month-bar"><button type="button" class="icon-button" data-month="-1" aria-label="Earlier month"><svg class="icon"><use href="#i-back"></use></svg></button><b id="monthName" aria-live="polite"></b><button type="button" class="icon-button" id="monthNext" data-month="1" aria-label="Later month"><svg class="icon"><use href="#i-arrow"></use></svg></button></div>
     <div class="month" id="monthDays"></div>
     <p class="month-note" id="monthNote" role="status"></p>
-    <p class="reminder-note">A day is lit after three minutes of recitation or at the end of a text. Tap any day to change it. The full record stays on this device.</p>
+    <p class="reminder-note" id="dayHelp">A day is lit after three minutes of recitation or at the end of a text. Tap any day to change it. The full record stays on this device.</p>
     <h2 class="reminder-title">Daily reminder</h2>
     <div class="settings" id="reminderArea"></div>
   </dialog>
@@ -224,6 +233,7 @@
     <p class="sample" id="sample" aria-hidden="true"></p>
     <div class="settings">
       <label>Text size <input data-setting="fontScale" type="range" min="0.85" max="1.35" step="0.05"></label>
+      <label>Appearance <select data-setting="theme"><option value="sandhya">Night</option><option value="sandstone">Paper</option></select></label>
       <label>Show English letters below as well <input data-setting="dualScript" type="checkbox" role="switch"></label>
       <label>Show word breaks in Names <input data-setting="sandhi" type="checkbox" role="switch"></label>
       <label>Show a card when a new part begins <input data-setting="partCards" type="checkbox" role="switch"></label>
@@ -231,7 +241,6 @@
       <label>Ring temple bells <input data-setting="bells" type="checkbox" role="switch"></label>
       <label>Tanpura volume <input data-setting="tanpura" type="range" min="0" max="1" step="0.05"></label>
       <label>Tanpura pitch, for reading <select data-setting="pitch"><option value="C">C, 1 kaṭṭai</option><option value="D">D, 2 kaṭṭai</option><option value="E">E, 3 kaṭṭai</option><option value="F">F, 4 kaṭṭai</option><option value="G">G, 5 kaṭṭai</option><option value="A">A, 6 kaṭṭai</option></select></label>
-      <label>Appearance <select data-setting="theme"><option value="sandhya">Night</option><option value="sandstone">Paper</option></select></label>
       <label>Daily reminder and your days <button type="button" class="button button-outline" id="openPractice">Open</button></label>
       <label>What you can do here <button type="button" class="button button-outline" data-open-tour>Open</button></label>
       <label>What’s new <button type="button" class="button button-outline" id="openNews">Open</button></label>

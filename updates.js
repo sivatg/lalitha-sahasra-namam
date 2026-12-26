@@ -53,9 +53,10 @@ window.Updates = (() => {
     // Someone new has nothing to catch up on.
     if (!returning) { seen(); return; }
     if (read() === entries[0].id) return;
-    // The remote moves from row to row and cannot reach a card that floats, so on TV this is the first row of Home.
+    // A row of Home, never a card over the page: first on TV, where the remote looks for it, and under Continue elsewhere.
     if (document.documentElement.classList.contains('tv')) document.querySelector('#home .ground').prepend($('newsBanner'));
-    $('newsText').textContent = 'Updated: ' + entries[0].title;
+    else $('continue').after($('newsBanner'));
+    $('newsText').innerHTML = '<small>New in the app</small>' + escape(entries[0].title);
     $('newsBanner').hidden = false;
   }
 
