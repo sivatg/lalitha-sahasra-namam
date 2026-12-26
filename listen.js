@@ -38,7 +38,7 @@
   ];
   const CARITA = { 1: 'Prathama carita, Mahākālī', 2: 'Madhyama carita, Mahālakṣmī', 5: 'Uttama carita, Mahāsarasvatī' };
   const CARD_SECONDS = 9;
-  const CHAPTERS = ['Saptaślokī Durgā', 'Madhu and Kaiṭabha', 'The army of Mahiṣāsura', 'The defeat of Mahiṣāsura',
+  const CHAPTERS = ['Durgā Saptaślokī', 'Madhu and Kaiṭabha', 'The army of Mahiṣāsura', 'The defeat of Mahiṣāsura',
     'The gods praise Devī', 'Śumbha’s messenger', 'Dhūmralocana', 'Caṇḍa and Muṇḍa', 'Raktabīja', 'Niśumbha',
     'Śumbha', 'Nārāyaṇī Stuti', 'Devī’s promise', 'Boons for Suratha and Samādhi'];
 

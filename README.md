@@ -1,6 +1,6 @@
 # Devī Pārāyaṇa
 
-[Open the PWA](https://devi-parayana.sivakumar-tg.workers.dev/). An offline Capacitor and web reader for Lalitā Sahasranāmam, Durgā Saptaśatī and Saptaślokī Durgā. Positions, settings and bookmarks stay on this device.
+[Open the PWA](https://devi-parayana.sivakumar-tg.workers.dev/). An offline Capacitor and web reader for Lalitā Sahasranāmam, Durgā Saptaśatī and Durgā Saptaślokī. Positions, settings and bookmarks stay on this device.
 
 ## Local web preview
 

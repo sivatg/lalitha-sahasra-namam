@@ -35,7 +35,7 @@
 
 Depends on: nothing. Player work can proceed while audio renders.
 
-Build a focused, full-screen audio experience for Lalitā Sahasranāmam, Durgā Saptaśatī and Saptaślokī Durgā.
+Build a focused, full-screen audio experience for Lalitā Sahasranāmam, Durgā Saptaśatī and Durgā Saptaślokī.
 
 Status: first version built (see "Daily use" in the README). Still open:
 

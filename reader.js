@@ -189,11 +189,21 @@
     for (const row of document.querySelectorAll('.folio')) row.hidden = resume && row.dataset.work === work;
     const chapter = devi.last(), mantra = chapter && stage.place('durga/' + chapter), sapta = stage.place('durga/0');
     const here = place => T('You are at {place}', { place: Words.place(place) });
+    // On TV what it is and how long it lasts have a line each, the time smaller and beside a clock.
+    const detail = (id, whole, what, more, clock) => {
+      if (!tv || !what) { $(id).textContent = whole; return; }
+      $(id).innerHTML = '<span>' + escape(what) + '</span><span class="lasts">' + (clock ? '<svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>' : '') + escape(more) + '</span>';
+    };
     // The length is shown once the whole hymn has a recording.
     const sung = Object.values(window.lalitaRecitationCues || {});
-    $('lalitaDetail').textContent = begun && verse ? here(passageTitle(verse)) : sung.length && sung.length === verses.length ? T('The thousand names, {n} minutes', { n: Math.round(sung.at(-1).at(-1) / 60) }) : T('The thousand names');
-    $('saptaDetail').textContent = begun && sapta && sapta !== '1' ? here('Verse ' + sapta) : T('Seven verses, about a minute');
-    $('durgaDetail').textContent = mantra ? here('Chapter ' + chapter + ', mantra ' + mantra) : T('Thirteen chapters, one at a time');
+    const minutes = sung.length && sung.length === verses.length ? Math.round(sung.at(-1).at(-1) / 60) : 0;
+    if (begun && verse) detail('lalitaDetail', here(passageTitle(verse)));
+    else if (minutes) detail('lalitaDetail', T('The thousand names, {n} minutes', { n: minutes }), T('The thousand names'), T('{n} minutes', { n: minutes }), true);
+    else detail('lalitaDetail', T('The thousand names'));
+    if (begun && sapta && sapta !== '1') detail('saptaDetail', here('Verse ' + sapta));
+    else detail('saptaDetail', T('Seven verses, about a minute'), T('Seven verses'), T('About a minute'), true);
+    if (mantra) detail('durgaDetail', here('Chapter ' + chapter + ', mantra ' + mantra));
+    else detail('durgaDetail', T('Thirteen chapters, one at a time'), T('Thirteen chapters'), T('One at a time'));
   }
 
   function renderPage() {

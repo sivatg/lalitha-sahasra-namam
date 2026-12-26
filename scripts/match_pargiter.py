@@ -95,7 +95,7 @@ for chapter, groups in out.items():
     source = json.loads((root/f'scripts/source/pargiter-1904/{chapter:02}.json').read_text())['source']
     (root/f'docs/review/durga-{chapter}-english.html').write_text(page(chapter, groups, source, 'In the app.' if chapter in approved else 'Draft, not in the app yet.'))
 in_app = 'In the app.' if short['approved'] else 'Draft, not in the app yet.'
-(root/'docs/review/saptashloki-english.html').write_text(page(0, seven, short['source'], in_app, 'Saptaślokī Durgā'))
+(root/'docs/review/saptashloki-english.html').write_text(page(0, seven, short['source'], in_app, 'Durgā Saptaślokī'))
 
 (root/'docs/review/durga-english.html').write_text("""<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Durgā Saptaśatī in English</title><style>body{margin:0;background:#F5EEDF;color:#1B1712;font:18px/1.6 Georgia,serif}main{max-width:40rem;margin:auto;padding:40px 24px}

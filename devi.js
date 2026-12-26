@@ -2,7 +2,7 @@
    Chapter zero is the seven-verse selection. */
 function createDeviReader({ icon, escape, fold, paintOpenings }) {
   const root = document.getElementById('durga');
-  const names = ['Saptaślokī Durgā', 'Madhu and Kaiṭabha', 'The army of Mahiṣāsura',
+  const names = ['Durgā Saptaślokī', 'Madhu and Kaiṭabha', 'The army of Mahiṣāsura',
     'The defeat of Mahiṣāsura', 'The gods praise Devī', 'Śumbha’s messenger',
     'Dhūmralocana', 'Caṇḍa and Muṇḍa', 'Raktabīja', 'Niśumbha', 'Śumbha',
     'Nārāyaṇī Stuti', 'Devī’s promise', 'Boons for Suratha and Samādhi'];

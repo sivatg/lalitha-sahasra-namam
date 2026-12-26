@@ -1,6 +1,6 @@
 # Tamil words in the app, to check
 
-247 labels and short notes. They were drafted by Claude and **no Tamil reader has checked them yet**. On 25 December 2026 Claude compared the buttons with Android's own published Tamil, and gave them all one respectful form (தொடங்குக, not தொடங்கு). Please read them as a grandmother opening the app for the first time would.
+252 labels and short notes. They were drafted by Claude and **no Tamil reader has checked them yet**. On 25 December 2026 Claude compared the buttons with Android's own published Tamil, and gave them all one respectful form (தொடங்குக, not தொடங்கு). Please read them as a grandmother opening the app for the first time would.
 
 - Write a better word in the last column, or say the line to change. Words are changed in `words.js`; then run `node scripts/tamil_labels.mjs`.
 - The eight that matter most are on the first screen and the four large buttons: **What would you like to chant, Begin, Choose, Play, Pause, Back, Next, More**.
@@ -13,10 +13,15 @@
 |---|---|---|---|
 | What would you like to chant? | எதைப் பாராயணம் செய்யலாம்? | எதைப் பாராயணம் செய்ய விரும்புகிறீர்கள்? | |
 | Lalitā Sahasranāmam | லலிதா ஸஹஸ்ரநாமம் |  | |
-| Saptaślokī Durgā | ஸப்தஶ்லோகீ துர்கா |  | |
+| Durgā Saptaślokī | துர்கா ஸப்தஶ்லோகீ |  | |
 | Durgā Saptaśatī | துர்கா ஸப்தஶதீ |  | |
 | The thousand names, {n} minutes | ஆயிரம் நாமங்கள், {n} நிமிடம் |  | |
 | The thousand names | ஆயிரம் நாமங்கள் |  | |
+| {n} minutes | {n} நிமிடம் |  | |
+| Seven verses | ஏழு ஸ்லோகங்கள் |  | |
+| About a minute | சுமார் ஒரு நிமிடம் |  | |
+| Thirteen chapters | 13 அத்தியாயங்கள் |  | |
+| One at a time | ஒவ்வொன்றாக |  | |
 | Seven verses, about a minute | ஏழு ஸ்லோகங்கள், ஒரு நிமிடம் |  | |
 | Thirteen chapters, one at a time | 13 அத்தியாயங்கள், ஒவ்வொன்றாக |  | |
 | Begin | தொடங்குக | ஆரம்பிக்க | |
