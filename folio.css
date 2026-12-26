@@ -160,3 +160,9 @@ dialog:not(.welcome, .finish) { border-radius: 0; box-shadow: 0 0 0 1.5px var(--
 .settings label { gap: 14px; } .settings label .button { flex: none; min-width: 84px; }
 @media (max-width: 350px) { .stage-more .tools { grid-template-columns: 1fr; } .in-tamil .stage-buttons button { font-size: .77rem; } }
 @media (max-height: 500px) and (min-aspect-ratio: 1/1) { .in-shrine .stage-way { margin-left: 40px; } .in-shrine .stage-buttons :is(.stage-play, .stage-onward) .icon { display: none; } .in-tamil .in-shrine .stage-buttons button:not(.stage-play, .stage-onward) { font-size: .8rem; } }
+
+/* Android's Tamil letters are wider than a Mac's. The three side buttons take the width of their word and Play has the rest. */
+.in-tamil #stage:not(.unvoiced) .stage-buttons { grid-template-columns: minmax(64px, auto) minmax(0, 1fr) minmax(64px, auto) minmax(64px, auto); } .in-tamil .stage-buttons button:not(.stage-play, .stage-onward) { padding-inline: 7px; }
+.in-tamil .primary-nav :is(a, button) { text-align: center; } .in-tamil.tv .primary-nav :is(a, button) { font-size: .86rem; }
+@media (min-width: 700px) { .in-tamil:not(.tv) .primary-nav :is(a, button) { font-size: .82rem; } }
+@media (max-width: 380px) { .in-tamil #stage:not(.unvoiced) .stage-buttons { grid-template-columns: repeat(3, 1fr); } .in-tamil #stage:not(.unvoiced) .stage-play { grid-column: 1 / -1; order: -1; height: 52px; flex-direction: row; } .in-tamil #stage:not(.unvoiced) .stage-buttons button:not(.stage-play) { height: 52px; } }
