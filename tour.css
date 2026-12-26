@@ -43,3 +43,5 @@
   @keyframes halo { to { box-shadow: 0 0 0 3px var(--accent), 0 0 44px 16px rgba(242,169,59,.55), 0 0 0 200vmax rgba(6,5,4,var(--shade)); } }
   @keyframes want { to { opacity: .45; } }
 }
+/* A phone on its side: a tighter card fits under what it points at. */
+@media (max-height: 420px) { .tour-card { padding: 9px 16px; } .tour-card > p { margin-top: 2px; } }
