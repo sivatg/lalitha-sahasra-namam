@@ -88,7 +88,9 @@ for (const relPath of RUNTIME_FILES) {
     throw new Error(`Empty or invalid runtime asset: ${relPath}`);
   }
   fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.copyFileSync(src, dest);
+  // The texts are indented for reading in the project. Readers get them without the spaces, a megabyte less.
+  if (relPath.endsWith('.json')) fs.writeFileSync(dest, JSON.stringify(JSON.parse(fs.readFileSync(src, 'utf8'))));
+  else fs.copyFileSync(src, dest);
 }
 // The same version and size for Lalitā, beside its timings.
 const about = name => {

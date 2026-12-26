@@ -32,8 +32,10 @@
 ## P0 · Lalitā audio (published)
 
 - Done 25 December 2026: the whole Lalitā recitation, with the Pūrva Bhāga and Uttara Bhāga. No recitation teacher has reviewed any recording. Dhyānam 2 is final for now, though the engine has no model for its metre (decided 25 December 2026).
-- Dhyānam 1 was sung again on 26 December 2026, with breaths and with *saumyāṃ* put back (docs/research/dhyanam-1.md). Dhyānam 2 and 3 were heard and accepted on 25 December 2026. Dhyānam 4 was accepted then too, and sung again on 26 December 2026 for a lost syllable in *saśaracāpa*. The whole recording has now been compared with the text from machine transcripts (agy): no line loses its opening word, and ślokas 123, 140 and 142 were sung again for a blurred word. One doubt is left: in śloka 22 *śṛṅga* is written *śaṅga*, but so are most of eight other takes, and none was written correctly by both models, so it stays as it is until someone listens. Nobody has judged the sound by ear.
+- Dhyānam 1 was sung again on 26 December 2026, with breaths and with *saumyāṃ* put back (docs/research/dhyanam-1.md). Dhyānam 2 and 3 were heard and accepted on 25 December 2026. Dhyānam 4 was accepted then too, and sung again on 26 December 2026 for a lost syllable in *saśaracāpa*. The whole recording has now been compared with the text from machine transcripts (agy): no line loses its opening word, and ślokas 126, 144 and 146 (passages S123, S140 and S142) were sung again for a blurred word. One doubt is left: in śloka 22 *śṛṅga* is written *śaṅga*, but so are most of eight other takes, and none was written correctly by both models, so it stays as it is until someone listens. Nobody has judged the sound by ear.
 - Someone who knows the text listens to the whole recording, starting with *śṛṅga* in śloka 22.
+- Passage ids are not śloka numbers: after S59 they fall behind (S142 is śloka 146). Use `sloka` in `data/verses.json` when writing for readers.
+- Name 757 is spelled *kṣārākṣarātmikā* in the list of names but *kṣarākṣarātmikā* in the verse (śloka 146). Settle it from the 1925 scan.
 
 ## P0 · Immersive recitation and contextual meaning
 

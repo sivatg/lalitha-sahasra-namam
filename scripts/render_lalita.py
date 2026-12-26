@@ -40,7 +40,7 @@ BREATHS = {'D1': ('shardulavikridita', [
 RUN_ON = {'D1': 5.41}
 
 # Sung with another seed because 60 blurs a word: the first sa of saśaracāpa (Dhyānam 4), the r of
-# tryakṣarī (123), the v of parvata (140) and the r of tryambakā (142).
+# tryakṣarī (S123), the v of parvata (S140) and the r of tryambakā (S142).
 # Two seeds are one for each line: 66 sings tryambakā whole but clips the k that opens the śloka, so line 1 stays with 60.
 SEEDS = {'D4': 61, 'S123': 62, 'S140': 62, 'S142': (60, 66)}
 
