@@ -24,21 +24,20 @@
 ## P0 · Durgā Saptaśatī audio (paused)
 
 - Published: chapters 1–4 and Saptaślokī. Chapters 5–13: the owner starts them by hand (decided 25 December 2026) with `./scripts/render_chapters.sh 5 6 7 8 9 10 11 12 13`. When they are ready, raise `scripts/durga-up-to.txt` and run `./scripts/publish_recordings.sh`. Finished passages in `Archive/dry/devi/` are reused.
-- Dhyānam 1 was sung again on 26 December 2026, with breaths and with *saumyāṃ* put back (docs/research/dhyanam-1.md). Dhyānam 2, 3 and 4 were heard and accepted on 25 December 2026. Dhyānam 4 was sung again on 26 December 2026 for a lost syllable in *saśaracāpa*. The whole recording has now been compared with the text from machine transcripts (agy): no line loses its opening word, and ślokas 123, 140 and 142 were sung again for a blurred word. One doubt is left: in śloka 22 *śṛṅga* is written *śaṅga*, but so are most of eight other takes, and none was written correctly by both models, so it stays as it is until someone listens. Nobody has judged the sound by ear.
-- Done 25 December 2026: the whole Lalitā recitation, with the Pūrva Bhāga and Uttara Bhāga. No recitation teacher has reviewed any recording. Dhyānam 2 and 4, whose metres the engine has no model for, are final for now (decided 25 December 2026). The final “k” of Durgā 1.48 is soft, but it is there.
 - Recordings are published as they finish, without a listening step (decided 25 December 2026). `audio/lalita.mp3` is 22.9 MB, close to Cloudflare’s 25 MiB limit for one file.
 - Keep the dry passages, and check each rendered passage and chapter mix before publishing.
-- Done 24 December 2026: chapter recordings are no longer precached. They stream, and each one can be kept on the device from the Durgā page. Chapter 1 alone is 9.7 MB. “Keep all recordings” appears once two chapters exist.
-- Run `npm run build:web`, sync Android, deploy the Cloudflare PWA, and verify chapter playback and verse following after each completed chapter.
+- The final “k” of Durgā 1.48 is soft, but it is there.
 - Ask a Sanskrit recitation teacher to review pronunciation, sandhi and pacing before presenting the generated chant as an authoritative recitation.
+
+## P0 · Lalitā audio (published)
+
+- Done 25 December 2026: the whole Lalitā recitation, with the Pūrva Bhāga and Uttara Bhāga. No recitation teacher has reviewed any recording. Dhyānam 2 is final for now, though the engine has no model for its metre (decided 25 December 2026).
+- Dhyānam 1 was sung again on 26 December 2026, with breaths and with *saumyāṃ* put back (docs/research/dhyanam-1.md). Dhyānam 2 and 3 were heard and accepted on 25 December 2026. Dhyānam 4 was accepted then too, and sung again on 26 December 2026 for a lost syllable in *saśaracāpa*. The whole recording has now been compared with the text from machine transcripts (agy): no line loses its opening word, and ślokas 123, 140 and 142 were sung again for a blurred word. One doubt is left: in śloka 22 *śṛṅga* is written *śaṅga*, but so are most of eight other takes, and none was written correctly by both models, so it stays as it is until someone listens. Nobody has judged the sound by ear.
+- Someone who knows the text listens to the whole recording, starting with *śṛṅga* in śloka 22.
 
 ## P0 · Immersive recitation and contextual meaning
 
-Depends on: nothing. Player work can proceed while audio renders.
-
-Build a focused, full-screen audio experience for Lalitā Sahasranāmam, Durgā Saptaśatī and Durgā Saptaślokī.
-
-Status: first version built (see "Daily use" in the README). Still open:
+Built: see “Daily use” in the README. Still open, and what was checked:
 
 - Done 24 December 2026: every Lalitā meaning is now Sastry’s 1925 wording, credited on screen. 950 of the 1,000 headings were found in the scan and compared. The other 50 could not be located in its machine-read text, so each was read on the page image. 48 matched and two were corrected: 3 (“lion-throne”) and 271 (“Īśvarī. Ruler”).
 - Dhyānam verses 2–4 need English from a named translator.
@@ -46,13 +45,7 @@ Status: first version built (see "Daily use" in the README). Still open:
 - Confirm Sastry’s copyright position outside the United States. The 1925 book is old enough to be public domain there. India counts 60 years from the translator’s death, and the date was not found.
 - Physical-device audio session on a phone and on iOS Safari, including lock screen, calls and headphones. TalkBack and VoiceOver pass.
 - Practitioner review of the paintings, including whether Suratha, Samādhi, Viṣṇu and the gods should wear the sacred thread. None does now. If one is added it goes on the left shoulder (see `docs/DESIGN-LANGUAGE.md`).
-
-- Use original, text-specific Pattachitra artwork as the listening backdrop. Match the visual scene to the hymn, chapter or narrative episode. Keep controls and text legible over the artwork, with a quiet display option for uninterrupted listening.
-- Provide reliable play/pause, seeking, previous/next passage, repeat, speed, progress and background playback where supported. Keep the current chapter, verse and listening position visible, and retain them across navigation and app restarts.
-- Display the current śloka in the selected script, with optional IAST and phrase highlighting synchronized to the audio. Make script choice and text scale consistent across the player and reader.
-- Include an English meaning for each passage beside or beneath its Sanskrit text. Source meanings to a named, reputable translation or commentary, cite the edition and translator, and distinguish literal translation from explanatory notes. Do not present generated prose as an authoritative translation. Where no reviewed meaning is available, label it clearly as unavailable or unreviewed.
-- Support offline playback and reading in the installed PWA and Android app. Keeping a chapter and showing its availability is built for the PWA, and Android bundles its recordings. Still open: check recovery after an interruption on a physical device.
-- Checked 25 December 2026: the longest words of all four scripts at the largest text size (320 px phone and landscape phone), reduced motion, and keyboard use. Still to validate: tablet sizes, screen-reader controls, Android offline launch, and a physical-device audio session. Have Sanskrit pronunciation and meanings reviewed by qualified readers before labeling them authoritative.
+- Checked 25 December 2026: the longest words of all four scripts at the largest text size (320 px phone and landscape phone), reduced motion, and keyboard use. Still to validate: tablet sizes, screen-reader controls, Android offline launch, and recovery after an interruption on a physical device. Never show generated prose as a translation; where no reviewed meaning exists, say so. Have Sanskrit pronunciation and meanings reviewed by qualified readers before labeling them authoritative.
 
 ## P1 · Editorial review
 
@@ -79,18 +72,10 @@ Create a complete, priest-guided Varalakṣmī Vratham experience that feels lik
 
 ## P2 · Immersive Android TV app
 
-Depends on: the P0 recitation player, so TV reuses it.
+Built: ships in the same APK as the phone app, and is installed on the owner's Shield with each release (last 26 December 2026). Emulators are no longer used: test on the TV itself, or in the web app when it is off (decided 25 December 2026).
 
-Status: ships in the same APK as the phone app. Checked on an Android 14 TV emulator at 1080p and 720p, with remote keys only, through Home, Durgā, Names, search, settings, the sources page and the reading screen (25 December 2026). Still open: a physical TV, and whether a separate TV-only APK is still wanted.
-
-Shrine (25 December 2026): built for the PWA and TV, checked in Chrome on this Mac at phone, desktop and TV sizes. Not checked on a real phone or on the Shield, where smoothness is the open question. The pavilion, its lamps and the order of offering need a practitioner's review.
-
-Deliver a dedicated TV APK for recitation and study from across the room.
-
-- Shape the layout for landscape screens and viewing distance, with large readable śloka text, contextual Pattachitra artwork, restrained information density and a clear audio focus.
-- Make every workflow usable with a D-pad and standard TV remote. Provide visible focus, predictable directional movement, large focus targets, Back behavior and no touch-only controls.
-- Keep playback controls, chapter and verse selection, script choice, meanings and saved position reachable without leaving the listening experience. Support play/pause, seek, repeat and previous/next passage from the remote.
-- Keep typography, artwork and controls fluid across common TV resolutions and overscan areas. Respect TV safe areas and handle audio focus, interruptions, resume and screen sleep appropriately.
-- Bundle or deliberately cache the text, artwork and available Śruti audio for offline use. Keep TV behavior in parity with the approved phone experience where the remote permits it.
-- Test on an Android TV emulator and physical TV device at 720p and 1080p with D-pad-only navigation, text scaling, audio focus changes and offline launch before release.
+- Look at the newest screens on the Shield: Home, the teak room and the card lines. They were checked in the web app at TV size only.
+- Pūjāgṛha: its smoothness on the Shield is the open question. The pavilion, its lamps and the order of offering need a practitioner's review.
+- Not yet tried on the TV: offline launch, another app taking the sound, and screen sleep during a recitation.
+- Decide whether a separate TV-only APK is still wanted.
 - Ask a vādhiyār about the closing of a recitation: the prayer, the number of ārati rounds, and whether the phalaśruti should be added before it. See `docs/research/finishing.md`.

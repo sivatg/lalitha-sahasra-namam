@@ -27,7 +27,7 @@
   --cream: #fbeed0; --outline: #2a1410; --brass: #e0ab54; --clay: #b9673a;
   --display-font: "Arima", "Anek", "Tiro", Georgia, serif;
   --body-font: "Anek", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --ease: cubic-bezier(.2,0,0,1); --ease-exit: cubic-bezier(.4,0,1,1);
+  --ease: cubic-bezier(.2,0,0,1);
   --reading-scale: 1; --rail: 0px; --tabs: 0px; --r: 14px; --pill: 28px;
 }
 /* Cloth: the primed cotton the later paintings are drawn on. */

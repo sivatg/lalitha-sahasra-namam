@@ -243,7 +243,6 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
   .concealed :is(.river-waves, .river-lotus, .mist, .diya, .diya svg, .motes i) { animation: none; }
   @keyframes mote { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: .9; } 70% { opacity: .5; } 100% { transform: translate(18px, -46vh); opacity: 0; } }
   @keyframes glow { from { opacity: 1; } to { opacity: .55; } }
-  @keyframes hum { to { transform: rotate(-3deg) scale(1.06); } }
   .part-in > * { animation: settle 420ms 80ms var(--ease) backwards; }
   /* Reciting from memory: nothing moves. */
   .concealed .stars svg { animation: none; }
