@@ -1,0 +1,23 @@
+# The first Dhyānam verse, sindūrāruṇavigrahāṃ
+
+Checked on 25 December 2026 against scanned pages, by eye. The machine-read text of these scans confuses ब and व.
+
+| Printed book | Line 1 to line 2 | Line 3, last word |
+|---|---|---|
+| Swami Tapasyananda (ed.), *Śrī Lalitā Sahasranāma*, Sri Ramakrishna Math, Madras, 5th impression, ISBN 81-7120-104-0, [p. 47](https://archive.org/details/SriLalitaSahasranamaRamakrishnaMission) | स्फुरत् / तारा, and in roman "mauli-sphurat- / tārānāyaka-" | **बिभ्रतीं**, "bibhratīm" |
+| *Śrīlalitāsahasranāmastotram*, Gita Press, Gorakhpur, [p. 8](https://archive.org/details/lalita-sahasranama-strota-gita-press-gorakhpur_202507) | स्फुर- / त्तारा | **बिभ्रतीं** |
+| Swami Vimalananda, *Lalitā Sahasranāma* with English translation, [p. 8](https://archive.org/details/LalitaSahasranamaWithEnglishTranslationSw.Vimalananda) | स्फुरत् / तारा | **बिभ्रतीं** |
+| W. L. S. Pansikar (ed.), with *Saubhāgyabhāskara*, Nirnaya Sagar Press, Bombay, 1935, [p. 18](https://archive.org/details/Sri_lalita_sahasra_nama_with_saubhagyabhaskara_and_bhaskaravilasaKavyam) | स्फुर- / त्तारा | विभ्रतीं, but the next line also has अम्विका for अम्बिका, so this page does not separate ब from व |
+
+**Decision.** *bibhratīm*, "holding", and a hyphen where the compound runs on, both as the Ramakrishna Math edition prints them. The earlier *vibhratīm* came from sanskritdocuments.org.
+
+The compound is one word: Bhāskararāya's commentary on the 1935 page explains it as the moon shining on the ruby crown.
+
+**Dissenting.** D. S. Sarma, Madras, 1961 ([scan](https://archive.org/details/in.ernet.dli.2015.313558)) appears to print विभ्रतीं; the scan is poor.
+
+## The recording
+
+Sung again on 25 December 2026 and chosen by ear over the old take. Same voice, metre model and seed (60). Lines 1 and 2 are sung as one line, "…स्फुरत्तारानायक…", so the t is held for about 0.2 s with no pause; the old take had 0.76 s of silence there. The hyphen in the text is for the eye only: `scripts/render_lalita.py` joins the lines before singing.
+
+- New take: `Archive/dry/lalita/f94c12adf2ab069adc16.flac`
+- Old take, kept: `Archive/dry/lalita/d61ed999441338624985.flac`

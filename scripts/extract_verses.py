@@ -303,11 +303,13 @@ def clean_gloss(number: int, gloss: str, name: str) -> str:
 
 # Dhyānam text from the Sanskrit Documents stotram edition.
 # English is Sastry's (1925). The book translates only the first verse, so the others have none.
+# Dhyānam 1, bibhratīm and the hyphen where the compound runs on to the next line: Swami Tapasyananda (ed.), Śrī Lalitā
+# Sahasranāma, Sri Ramakrishna Math, Madras, 5th impression, p. 47. See docs/research/dhyanam-1.md.
 DHYANAM = [
     (
-        """सिन्दूरारुणविग्रहां त्रिनयनां माणिक्यमौलिस्फुरत्
+        """सिन्दूरारुणविग्रहां त्रिनयनां माणिक्यमौलिस्फुरत्-
 तारानायकशेखरां स्मितमुखीमापीनवक्षोरुहाम् ।
-पाणिभ्यामलिपूर्णरत्नचषकं रक्तोत्पलं विभ्रतीं
+पाणिभ्यामलिपूर्णरत्नचषकं रक्तोत्पलं बिभ्रतीं
 सौम्यां रत्नघटस्थरक्तचरणां ध्यायेत्परामम्बिकाम् ॥""",
         "One should meditate upon the supreme Mother, as reddish like the Sindūra powder, three-eyed, with the moon as her crest jewel shining above her crown of gems, with a smiling countenance and large breasts. In her two hands she bears a red lotus flower, and a gem-bedecked vessel above which bees hum. She is of a pleasant countenance and her red feet rest on a vase decked with precious stones.",
         ['सिन्दूरारुण', 'त्रिनयनाम्', 'माणिक्यमौलि', 'रक्तोत्पलम्', 'परामम्बिकाम्'],

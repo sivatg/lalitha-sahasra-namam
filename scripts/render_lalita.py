@@ -27,9 +27,13 @@ review.mkdir(parents=True, exist_ok=True)
 # Dhyānam 2 (Mālabhāriṇī) or 4 (Pṛthvī), so they borrow the nearest and need a listener's judgement. S1 opens with Oṃ.
 METRES = {'D2': 'drutavilambita', 'D3': 'sragdhara', 'D4': 'shardulavikridita', 'S1': 'anushtubh'}
 
+# A line that ends in a hyphen runs on into the next, so the two are sung as one breath. There is no silence to find the
+# second line by: this is where it begins, in seconds, measured in the take (the release of the tt in sphurat-tārā).
+RUN_ON = {'D1': 4.55}
+
 def parts(row):
-    """A passage with two ślokas is sung as two, each in its own metre."""
-    lines = row['scripts']['dev'].split('\n')
+    """A passage with two ślokas is sung as two, each in its own metre. A line-end hyphen is for the eye only."""
+    lines = row['scripts']['dev'].replace('-\n', '').split('\n')
     if row['category'] == 'dhyanam' or len(lines) == 2: return ['\n'.join(lines)]
     if len(lines) != 4: raise ValueError(row['id'])
     return ['\n'.join(lines[:2]), '\n'.join(lines[2:])]
@@ -77,6 +81,8 @@ for row in rows:
         rest = np.zeros(int(rate * (.45 if n < len(pieces) - 1 else .6)), np.float32)
         segments += [wave, rest]
         at += len(wave) + len(rest)
+    if '-\n' in row['scripts']['dev']: marks = sorted([*marks, marks[0] + int(RUN_ON[row['id']] * rate)])
+    if clear and len(marks) != row['scripts']['dev'].count('\n') + 1: raise ValueError(row['id'])
     if not clear: unclear.append(row['id'])
     # Without a clear break the passage keeps only its start and end, and the app does not light its lines.
     cues[row['id']] = [*(marks if clear else marks[:1]), at]
