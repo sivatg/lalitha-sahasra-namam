@@ -48,10 +48,10 @@ window.Welcome = (() => {
             : '<button type="button" class="button button-primary" data-go="next">Continue</button>') + '<p class="welcome-problem" role="alert"></p>';
     },
     // Coming back only to ring the bell and see the doors open: no questions.
-    inside: () => '<h2>The doors are open</h2>' + (hooks.shrine() ? '<a class="button button-primary" href="#listen/lalita" data-enter-shrine data-go="leave">Enter the shrine</a>' : '') +
+    inside: () => '<h2>The doors are open</h2>' + '<a class="button button-primary" href="' + hooks.place() + '" data-go="leave">Begin chanting</a>' +
       '<button type="button" class="button button-outline" data-go="close">Close the doors and ring again</button><button type="button" class="button button-outline" data-go="leave">Back to Home</button>',
     begin: () => '<h2>Where shall we begin?</h2><div class="works">' + [
-      ['#listen/lalita', 's-lalita', 'Lalitā Sahasranāmam', hooks.shrine() ? 'In the shrine, a lamp for each name' : 'The thousand names', hooks.shrine()],
+      ['#listen/lalita', 's-lalita', 'Lalitā Sahasranāmam', hooks.shrine() ? 'In the Pūjāgṛha, a lamp for each name' : 'The thousand names', hooks.shrine()],
       ['#listen/durga/0', 's-durga-stuti', 'Saptaślokī Durgā', 'Seven verses, about a minute'],
       ['#durga', 's-durga', 'Durgā Saptaśatī', 'Thirteen chapters, a part at a time'],
     ].map(([href, art, name, note, shrine]) => '<a class="work" href="' + href + '" data-go="leave"' + (shrine ? ' data-enter-shrine' : '') + '><img src="./art/' + art + '.jpg" alt="" width="64" height="64"><span><b>' + name + '</b><small>' + note + '</small></span></a>').join('') +
@@ -171,7 +171,7 @@ window.Welcome = (() => {
     if (visit && hooks.shrine()) {
       // Loaded while the reader looks at the bell, so the doors open onto the shrine itself.
       behind = true;
-      later(() => { location.hash = 'listen/lalita'; }, 350);
+      later(() => { location.hash = hooks.place(); }, 350);
     }
   }
 

@@ -62,6 +62,7 @@
     <symbol id="i-tanpura" viewBox="0 0 24 24"><circle cx="8" cy="16" r="5"/><path d="M11.500 12.500 19 5M10 11l7.500-7.500M17 3l4 4M19.500 1.500l3 3M8 13.500v5M5.500 16h5"/></symbol>
     <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M12 2.500c2.600 3 3.200 4.700 3.200 6.200a3.200 3.200 0 0 1-6.400 0c0-1.500.6-3.200 3.200-6.200Z"/><path d="M3 14.500c5 1.600 13 1.600 18 0-1 4.200-4.500 6.500-9 6.500s-8-2.300-9-6.500Z"/></symbol>
     <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 2v5M9.500 4.500h5M12 7c-3.500 0-4.500 3-4.800 6.500C7 16 6 17 5 18.500h14c-1-1.500-2-2.500-2.200-5C16.500 10 15.500 7 12 7ZM10 21.500h4"/></symbol>
+    <symbol id="i-arati" viewBox="0 0 24 24"><path d="M12 5.500c2 2.300 2.500 3.600 2.500 4.800a2.500 2.500 0 0 1-5 0c0-1.200.5-2.500 2.500-4.800Z"/><path d="M7 15.500h10M12 15.500V19M9.500 19h5M4.900 17.700A9.200 9.200 0 1 1 19.100 17.700"/></symbol>
     <symbol id="i-flowers" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.200"/><path d="M12 9.800c-3.500-2.500-2.500-7 0-7s3.500 4.500 0 7Zm2.100 1.500c1.300-4.100 5.900-4 6.700-1.600s-3.200 4.700-6.700 1.600Zm-.8 2.500c4.300 0 5.600 4.400 3.600 5.900s-5.500-1.600-3.600-5.900Zm-2.600 0c1.900 4.300-1.600 7.400-3.600 5.900s-.7-5.900 3.600-5.900Zm-.8-2.500c-3.500 3.100-7.500.8-6.700-1.600s5.400-2.500 6.700 1.600Z"/></symbol>
     <symbol id="i-above" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.500" fill="currentColor"/><circle cx="12" cy="12" r="5.200" stroke-dasharray=".1 3.160" stroke-width="2.200"/><circle cx="12" cy="12" r="9.300" stroke-dasharray=".1 3.550" stroke-width="2.200"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
@@ -103,7 +104,7 @@
           <button type="button" class="today-open" id="todayOpen" data-dialog="practiceDialog"><span class="week" id="todayLamps" aria-hidden="true"></span><span class="today-row"><span><b id="todayTitle">Not recorded yet</b><small id="todayNote">See your days</small></span></span></button>
           <button type="button" class="button" id="todayMark">I chanted today</button>
         </section>
-        <button type="button" class="doors-card" id="openDoors" data-enter-shrine><span class="doors-bell" id="doorsBell" aria-hidden="true"></span><span><b id="doorsTitle">Enter the shrine</b><small>Ring the bell to open it</small></span></button>
+        <button type="button" class="doors-card" id="openDoors" data-enter-shrine><span class="doors-bell" id="doorsBell" aria-hidden="true"></span><span><b id="doorsTitle">Enter the Pūjāgṛha</b><small id="doorsNote">Chant Lalitā, Dhyānam 1</small></span></button>
         <!-- The text that Continue opens is left out of this list, so nothing is offered twice. -->
         <div class="works home-works">
           <a class="work" data-work="lalita" href="#listen/lalita"><img src="./art/s-lalita.jpg" alt="" width="64" height="64"><span><b>Lalitā Sahasranāmam</b><small id="lalitaDetail"></small></span></a>
@@ -159,6 +160,11 @@
           <p>The English is F. Eden Pargiter’s, from his <a href="https://archive.org/details/cu31924022991974" target="_blank" rel="noopener noreferrer">Mārkaṇḍeya Purāṇa, 1904</a>. His wording is kept, with misprints corrected and Sanskrit names respelled. No Sanskrit reader has yet checked which words go with which mantra.</p>
           <p>The seven verses of Saptaślokī are drawn from chapters 1, 4 and 11. The Durgā readings are synthesized with Vāgdhenu and a tanpura for study. Please check pronunciation with your teacher.</p>
           <p>Adapted Sanskrit text, script conversions and Durgā audio are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. The paintings are AI-generated study illustrations, not the work of a traditional artisan.</p>
+        </article>
+        <article class="aside-card">
+          <h2>Pūjāgṛha</h2>
+          <p>The house or room of worship. The Uttara Bhāga of Lalitā uses the word for where the devotee goes before reciting: <i>pūjāgṛhaṃ tato gatvā</i>, “go into the Pūjā room” (R. Ananthakrishna Sastry, 1925, p. 357).</p>
+          <p>In the app, ring the bell and the doors open. Light the lamp, chant, and offer the ārati when you finish or wish to stop. The prayer, today’s lamp and the closing doors follow. The order is the app’s own. Follow your family’s custom where it differs.</p>
         </article>
         <article class="aside-card">
           <h2>About this reading</h2>
@@ -223,7 +229,7 @@
     <div class="month-bar"><button type="button" class="icon-button" data-month="-1" aria-label="Earlier month"><svg class="icon"><use href="#i-back"></use></svg></button><b id="monthName" aria-live="polite"></b><button type="button" class="icon-button" id="monthNext" data-month="1" aria-label="Later month"><svg class="icon"><use href="#i-arrow"></use></svg></button></div>
     <div class="month" id="monthDays"></div>
     <p class="month-note" id="monthNote" role="status"></p>
-    <p class="reminder-note" id="dayHelp">A day is lit after three minutes of recitation or at the end of a text. Tap any day to change it. The full record stays on this device.</p>
+    <p class="reminder-note" id="dayHelp">A day is lit after three minutes of recitation or when you close with the ārati. Tap any day to change it. The full record stays on this device.</p>
     <h2 class="reminder-title">Daily reminder</h2>
     <div class="settings" id="reminderArea"></div>
   </dialog>

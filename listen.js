@@ -438,7 +438,7 @@
       return slot >= 0 && slot < deck.audio?.cues.length - 1 ? slot : -1;
     };
 
-    const TOGGLES = [['shrine', 'Shrine', 'lamp'], ['picture', 'Picture', 'image'], ['meaning', 'Meaning', 'book'], ['all', 'All text', 'list'],
+    const TOGGLES = [['shrine', 'Pūjāgṛha', 'lamp'], ['picture', 'Picture', 'image'], ['meaning', 'Meaning', 'book'], ['all', 'All text', 'list'],
       ['hide', 'Hide', 'eye'], ['save', 'Save', 'bookmark']];
     // On a wide screen the meaning takes the painting's side. On a phone it takes the painting's room.
     const WIDE = matchMedia('(min-aspect-ratio: 1/1), (min-width: 840px)');
@@ -480,11 +480,11 @@
             '<div class="stage-toggles" role="group" aria-label="View">' + TOGGLES.map(([name, label, glyph]) =>
               '<button type="button" data-stage="' + name + '" data-el="' + name + 'Toggle">' + icon(glyph) + '<span>' + label + '</span></button>').join('') +
             '</div></div></div>' +
-        '<div class="shrine-acts stage-chrome" role="group" aria-label="In the shrine">' + [['bell', 'Ring the bell'], ['flowers', 'Offer flowers'], ['above', 'See from above']].map(([name, label]) =>
-          '<button type="button" data-stage="' + name + '" data-el="' + name + '" aria-label="' + label + '" title="' + label + '">' + icon(name) + '<span aria-hidden="true">' + label.split(' ').at(-1).replace(/^./, c => c.toUpperCase()) + '</span></button>').join('') + '</div>' +
-        '<section class="shrine-gate" data-el="gate" aria-label="Before you begin" hidden><h2 data-el="gateTitle"></h2><p data-el="gatePlace"></p>' +
+        '<div class="shrine-acts stage-chrome" role="group" aria-label="In the Pūjāgṛha">' + [['bell', 'Ring the bell'], ['flowers', 'Offer flowers'], ['arati', 'Close with the ārati']].map(([name, label]) =>
+          '<button type="button" data-stage="' + name + '" data-el="' + name + '" aria-label="' + label + '" title="' + label + '">' + icon(name) + '<span aria-hidden="true">' + label.split(' ').at(-1).replace(/^./u, c => c.toUpperCase()) + '</span></button>').join('') + '</div>' +
+        '<section class="shrine-gate" data-el="gate" aria-label="Before you begin" hidden><p class="gate-word" data-el="gateWord"></p><h2 data-el="gateTitle"></h2><p data-el="gatePlace"></p>' +
           '<button type="button" class="button button-primary" data-stage="kindle">' + icon('lamp') + 'Light the lamp</button>' +
-          '<button type="button" class="gate-other" data-stage="kindle-other" data-el="gateOther"></button></section>' +
+          '<button type="button" class="gate-other" data-stage="kindle-other" data-el="gateOther"></button><p class="gate-close">When you finish, or wish to stop, offer the ārati.</p></section>' +
         '<p class="sr-only" aria-live="polite" data-el="announce"></p>';
       $('shrineToggle').hidden = !ShrineView.available();
       // On TV the paintings change by themselves, and their name is not a stop for the remote.
@@ -494,7 +494,8 @@
       paintScripts();
     }
 
-    /* ---------- the shrine: the same recitation, seen before Her in the temple tank ---------- */
+    /* ---------- the Pūjāgṛha ("shrine" in the code): bell, lamp, recitation, ārati and closing doors as one act of worship ---------- */
+    const PUJAGRHA = { dev: 'पूजागृहम्', iast: 'Pūjāgṛham', tam: 'பூஜாக்³ருஹம்', tel: 'పూజాగృహమ్' };
     const shrine = ShrineView.create({
       stage, icon, tv: isTv(),
       ask: () => ({ deck, index, position, playing, rate, slot: audioSlot(), sounding: Tanpura.isOn() || Boolean(arriving) }),
@@ -506,14 +507,14 @@
         // The name itself is already on screen, being sung. Only its meaning is added here.
         box.innerHTML = !nama ? '' : '<span>' + escape(nama.gloss) + '</span><small>' + (nama.n ? 'Name ' + nama.n + ' · ' : '') + 'Sastry, 1925</small>';
       },
-      turned: on => $('above')?.setAttribute('aria-pressed', String(on)),
+      turned() {},
       fail() {
         saved.shrine = false;
         store();
         if (!open || !deck) return;
         dress();
         renderControls();
-        status('The shrine cannot be shown on this device.');
+        status('The Pūjāgṛha cannot be shown on this device.');
       },
     });
     Recordings.onChange(i => { if (typeof i === 'string' && open && deck?.work === 'lalita') status(); });
@@ -529,6 +530,8 @@
       $('gate').hidden = !gate;
       stage.querySelector('.stage-main').inert = stage.querySelector('.shrine-acts').inert = gate;
       if (!on) { shrine.close(); return; }
+      // The word as the Uttara Bhāga of Lalitā has it (docs/research/pujagrha.md).
+      $('gateWord').innerHTML = indic(PUJAGRHA[getSettings().script], getSettings().script);
       $('gateTitle').textContent = deck.heading;
       const here = deck.passages[index].title, voiced = audioSlot() >= 0, listen = opensAtVoice();
       $('gatePlace').textContent = voiced ? here + ', with the recitation' : listen ? 'The recitation of ' + deck.audio.covers
@@ -548,20 +551,29 @@
       dress();
       main().focus({ preventScroll: true });
       // A recording starts by itself. Where there is none, the bell is rung and the tanpura begins.
-      if (listen) { if (!underway()) play(); }
+      const rung = atDoors;
+      atDoors = false;
+      if (listen) {
+        // One bell to begin: at the doors, or here for those who came another way.
+        if (!rung && !underway() && !bellBefore(index)) shrine.ring();
+        if (!underway()) play();
+      }
       else {
-        shrine.ring();
+        if (!rung) shrine.ring();
         if (!Tanpura.isOn() && Tanpura.start(getSettings().pitch)) awake(true);
         renderControls();
       }
       wake();
     }
 
+    let atDoors = false; // the bell at the doors has been rung for this recitation
     let before = false; // whether the shrine was already chosen when its doors were shown
     /** The doors were closed again without going in. */
-    function stayOut() { saved.shrine = before; store(); if (open && deck) { dress(); renderControls(); } }
+    function stayOut() { atDoors = false; saved.shrine = before; store(); if (open && deck) { dress(); renderControls(); } }
     document.addEventListener('click', event => {
-      if (event.target.closest?.('[data-enter-shrine]')) { before = Boolean(saved.shrine); saved.shrine = true; store(); }
+      if (event.target.closest?.('[data-enter-shrine]')) { before = Boolean(saved.shrine); atDoors = event.target.closest('#openDoors') !== null; saved.shrine = true; store(); }
+      // Every other way to a text opens it for reading, straight away.
+      else if (saved.shrine && !open && event.target.closest?.('a[href^="#listen"], [data-jump]')) { saved.shrine = false; store(); }
     }, true);
 
     /* The sheet rests at one of these painting heights on a portrait phone. */
@@ -1214,9 +1226,12 @@
 
     /* The close of a whole text: Finish asks nothing of a reader who stops half way. */
     const finishes = () => index === deck.passages.length - 1 && !deck.next;
-    function closeRecitation() {
+    /* early: closed with the ārati button, part of the way through. The place is kept, and no text is counted as completed. */
+    function closeRecitation(early = false) {
       if (Finish.isOpen() || document.querySelector('dialog[open]')) return;
       if (underway()) backend.pause();
+      const part = early && !finishes(), here = deck.passages[index].title;
+      if (part) remember(true);
       const shrineOpen = inShrine() && shrine.kindled;
       stage.classList.add('closing');
       if (!document.hidden && !Tanpura.isOn()) Tanpura.start(getSettings().pitch);
@@ -1224,16 +1239,28 @@
       // The next recitation starts from the beginning again.
       const restart = () => { if (deck) { go(deck.audio && !deck.whole ? deck.audio.first : 0); remember(true); } };
       Finish.open({
-        key: deck.key, tv: isTv(), escape, indic, paintOpenings, script: () => getSettings().script,
+        key: deck.key, part: part ? here : '', tv: isTv(), escape, indic, paintOpenings, script: () => getSettings().script,
         title: deck.work === 'lalita' ? 'The thousand names are complete' : deck.chapter ? 'Durgā Saptaśatī is complete' : 'Saptaślokī is complete',
         picture: deck.work === 'lalita' ? './lalita.webp' : './durga.webp',
         scene: shrineOpen ? { farewell: shrine.farewell, front: shrine.front, where: shrine.where, swing: shrine.swing, offer: shrine.offer } : null,
         quiet: () => Tanpura.stop(),
-        home() { restart(); location.hash = 'home'; },
-        again() { restart(); if (!deck?.audio || audioSlot() < 0) return; Tanpura.stop(); play(); },
+        home() { if (!part) restart(); location.hash = 'home'; },
+        again() {
+          if (!part) restart();
+          if (!deck?.audio || audioSlot() < 0) return;
+          Tanpura.stop();
+          play();
+        },
         left() {
           stage.classList.remove('closing');
-          if (!open) { focusFirst(); return; }
+          if (!open) {
+            // Back on Home, the lamp that was just lit is seen lighting.
+            const lamps = document.getElementById('todayLamps');
+            lamps.classList.add('just-lit');
+            setTimeout(() => lamps.classList.remove('just-lit'), 3000);
+            focusFirst();
+            return;
+          }
           Tanpura.stop();
           awake(playing);
           renderControls();
@@ -1281,7 +1308,7 @@
       if (action === 'undo' && undoTo !== null) { const to = undoTo; forgetUndo(); go(to); }
       if (action === 'bell') shrine.ring();
       if (action === 'flowers') { shrine.offer(); $('announce').textContent = 'Flowers offered'; }
-      if (action === 'above') shrine.raise();
+      if (action === 'arati' && deck) { closeRecitation(true); return; }
       if (action === 'keep') {
         if (keeping) { const { key } = keeping; keeping = null; Recordings.cancel(key); }
         else keepAll();
@@ -1645,6 +1672,8 @@
       Tanpura.stop();
       shrine.close();
       shrine.forget();
+      // Each time the Pūjāgṛha is entered by its doors. Continue opens the text itself.
+      if (saved.shrine) { saved.shrine = false; store(); }
       stage.hidden = true;
       stage.textContent = '';
       stage.classList.remove('quiet', 'following', 'revealed', 'unvoiced', 'reciting', 'in-shrine', 'gated');

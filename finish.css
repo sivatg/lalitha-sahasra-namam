@@ -42,7 +42,7 @@ dialog.finish { position: fixed; inset: 0; width: 100%; height: 100dvh; max-widt
   .finish .finish-words > * { animation: settle 700ms var(--ease) backwards; } .finish-words > :nth-child(2) { animation-delay: 160ms !important; } .finish-words > :nth-child(3) { animation-delay: 300ms !important; } .finish-words > :nth-child(n+4) { animation-delay: 440ms !important; }
   .finish[data-phase="still"] h2 { animation: finish-in 2.4s 1.4s ease both; }
   .arati-fire { transform-origin: 0 2px; animation: flame .5s ease-in-out infinite alternate; }
-  .finish .just-lit .now .day-lamp { animation: finish-lit 1.6s .5s var(--ease) both; }
+  .finish .just-lit .now .day-lamp, .week.just-lit .now .day-lamp { animation: finish-lit 1.6s .5s var(--ease) both; }
   @keyframes finish-in { from { opacity: 0; } }
   @keyframes finish-lit { 0% { opacity: .3; scale: .6; } 55% { opacity: 1; scale: 1.5; filter: drop-shadow(0 0 14px #ffb648); } 100% { scale: 1; } }
 }

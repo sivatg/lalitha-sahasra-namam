@@ -100,3 +100,6 @@
   .in-shrine .stage-main { height: 64dvh; }
 }
 .in-shrine .stage-passage select { padding-inline: 14px; background: rgba(11,7,5,.72); color: var(--ink); }
+.gate-word { margin-bottom: 2px; } .gate-word, .gate-word .script { font-size: 1.15rem; color: #ffce7a !important; }
+.shrine-gate .gate-close { max-width: 20rem; margin-top: 12px; font-size: .92rem; }
+@media (max-height: 500px) { .shrine-gate .button { margin-top: 6px; min-height: 48px; } .shrine-gate .gate-close { margin-top: 4px; } }

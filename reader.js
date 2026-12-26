@@ -176,6 +176,7 @@
     // "Lalitā, śloka 3" is said here without the title above it. A chapter keeps its number.
     const at = listened ? work === 'durga' ? listened.label : listened.label.replace(/^[^,]*, /, '') : verse ? passageTitle(verse) : 'Dhyānam 1';
     $('continueNote').textContent = at[0].toUpperCase() + at.slice(1);
+    $('doorsNote').textContent = 'Chant ' + { lalita: 'Lalitā', sapta: 'Saptaślokī', durga: 'Durgā' }[work] + ', ' + (work === 'durga' ? at.replace('Chapter', 'chapter') : at);
     for (const row of document.querySelectorAll('[data-work]')) row.hidden = row.dataset.work === work;
     const chapter = devi.last(), mantra = chapter && stage.place('durga/' + chapter), sapta = stage.place('durga/0');
     // The length is shown once the whole hymn has a recording.
@@ -516,7 +517,7 @@
   });
   window.addEventListener('hashchange', () => {
     if ($('meaningDialog').open) $('meaningDialog').close('route-change');
-    // Behind the temple doors the page changes unseen.
+    // Behind the doors the page changes unseen.
     if (Welcome.isOpen() || Finish.isOpen()) navigate(true);
     else Ambience.transition(route, parseRoute(), () => navigate(true));
   });
@@ -524,7 +525,7 @@
   function welcome(how) {
     Welcome.open({
       scripts: SCRIPTS, script: () => state.script, setScript, sample: id => indic(SCRIPT_SAMPLE[id], id), paintOpenings,
-      shrine: ShrineView.available, stayOut: () => stage.stayOut(), tour: Tour.walk, left() { Practice.render(); stage.focusFirst(); stage.ask(); },
+      shrine: ShrineView.available, stayOut: () => stage.stayOut(), place: () => $('continue').hash, tour: Tour.walk, left() { Practice.render(); stage.focusFirst(); stage.ask(); },
     }, how);
   }
 
@@ -551,7 +552,6 @@
     for (const link of document.querySelectorAll('#guide a[href^="http"]')) link.removeAttribute('href');
   }
   $('doorsBell').innerHTML = Welcome.bell;
-  if (!ShrineView.available()) $('doorsTitle').textContent = 'Open the temple doors';
   const sky = document.querySelector('[data-scene="lalita"]');
   sky.insertAdjacentHTML('afterbegin', Scene.stars + Scene.moon() + Scene.river());
   sky.insertAdjacentHTML('beforeend', Scene.ghat(34, 332));

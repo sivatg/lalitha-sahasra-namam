@@ -34,12 +34,12 @@ window.Tour = (() => {
     bhaga: { open: 'bhagaDialog', icon: 'flowers', title: 'Pūrva and Uttara Bhāga', note: 'Chant Lalitā with both, or go straight to the names' },
     look: { at: HOME, find: '.header-actions [data-dialog="settingsDialog"]', icon: 'sun', title: 'Easier on your eyes', note: 'Text size, night or paper, and the bells', ask: '{Tap} Aa for text size, night or paper, and the temple bells.', done: 'Everything you set is kept on this device.' },
     keep: { at: LALITA, find: '#stage [data-stage="keep"]', icon: 'download', title: 'Chant without a signal', note: 'Keep the Lalitā recording on this device', ask: 'The words are always here. “Keep offline” also saves the recording, for a temple or a journey.', wait: true },
-    shrine: { at: HOME, find: '#openDoors', icon: 'bell', title: 'Enter the shrine', note: 'Ring the bell, and each name lights a lamp', ask: 'Ring the bell here and the temple doors open. Inside, each name lights a lamp.' },
+    shrine: { at: HOME, find: '#openDoors', icon: 'bell', title: 'Enter the Pūjāgṛha', note: 'Bell, lamp, recitation and ārati', ask: 'Ring the bell here and the doors open on the Pūjāgṛha, the room of worship. Light the lamp, chant, and close with the ārati.' },
     days: { at: HOME, find: '#todayOpen', icon: 'lamp', title: 'A lamp for each day', note: 'Your days of chanting, and a daily reminder', tvNote: 'Your days of chanting', ask: 'A lamp is lit for each day you chant. {Tap} here for the whole month.', touch: ' The daily reminder is there too.', done: 'If you chant from memory, light the day yourself.' },
   };
   const GROUPS = [['Hear and follow', ['remote', 'play', 'way', 'pace', 'durga']], ['Understand and learn', ['meaning', 'names', 'repeat', 'hide', 'save']],
     ['Make it yours', ['script', 'bhaga', 'look', 'keep']], ['Every day', ['shrine', 'days']]];
-  // Everything on one screen first, and the shrine to end on.
+  // Everything on one screen first, and the Pūjāgṛha to end on.
   const WALK = ['play', 'meaning', 'script', 'way', 'pace', 'shrine'];
 
   const usable = id => id === 'remote' ? isTv() : id === 'keep' ? Boolean(window.Recordings?.available) : true;

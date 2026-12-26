@@ -1,5 +1,17 @@
 [
  {
+  "id": "2026-12-25-pujagrha",
+  "date": "2026-12-25",
+  "title": "The Pūjāgṛha",
+  "items": [
+   "The shrine is now the Pūjāgṛha, the room of worship. The word is from the Uttara Bhāga of Lalitā.",
+   "It is one act of worship now: ring the bell, light the lamp, chant, offer the ārati, and close the doors.",
+   "It opens at the text and verse you are chanting: Lalitā, Saptaślokī or a Durgā chapter.",
+   "No time for the whole text? Press Ārati whenever you wish to stop. Your place is kept and today’s lamp is lit.",
+   "Continue on Home goes straight to your verse, for reading or listening."
+  ]
+ },
+ {
   "id": "2026-12-25-clearer",
   "date": "2026-12-25",
   "title": "Easier to read",
@@ -59,7 +71,7 @@
   "title": "A guide to everything here",
   "items": [
    "New on Home: What you can do here. Choose anything on the list, and the guide takes you to the real button to try it.",
-   "Short of time? Take the six-step walk: hear, read the meaning, change the script, follow the arch, set the pace, and enter the shrine.",
+   "Short of time? Take the six-step walk: hear, read the meaning, change the script, follow the arch, set the pace, and enter the Pūjāgṛha.",
    "On TV, the first welcome now lets you try each button of the remote.",
    "Trying things in the guide never moves your place or lights a lamp."
   ]
@@ -115,7 +127,7 @@
   "date": "2026-12-25",
   "title": "Steadier updates",
   "items": [
-   "Fixed: on some devices the shrine could open without starting the recitation just after an update."
+   "Fixed: on some devices the Pūjāgṛha could open without starting the recitation just after an update."
   ]
  },
  {
@@ -142,16 +154,16 @@
   "title": "A simpler Home",
   "items": [
    "Each text now appears once on Home, and Continue takes you back to the one you were on.",
-   "Enter the shrine: ring the bell, and the temple doors open straight onto it. Do it as often as you like.",
+   "Enter the Pūjāgṛha: ring the bell, and the doors open straight onto it. Do it as often as you like.",
    "Home needs much less scrolling."
   ]
  },
  {
   "id": "2026-12-25-shrine-meaning",
   "date": "2026-12-25",
-  "title": "Clearer meanings in the shrine",
+  "title": "Clearer meanings in the Pūjāgṛha",
   "items": [
-   "In the shrine, the card now shows only the English meaning and the number of the name being sung. The verse is no longer repeated."
+   "In the Pūjāgṛha, the card now shows only the English meaning and the number of the name being sung. The verse is no longer repeated."
   ]
  },
  {
@@ -176,7 +188,7 @@
   "title": "Open the temple doors again",
   "items": [
    "The temple doors are now on Home. Tap “Open the temple doors” and ring the bell as often as you like.",
-   "When the doors open, you can go straight into the shrine. Thank you to the young tester who asked for this."
+   "When the doors open, you can go straight into the Pūjāgṛha. Thank you to the young tester who asked for this."
   ]
  },
  {
@@ -214,7 +226,7 @@
  {
   "id": "2026-12-25-shrine",
   "date": "2026-12-25",
-  "title": "The shrine",
+  "title": "The Pūjāgṛha",
   "items": [
    "Enter a temple at night, where each of the thousand names lights a lamp.",
    "Tamil is now the first script for new readers. A script you chose before stays as it was.",

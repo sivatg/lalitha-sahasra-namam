@@ -97,11 +97,11 @@ window.Finish = (() => {
 
   function lamp() {
     clear();
-    const { minutes, times, lit } = Practice.finished(hooks.key);
+    const { minutes, times, lit } = Practice.finished(hooks.part ? null : hooks.key);
     show('lamp', '<div class="week' + (lit ? ' just-lit' : '') + '" aria-hidden="true">' + Practice.lamps() + '</div><h2>Today’s lamp is lit</h2>' +
-      '<p>' + [minutes ? minutes + (minutes === 1 ? ' minute' : ' minutes') + ' of recitation today' : '', times > 1 ? 'Completed on ' + times + ' days so far' : ''].filter(Boolean).join('<br>') + '</p>' +
-      '<button type="button" class="button button-primary" data-go="shut">Close the temple doors</button>' +
-      '<div class="finish-more"><button type="button" data-go="sit">Sit quietly</button><button type="button" data-go="again">Chant again</button></div>');
+      '<p>' + [minutes ? minutes + (minutes === 1 ? ' minute' : ' minutes') + ' of recitation today' : '', hooks.part ? 'Your place is kept: ' + hooks.escape(hooks.part) : times > 1 ? 'Completed on ' + times + ' days so far' : ''].filter(Boolean).join('<br>') + '</p>' +
+      '<button type="button" class="button button-primary" data-go="shut">Close the doors</button>' +
+      '<div class="finish-more"><button type="button" data-go="sit">Sit quietly</button><button type="button" data-go="again">' + (hooks.part ? 'Go on chanting' : 'Chant again') + '</button></div>');
     Bell.strike();
   }
 
@@ -122,7 +122,7 @@ window.Finish = (() => {
 
   function clear() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(frame); }
 
-  /* given: key, title, tv, scene (null outside the shrine), script(), indic(), escape(), quiet(), home(), again(), left() */
+  /* given: key, title, part (the place reached, when the text is not finished), tv, scene (null outside the shrine), script(), indic(), escape(), quiet(), home(), again(), left() */
   function open(given) {
     if (dialog) return;
     hooks = given;
@@ -130,7 +130,7 @@ window.Finish = (() => {
     dialog.id = 'finish';
     dialog.tabIndex = -1;
     dialog.className = 'finish parted' + (hooks.scene ? ' over-shrine' : '');
-    dialog.setAttribute('aria-label', 'The recitation is complete');
+    dialog.setAttribute('aria-label', hooks.part ? 'The close of today’s recitation' : 'The recitation is complete');
     dialog.innerHTML = (hooks.scene ? '' : '<div class="finish-night" aria-hidden="true">' + Scene.stars + '</div><img class="finish-picture" src="' + hooks.picture + '" alt="">') +
       '<div class="finish-flame" aria-hidden="true">' + LAMP + '</div><div class="finish-words"></div>' + Welcome.doors() +
       '<p class="finish-last invocation" data-opening="lalita"></p>';
@@ -157,7 +157,7 @@ window.Finish = (() => {
     });
     dialog.showModal();
     hooks.paintOpenings();
-    still();
+    if (hooks.part) arati(); else still();
   }
 
   return { open, isOpen: () => Boolean(dialog) };
