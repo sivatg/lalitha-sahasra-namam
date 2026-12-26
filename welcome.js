@@ -117,9 +117,7 @@ window.Welcome = (() => {
     dialog.id = 'welcome';
     dialog.className = 'welcome' + (visit && hooks.shrine() ? ' onto-shrine' : '');
     dialog.setAttribute('aria-label', 'Welcome');
-    dialog.innerHTML = '<div class="sky" data-hour="' + Scene.hour() + '">' + Scene.stars + Scene.moon() + Scene.river() +
-        '<p class="invocation" data-opening="lalita"></p><img class="painting" src="./lalita.webp" alt="Lalitā seated on a lotus beneath a crescent moon, flanked by parrots" width="1200" height="800">' +
-        Scene.ghat(34, 114, 252, 332) + '</div>' +
+    dialog.innerHTML = '<div class="sky"><img class="room" src="./art/room-' + (hooks.place().includes('durga') ? 'durga' : 'lalita') + '.webp" alt="The Devī in a garlanded teak maṇḍapam between two lit lamps" width="1600" height="1041"></div>' +
       '<div class="doors" aria-hidden="true">' + leaf('left') + leaf('right') + '<i class="door-light"></i></div>' +
       '<button type="button" class="door-bell" data-go="ring" tabindex="-1" aria-hidden="true">' + bell('door-brass') + '<i></i><i></i><i></i></button>' +
       '<header><button type="button" class="icon-button" data-go="back" aria-label="Back" hidden><svg class="icon"><use href="#i-back"></use></svg></button><span class="welcome-steps" aria-hidden="true"></span>' +
@@ -151,5 +149,5 @@ window.Welcome = (() => {
     }
   }
 
-  return { bell: bell('home-brass'), doors: () => '<div class="doors" aria-hidden="true">' + leaf('left') + leaf('right') + '<i class="door-light"></i></div>', open, back, isOpen: () => Boolean(dialog) };
+  return { doors: () => '<div class="doors" aria-hidden="true">' + leaf('left') + leaf('right') + '<i class="door-light"></i></div>', open, back, isOpen: () => Boolean(dialog) };
 })();

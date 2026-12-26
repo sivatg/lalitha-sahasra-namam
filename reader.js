@@ -186,6 +186,7 @@
     // "Lalitā, śloka 3" is said here without the title above it. A chapter keeps its number.
     const at = listened ? work === 'durga' ? listened.label : listened.label.replace(/^[^,]*, /, '') : verse ? passageTitle(verse) : 'Dhyānam 1';
     $('continueNote').textContent = T('You are at {place}', { place: Words.place(at) });
+    $('doorsRoom').src = './art/room-' + (href.includes('durga') ? 'durga' : 'lalita') + '.webp'; // whose Pūjāgṛha the door opens on
     for (const row of document.querySelectorAll('.folio')) row.hidden = resume && row.dataset.work === work;
     const chapter = devi.last(), mantra = chapter && stage.place('durga/' + chapter), sapta = stage.place('durga/0');
     const here = place => T('You are at {place}', { place: Words.place(place) });
@@ -574,7 +575,6 @@
     for (const link of document.querySelectorAll('#guide a[href^="http"]')) link.removeAttribute('href');
   };
   if (onTv()) setTv(); else document.addEventListener('tv', setTv, { once: true });
-  $('doorsBell').innerHTML = Welcome.bell;
   const setHour = () => { for (const item of document.querySelectorAll('.sky')) item.dataset.hour = Scene.hour(); };
   setHour();
   document.addEventListener('visibilitychange', setHour);

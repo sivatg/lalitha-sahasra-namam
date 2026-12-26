@@ -45,14 +45,14 @@ dialog .script-choices + .settings { margin-top: 14px; }
 .reminder-note { margin: 10px 0 0; color: var(--muted); font-size: .88rem; } #reminderArea .button { width: 100%; margin-top: 6px; }
 
 /* ---------- The way back to the doors, on Home ---------- */
-.doors-card { position: relative; display: flex; align-items: center; gap: 16px; width: 100%; min-height: 84px; margin-top: 12px; padding: 12px 18px 12px 14px; overflow: hidden; border: 0; border-radius: var(--r); text-align: left; color: var(--cream);
-  background: repeating-linear-gradient(90deg, transparent 0 54px, rgba(20,9,3,.75) 54px 56px), linear-gradient(90deg, #40230f, #633b22 45%, #40230f); box-shadow: inset 0 0 0 2px #2a1509, inset 0 0 30px rgba(0,0,0,.45), var(--lift); }
-.doors-card b { display: block; font: 700 1.3rem/1.25 var(--display-font); } .doors-card small { color: #e2d3b4; font-size: .88rem; }
-.doors-card > span:last-child { padding: 4px 10px; margin-left: -6px; border-radius: var(--r); background: rgba(40,20,9,.82); }
-.doors-bell { align-self: stretch; flex: none; width: 62px; position: relative; transform-origin: 50% 0; } .doors-bell .door-bell-art { position: absolute; left: 0; bottom: 0; width: 62px; filter: drop-shadow(0 5px 5px rgba(0,0,0,.5)); }
+/* The room's own wall and floor go on to the left of the picture, so the words never stand on the Devī. */
+.doors-card { position: relative; display: flex; align-items: center; width: 100%; min-height: 148px; margin-top: 12px; padding: 12px 14px; overflow: hidden; border: 0; border-radius: var(--r); text-align: left; color: var(--cream); background: linear-gradient(#49352a, #503a2b 20%, #50392a 70.2%, #230403 70.9%, #200302 80%, #391710); box-shadow: var(--lift); }
+.doors-card img { position: absolute; right: 0; top: 0; width: auto; height: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%); mask-image: linear-gradient(90deg, transparent, #000 38%); }
+.doors-card > span { position: relative; max-width: 46%; text-shadow: 0 1px 6px rgba(20,8,3,.9); } .doors-card b { display: block; font: 700 1.3rem/1.25 var(--display-font); } .doors-card small { display: block; margin-top: 4px; color: #f0e2c6; font-size: .88rem; }
+@media (max-width: 350px) { .doors-card b { font-size: 1.08rem; } .doors-card small { font-size: .8rem; } }
 .tv .today-row b { font-size: 1.1rem; white-space: nowrap; }
 .tv .month .day b { font-size: .95rem; } .tv .month > small, .tv .week small { font-size: .88rem; }
-.tv .doors-card { min-height: 70px; scroll-margin-block: 60px; }
+.tv .doors-card { min-height: 80px; scroll-margin-block: 60px; }
 
 .onto-shrine, .onto-shrine::backdrop { background: none !important; } .onto-shrine > .sky { visibility: hidden; }
 
@@ -67,8 +67,8 @@ dialog .script-choices + .settings { margin-top: 14px; }
 dialog.welcome { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border-radius: 0; overflow: hidden; background: var(--paper); box-shadow: none; }
 .welcome[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .welcome > .sky { position: relative; height: auto; min-height: 0; padding: calc(56px + env(safe-area-inset-top)) 16px 62px; --river: 120px; --low: 18px; }
-/* The painting gives up height first, so the words and buttons always fit. */
-.welcome .painting { flex: 0 1 min(62vw, 280px); min-height: 0; width: auto; max-width: 100%; object-fit: contain; }
+/* The mandapam stands right of the middle of its picture. It is kept whole between the lamps on any screen. */
+.welcome .room { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 94% 42%; }
 .welcome > header { position: absolute; z-index: 5; inset: calc(6px + env(safe-area-inset-top)) 8px auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 48px; color: var(--cream); pointer-events: none; }
 .welcome > header > * { pointer-events: auto; } .welcome > header .icon-button { justify-self: start; }
 .welcome-skip { grid-column: 3; justify-self: end; min-height: 48px; padding: 0 16px; border: 0; border-radius: var(--r); background: rgba(12,11,10,.5); color: var(--cream); }
@@ -101,7 +101,6 @@ dialog.welcome { position: fixed; inset: 0; width: 100%; height: 100dvh; max-wid
   .welcome[open] { grid-template: 1fr / 1.15fr minmax(330px, 1fr); }
   .welcome > .sky { padding-bottom: 90px; }
   .welcome > header { grid-template-columns: auto 1fr auto; } .welcome-steps { justify-self: end; margin-right: 14px; } /* over the words, not across the edge of the painting */
-  .welcome .painting { flex-basis: min(36vw, 430px); }
   .door-ring { top: 38%; } .door-left .door-ring { right: 90px; } .door-right .door-ring { left: 90px; }
   .welcome-panel { display: grid; margin: 0; padding: 64px 40px 24px; max-height: 100dvh; border-radius: 0; }
   .welcome-in { width: 100%; }
@@ -111,21 +110,20 @@ dialog.welcome { position: fixed; inset: 0; width: 100%; height: 100dvh; max-wid
 @media (max-height: 720px) {
   .welcome-in { gap: 10px; } .welcome-panel { padding-top: 18px; } .welcome-panel h2 { font-size: 1.5rem; } .welcome-panel .button { min-height: 48px; }
   .welcome .script-choice { min-height: 74px; padding: 9px 14px; gap: 2px; } .welcome .script-choice > .script { font-size: 1.25rem; } .welcome .script-choice small { display: none; }
-  .welcome > .sky .invocation { font-size: 1.5rem; margin-bottom: 8px; } .welcome-panel .work { padding: 8px 12px; }
+   .welcome-panel .work { padding: 8px 12px; }
 }
 @media (max-height: 500px) { .welcome-panel { padding-top: 50px; } .welcome:not([data-step="door"]) .welcome-panel p:not([role]) { display: none; } .welcome .script-choice { min-height: 60px; } .welcome-in { gap: 8px; } .welcome-panel h2, .welcome[data-step="door"] h2 { font-size: 1.4rem; } .door-bell { width: 110px; margin-left: -55px; } .welcome[data-step="door"] .welcome-panel { padding-bottom: 14px; } .welcome-panel .work { padding: 8px 12px; } }
-.tv .welcome > header { inset: 27px 48px auto; } .tv .welcome .moon { display: none; } .tv .welcome-panel { padding-right: 48px; } .tv .welcome .works { gap: 10px; }
+.tv .welcome > header { inset: 27px 48px auto; } .tv .welcome-panel { padding-right: 48px; } .tv .welcome .works { gap: 10px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .door-leaf { transition: transform 2.4s cubic-bezier(.5,.02,.2,1); }
   .parted .door-left { transform: rotateY(-104deg); } .parted .door-right { transform: rotateY(104deg); }
   .door-light { animation: breathe 3s ease-in-out infinite alternate; transition: opacity 1.4s; } .parted .door-light { animation: none; opacity: 0; }
-  .doors-bell { animation: hang 2.6s ease-in-out infinite alternate; } .doors-card:active .doors-bell { animation: swing 1.4s ease-out both; }
   .door-bell { animation: hang 4s ease-in-out infinite alternate; }
   .rung .door-bell { animation: swing 3s ease-out both; }
   .rung .door-bell > i { animation: ringout 1.8s ease-out both; } .rung .door-bell > i:nth-of-type(2) { animation-delay: .95s; } .rung .door-bell > i:nth-of-type(3) { animation-delay: 1.9s; }
   .parted .door-bell { translate: 0 -120%; transition: translate 1.6s 1s cubic-bezier(.4,0,1,1), visibility 0s 2.6s; }
-  .welcome > .sky > .painting { animation: none; transition: scale 2.8s var(--ease), filter 2.8s; } .welcome:not(.parted) > .sky > .painting { scale: .86; filter: brightness(.35); }
+  .welcome .room { transition: scale 2.8s var(--ease), filter 2.8s; } .welcome:not(.parted) .room { scale: 1.06; filter: brightness(.35); }
   .welcome-in > * { animation: settle 420ms var(--ease) backwards; } .welcome-in > :nth-child(2) { animation-delay: 60ms; } .welcome-in > :nth-child(3) { animation-delay: 120ms; } .welcome-in > :nth-child(n+4) { animation-delay: 180ms; }
   .now.lit .day-flame { animation: flame 1.7s ease-in-out infinite alternate; }
   @keyframes hang { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
