@@ -382,3 +382,10 @@ dialog { scroll-padding-block: 74px 20px; } #meaningDialog { scroll-padding-bott
 #settingsDialog .script-choice { min-height: 64px; gap: 2px; padding: 10px 14px; } #settingsDialog .script-choice small { display: none; } #settingsDialog .script-choice > .script { font-size: 1.25rem; }
 #settingsDialog .sample { min-height: 84px; }
 .aside-card p a:not([href]) { color: inherit; text-decoration: none; }
+
+/* ---------- The opening screen ---------- */
+.opening { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; background: #12131c; transition: opacity 260ms ease-out; animation: opening-gone 1ms 9s forwards; }
+.opening.gone { opacity: 0; pointer-events: none; }
+/* Should a script ever fail, the page still shows itself. */
+@keyframes opening-gone { from, to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .opening { animation: opening-gone 1ms 9s forwards !important; } }

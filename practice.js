@@ -174,13 +174,14 @@ window.Practice = (() => {
   let before = null; // where the remote was when the reminder came
   let month = null, picked = null, problem = '';
 
-  // Two letters: "S S M T" at the end of a rolling week reads like a mistake.
+  // Two letters, since S and T each stand for two days.
   const weekday = date => Words.tamil() ? date.toLocaleDateString('ta-IN', { weekday: 'narrow' }) : date.toLocaleDateString([], { weekday: 'short' }).slice(0, 2);
+  /** This week, from Sunday to Saturday. */
   const lamps = () => Array.from({ length: 7 }, (_, i) => {
-    const date = new Date();
-    date.setDate(date.getDate() - 6 + i);
+    const date = new Date(), today = date.getDay();
+    date.setDate(date.getDate() - today + i);
     const day = iso(date);
-    return '<i class="day' + (chanted(day) ? ' lit' : '') + (i === 6 ? ' now' : '') + '">' + LAMP + '<small>' + weekday(date) + '</small></i>';
+    return '<i class="day' + (chanted(day) ? ' lit' : '') + (i === today ? ' now' : i > today ? ' ahead' : '') + '">' + LAMP + '<small>' + weekday(date) + '</small></i>';
   }).join('');
 
   function render() {

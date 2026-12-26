@@ -1,6 +1,6 @@
 # Tamil words in the app, to check
 
-248 labels and short notes. They were drafted by Claude and **no Tamil reader has checked them yet**. Please read them as a grandmother opening the app for the first time would.
+247 labels and short notes. They were drafted by Claude and **no Tamil reader has checked them yet**. Please read them as a grandmother opening the app for the first time would.
 
 - Write a better word in the last column, or say the line to change. Words are changed in `words.js`; then run `node scripts/tamil_labels.mjs`.
 - The eight that matter most are on the first screen and the four large buttons: **What would you like to chant, Begin, Choose, Play, Pause, Back, Next, More**.
@@ -38,8 +38,7 @@
 | Set a daily reminder | தினசரி நினைவூட்டல் அமைக்க |  | |
 | Reminder at {n} | நினைவூட்டல்: {n} |  | |
 | See your days | உங்கள் நாட்களைப் பார்க்க |  | |
-| New in the app | செயலியில் புதியது |  | |
-| Read | படிக்க |  | |
+| There is something new in the app | செயலியில் புதியது உள்ளது |  | |
 | Later | பிறகு |  | |
 | It is time for today’s chanting. | இன்றைய பாராயணத்திற்கு நேரமாயிற்று. |  | |
 

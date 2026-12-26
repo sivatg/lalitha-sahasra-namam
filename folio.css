@@ -54,10 +54,9 @@ main > #home { max-width: 1180px; padding: 4px 16px 28px; }
 .continue .folio-go .icon { width: 16px; height: 16px; }
 .extras { display: grid; gap: 12px; margin-top: 12px; }
 body:not(.begun, .showing) .extras { display: none; }
-.extras > *, #home .extras .news-banner { margin: 0; }
+.extras > * { margin: 0; }
 .today { border-radius: var(--r); background: none; box-shadow: inset 0 0 0 1.5px var(--line); } .week .now { background: none; box-shadow: inset 0 -3px 0 var(--accent); border-radius: 0; }
 .today:has(> .button:not([hidden])) .today-row { padding-right: 0; } .today > .button { position: static; width: 100%; margin-top: 8px; }
-#home .news-banner { border-radius: var(--r); background: none; box-shadow: inset 0 0 0 1.5px var(--line); }
 /* Three texts and the question, whole, on a phone with its address bar showing. */
 @media (max-width: 699px) {
   .folios { gap: 9px; } .folio { grid-template-columns: 37% minmax(0, 1fr); } .folio b { font-size: 1.18rem; line-height: 1.25; } .folio small { font-size: .92rem; } .folio-go { min-height: 34px; margin-top: 4px; }
@@ -166,3 +165,9 @@ dialog:not(.welcome, .finish) { border-radius: 0; box-shadow: 0 0 0 1.5px var(--
 .in-tamil .primary-nav :is(a, button) { text-align: center; } .in-tamil.tv .primary-nav :is(a, button) { font-size: .86rem; }
 @media (min-width: 700px) { .in-tamil:not(.tv) .primary-nav :is(a, button) { font-size: .82rem; } }
 @media (max-width: 380px) { .in-tamil #stage:not(.unvoiced) .stage-buttons { grid-template-columns: repeat(3, 1fr); } .in-tamil #stage:not(.unvoiced) .stage-play { grid-column: 1 / -1; order: -1; height: 52px; flex-direction: row; } .in-tamil #stage:not(.unvoiced) .stage-buttons button:not(.stage-play) { height: 52px; } }
+
+/* What's new stands in the menu at the side. A phone has no side menu, so there it is a row under Aa. The mark means unread. */
+@media (max-width: 699px), (max-height: 500px) { html:not(.tv) #newsButton { display: none; } html:not(.tv) .has-news .type-button::after { content: ""; position: absolute; top: 8px; right: 6px; width: 9px; height: 9px; rotate: 45deg; background: var(--accent); } }
+.type-button { position: relative; } .news-mark { display: none; width: 9px; height: 9px; rotate: 45deg; background: var(--accent); }
+.has-news .news-mark { display: inline-block; } .has-news #newsButton .news-mark { position: absolute; top: 9px; left: calc(50% + 16px); } .has-news label .news-mark { margin-left: 8px; }
+@media (min-width: 1000px) and (min-height: 501px) { html:not(.tv) .has-news #newsButton .news-mark { position: static; margin-left: auto; } }

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';
 
 const root = new URL('../', import.meta.url);
@@ -36,7 +36,17 @@ for (const [density, size, adaptiveSize] of [
   png(folder + 'ic_launcher_foreground.png', foreground, adaptiveSize);
 }
 
+// The opening screen: the mark above the painted border, on the app's night colour (drawable/opening.xml sets it in the middle).
+const inner = file => readFileSync(new URL(file, root), 'utf8').replace(/^[\s\S]*?<svg[^>]*>/, '').replace('</svg>', '');
+const opening = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">' +
+  '<g transform="translate(32 0) scale(.34375)">' + inner('icon.svg').replace(tile, '') + '</g>' +
+  [0, 1, 2].map(i => '<g transform="translate(' + (24 + i * 64) + ' 196)">' + inner('border.svg') + '</g>').join('') + '</svg>';
+for (const [density, size] of [['mdpi', 240], ['xhdpi', 480], ['xxhdpi', 720], ['xxxhdpi', 960]]) {
+  mkdirSync(new URL(androidRes + 'drawable-' + density + '/', root), { recursive: true });
+  png(androidRes + 'drawable-' + density + '/opening_mark.png', opening, size);
+}
+
 writeFileSync(new URL(androidRes + 'values/ic_launcher_background.xml', root),
   '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n' +
   '    <color name="ic_launcher_background">' + tileColor + '</color>\n</resources>\n');
-console.log('Generated favicon, install icons, and Android launcher resources from icon.svg.');
+console.log('Generated favicon, install icons, Android launcher resources and the opening screen from icon.svg.');

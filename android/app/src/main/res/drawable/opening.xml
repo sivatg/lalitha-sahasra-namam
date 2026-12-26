@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What shows from the press on the icon until the first page is drawn. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/night" />
+    <item>
+        <bitmap android:gravity="center" android:src="@drawable/opening_mark" />
+    </item>
+</layer-list>

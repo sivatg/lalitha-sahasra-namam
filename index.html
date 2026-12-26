@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#0a1020">
+  <meta name="theme-color" content="#12131c">
   <meta name="description" content="Chant Lalitā Sahasranāmam, Durgā Saptaśatī and Saptaślokī in four scripts with offline Śruti audio.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Devī Pārāyaṇa">
@@ -39,6 +39,8 @@
   <script src="./reader.js?v=17" defer></script>
 </head>
 <body>
+  <!-- The opening screen, the same picture Android shows while it starts (scripts/generate_icons.mjs). reader.js takes it away when the page is ready. -->
+  <div class="opening" id="opening" aria-hidden="true"><svg viewBox="0 0 240 240" width="240" height="240"><defs><g id="openingBorder"><path d="M0 1H64M0 15H64" stroke="#c9a24a" stroke-width="1.5"/><g fill="#d8432a" transform="translate(16 8)"><ellipse cx="0" cy="-4.1" rx="2.5" ry="3.3" transform="rotate(0)"/><ellipse cx="0" cy="-4.1" rx="2.5" ry="3.3" transform="rotate(72)"/><ellipse cx="0" cy="-4.1" rx="2.5" ry="3.3" transform="rotate(144)"/><ellipse cx="0" cy="-4.1" rx="2.5" ry="3.3" transform="rotate(216)"/><ellipse cx="0" cy="-4.1" rx="2.5" ry="3.3" transform="rotate(288)"/><circle r="1.9" fill="#f6b62e"/></g><g transform="translate(38 13) scale(1 1)"><path d="M-7 0A7 7.6 0 0 1 7 0Z" fill="#fbeed0" stroke="#8a2413" stroke-width="1"/><path d="M0 0V-7M0 0L-3.6 -5.6M0 0L3.6 -5.6" stroke="#8a2413" stroke-width="1" fill="none"/></g><g transform="translate(54 3) scale(1 -1)"><path d="M-7 0A7 7.6 0 0 1 7 0Z" fill="#fbeed0" stroke="#8a2413" stroke-width="1"/><path d="M0 0V-7M0 0L-3.6 -5.6M0 0L3.6 -5.6" stroke="#8a2413" stroke-width="1" fill="none"/></g></g></defs><g transform="translate(32 0) scale(.34375)"><g stroke-linejoin="round"><circle cx="256" cy="256" r="203" fill="#A32A15" stroke="#F8C156" stroke-width="7"/><circle cx="256" cy="256" r="184" fill="none" stroke="#FFF1CC" stroke-width="9" stroke-dasharray="1 19" stroke-linecap="round"/><circle cx="256" cy="256" r="165" fill="#20191A" stroke="#F8C156" stroke-width="6"/><g fill="#EC502C" stroke="#FFE1A2" stroke-width="7"><path d="M256 350Q155 343 145 194Q262 220 256 350ZM256 350Q357 343 367 194Q250 220 256 350Z"/><path d="M256 345Q159 257 256 119Q353 257 256 345Z" fill="#FFB81F"/><path d="M256 361Q157 379 102 259Q217 246 256 361ZM256 361Q355 379 410 259Q295 246 256 361Z"/></g><path fill="#B72915" d="M256 302Q211 249 256 184Q301 249 256 302Z"/><circle cx="256" cy="248" r="13" fill="#FFF1CC"/><path d="M183 372Q256 400 329 372" stroke="#F8C156" stroke-width="8" stroke-linecap="round" fill="none"/></g></g><use href="#openingBorder" x="24" y="196"/><use href="#openingBorder" x="88" y="196"/><use href="#openingBorder" x="152" y="196"/></svg></div>
   <a class="skip-link" id="skipLink" href="#mainContent">Skip to content</a>
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M2 10 12 2l10 8M5 8v13h14V8M10 21v-8h4v8"/></symbol>
@@ -49,6 +51,7 @@
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5m6 6-6-6 6-6"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-2-5.5-2.5-9-1v14c3.5-1.5 7-1 9 1 2-2 5.5-2.5 9-1V5c-3.5-1.5-7-1-9 1Zm0 0v14"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24"><path d="M5 3.500h14v17H5zM8.500 8h7M8.500 12h7M8.500 16h4"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 15a8.9 8.9 0 0 1-10.6-10.6A8.8 8.8 0 1 0 19.5 15Z"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
@@ -82,6 +85,7 @@
         <a href="#home" data-nav="home"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span data-t>Home</span></a>
         <a href="#learn" data-nav="learn"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg><span data-t>Names</span></a>
         <button type="button" data-open-tour><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg><span data-t>Help</span></button>
+        <button type="button" id="newsButton"><svg class="icon" aria-hidden="true"><use href="#i-news"></use></svg><span data-t>What’s new</span><i class="news-mark" aria-hidden="true"></i></button>
       </nav>
       <div class="header-actions">
         <button type="button" class="script-button" data-dialog="scriptDialog"><span class="sr-only">Script: </span><span data-script-name></span></button>
@@ -92,8 +96,8 @@
   </header>
 
   <div class="storage-banner" id="storageBanner" hidden>Reading settings and saved verses are available for this session only.</div>
-  <div class="update-banner news-banner" id="newsBanner" role="status" hidden><span id="newsText"></span><button type="button" class="button" id="newsOpen" data-t>Read</button><button type="button" class="icon-button" id="newsClose" aria-label="Close"><svg class="icon"><use href="#i-close"></use></svg></button></div>
   <div class="update-banner due-banner" id="dueBanner" role="alert" hidden><span id="dueText"></span><button type="button" class="button button-outline" id="dueLater" data-t>Later</button><button type="button" class="button" id="dueBegin" data-t>Begin</button></div>
+  <p class="sr-only" id="newsNote"></p>
   <div class="sr-only" id="srAnnouncer" role="status" aria-live="polite"></div>
   <main id="mainContent" tabindex="-1">
     <section id="home" aria-labelledby="welcomeTitle">
@@ -103,7 +107,7 @@
         <i class="border-strip" aria-hidden="true"></i>
       </div>
       <!-- First visit: the three texts and nothing else. Once something has been chanted (body.begun), the place comes first,
-           its text leaves the list, and the days, the Pūjāgṛha and the news follow. -->
+           its text leaves the list, and the days and the Pūjāgṛha follow. -->
       <div class="home-body">
         <div class="folios">
           <a class="continue" id="continue" href="#listen/lalita" hidden><img id="continueArt" src="./lalita.webp" alt="" width="1200" height="800"><span><b id="continueTitle"></b><small id="continueNote"></small><i class="folio-go"><span data-t>Continue</span><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></i></span></a>
@@ -256,7 +260,7 @@
       <label><span data-t>Tanpura pitch, for reading</span> <select data-setting="pitch"><option value="C">C, 1 kaṭṭai</option><option value="D">D, 2 kaṭṭai</option><option value="E">E, 3 kaṭṭai</option><option value="F">F, 4 kaṭṭai</option><option value="G">G, 5 kaṭṭai</option><option value="A">A, 6 kaṭṭai</option></select></label>
       <label><span data-t>Daily reminder and your days</span> <button type="button" class="button button-outline" id="openPractice" data-t>Open</button></label>
       <label><span data-t>What you can do here</span> <button type="button" class="button button-outline" data-open-tour data-t>Open</button></label>
-      <label><span data-t>What’s new</span> <button type="button" class="button button-outline" id="openNews" data-t>Open</button></label>
+      <label><span><span data-t>What’s new</span><i class="news-mark" aria-hidden="true"></i></span> <button type="button" class="button button-outline" id="openNews" data-t>Open</button></label>
       <label><span data-t>The welcome</span> <button type="button" class="button button-outline" id="openWelcome" data-t>See it again</button></label>
       <div class="offline-info" id="installArea" hidden>
         <p id="offlineStatus" role="status">Preparing offline reading…</p>

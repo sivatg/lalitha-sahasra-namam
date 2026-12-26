@@ -9,7 +9,12 @@ window.Updates = (() => {
   let entries = [], busy = () => false;
 
   const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-  const seen = () => { try { if (entries.length) localStorage.setItem(KEY, entries[0].id); } catch {} $('newsBanner').hidden = true; };
+  /** Something unread: a small mark on What's new, and on Aa where a phone keeps it. */
+  function mark(on) {
+    document.body.classList.toggle('has-news', on);
+    $('newsNote').textContent = on ? T('There is something new in the app') : '';
+  }
+  const seen = () => { try { if (entries.length) localStorage.setItem(KEY, entries[0].id); } catch {} mark(false); };
 
   /* A new version is ready: load it at once, or as soon as nothing would be interrupted. */
   function reload() {
@@ -41,7 +46,6 @@ window.Updates = (() => {
     seen();
     $('newsDialog').showModal();
     $('newsDialog').scrollTop = 0;
-    // The card it was opened from is gone, so the remote needs a new place.
     $('newsDialog').addEventListener('close', () => setTimeout(() => window.focusTv?.()), { once: true });
   }
 
@@ -53,16 +57,12 @@ window.Updates = (() => {
     // Someone new has nothing to catch up on.
     if (!returning) { seen(); return; }
     if (read() === entries[0].id) return;
-    // A row of Home, never a card over the page.
-    document.querySelector('#home .extras').prepend($('newsBanner'));
-    $('newsText').innerHTML = '<small>' + Words.span('New in the app') + '</small>' + escape(entries[0].title);
-    $('newsBanner').hidden = false;
+    mark(true);
   }
 
   document.addEventListener('click', event => {
     const id = event.target.closest?.('button')?.id;
-    if (id === 'newsOpen') open();
-    if (id === 'newsClose') { seen(); window.focusTv?.(); }
+    if (id === 'newsButton') open();
     if (id === 'openNews') { $('settingsDialog').close('jump'); open(); }
   });
 

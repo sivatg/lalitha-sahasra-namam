@@ -102,7 +102,8 @@ Tab bar under 700px, a rail of 88px from 700px, a labelled sidebar of 232px from
 - **Ribbons** (`scene.js`). Lalitā is the four Dhyānam verses and then the passages that open each hundred names. Saptaśatī is 13 chapters by mantra count, tinted by carita. Saptaślokī is seven verses.
 - **Recitation.** The river stays at night whatever the hour. In Hide text the stars are still. A part card never interrupts a playing recitation.
 - **Atmosphere** (`ambience.js`, `scene.js`). Lamplight deepens and sparks rise only while a recitation or the tanpura sounds. The moon shows tonight’s phase from the mean month, on wide screens only, and it is not a pañcāṅga.
-- **Start.** Home asks one question and shows three paintings. Days, bell and news wait until something has been chanted. The chanting screen has Back, Play, Next and More.
+- **Opening.** The lotus mark over one flower border on the night page colour, in both themes. Android draws it (`drawable/opening.xml`, made by `scripts/generate_icons.mjs`), and the page keeps the same picture until its letters and paintings are ready, three seconds at most. If you change the mark, change the copy in `index.html` too.
+- **Start.** Home asks one question and shows three paintings. Days and bell wait until something has been chanted. The week runs from Sunday. What’s new is in the side menu (under Aa on a phone), with a mark when unread, never on Home. The chanting screen has Back, Play, Next and More.
 - **Line light.** Yellow moves along the line at the line’s own pace. Its edge is soft because it does not know each syllable.
 - **Meanings.** Every English meaning names its translator beside it. Where there is none, say so.
 - **Hour.** Dawn 5:00 to 8:00, day to 17:00, dusk to 19:30, then night, by the device clock. It is scenery, not a calculated sandhyā.

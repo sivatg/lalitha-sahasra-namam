@@ -235,7 +235,7 @@
     const row = cameFrom && [...document.querySelectorAll('main a[href="' + cameFrom + '"]')].find(link => link.getClientRects().length);
     cameFrom = '';
     // The remote needs a focused control once the new page has settled.
-    Promise.resolve(settled).catch(() => {}).then(() => requestAnimationFrame(() => stage.focusFirst()));
+    Promise.resolve(settled).catch(() => {}).then(() => requestAnimationFrame(() => { if (route.page !== 'library' || verses.length || loadFailed) stage.focusFirst(); })); // the names are still coming
     if (!moveFocus) return;
     window.scrollTo(0, 0);
     if (row) { row.scrollIntoView({ block: 'center' }); row.focus({ preventScroll: true }); return; }
@@ -411,6 +411,7 @@
     } catch {
       loadFailed = true;
       renderPage();
+      if (route.page === 'library') stage.focusFirst();
       if ($('indexDialog').open) renderJump();
     } finally {
       loading = false;
@@ -575,6 +576,16 @@
   const newcomer = !hadState;
   if (route.page === 'home' && !Practice.welcomed()) welcome();
   Updates.start(stage.busy, !newcomer);
+
+  // The opening screen stays until the letters and the pictures in view are there, though never for long.
+  const early = event => { if (!event.metaKey && !event.ctrlKey && !event.altKey && !document.querySelector('dialog[open]')) { event.preventDefault(); event.stopImmediatePropagation(); } };
+  window.addEventListener('keydown', early, true); // nothing behind it can be pressed yet
+  const seen = [...document.images].filter(image => image.getClientRects().length && image.getBoundingClientRect().top < innerHeight);
+  Promise.race([Promise.allSettled([document.fonts.ready, ...seen.map(image => image.decode())]), new Promise(done => setTimeout(done, 3000))]).then(() => requestAnimationFrame(() => {
+    window.removeEventListener('keydown', early, true);
+    $('opening').classList.add('gone');
+    setTimeout(() => $('opening').remove(), 300);
+  }));
 
   if ('serviceWorker' in navigator && !native) {
     $('installArea').hidden = false;

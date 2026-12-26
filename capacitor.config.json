@@ -3,14 +3,14 @@
   "appName": "Devī Pārāyaṇa",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#0E0C0A",
+    "backgroundColor": "#00000000",
     "allowMixedContent": false
   },
   "plugins": {
     "StatusBar": {
       "overlaysWebView": false,
       "style": "DARK",
-      "backgroundColor": "#0A1020"
+      "backgroundColor": "#12131C"
     }
   }
 }
