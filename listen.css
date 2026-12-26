@@ -14,7 +14,7 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .stage-frame { position: relative; flex: 0 1 auto; width: min(100%, calc((var(--art) - 58px - env(safe-area-inset-top)) * 1.5)); aspect-ratio: 3/2; border-radius: var(--r); overflow: hidden; box-shadow: 0 0 0 1px rgba(255,226,178,.25), 0 0 90px 6px rgba(255,199,101,.22), 0 18px 40px rgba(0,0,0,.45); }
 .stage-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* The caption has its own ground, so no wave touches a letter. */
-.stage-caption { border: 0; min-height: 28px; margin-top: 6px; padding: 2px 14px; border-radius: var(--r); background: rgba(12,11,10,.62); font: 400 .88rem/1.4 var(--display-font); color: var(--cream); }
+.stage-caption { border: 0; min-height: 28px; margin-top: 6px; padding: 2px 14px; border-radius: var(--r); background: rgba(12,11,10,.62); font: 400 .88rem/1.4 var(--body-font); color: var(--cream); }
 
 /* Slim controls take a touch over at least 44px. */
 .stage-caption { position: relative; }
@@ -29,7 +29,7 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .dragging .stage-art { transition: none; }
 
 .stage-top { position: absolute; z-index: 4; top: calc(10px + env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); display: flex; justify-content: space-between; pointer-events: none; }
-.stage-top button { pointer-events: auto; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(12,11,10,.62); color: var(--cream); font: 400 1.25rem/1 var(--display-font); }
+.stage-top button { pointer-events: auto; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(12,11,10,.62); color: var(--cream); font: 400 1.25rem/1 var(--body-font); }
 
 .stage-title { text-align: center; }
 .stage-title h1 { font: 600 .92rem/1.4 var(--body-font); }
@@ -63,7 +63,7 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .motes { position: absolute; z-index: -1; inset: 0 0 60px; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 2s; }
 .reciting .motes { opacity: 1; }
 .motes i { position: absolute; bottom: -6px; width: 4px; height: 4px; border-radius: 50%; background: #ffd48a; box-shadow: 0 0 8px 2px rgba(255,176,74,.55); opacity: 0; }
-.stage-meaning { margin: 18px auto; max-width: 34rem; text-align: left; border-radius: var(--r); background: var(--surface); box-shadow: var(--lift); padding: 16px 18px; font-size: calc(1rem * var(--reading-scale)); font-family: var(--display-font); line-height: 1.6; }
+.stage-meaning { margin: 18px auto; max-width: 34rem; text-align: left; border-radius: var(--r); background: var(--surface); box-shadow: var(--lift); padding: 16px 18px; font-size: calc(1rem * var(--reading-scale)); font-family: var(--body-font); line-height: 1.6; }
 .stage-names { margin: 12px 0; }
 .stage-names > * { display: grid; grid-template-columns: minmax(8rem, 2fr) 3fr; gap: 12px; width: 100%; padding: 9px 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
 .stage-meaning .english { white-space: pre-line; }
@@ -225,7 +225,7 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 .part-k { color: #f2ab3c; font: 600 .9rem/1.4 var(--body-font); }
 .part-k::after { content: ""; display: block; width: 88px; height: 1px; margin: 12px auto; background: #f2ab3c; opacity: .7; }
 .part-in h2 { font-size: 2.4rem; }
-.part-n { white-space: pre-line; margin: 14px 0 24px; color: #cfc4ae; font: 400 1.1rem/1.45 var(--display-font); }
+.part-n { white-space: pre-line; margin: 14px 0 24px; color: #cfc4ae; font: 400 1.1rem/1.45 var(--body-font); }
 .part-card .button { min-width: 160px; min-height: 56px; border-radius: var(--r); }
 .part-card { --river: 150px; }
 .part-card .moon { display: block; top: 5%; right: 7%; width: 92px; }
@@ -264,7 +264,7 @@ body.stage-open :is(.site-header, .primary-nav) { visibility: hidden; }
 #bhagaDialog { width: min(460px, calc(100% - 28px)); }
 #bhagaDialog h2 { margin: 0 0 16px; font-size: 1.5rem; text-align: center; }
 #bhagaDialog button { display: block; width: 100%; min-height: 72px; margin: 0 0 10px; padding: 14px 18px; border: 0; border-radius: var(--r); background: var(--wash); color: var(--ink); font: 400 1rem/1.45 var(--body-font); text-align: left; }
-#bhagaDialog button b { display: block; font: 500 1.15rem/1.4 var(--display-font, var(--body-font)); } #bhagaDialog button span, #bhagaDialog p { color: var(--muted); font-size: .94rem; }
+#bhagaDialog button b { display: block; font: 700 1.15rem/1.4 var(--display-font, var(--body-font)); } #bhagaDialog button span, #bhagaDialog p { color: var(--muted); font-size: .94rem; }
 #bhagaDialog p { margin: 6px 0 0; text-align: center; }
 @media (max-width: 699px) { #bhagaDialog { width: 100%; } }
 @media (max-height: 600px) { #wayDialog { padding-block: 14px 8px; } .way-at { margin-block: 8px; } .way-at p { min-height: 7em; } .way-whole { min-height: 44px; margin-top: 4px; } }

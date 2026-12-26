@@ -4,7 +4,7 @@
 
 .tour-intro { margin: 0 0 14px; color: var(--muted); }
 #tourWalk { width: 100%; min-height: 54px; border-radius: var(--r); }
-.tour-list section { margin-top: 20px; } .tour-list h3 { margin: 0 0 4px; font: 400 1.25rem/1.3 var(--display-font); }
+.tour-list section { margin-top: 20px; } .tour-list h3 { margin: 0 0 4px; font: 700 1.25rem/1.3 var(--display-font); }
 .tour-row { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 6px; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; }
 .tour-row b { display: block; font-weight: 600; } .tour-row small { display: block; color: var(--muted); font-size: .9rem; line-height: 1.4; }
 .tour-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent-wash); color: var(--accent); }
@@ -32,7 +32,7 @@
 .remote [data-key] { fill: #f4e9d0; opacity: .75; } .remote circle[data-key] { fill: #51463a; opacity: 1; } .remote text { fill: #f4e9d0; font: 600 13px var(--body-font); text-anchor: middle; }
 .remote .had { fill: #b9673a; opacity: 1; } .remote [data-key].want { fill: #f2a93b; opacity: 1; } .remote .want + text { fill: #1a1206; }
 .remote-small circle { fill: #332c24; } .remote-small path { fill: none; stroke: #f4e9d0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
-.remote-verse { display: grid; justify-items: center; gap: 2px; min-width: 84px; } .remote-verse small { color: var(--muted); font-size: .95rem; } .remote-verse b { font: 400 3.4rem/1 var(--display-font); } .remote-verse i { margin-top: 8px; color: var(--accent); }
+.remote-verse { display: grid; justify-items: center; gap: 2px; min-width: 84px; } .remote-verse small { color: var(--muted); font-size: .95rem; } .remote-verse b { font: 700 3.4rem/1 var(--display-font); } .remote-verse i { margin-top: 8px; color: var(--accent); }
 .remote-say { min-height: 3em; margin: 12px 0 6px; text-align: center; } .welcome .remote-say, .remote-say b { color: var(--ink) !important; }
 #remoteDialog .button { width: 100%; min-height: 48px; }
 

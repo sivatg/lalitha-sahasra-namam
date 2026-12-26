@@ -20,7 +20,8 @@ const SHELL_ASSETS = [
   './fonts/tiro-devanagari-sanskrit-latin-400-normal.woff2',
   './fonts/tiro-devanagari-sanskrit-latin-ext-400-italic.woff2',
   './fonts/tiro-devanagari-sanskrit-latin-ext-400-normal.woff2',
-  './fonts/tiro-tamil-tamil-400-normal.woff2',
+  './fonts/arima-latin.woff2', './fonts/arima-latin-ext.woff2', './fonts/arima-tamil.woff2',
+  './fonts/anek-latin-latin.woff2', './fonts/anek-latin-latin-ext.woff2', './fonts/anek-tamil-tamil.woff2', './fonts/noto-serif-tamil-tamil.woff2',
   './fonts/tiro-telugu-telugu-400-normal.woff2',
 
   './lalita.webp', './durga.webp', './devi.js',

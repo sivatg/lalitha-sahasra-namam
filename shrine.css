@@ -30,7 +30,7 @@
 .in-shrine .stage-track input::-webkit-slider-thumb { box-shadow: none; }
 
 /* The meaning of the name whose lamp has just been lit, with its number and translator. */
-.in-shrine:not(.with-meaning, .all-text, .concealed) .shrine-name:not([hidden]) { display: block; flex: none; min-height: 3.9em; margin: 0 auto 4px; max-width: 32rem; text-align: center; font: 400 1rem/1.4 var(--display-font); }
+.in-shrine:not(.with-meaning, .all-text, .concealed) .shrine-name:not([hidden]) { display: block; flex: none; min-height: 3.9em; margin: 0 auto 4px; max-width: 32rem; text-align: center; font: 400 1rem/1.4 var(--body-font); }
 .shrine-name span { font-size: 1.12em; text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .shrine-name small { color: var(--muted); font: 400 .82rem/1.4 var(--body-font); }
 

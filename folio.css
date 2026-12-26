@@ -1,19 +1,19 @@
-/* The painted folio: the interface is drawn the way the paintings are. Flat pigment, ruled edges, small corners, no gloss and no
-   glow on anything that is pressed. The reasons for each choice: docs/research/painted-folio.md.
+/* The interface leaves the frames to the paintings, which have their own. Nothing else is boxed: space and one thin line divide,
+   and only what is pressed has a body. Flat pigment, soft corners, no gloss and no glow. The reasons for each choice: docs/research/painted-folio.md.
    Loaded last. Tokens are at the top of design.css. */
 
 /* ---------- Buttons ---------- */
-.button { min-height: 52px; border-radius: var(--r); background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule); font: 600 1rem/1.3 var(--body-font); }
+.button { min-height: 52px; border-radius: var(--pill); background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule); font: 600 1rem/1.3 var(--body-font); }
 .button-outline { background: none; }
-/* The one that begins something: vermilion, with the fine inner line that edges a painted panel. */
-.button-primary, .stage-play, .stage-onward, .folio-go { background: var(--press); color: var(--on-press); box-shadow: inset 0 0 0 4px var(--press), inset 0 0 0 5px rgba(255,246,223,.55), 0 3px 0 var(--press-deep); font: 400 1.25rem/1.25 var(--display-font); }
+/* The one that begins something: a solid vermilion shape. */
+.button-primary, .stage-play, .stage-onward, .folio-go { background: var(--press); color: var(--on-press); box-shadow: 0 3px 0 var(--press-deep); font: 700 1.25rem/1.25 var(--display-font); }
 .icon-button { border-radius: var(--r); }
 @media (hover: hover) and (pointer: fine) { .button-primary:hover, .continue:hover { filter: none; } .button-primary:hover, .stage-play:hover { background: var(--press-deep); } }
 /* Pressed: the panel goes down onto its own edge. */
 :is(.button, .icon-button, .stage-buttons button):active { transform: translateY(2px); }
-:is(.button-primary, .stage-play, .stage-onward):active, .continue:active .folio-go, .folio:active .folio-go { transform: translateY(3px); box-shadow: inset 0 0 0 4px var(--press), inset 0 0 0 5px rgba(255,246,223,.55), 0 0 0 var(--press-deep); }
-button:disabled { opacity: 1; color: var(--muted); } :is(.button, .stage-buttons button, .tool):disabled { background: none; box-shadow: none; outline: 1.5px dashed var(--line); outline-offset: -1.5px; }
-.script-button { min-height: 44px; border-radius: var(--r); box-shadow: inset 0 0 0 1.5px var(--rule); padding: 0 12px; }
+:is(.button-primary, .stage-play, .stage-onward):active, .continue:active .folio-go, .folio:active .folio-go { transform: translateY(3px); box-shadow: 0 0 0 var(--press-deep); }
+button:disabled { opacity: 1; color: var(--muted); } :is(.button, .stage-buttons button, .tool):disabled { background: none; box-shadow: none; opacity: .6; }
+.script-button { min-height: 44px; border-radius: var(--r); padding: 0 12px; }
 .header-actions { gap: 4px; }
 @media (min-width: 700px) { .header-actions .script-button { padding: 0 6px; } }
 
@@ -41,13 +41,13 @@ main > #home { max-width: 1180px; padding: 4px 16px 28px; }
 .home-ask { text-align: center; } .home-ask .invocation { font-size: 1.25rem; line-height: 1.5; color: var(--accent); }
 .home-ask h1 { margin: 4px 0 12px; font-size: 1.75rem; line-height: 1.35; } .home-ask .border-strip { max-width: 320px; margin: 0 auto 16px; }
 .folios { display: grid; gap: 12px; }
-.folio, .continue { position: relative; display: grid; grid-template-columns: 42% minmax(0, 1fr); gap: 0; min-height: 0; padding: 7px; border-radius: var(--r); background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule); overflow: hidden; }
+.folio, .continue { position: relative; display: grid; grid-template-columns: 42% minmax(0, 1fr); gap: 0; min-height: 0; padding: 0; border-radius: 4px; background: none; color: var(--ink); box-shadow: none; } .continue, .continue:hover, .continue:active { background: none; box-shadow: none; }
 .folio[hidden], .continue[hidden] { display: none; }
 /* The whole painting, never a crop. */
-.folio img, .continue img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; border-radius: 2px; align-self: center; }
+.folio img, .continue img { display: block; width: 100%; height: auto; aspect-ratio: 3/2; border-radius: 0; align-self: center; }
 .folio > span, .continue > span { display: grid; align-content: center; gap: 3px; padding: 4px 6px 4px 12px; min-width: 0; }
-.folio b, .continue b { font: 400 1.28rem/1.3 var(--display-font); white-space: normal; overflow: visible; overflow-wrap: anywhere; } .folio small, .continue small { font-size: .95rem; line-height: 1.35; color: var(--muted); }
-.folio-go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; justify-self: start; min-height: 36px; margin: 5px 0 3px; padding: 2px 16px; border-radius: 4px; font-size: 1.06rem; font-style: normal; }
+.folio b, .continue b { font: 700 1.28rem/1.3 var(--display-font); white-space: normal; overflow: visible; overflow-wrap: anywhere; } .folio small, .continue small { font-size: .95rem; line-height: 1.35; color: var(--muted); }
+.folio-go { display: inline-flex; align-items: center; justify-content: center; gap: 8px; justify-self: start; min-height: 36px; margin: 5px 0 3px; padding: 2px 18px; border-radius: var(--pill); font-size: 1.06rem; font-style: normal; }
 .folio-go .icon, .continue .folio-go .icon { width: 13px; height: 13px; padding: 0; background: none; color: inherit; border-radius: 0; }
 /* Where the reader left off is the large one. */
 .continue { grid-template-columns: minmax(0, 1fr); } #home .continue { margin: 0; } .continue > span { padding: 9px 5px 7px; } .continue .folio-go { justify-self: stretch; min-height: 54px; margin-top: 8px; font-size: 1.3rem; }
@@ -55,11 +55,11 @@ main > #home { max-width: 1180px; padding: 4px 16px 28px; }
 .extras { display: grid; gap: 12px; margin-top: 12px; }
 body:not(.begun, .showing) .extras { display: none; }
 .extras > * { margin: 0; }
-.today { border-radius: var(--r); background: none; box-shadow: inset 0 0 0 1.5px var(--line); } .week .now { background: none; box-shadow: inset 0 -3px 0 var(--accent); border-radius: 0; }
+.today { padding-inline: 0; border-radius: 0; background: none; box-shadow: none; } .week .now { background: none; box-shadow: inset 0 -3px 0 var(--accent); border-radius: 0; }
 .today:has(> .button:not([hidden])) .today-row { padding-right: 0; } .today > .button { position: static; width: 100%; margin-top: 8px; }
 /* Three texts and the question, whole, on a phone with its address bar showing. */
 @media (max-width: 699px) {
-  .folios { gap: 9px; } .folio { grid-template-columns: 37% minmax(0, 1fr); } .folio b { font-size: 1.18rem; line-height: 1.25; } .folio small { font-size: .92rem; } .folio-go { min-height: 34px; margin-top: 4px; }
+  .folios { gap: 12px; } .folio { grid-template-columns: 37% minmax(0, 1fr); } .folio + .folio, .begun .extras > .today { padding-top: 12px; border-top: 1px solid var(--line); } .folio b { font-size: 1.18rem; line-height: 1.25; } .folio small { font-size: .92rem; } .folio-go { min-height: 34px; margin-top: 4px; }
   .home-ask .invocation { font-size: 1.1rem; } .home-ask h1 { margin-block: 0 8px; font-size: 1.5rem; line-height: 1.3; } .home-ask .border-strip { margin-bottom: 10px; }
 }
 @media (min-width: 700px) {
@@ -73,8 +73,8 @@ body:not(.begun, .showing) .extras { display: none; }
 }
 @media (min-width: 700px) and (max-height: 640px) {
   main > #home { padding-block: 14px; } .home-ask .invocation { font-size: 1.1rem; } .home-ask h1 { font-size: 1.7rem; margin-bottom: 8px; } .home-ask .border-strip { margin-bottom: 12px; }
-  .begun .folios .folio { margin-bottom: 9px; padding: 5px; grid-template-columns: 26% minmax(0, 1fr); } .begun .folio b { font-size: 1.15rem; } .begun .folio .folio-go { display: none; }
-  .extras { gap: 9px; } #home .today { padding: 8px 12px; } #home .today-row { margin-top: 2px; min-height: 40px; } #home .today > .button { min-height: 44px; margin-top: 4px; } #home .doors-card { min-height: 62px; }
+  .begun .folios .folio { margin-bottom: 9px; padding: 0; grid-template-columns: 26% minmax(0, 1fr); } .begun .folio b { font-size: 1.15rem; } .begun .folio .folio-go { display: none; }
+  .extras { gap: 9px; } #home .today { padding: 4px 0; } #home .today-row { margin-top: 2px; min-height: 40px; } #home .today:has(> .button:not([hidden])) .today-row { min-height: 54px; } #home .today > .button { position: absolute; right: 0; bottom: 4px; width: auto; min-height: 44px; margin: 0; padding-inline: 14px; font-size: .9rem; } #home .today:has(> .button:not([hidden])) .today-row { padding-right: 0; } #home .today:has(> .button:not([hidden])) #todayNote { display: none; } #home .doors-card { min-height: 62px; }
 }
 .tv main > #home { padding: 27px 48px 27px 28px; } .tv .folio small, .tv .continue small { font-size: 1rem; }
 
@@ -84,34 +84,35 @@ body:not(.begun, .showing) .extras { display: none; }
 .welcome-panel :is(h2, p, .button) span[lang] + small { display: block; font: 400 .95rem/1.35 var(--body-font); } .welcome-panel h2 span[lang] + small { font-size: 1.1rem; }
 
 /* ---------- Lists, sheets, fields ---------- */
-.chapter, .library-list, .aside-card { box-shadow: inset 0 0 0 1.5px var(--line); }
-.sitting img, .painting { border-radius: 2px; } .painting { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px var(--rule); }
+.chapter, .library-list, .aside-card { box-shadow: none; }
+.sitting img, .painting { border-radius: 0; } .painting { box-shadow: none; }
 .sky .painting { width: min(100%, 320px); }
-dialog:not(.welcome, .finish) { border-radius: 0; box-shadow: 0 0 0 1.5px var(--rule); }
-@media (min-width: 700px) { dialog:not(.welcome, .finish) { border-radius: var(--r); } }
+dialog:not(.welcome, .finish) { border-radius: 24px 24px 0 0; box-shadow: 0 0 60px rgba(0,0,0,.5); }
+@media (min-width: 700px) { dialog:not(.welcome, .finish) { border-radius: 24px; } }
+.filter-group { background: none; box-shadow: none; } .search-field { border-radius: var(--pill); }
 .tour-mark { border-radius: 0; background: none; color: var(--accent); }
 .filter-group [aria-pressed="true"] { background: none; color: var(--ink); font-weight: 700; box-shadow: inset 0 -3px 0 var(--accent); border-radius: 0; }
 /* A switch says it is on by its mark as well as its colour. */
-.settings input[type="checkbox"] { width: 56px; height: 32px; border-radius: var(--r); background: none; box-shadow: inset 0 0 0 1.5px var(--rule); }
-.settings input[type="checkbox"]::after { top: 5px; left: 5px; width: 22px; height: 22px; border-radius: 2px; background: var(--muted); }
+.settings input[type="checkbox"] { width: 56px; height: 32px; border-radius: 16px; background: none; box-shadow: inset 0 0 0 1.5px var(--rule); }
+.settings input[type="checkbox"]::after { top: 5px; left: 5px; width: 22px; height: 22px; border-radius: 11px; background: var(--muted); }
 .settings input[type="checkbox"]:checked { background: var(--accent-wash); box-shadow: inset 0 0 0 1.5px var(--accent); }
 .settings input[type="checkbox"]:checked::after { transform: translateX(24px); background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5.5 11.5l3.8 3.8 7.2-8' fill='none' stroke='%2312131c' stroke-width='2.6'/%3E%3C/svg%3E") center / 22px; }
 [data-theme="sandstone"] .settings input[type="checkbox"]:checked::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5.5 11.5l3.8 3.8 7.2-8' fill='none' stroke='%23fff9e9' stroke-width='2.6'/%3E%3C/svg%3E"); }
 
 /* ---------- The chanting screen: the words, and four things to press ---------- */
 .stage-buttons { display: grid; grid-template-columns: 1fr 1.75fr 1fr 1fr; gap: 8px; margin: 8px 0 10px; }
-.stage-buttons button { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; width: auto; min-width: 0; height: 70px; padding: 4px 2px 6px; border-radius: var(--r); background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule); font: 600 .92rem/1.25 var(--body-font); white-space: nowrap; }
+.stage-buttons button { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; width: auto; min-width: 0; height: 70px; padding: 4px 2px 6px; border-radius: var(--r); background: none; color: var(--ink); box-shadow: none; font: 600 .92rem/1.25 var(--body-font); white-space: nowrap; }
 .stage-buttons .icon { width: 24px; height: 24px; }
-.stage-buttons .stage-play, .stage-buttons .stage-onward { width: auto; height: 70px; border-radius: var(--r); background: var(--press); color: var(--on-press); box-shadow: inset 0 0 0 4px var(--press), inset 0 0 0 5px rgba(255,246,223,.55), 0 3px 0 var(--press-deep); font: 400 1.25rem/1.25 var(--display-font); }
+.stage-buttons .stage-play, .stage-buttons .stage-onward { width: auto; height: 70px; border-radius: var(--pill); background: var(--press); color: var(--on-press); box-shadow: 0 3px 0 var(--press-deep); font: 700 1.25rem/1.25 var(--display-font); }
 .stage-play .icon { width: 24px; height: 24px; }
 .stage-buttons .stage-onward { display: none; } .unvoiced .stage-buttons .stage-onward { display: flex; padding: 4px; }
 .unvoiced .stage-buttons { display: grid; grid-template-columns: 1fr 2.4fr 1fr; gap: 8px; margin: 8px 0 10px; } .unvoiced .stage-buttons :is(.stage-play, [data-el="next"]) { display: none; }
 .stage-more-button[data-on]::after { content: ""; position: absolute; top: 7px; right: 7px; width: 9px; height: 9px; rotate: 45deg; background: var(--accent); } .stage-more-button { position: relative; }
 .stage-status:empty { display: none; } .stage-status { min-height: 0; padding-bottom: 2px; font-size: .92rem; }
 .stage-main { border-radius: 0; box-shadow: none; }
-.stage-way { border-radius: var(--r); background: none; box-shadow: inset 0 0 0 1.5px var(--line); } .stage-way svg { stroke: var(--rule); }
-.stage-frame { border-radius: 2px; box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px var(--rule); } .stage-frame img { object-fit: contain; }
-.stage-top button { border-radius: var(--r); background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule); } .stage-top .script-button { border-radius: var(--r); }
+.stage-way { border-radius: var(--r); background: none; box-shadow: none; } .stage-way svg { stroke: var(--rule); }
+.stage-frame { border-radius: 0; box-shadow: none; } .stage-frame img { object-fit: contain; }
+.stage-top button { border-radius: var(--r); background: var(--paper); color: var(--ink); box-shadow: none; } .stage-top .script-button { border-radius: var(--r); }
 .stage-caption { border-radius: 0; }
 .stage-top .stage-help { display: flex; align-items: center; gap: 4px; width: auto; padding: 0 12px 0 8px; font: 600 .95rem/1 var(--body-font); } .stage-help .icon { width: 22px; height: 22px; }
 @media (max-aspect-ratio: 1/1) and (max-width: 839px) {
@@ -134,7 +135,7 @@ dialog:not(.welcome, .finish) { border-radius: 0; box-shadow: 0 0 0 1.5px var(--
 
 /* More: everything else, each with a line saying what it does. */
 .stage-more .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.stage-more .tool { display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: center; gap: 0 10px; min-height: 68px; padding: 8px 10px; border: 0; border-radius: var(--r); background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); text-align: left; font: 600 1rem/1.3 var(--body-font); }
+.stage-more .tool { display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: center; gap: 0 10px; min-height: 68px; padding: 8px 10px; border: 0; border-radius: var(--r); background: var(--paper); color: var(--ink); box-shadow: none; text-align: left; font: 600 1rem/1.3 var(--body-font); }
 .tool[hidden] { display: none !important; } .tool .icon { width: 24px; height: 24px; } .tool span { min-width: 0; } .tool small { display: block; color: var(--muted); font: 400 .88rem/1.3 var(--body-font); }
 .tool[aria-pressed="true"]:not([data-el="pictureToggle"]) { box-shadow: inset 0 0 0 1.5px var(--accent), inset 5px 0 0 var(--accent); } .tool[aria-pressed="true"]:not([data-el="pictureToggle"]) .icon { color: var(--accent); }
 .stage-more .stage-track { margin: 0 0 12px; } .stage-credit b { display: block; color: var(--ink); font-weight: 600; }
@@ -154,8 +155,8 @@ dialog:not(.welcome, .finish) { border-radius: 0; box-shadow: 0 0 0 1.5px var(--
 .in-tamil .button-primary, .in-tamil .stage-play, .in-tamil .folio-go { line-height: 1.4; }
 .in-tamil .stage-buttons button { font-size: .86rem; } .in-tamil .stage-buttons :is(.stage-play, .stage-onward) { font-size: 1.2rem; } .in-tamil.tv .stage-buttons button { font-size: 1rem; }
 
-/* Every button that is not vermilion is a plain ruled plaque, on the welcome and the closing screens too. */
-.welcome-skip, .finish-on, .finish-more button { border: 1.5px solid var(--rule); } #bhagaDialog button { border: 1.5px solid var(--rule); background: var(--paper); }
+/* A button that stands alone keeps a thin edge, so it can be seen to be one. */
+.finish-on, .finish-more button { border: 1.5px solid var(--rule); border-radius: var(--pill); } .welcome-skip { border: 0; background: none; } #bhagaDialog button { border: 0; background: var(--paper); }
 .settings label { gap: 14px; } .settings label .button { flex: none; min-width: 84px; }
 @media (max-width: 350px) { .stage-more .tools { grid-template-columns: 1fr; } .in-tamil .stage-buttons button { font-size: .77rem; } }
 @media (max-height: 500px) and (min-aspect-ratio: 1/1) { .in-shrine .stage-way { margin-left: 40px; } .in-shrine .stage-buttons :is(.stage-play, .stage-onward) .icon { display: none; } .in-tamil .in-shrine .stage-buttons button:not(.stage-play, .stage-onward) { font-size: .8rem; } }
@@ -171,3 +172,11 @@ dialog:not(.welcome, .finish) { border-radius: 0; box-shadow: 0 0 0 1.5px var(--
 .type-button { position: relative; } .news-mark { display: none; width: 9px; height: 9px; rotate: 45deg; background: var(--accent); }
 .has-news .news-mark { display: inline-block; } .has-news #newsButton .news-mark { position: absolute; top: 9px; left: calc(50% + 16px); } .has-news label .news-mark { margin-left: 8px; }
 @media (min-width: 1000px) and (min-height: 501px) { html:not(.tv) .has-news #newsButton .news-mark { position: static; margin-left: auto; } }
+
+/* On TV the ring stands clear of a painting that has no box around it. */
+.tv :is(.folio, .continue):focus-visible { outline-offset: 7px; } .tv .today-open:focus-visible { outline-offset: 5px; border-radius: 6px; }
+/* The way to the Pūjāgṛha is whole on the first screen of a TV. */
+/* The large card, and the ring around it, end above the foot of the screen. */
+.tv .begun .home-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .tv .begun .continue .folio-go { min-height: 48px; }
+.tv #home .doors-card { min-height: 58px; padding-block: 6px; } .tv #home .doors-card b { font-size: 1.15rem; white-space: nowrap; } .tv #home .doors-card small { display: none; }
+@media (min-width: 700px) and (max-height: 500px) { .in-tamil:not(.tv) .primary-nav :is(a, button) { font-size: .75rem; } }

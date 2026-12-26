@@ -70,7 +70,7 @@ Run `~/vagdhenu/.venv/bin/python scripts/line_cues.py` after a render to light e
 
 Run `python3 scripts/build_devi.py` to regenerate all four scripts and verify every number and the seven source matches. Run `~/vagdhenu/.venv/bin/python scripts/render_devi.py` to render all chapters or append chapter numbers (0 for Saptaślokī). For a long unattended run, use `./scripts/render_chapters.sh` (chapters 2–13, or the numbers you give). It waits for other recording jobs, keeps the Mac awake and can be stopped and resumed. Completed dry passages stay under `Archive/dry/` for resumption. The renderer uses [Vāgdhenu](https://prathosh.in/vagdhenu/) MLX with sandhi, as the voice alone. Audio timings derive from the segment lengths. The web build checks each completed chapter against the text digest and cue count. These study renditions have not received teacher review.
 
-The two main paintings draw on [Lalitā’s Dhyānam](https://sanskritdocuments.org/doc_devii/lalitacomplete.html) and Durgā’s lion in the Devī Māhātmya. Tiro font license files ship alongside the fonts.
+The two main paintings draw on [Lalitā’s Dhyānam](https://sanskritdocuments.org/doc_devii/lalitacomplete.html) and Durgā’s lion in the Devī Māhātmya. The fonts are Arima, Anek, Noto Serif Tamil and Tiro, each under the SIL Open Font License; the license files ship alongside them.
 
 ## Lalitā recitation
 

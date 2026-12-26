@@ -91,11 +91,12 @@ Standard easing is `cubic-bezier(.2,0,0,1)`. Ambient layers change only transfor
 
 ## Layout
 
-Tab bar under 700px, a rail of 88px from 700px, a labelled sidebar of 232px from 1000px. Every corner is 5px and sheets are square. One strip of flower border a screen, no more. Touch targets are at least 44px, and 48px for main controls. TV keeps margins of 27px and 48px and a 4px conch-white focus ring with a dark gap inside it.
+Tab bar under 700px, a rail of 88px from 700px, a labelled sidebar of 232px from 1000px. Corners are 14px, buttons 28px, sheets 24px, and paintings are square. One strip of flower border a screen, no more. Touch targets are at least 44px, and 48px for main controls. TV keeps margins of 27px and 48px and a 4px conch-white focus ring with a dark gap inside it.
 
 ## Only in this app
 
-- **Type.** Tiro Devanagari Sanskrit, Tamil and Telugu for scripture, and Tiro's Latin for titles and IAST.
+- **Type.** Arima 700 for titles and the main action, Anek for everything else that is pressed or read in passing, English meanings included. Scripture is Noto Serif Tamil 500, Tiro Devanagari Sanskrit, Tiro Telugu, and Tiro’s Latin for IAST. Arima never carries scripture: it writes ஶ்ரீ as ஸ்ரீ. The raised numbers in Tamil always come from Tiro, so ² ³ and ⁴ are one size.
+- **No boxes.** Only the paintings are framed, by their own borders. Space and one thin line divide the rest. The main action is a solid vermilion shape; a second button standing alone keeps a thin edge; Back, Next and More are a drawing and a word.
 - **Paintings.** The Pattachitra-inspired paintings are the subject, hung above the river. Everything drawn around them is quieter than they are. They cross-fade and never drift, tilt or crop a face.
 - **Thread check, 24 December 2026.** None of the ten paintings shows a sacred thread, so none shows it wrongly. Suratha, Samādhi, Viṣṇu and the gods are drawn without one. Whether they should have one is a question for the practitioner review. If a painting is redrawn, the rule above applies.
 - **No gesture figures.** The texts here do not describe gestures, so there are none. The Varalakṣmī pūjā will need them.

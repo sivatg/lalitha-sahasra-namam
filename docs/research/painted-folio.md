@@ -48,6 +48,21 @@ The paintings were never ordinary. So the interface now takes its materials from
 | **Tamil controls** | Follow the script. "Buttons and menus" in settings keeps English | Most readers read Tamil. Both reviewers asked for it | Both languages on every button: too much to read |
 | **First two screens** | Tamil with small English | Before a script is chosen, nobody knows which language is read | Tamil only |
 
+## Changed on 25 December 2026
+
+The owner found the result boxy and the lettering dated. Both were fair: nearly everything was outlined, around paintings that have borders of their own, and one thin book face sat beside each device's own plain one. Three sets were compared in the app's own Tamil.
+
+| Element | Now | Instead of | Why |
+|---|---|---|---|
+| **Frames** | Only the paintings have them | A ruled edge on every card and button | Boxes inside boxes |
+| **Corners** | 14px, buttons 28px, sheets 24px | 5px, sheets square | Softer, as the curves in the paintings are |
+| **Titles** | Arima 700 | Tiro 400 | Drawn curves and a real bold |
+| **Controls, notes, meanings** | Anek | The device's own face | The same on a phone, a TV and a Mac, and its Tamil fits its buttons everywhere |
+| **Tamil verses** | Noto Serif Tamil 500 | Tiro Tamil | Heavier at a distance, and it keeps ஶ்ரீ |
+| **Back, Next, More** | A drawing and a word | A ruled plaque | The words are what is read. The edge had been kept for eyes with cataracts, so watch an older reader use them |
+
+Also tried: Anek for everything (clear, but plain), Catamaran (geometric), Eczar (lacks ṛ ṣ ṭ ḍ) and Kavivanar (slanted, hard to read small).
+
 ## Contrast, computed
 
 | Pair | Night, on page / card | Paper, on page / card | Needed |

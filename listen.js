@@ -260,10 +260,12 @@
     }
     let best = null, bestScore = Infinity;
     for (const item of choices) {
-      const [ix, iy] = centre(item.getBoundingClientRect());
+      const rect = item.getBoundingClientRect(), [ix, iy] = centre(rect);
       const along = (horizontal ? ix - x : iy - y) * sign;
       if (along < 4) continue;
-      const across = Math.abs(horizontal ? iy - y : ix - x);
+      // A control that stands on this row is the next one down, wherever along the row it stands.
+      const onRow = key === 'ArrowDown' && rect.left >= from.left && rect.right <= from.right && rect.top < from.bottom;
+      const across = onRow ? 0 : Math.abs(horizontal ? iy - y : ix - x);
       const score = along + across * (horizontal ? 4 : 2);
       if (score < bestScore) { best = item; bestScore = score; }
     }
