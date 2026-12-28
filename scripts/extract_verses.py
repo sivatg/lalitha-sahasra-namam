@@ -282,6 +282,57 @@ HYPHENS = [
 ]
 
 
+# Misprints of the study edition in the list of names, corrected after the śloka itself, as the edition prints it in the
+# recitation; the 1925 book by R. Ananthakrishna Sastry has the same for most. number: (printed, right).
+NAMES = {
+    26: ("कर्पूरवीटिकामोदसमाकर्षद्दिगन्तरा", "कर्पूरवीटिकामोदसमाकर्षिदिगन्तरा"),
+    181: ("मृत्युमधनी", "मृत्युमथनी"),
+    205: ("सर्बयन्त्रात्मिका", "सर्वयन्त्रात्मिका"),
+    220: ("महेश्वर्या", "महैश्वर्या"),
+    318: ("राक्षसन्नी", "राक्षसघ्नी"),
+    398: ("व्यक्ता", "अव्यक्ता"),
+    404: ("भक्ताहार्दतमोभेदभानुमद्भानुसंततिः", "भक्तहार्दतमोभेदभानुमद्भानुसंततिः"),
+    475: ("विशुद्धचक्रनिलया", "विशुद्धिचक्रनिलया"),
+    511: ("बन्दिन्यादिसमन्विता", "बन्धिन्यादिसमन्विता"),
+    533: ("सर्वोदनप्रीतचित्ता", "सर्वौदनप्रीतचित्ता"),
+    639: ("वरदा", "अवरदा"),
+    757: ("क्षाराक्षरात्मिका", "क्षराक्षरात्मिका"),
+    817: ("सत्यत्रता", "सत्यव्रता"),
+    864: ("फनत्कनकताटङ्का", "कनत्कनकताटङ्का"),
+    887: ("विप्रप्रिय", "विप्रप्रिया"),
+    964: ("बन्धककुसुमप्रख्या", "बन्धूककुसुमप्रख्या"),
+    981: ("ज्ञातृज्ञेयस्वरूपिणी", "ज्ञानज्ञेयस्वरूपिणी"),
+}
+# The parts and word notes of those names, where they followed the misprint. number: {printed: (right, note or None to keep it)}.
+PARTS = {
+    26: {"आकर्षत्": ("आकर्षि", "drawing, attracting (from आ + कृष् \"to draw\")")},
+    404: {"आहार्द": ("हार्द", None)},
+    511: {"बन्दिनी": ("बन्धिनी", None)},
+    639: {"वर": ("अवर", "the unholy, by the commentary's division")},
+    981: {"ज्ञातृ": ("ज्ञान", "knowledge (from ज्ञा \"to know\")")},
+}
+
+
+def correct_name(nm: dict[str, Any]) -> None:
+    """Correct one name in place. Stops if the source no longer has the misprint."""
+    number = int(nm["n"])
+    if number not in NAMES:
+        return
+    printed, right = NAMES[number]
+    if nfc(nm["dev"]) != printed:
+        raise ValueError(f"Name {number}: expected {printed}, found {nm['dev']}")
+    nm["dev"], nm["iast"] = right, dev_to_iast(right)
+    for old, (new, note) in PARTS.get(number, {}).items():
+        padas = [p for p in nm["pada"] if nfc(p["dev"]) == old]
+        words = [w for w in nm["wbw"]["words"] if nfc(w["dev"]) == old]
+        if len(padas) != 1 or len(words) != 1:
+            raise ValueError(f"Name {number}: {old} is not there once")
+        padas[0].update(dev=new, iast=dev_to_iast(new))
+        words[0]["dev"] = new
+        if note:
+            words[0]["gloss"] = note
+
+
 def clean_gloss(number: int, gloss: str, name: str) -> str:
     """Sastry's heading for a name, without the transliteration printed after it."""
     if number in SASTRY:
@@ -409,6 +460,7 @@ def extract() -> dict[str, Any]:
         gloss_previews: list[str] = []
 
         for nm in v_namas:
+            correct_name(nm)
             nm_dev = nfc(nm["dev"])
             nm_iast = nfc(nm["iast"])
             nm_tam = dev_to_tam(nm_dev)
